@@ -1,0 +1,333 @@
+% =========================================================
+% Module 2: Hedging Strategies Using Futures
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 3
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Hedging Strategies Using Futures}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Short and Long Hedges}
+
+\begin{frame}{Short Hedge}
+  \begin{block}{Definition}
+    A \textbf{short hedge} is a futures position taken \textbf{short} (sell
+    futures) when the hedger already owns the asset or expects to sell it.
+  \end{block}
+  \begin{itemize}
+    \item Typical users: a farmer who will harvest corn, an oil producer,
+          a firm holding inventory, an exporter with a receivable in foreign currency.
+    \item If the spot price falls, the loss on the asset is offset by the gain
+          on the short futures position.
+    \item The short hedge locks in (approximately) the futures price as the
+          effective selling price.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Long Hedge}
+  \begin{block}{Definition}
+    A \textbf{long hedge} is a futures position taken \textbf{long} (buy
+    futures) when the hedger will need to acquire the asset in the future.
+  \end{block}
+  \begin{itemize}
+    \item Typical users: a manufacturer that will need copper, a food processor
+          that will buy wheat, a firm planning a future borrowing (hedges with
+          interest rate futures).
+    \item If the spot price rises, the extra cost of buying the asset is offset
+          by the gain on the long futures position.
+    \item The long hedge locks in (approximately) the futures price as the
+          effective purchase price.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Arguments For and Against Hedging}
+  \begin{block}{For Hedging}
+    \begin{itemize}
+      \item Reduces volatility of cash flows and earnings; stabilizes taxes,
+            capex plans, and access to credit.
+      \item Frees management to focus on the core business, not price forecasting.
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{Against (shareholder-view arguments)}
+    \begin{itemize}
+      \item Shareholders are supposedly well diversified and can hedge themselves.
+      \item Hedging may reduce expected profit without reducing shareholders' risk
+            much (competitors' costs move too).
+      \item Hedging an entire industry input (e.g., a copper smelter hedging copper)
+            can hurt: if copper prices fall, competitors gain, and the hedge gain
+            only replaces lost margin.
+    \end{itemize}
+  \end{alertblock}
+  \begin{itemize}
+    \item In practice: hedging matters most when financial distress is costly
+          and when it protects covenants or investment plans.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Basis Risk}
+
+\begin{frame}{The Basis}
+  \begin{block}{Definition}
+    The \textbf{basis} at time $t$ is
+    \[
+      b_t \;=\; S_t - F_t ,
+    \]
+    the spot price minus the futures price of the contract being used.
+  \end{block}
+  \begin{itemize}
+    \item The basis can be negative (typical when storage costs and interest
+          push futures above spot, \emph{contango}) or positive
+          (\emph{backwardation}, e.g., when the convenience yield is large).
+    \item The basis converges to (almost) zero at delivery of the spot asset.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How Basis Risk Enters the Hedge}
+  \begin{itemize}
+    \item Short hedge closed at $t_2$, opened at $t_1$; hedged effective price:
+    \[
+      S_2 + (F_1 - F_2) \;=\; F_1 + (S_2 - F_2) \;=\; F_1 + b_2 .
+    \]
+    \item $F_1$ is known today, but $b_2$ is not: the uncertainty in $b_2$ is
+          the \textbf{basis risk}.
+    \item Long hedge, effective purchase price: $F_1 - b_2$ (varies with $b_2$ too).
+    \item Basis risk arises because the asset being hedged may differ from the
+          futures underlying (cross hedge), because delivery dates differ, or
+          because delivery location/grade differs.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Hedging with futures replaces price risk with the (usually much smaller)
+    basis risk.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Choice of Contract and Hedging Horizon}
+  \begin{itemize}
+    \item Choose the futures whose underlying is \textbf{most highly correlated}
+          with the asset being hedged (cross hedge if no perfect match).
+    \item Choose the \textbf{delivery month} at or later than the hedge horizon;
+          avoid the delivery month itself if delivery effects and low liquidity
+          are a concern.
+    \item In practice, hedgers use a \textbf{nearer delivery month} and
+          \textbf{roll} the position forward if the horizon is long.
+    \item Example: in December, a firm hedging June exposure chooses March or
+          June futures; long horizons imply repeated rolls.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stack and Roll}
+  \begin{itemize}
+    \item Hedging exposures at many future dates (e.g., oil producer with
+          monthly sales for 2 years) with a few liquid near contracts.
+    \item \textbf{Stack}: put the whole notional into near-month contracts.
+    \item \textbf{Roll}: as each contract nears delivery, close it and open a new
+          position in the next maturity.
+    \item Risk: \textbf{rollover (stack-and-roll) risk} --- the basis at each roll
+          can move adversely (famous example: Metallgesellschaft, 1993).
+    \item Liquidity is best in near contracts, which is why stacking is used
+          despite the roll risk.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Optimal Hedge Ratio}
+
+\begin{frame}{The Optimal Hedge Ratio}
+  \begin{block}{Minimum-Variance Hedge Ratio}
+    If the futures position is $N$ contracts against exposure of size $Q$
+    units, the ratio of size of position hedged to exposure should be
+    \[
+      h^{*} \;=\; \rho \, \frac{\sigma_S}{\sigma_F},
+    \]
+    where $\sigma_S$, $\sigma_F$ are the standard deviations of changes in the
+    spot price and futures price over the hedge period, and $\rho$ their correlation.
+  \end{block}
+  \begin{itemize}
+    \item Number of contracts:
+    \[
+      N^{*} \;=\; h^{*}\,\frac{Q}{\text{size of one contract}} .
+    \]
+    \item This is the slope $b$ in the regression $\Delta S = a + b\,\Delta F + e$;
+          hedge effectiveness $= \rho^2$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Jet Fuel Cross Hedge}
+  \begin{itemize}
+    \item Airline will buy 2{,}100{,}000 gallons of jet fuel in one month.
+    \item Hedging with heating oil futures: 42{,}000 gallons per contract.
+    \item Estimates over the hedge horizon: $\sigma_S = 0.0326$,
+          $\sigma_F = 0.0417$, $\rho = 0.928$.
+  \end{itemize}
+  \begin{block}{Computation}
+    \[
+      h^{*} = 0.928 \times \frac{0.0326}{0.0417} = 0.724,
+      \qquad
+      N^{*} = 0.724 \times \frac{2{,}100{,}000}{42{,}000} \approx 36.2 .
+    \]
+    Round to \textbf{36 contracts long} heating oil futures.
+  \end{block}
+  \begin{itemize}
+    \item Hedge effectiveness $= \rho^2 = 0.861$: about 86\% of jet-fuel price
+          variance is removed; the rest is basis risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Not Hedge One-for-One?}
+  \begin{itemize}
+    \item If $h^{*} \neq 1$, a naive $N = Q/(\text{contract size})$ hedge is
+          over- or under-hedged.
+    \item Example above: naive hedge would need
+          $2{,}100{,}000 / 42{,}000 = 50$ contracts, far more than the
+          minimum-variance 36.
+    \item Futures price volatility exceeds jet fuel volatility, so each futures
+          contract is "larger" than the exposure it hedges.
+    \item Imperfect correlation means the futures price does not move one-for-one
+          with jet fuel; $h^{*} < 1$ optimally shrinks the position.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Stock Index Futures}
+
+\begin{frame}{Stock Index Futures Basics}
+  \begin{itemize}
+    \item Indices: S\&P 500 (\$250 per point, or E-mini \$50), NASDAQ--100,
+          FTSE 100, Nikkei 225; \textbf{cash settled} at the final settlement
+          price.
+    \item Index futures prices generally exceed the spot index when dividend
+          yield $<$ interest rate, and are below spot when dividend yield $>$
+          interest rate.
+    \item Arbitrage (index arbitrage) keeps the relationship close; small
+          deviations are exploited by program traders.
+  \end{itemize}
+  \begin{block}{Why Hedge an Equity Portfolio?}
+    An investor believes the portfolio is well chosen but fears \textbf{market}
+    movements: hedge the market (beta) exposure and keep the stock-specific
+    skill.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Beta Hedging: The Formula}
+  \begin{block}{Number of Contracts}
+    For a portfolio of value $P$ with beta $\beta$ hedged by index futures
+    (contract value $=$ index level $\times$ \$ per point):
+    \[
+      N^{*} \;=\; \beta \,\frac{P}{\text{value of one index contract}} .
+    \]
+    Short $N^{*}$ contracts to remove (approximately) all market risk; the
+    hedged portfolio should then earn the risk-free rate.
+  \end{block}
+  \begin{itemize}
+    \item To \textbf{change} beta from $\beta$ to $\beta^{*}$:
+    \[
+      N \;=\; (\beta^{*} - \beta)\,\frac{P}{\text{contract value}} .
+    \]
+    $N>0$ means buy futures (increase beta); $N<0$ means sell (decrease beta).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Hedging a \$5.1 Million Portfolio}
+  \begin{itemize}
+    \item Portfolio value $P = \$5{,}100{,}000$; beta $\beta = 1.2$.
+    \item S\&P 500 index $= 1{,}200$; futures contract $= \$250 \times 1{,}200
+          = \$300{,}000$ per contract.
+    \item \textbf{Full hedge} ($\beta^{*}=0$):
+    \[
+      N^{*} = 1.2 \times \frac{5{,}100{,}000}{300{,}000} = 20.4 \;\Rightarrow\;
+      \text{short } 20 \text{ contracts.}
+    \]
+    \item \textbf{Reduce beta to $\beta^{*}=0.6$}:
+    \[
+      N = (0.6 - 1.2)\times 17 = -10.2 \;\Rightarrow\; \text{short } 10 \text{ contracts.}
+    \]
+    \item \textbf{Increase beta to $1.8$}: $N = +0.6\times 17 = +10.2 \Rightarrow$
+          buy 10 contracts.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What a Beta Hedge Accomplishes}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    & \multicolumn{3}{c}{Market return over hedge period} \\
+    Portfolio & $+10\%$ & $0\%$ & $-10\%$ \\
+    \midrule
+    Unhedged, $\beta=1.2$: return (\%) & $+12.0$ & $0.0$ & $-12.0$ \\
+    Hedged short 20 contracts (\%) & $\approx 2.0$ & $\approx 2.0$ & $\approx 2.0$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The fully hedged portfolio earns roughly the risk-free rate plus
+          small basis and rounding effects.
+    \item Residual risk comes from imperfect index tracking, rounding to whole
+          contracts, and the futures--spot basis.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Short hedges protect sale prices; long hedges protect purchase prices.
+    \item Hedging arguments: lower cash-flow volatility and distress costs;
+          counterarguments: shareholder diversification and lost expected profit.
+    \item Futures hedging substitutes \textbf{basis risk} for price risk; basis
+          $b = S - F$ is the residual uncertainty.
+    \item Minimum-variance hedge ratio $h^{*} = \rho\,\sigma_S/\sigma_F$, estimated
+          by regression; the number of contracts is $N^{*} = h^{*} Q/(\text{size})$.
+    \item Stock index futures hedge market risk: $N^{*} = \beta P / (\text{contract
+          value})$; long horizons require \textbf{stack and roll}.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3: interest rates --- day counts, zero rates, bootstrapping the
+    Treasury curve, forwards vs.\ spot rates, and duration (Hull Ch.~4).
+  \end{block}
+\end{frame}
+
+\end{document}

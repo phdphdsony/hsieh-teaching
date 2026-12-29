@@ -1,0 +1,264 @@
+% =========================================================
+% Module 9: Term Structure and Bond Portfolio Management
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 15-16
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Term Structure and Bond Portfolio Management}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~15--16}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Term Structure of Interest Rates}
+
+\begin{frame}{The Yield Curve and Spot Rates}
+  \begin{itemize}
+    \item The \textbf{yield curve} plots yields-to-maturity against maturity; typical shapes: upward-sloping, flat, downward-sloping (inverted), humped.
+    \item \textbf{Spot rates} $y_t$: the yield on a zero-coupon (discount) bond maturing at $t$ --- the building blocks of all pricing:
+      \[
+        P = \sum_{t=1}^{T} \frac{C_t}{(1+y_t)^t}.
+      \]
+    \item A bond's quoted YTM is a weighted average of spot rates and is not a distinct set of market prices.
+    \item On-the-run Treasuries provide cleanest spot-rate data; strips also trade.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bootstrapping Spot Rates}
+  \begin{block}{Setup}
+    The 1-year spot rate is $y_1 = 5\%$. A 2-year bond with a $6\%$ annual coupon sells at par (\$1{,}000). Find $y_2$.
+  \end{block}
+  \begin{itemize}
+    \item Price equation: $1000 = \frac{60}{1.05} + \frac{1060}{(1+y_2)^2}$.
+    \item Solve step by step:
+      \[
+        \frac{1060}{(1+y_2)^2} = 1000 - 57.14 = 942.86
+        \;\Rightarrow\;
+        (1+y_2)^2 = \frac{1060}{942.86} = 1.1243.
+      \]
+    \item Hence $1 + y_2 = 1.0603$ and $\boxed{y_2 = 6.03\%}$.
+    \item Repeating with a 3-year bond gives $y_3$, and so on --- ``stripping'' the curve one maturity at a time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forward Rates}
+  \begin{block}{Definition}
+    The \textbf{forward rate} $f_2$ is the break-even short rate for year 2 implied by today's spot rates:
+    \[
+      (1+y_2)^2 = (1+y_1)(1+f_2)
+      \quad\Longrightarrow\quad
+      f_2 = \frac{(1+y_2)^2}{1+y_1} - 1.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item With $y_1 = 5\%$ and $y_2 = 6.03\%$:
+      \[
+        f_2 = \frac{1.1243}{1.05} - 1 = 7.07\%.
+      \]
+    \item Interpretation: an investor indifferent between a 2-year zero and rolling a 1-year zero must expect to earn $7.07\%$ in year 2.
+    \item Forward rates are implied by prices --- whether they forecast actual future rates is a separate (theory) question.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Term Structure Theories}
+  \begin{block}{Three Classic Explanations}
+    \begin{itemize}
+      \item \textbf{Expectations hypothesis}: long yields average expected future short rates; forward rates equal expected short rates.
+      \item \textbf{Liquidity preference}: investors require a premium for holding longer maturities, so forward rates exceed expected short rates and the curve tilts upward.
+      \item \textbf{Segmented markets / preferred habitat}: each maturity market prices by its own supply and demand; issuers and investors stay in ``their'' maturity.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Empirical evidence: forward rates tend to \emph{overpredict} future short rates --- consistent with a liquidity premium.
+    \item Inverted curves historically signal tight money and are watched as recession indicators.
+  \end{itemize}
+\end{frame}
+
+\section{Interest Rate Risk}
+
+\begin{frame}{Interest Rate Sensitivity}
+  \begin{block}{Price Changes for a $+1\%$ Yield Shock}
+    \begin{center}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        Bond & Yield & Price change \\
+        \midrule
+        1-year zero & $10\%$ & $-0.9\%$ \\
+        10-year zero & $10\%$ & $-8.7\%$ \\
+        20-year zero & $10\%$ & $-16.5\%$ \\
+        10-year 8\% coupon & $10\%$ & $-6.1\%$ \\
+        20-year 8\% coupon & $10\%$ & $-8.3\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{itemize}
+    \item Sensitivity rises with maturity and \emph{falls} with the coupon rate.
+    \item Sensitivity falls when yields themselves are higher (a convex price-yield curve).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Macaulay Duration}
+  \begin{block}{Definition}
+    Duration is the weighted average maturity of cash flows, weights = PV share:
+    \[
+      D = \sum_{t=1}^{T} t \times \frac{\mathrm{PV}(CF_t)}{P}.
+    \]
+    A zero-coupon bond has $D = T$; coupon bonds have $D < T$.
+  \end{block}
+  \begin{itemize}
+    \item Duration is the \emph{effective maturity} and the natural measure of interest-rate exposure.
+    \item Rules: duration rises with maturity and falls with coupon; duration of a portfolio is the weighted average of the bonds' durations.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Duration}
+  \begin{block}{Setup}
+    2-year bond, 8\% annual coupon, face \$1{,}000, YTM 10\%.
+  \end{block}
+  \begin{itemize}
+    \item Present values: $CF_1$: $80/1.10 = 72.73$; $CF_2$: $1080/1.10^2 = 892.56$; price $P = 965.29$.
+    \item Weights: $w_1 = 72.73/965.29 = 0.0753$; $w_2 = 892.56/965.29 = 0.9247$.
+    \item Duration:
+      \[
+        D = 1(0.0753) + 2(0.9247) = 1.925 \text{ years}.
+      \]
+    \item \textbf{Modified duration}: $D^{*} = D/(1+y) = 1.925/1.10 = 1.750$.
+    \item Interpretation: the bond behaves like a 1.75-year zero in terms of yield sensitivity.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Modified Duration and Convexity}
+  \begin{block}{Duration Rule}
+    \[
+      \frac{\Delta P}{P} \approx -D^{*}\,\Delta y.
+      \quad\text{E.g., } D^{*} = 1.75,\ \Delta y = +0.5\%:\ \Delta P/P \approx -0.875\%
+    \]
+    (price $\approx \$956.85$, actual \$957.13).
+  \end{block}
+  \begin{block}{Convexity Correction}
+    \[
+      \frac{\Delta P}{P} \approx -D^{*}\Delta y + \tfrac{1}{2} C\,(\Delta y)^2.
+    \]
+    The price-yield curve is convex: price \emph{falls} less when yields rise than it \emph{rises} when yields fall.
+  \end{block}
+  \begin{itemize}
+    \item Convexity is desirable for longs, undesirable for shorts; callable bonds can show \emph{negative} convexity at low rates.
+  \end{itemize}
+\end{frame}
+
+\section{Bond Portfolio Management}
+
+\begin{frame}{Passive versus Active Management}
+  \begin{itemize}
+    \item \textbf{Passive}: indexed bond portfolios tracking broad indexes (Barclays U.S.\ Aggregate), or immunization strategies targeting a liability.
+    \item Passive logic: bond markets are dominated by institutional players; average skill is low and fees matter.
+    \item \textbf{Active}: bet on interest-rate direction (duration bets) or on relative value (credit spreads, sectors, individual issues).
+    \item \textbf{Horizon analysis}: project total return over a holding period under rate scenarios.
+    \item \textbf{Bond swaps}: pure yield pickup, substitution, tax swaps, intermarket spreads.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Immunization}
+  \begin{block}{Idea}
+    Immunization sets portfolio duration equal to the liability horizon so that reinvestment risk offsets price risk:
+    \[
+      D_{\text{portfolio}} = D_{\text{liability}}.
+    \]
+    For a single liability, matching duration makes the funded ratio immune to parallel yield shifts.
+  \end{block}
+  \begin{itemize}
+    \item Immunization is a \emph{middle ground}: not fully passive (requires rebalancing as time passes and rates move).
+    \item Limitations: protects against one parallel shift only; large convexity differences break the match for big rate moves.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Immunization: Worked Example}
+  \begin{block}{Setup}
+    Liability: \$1{,}000{,}000 due in 10 years; current interest rate 6\%.
+    \[
+      \text{PV of liability} = \frac{1{,}000{,}000}{1.06^{10}} = \$558{,}395.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Buy a 10-year \textbf{zero-coupon} bond (duration 10) with face \$1{,}000{,}000 for \$558{,}395.
+    \item Rates fall to 5\%: bond value $= 1{,}000{,}000/1.05^{10} = \$613{,}913$; liability PV $= \$613{,}913$. \textbf{Equal.}
+    \item Rates rise to 7\%: both equal $1{,}000{,}000/1.07^{10} = \$508{,}349$. \textbf{Equal.}
+    \item The funding goal is met regardless of the rate move --- that is immunization.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cash Flow Matching and Dedicated Portfolios}
+  \begin{itemize}
+    \item \textbf{Cash-flow matching (dedication)}: buy zeros or laddered bonds whose payments exactly cover each scheduled liability.
+    \item Once matched, the portfolio needs no rebalancing --- the most conservative strategy.
+    \item Cost: matching forces less attractive yields than immunization (which allows some risk).
+    \item \textbf{Contingent immunization}: run an active strategy while a safety cushion exists; immunize only if performance falls to the floor.
+    \item Liability structures: single payment $\rightarrow$ duration match; multiple payments $\rightarrow$ cash-flow match or duration vector.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Active Strategies in Brief}
+  \begin{itemize}
+    \item \textbf{Rate anticipation}: lengthen duration before expected rate declines; shorten before increases.
+    \item \textbf{Credit bets}: shift into corporates when spreads are historically wide.
+    \item \textbf{Convexity hunting}: for equal duration, higher convexity dominates --- but usually costs extra yield.
+    \item Measure everything in \emph{duration} units: a \$1M position with duration 5 behaves like \$5M of a 1-year bond.
+    \item Track record: bond managers rarely beat indexes consistently --- costs and market efficiency apply here too.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Spot rates price every bond; the yield curve and implied forward rates summarize expectations (plus premiums).
+    \item Theories of the term structure: expectations, liquidity preference, and segmented markets; forward rates overpredict future short rates.
+    \item Duration is effective maturity; $\Delta P/P \approx -D^{*}\Delta y$, refined by convexity.
+    \item Passive management means indexing or immunization; duration matching neutralizes a single parallel rate shift.
+    \item Cash-flow matching is the most conservative strategy; active bets are measured in duration units.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10: options and futures markets, plus a performance-evaluation note --- Bodie, Kane, and Marcus, Ch.\ 20--22 (with Ch.\ 24).
+  \end{block}
+\end{frame}
+
+\end{document}

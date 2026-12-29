@@ -1,0 +1,288 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 9
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Financial Statement Analysis}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~11}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{A Framework for Analysis}
+
+\begin{frame}{Objectives of Financial Statement Analysis}
+  \begin{itemize}
+    \item Different users ask different questions:
+      \begin{itemize}
+        \item \textbf{Creditors}: can principal and interest be paid on time?
+        \item \textbf{Investors}: what is the return and its risk?
+        \item \textbf{Managers}: where are operations efficient or wasteful?
+      \end{itemize}
+    \item Analysis turns raw statements into judgments about \textbf{liquidity}, \textbf{activity}, \textbf{profitability}, and \textbf{leverage}.
+    \item Data sources: the statements, the notes, the auditor's report, and industry statistics.
+    \item Framework: compare---across time, across firms, against benchmarks.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bases for Comparison}
+  \begin{itemize}
+    \item \textbf{Trend (time-series) analysis}: follow the same firm for 3--5 years; look for direction and turning points.
+    \item \textbf{Cross-section analysis}: compare with a peer firm or group at the same date.
+    \item \textbf{Industry averages}: useful context, but published averages mix very different firms.
+    \item Ideal: a firm against \emph{itself over time} and against \emph{comparable peers}.
+  \end{itemize}
+  \begin{block}{Key Question}
+    Is 50\% debt ``high''? High for a utility, low for a software firm, alarming for a grocer in decline---comparison gives numbers meaning.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Common-Size Statements}
+  \begin{itemize}
+    \item Express each income statement item as a \textbf{percentage of sales} (and balance sheet items as a percentage of total assets).
+    \item This removes scale and exposes structure and drift.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Item} & \textbf{Year 2 (\$000)} & \textbf{\% of Sales} \\
+    \midrule
+    Net sales & 1{,}000 & 100.0 \\
+    Cost of goods sold & 640 & 64.0 \\
+    Gross margin & 360 & 36.0 \\
+    Operating expenses & 240 & 24.0 \\
+    Operating income & 120 & 12.0 \\
+    Interest expense & 20 & 2.0 \\
+    Income taxes & 30 & 3.0 \\
+    Net income & 70 & 7.0 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Cascade keeps 36 cents of gross margin and 7 cents of net income per sales dollar.
+  \end{itemize}
+\end{frame}
+
+\section{The Four Ratio Families}
+
+\begin{frame}{The Ratio Framework at a Glance}
+  \begin{center}
+  \small
+  \begin{tabular}{p{3.6cm}p{6.4cm}p{4.4cm}}
+    \toprule
+    \textbf{Family} & \textbf{What It Measures} & \textbf{Leading Ratios} \\
+    \midrule
+    Liquidity & Short-term debt-paying ability & Current ratio, acid-test ratio \\
+    Activity & Efficiency of asset use & Inventory turnover, AR turnover, asset turnover \\
+    Profitability & Earning power relative to sales, assets, equity & Margins, ROA, ROE \\
+    Leverage & Reliance on borrowed funds and fixed charges & Debt ratio, times interest earned \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The four families interlock: leverage magnifies profitability, and activity feeds return on assets.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Liquidity Ratios (Cascade, Year 2)}
+  \begin{block}{Formulas and Values}
+    \[
+      \text{Current ratio} = \frac{300}{200} = 1.5
+      \qquad
+      \text{Acid-test ratio} = \frac{40 + 100}{200} = 0.7
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Compare with trend: has the current ratio been drifting down for three years?
+    \item Compare with peers: grocers run far lower acid-test ratios than manufacturers.
+    \item Liquidity is about \emph{timing}: enough resources soon enough to pay bills.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Activity Ratios (Cascade, Year 2)}
+  \begin{block}{Formulas and Values}
+    \[
+      \text{Inventory turnover} = \frac{640}{160} = 4.0
+      \quad
+      \text{AR turnover} = \frac{1{,}000}{100} = 10.0
+      \quad
+      \text{Asset turnover} = \frac{1{,}000}{800} = 1.25
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Inventory: 91 days on hand; receivables: 37 days outstanding.
+    \item The \textbf{operating cycle} $\approx$ 91 $+$ 37 $=$ 128 days from buying inventory to collecting cash.
+    \item Slowing turnover often signals declining demand or deteriorating credit quality before profits show it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Profitability Ratios (Cascade, Year 2)}
+  \begin{block}{Formulas and Values}
+    \[
+      \text{Gross margin} = 36\%
+      \qquad
+      \text{Operating margin} = 12\%
+      \qquad
+      \text{Net margin} = 7\%
+    \]
+    \[
+      \text{ROA} = \frac{70}{800} = 8.75\%
+      \qquad
+      \text{ROE} = \frac{70}{400} = 17.5\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Profitability ratios should be tracked over time and against peers.
+    \item ROE is the owners' bottom line; ROA measures how the total asset base performs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Leverage Ratios (Cascade, Year 2)}
+  \begin{block}{Formulas and Values}
+    \[
+      \text{Debt ratio} = \frac{400}{800} = 50\%
+      \qquad
+      \text{Times interest earned} = \frac{120}{20} = 6.0
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Half of Cascade's assets are creditor-financed.
+    \item Operating income covers interest six times---comfortable, but watch the trend.
+    \item Leverage is a double-edged sword: it raises ROE in good years and deepens losses in bad ones.
+  \end{itemize}
+\end{frame}
+
+\section{ROE Disaggregation}
+
+\begin{frame}{The DuPont Disaggregation of ROE}
+  \begin{equation}
+    \text{ROE} = \frac{\text{NI}}{\text{Sales}} \times \frac{\text{Sales}}{\text{Assets}} \times \frac{\text{Assets}}{\text{Equity}}
+  \end{equation}
+  \begin{itemize}
+    \item Three levers: \textbf{profit margin}, \textbf{asset turnover}, and the \textbf{financial leverage multiplier}.
+    \item Sales cancel algebraically, but keeping sales explicit shows \emph{which lever moved}.
+    \item Two firms with identical ROE may have entirely different business models:
+      \begin{itemize}
+        \item high margin, low turnover (luxury goods),
+        \item low margin, high turnover (discount retail).
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Multi-Year ROE Decomposition}
+  \begin{center}
+  \small
+  Cascade Company---ratios rounded; ROE $=$ margin $\times$ turnover $\times$ leverage
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    & \textbf{Net Margin} & \textbf{Asset Turnover} & \textbf{Leverage} & \textbf{ROE} \\
+    \midrule
+    Year 1 & 5.0\% & 1.25 & 2.0 & 12.5\% \\
+    Year 2 & 7.0\% & 1.25 & 2.0 & 17.5\% \\
+    Year 3 & 7.0\% & 1.10 & 2.5 & 19.25\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Year 1 $\rightarrow$ 2: ROE rose because \textbf{margin} improved (5.0\% to 7.0\%).
+    \item Year 2 $\rightarrow$ 3: ROE rose despite \emph{lower} turnover---leverage rose from 2.0 to 2.5.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interpreting the Drivers}
+  \begin{itemize}
+    \item Margin gains (Year 2) are the healthiest source of higher ROE: better pricing or cost control.
+    \item Leverage gains (Year 3) carry risk: more debt means higher fixed interest and less safety margin.
+    \item Turnover losses deserve investigation: aging inventory? slower collections? idle capacity?
+    \item Decomposition converts ``ROE went up'' into a diagnosis the firm can act on.
+  \end{itemize}
+  \begin{alertblock}{Analyst Judgment}
+    Same ROE, different quality: margin-driven ROE is durable; leverage-driven ROE is fragile in a downturn.
+  \end{alertblock}
+\end{frame}
+
+\section{Limitations and the Analyst's Perspective}
+
+\begin{frame}{Limitations of Ratio Analysis}
+  \begin{itemize}
+    \item Accounting policy differences (inventory method, depreciation, leases) distort comparisons.
+    \item Year-end balance sheet figures ignore seasonality and intra-year swings.
+    \item Restatements, one-time items, and changes in estimate cloud trend lines.
+    \item Ratios say nothing about nonfinancial assets: brand, people, technology, market position.
+    \item Inflation and exchange-rate effects blur historical cost comparisons.
+    \item A ratio is evidence to investigate---never a mechanical verdict.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Analyst's Perspective}
+  \begin{itemize}
+    \item A disciplined reading sequence:
+      \begin{enumerate}
+        \item read the statements, notes, and audit opinion first,
+        \item build common-size statements and trend tables,
+        \item compute the four ratio families,
+        \item disaggregate ROE into margin, turnover, leverage,
+        \item compare with peers and industry context,
+        \item form a judgment---and identify what would change it.
+      \end{enumerate}
+    \item Analysis is judgment under uncertainty: quantify, then verify with qualitative evidence.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Compare ratios over time (trend), across firms (cross-section), and against industry benchmarks.
+    \item Common-size statements reveal structure: Cascade's 36\% gross margin and 7\% net margin.
+    \item The four families---liquidity, activity, profitability, leverage---summarize financial health.
+    \item DuPont disaggregation explains ROE: Year 2 rose on margin, Year 3 rose on leverage.
+    \item Respect the limitations: accounting choices and seasonality can mislead.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10 shifts to managerial accounting: cost behavior, cost-volume-profit analysis, budgeting, and decision analysis.
+  \end{block}
+\end{frame}
+
+\end{document}

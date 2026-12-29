@@ -1,0 +1,285 @@
+% =========================================================
+% Financial Risk Management — Module 02
+% Insurance Companies, Pension Funds, and Funds (Ch. 3--4)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Insurance Companies, Pension Funds, and Funds}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~3--4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Life Insurance}
+
+\begin{frame}{Life Insurance Products}
+  \begin{itemize}
+    \item \textbf{Term life insurance:} pays the beneficiary only if the insured dies \emph{within the term} (e.g., 1 year or to age 65); no cash value; pure protection; premiums rise as the insured ages.
+    \item \textbf{Whole life insurance:} pays on death \emph{whenever} it occurs; premiums are level and in early years exceed expected claims, building a \emph{cash value} the policyholder can borrow against.
+    \item \textbf{Endowment life:} pays at death \emph{or} at the end of the term, whichever comes first; premiums are high because a payout is almost certain.
+    \item \textbf{Universal and variable life:} flexible premiums, transparent cash-value accounts, and investment-linked benefits (mortality and expense risk retained by the insurer in universal life; passed to the policyholder in variable life).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Annuity Contracts}
+  \begin{itemize}
+    \item An annuity pays a regular income (often for the rest of the annuitant's life) in exchange for a lump sum or a stream of premiums.
+    \item \textbf{Immediate} annuities start paying at once; \textbf{deferred} annuities start at a future date (often retirement).
+    \item \textbf{Fixed} annuities pay a dollar amount determined at the start; \textbf{variable} annuities are tied to the performance of investment funds.
+    \item Life annuities are the mirror image of life insurance: the insurer profits if the annuitant dies \emph{earlier} than expected.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Life insurance protects against dying too soon; annuities protect against living too long. The two risks offset each other in a well-balanced insurer.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Mortality Tables}
+  \begin{center}
+    \small
+    \begin{tabular}{ccc}
+      \toprule
+      \textbf{Age $x$} & \textbf{$q_x$ (prob.\ of death within 1 year)} & \textbf{$p_x = 1-q_x$} \\
+      \midrule
+      $50$ & $0.004$ & $0.996$ \\
+      $60$ & $0.010$ & $0.990$ \\
+      $70$ & $0.028$ & $0.972$ \\
+      $80$ & $0.062$ & $0.938$ \\
+      $90$ & $0.150$ & $0.850$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item (Illustrative values; real tables are published separately for males and females and are updated over time.)
+    \item Insurers price life insurance from $q_x$ (death rates) and price annuities from survival probabilities $p_x$.
+    \item Regulators require projections of future improvements in mortality --- which makes annuity liabilities grow.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pricing a One-Year Term Policy}
+  \begin{itemize}
+    \item Policy: one-year term life, face amount $\$500{,}000$, insured age 60, $q_{60}=0.010$.
+    \item Expected claim per policy: $0.010 \times 500{,}000 = \$5{,}000$.
+    \item With a $20\%$ loading for expenses and profit, the premium is $1.20 \times 5{,}000 = \$6{,}000$ per policy.
+    \item Law of large numbers: over $20{,}000$ independent policies, expected claims $= 20{,}000 \times 5{,}000 = \$100$M, with small relative variation.
+  \end{itemize}
+  \begin{block}{Annuity-Side Calculation}
+    Probability a 60-year-old survives to age 80 with an average death rate of $0.02$ per year: $(0.98)^{20} \approx 0.668$. Expected number of annual payments on a 20-year life annuity is $\sum_{k=1}^{20} (0.98)^{k} \approx 16.3$, so a $\$50{,}000$ annuity is expected to pay about $\$814{,}000$ in total.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Longevity Risk}
+  \begin{itemize}
+    \item \textbf{Longevity risk:} the risk that policyholders live longer than the mortality table projects, raising the cost of annuities and pensions.
+    \item Idiosyncratic longevity (who exactly lives long) diversifies away; \emph{systematic} longevity (everyone living longer) does not.
+    \item Life expectancy has improved steadily, so insurers and pension plans must use conservative projected tables.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    A one-year improvement in average life expectancy can raise the present value of lifetime annuity and pension promises by several percent --- a huge amount against the capital of annuity providers and DB plans.
+  \end{alertblock}
+  \begin{itemize}
+    \item Mitigants: conservative tables, longevity bonds and reinsurance, risk margins in capital rules (Solvency II).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Property-Casualty Insurance}
+
+\begin{frame}{Property and Casualty Insurance}
+  \begin{itemize}
+    \item Covers fire, auto, homeowner, liability, marine, and catastrophe risks; contracts typically renew \emph{annually} --- much shorter business cycle than life insurance.
+    \item Premium $=$ expected claims $+$ expenses $+$ profit loading; insurers also earn \textbf{investment income} on the ``float'' between premium collection and claim payment.
+    \item Claims are volatile and correlated: hurricanes, earthquakes, and wildfires can generate enormous simultaneous losses (catastrophe accumulation).
+    \item Tools: reinsurance, geographic diversification, exposure limits, and catastrophe models.
+  \end{itemize}
+  \begin{block}{P\&C versus Life}
+    P\&C liabilities are short and volatile; life liabilities are long and predictable. This drives very different asset allocations and capital rules.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Moral Hazard and Adverse Selection}
+  \begin{itemize}
+    \item \textbf{Moral hazard:} once insured, people behave more recklessly or take less care (fire insurance and arson; drivers with full coverage).
+    \item \textbf{Adverse selection:} those with the highest risk are the most eager to buy insurance, so the average insured is riskier than the average person.
+    \item Both break the ``average customer'' assumption used to set premiums.
+  \end{itemize}
+  \begin{block}{Standard Mitigants}
+    \begin{itemize}
+      \item \emph{Deductibles and copayments:} policyholders bear part of the loss, preserving incentives.
+      \item \emph{Policy limits and exclusions:} cap the insurer's exposure.
+      \item \emph{Underwriting and risk classification:} health exams, driving records, credit checks.
+      \item \emph{Experience rating:} premiums adjust to the policyholder's own claim history.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Reinsurance and Catastrophe Bonds}
+  \begin{itemize}
+    \item \textbf{Reinsurance:} the primary insurer transfers part of its risk to a reinsurer, either proportionally or through excess-of-loss covers.
+    \item Reinsurance prices spike after major catastrophes --- precisely when capital is scarcest.
+    \item \textbf{Catastrophe (cat) bonds:} securities issued through a special purpose vehicle; investors' principal is reduced or lost if a defined catastrophe occurs in exchange for a high coupon.
+    \item Cat bonds transfer catastrophe risk directly to capital-market investors who value returns largely uncorrelated with the stock market.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Cat bonds are attractive to pension funds precisely because catastrophe losses (unlike market losses) are driven by nature, not by the economy.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Capital Requirements for Insurers}
+  \begin{itemize}
+    \item \textbf{United States (NAIC risk-based capital):} required capital depends on asset risk, insurance risk, interest rate risk, and business risk; capital ratios below trigger levels lead to escalating supervisory actions.
+    \item \textbf{European Union (Solvency II):} the \emph{Solvency Capital Requirement (SCR)} is set at a $99.5\%$ one-year VaR; the \emph{Minimum Capital Requirement (MCR)} is an absolute floor below which the license is withdrawn.
+    \item Capital can be reduced by approved \emph{internal models} reflecting the insurer's own risk profile.
+    \item Insurers face market risk on invested assets as well as underwriting risk on liabilities.
+  \end{itemize}
+  \begin{block}{Look Ahead}
+    We study Solvency II's three pillars in Module 8, alongside Basel III.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Pension Plans}
+
+\begin{frame}{Defined Benefit versus Defined Contribution}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.4cm}p{5.6cm}p{5.6cm}}
+      \toprule
+       & \textbf{Defined benefit (DB)} & \textbf{Defined contribution (DC)} \\
+      \midrule
+      Benefit & Formula: e.g., $1.5\% \times$ years $\times$ final salary & Whatever the account accumulates \\
+      Investment risk & Sponsor (plan company) & Employee \\
+      Longevity risk & Plan (pays for life) & Employee (outlive savings) \\
+      Funding & Actuarial funding targets; underfunding possible & No funding issue --- contributions define it \\
+      Portability & Poor (job changes penalize) & Good (account moves with employee) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Private sectors have shifted from DB to DC (in the U.S., the rise of 401(k) plans); public plans remain largely DB and often underfunded.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pension Plan Regulation}
+  \begin{itemize}
+    \item \textbf{ERISA (1974, U.S.):} sets minimum funding standards, vesting rules, and fiduciary duties for private plans; requires annual disclosure of funding status.
+    \item \textbf{PBGC (Pension Benefit Guaranty Corporation):} insures private DB benefits up to per-person maximums, financed by premiums from plan sponsors.
+    \item When large, poorly funded plans fail, they are transferred to the PBGC --- shifting risk from participants (and sponsors' pension-insurance system) to the insurer of last resort.
+    \item A DB sponsor's exposure: if invested assets underperform or longevity improves, contributions must rise --- a real corporate risk (some DB losses pushed sponsors toward distress).
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    A DB promise is a corporate liability with equity-like risk: it depends on investment returns and on how long retirees live.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Mutual Funds and Hedge Funds}
+
+\begin{frame}{Mutual Funds}
+  \begin{itemize}
+    \item Mutual funds pool investors' money and hold diversified portfolios; they give small investors professional management and diversification.
+    \item \textbf{Open-end funds:} issue and redeem shares at \emph{net asset value (NAV)} each day; \textbf{closed-end funds:} fixed shares traded at a premium or discount to NAV; \textbf{ETFs}: exchange-traded, usually index-tracking, tradable intraday.
+    \item \textbf{Money market funds} hold short-term debt instruments; they can ``break the buck'' in stress (as in 2008), which is a liquidity risk issue.
+    \item Fee types: \emph{front-end load} on purchase (A shares), annual \emph{expense ratio} (management, administration, distribution fees), and back-end (deferred) loads.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Cost of Fees}
+  \begin{itemize}
+    \item Invest $\$100{,}000$ for 20 years; gross return $7\%$ per year.
+    \item \emph{Index fund:} expense ratio $0.1\%$, so net growth $6.9\%$: value $=100{,}000\times 1.069^{20}\approx \$379{,}000$.
+    \item \emph{Actively managed fund:} expense ratio $1.0\%$, so net growth $6.0\%$: value $=100{,}000\times 1.06^{20}\approx \$320{,}700$.
+    \item The extra $0.9\%$ annual fee costs about $\$58{,}000$ over 20 years --- roughly $15\%$ of terminal wealth.
+    \item (Even a single front-end load of $3\%$ costs $\$3{,}000$ immediately, plus the growth it would have earned.)
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Fees compound. When comparing funds, always compare \emph{net} returns after all loads and expense ratios, over your actual horizon.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Hedge Funds}
+  \begin{itemize}
+    \item Private pooled vehicles with few investment restrictions: leverage, short selling, derivatives, and illiquid assets are common.
+    \item Open to sophisticated (accredited) investors; often impose \textbf{lock-up periods} and redemption notice periods.
+    \item Strategies: long/short equity, global macro, event driven, merger arbitrage, fixed income arbitrage, managed futures; \emph{funds of hedge funds} diversify across managers (for an extra fee layer).
+    \item Standard fee structure: \textbf{``2 and 20''} --- a $2\%$ annual management fee on assets plus a $20\%$ incentive fee on profits.
+  \end{itemize}
+  \begin{block}{Investor Protections in the Fee Contract}
+    \textbf{High-water mark:} incentive fees are paid only on gains above the previous NAV peak. \textbf{Hurdle rate:} fees only on returns above a benchmark. Both curb managers' incentives to gamble after losses.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Incentive Fees and the High-Water Mark}
+  \begin{center}
+    \small
+    \begin{tabular}{lrrrr}
+      \toprule
+      \textbf{Year} & \textbf{Return} & \textbf{NAV before fee (\$M)} & \textbf{Incentive fee (\$M)} & \textbf{NAV after fee (\$M)} \\
+      \midrule
+      Start &  &  &  & $100.0$ \\
+      1 & $+30\%$ & $130.0$ & $0.20 \times 30 = 6.0$ & $124.0$ (HWM $=124$) \\
+      2 & $-10\%$ & $111.6$ & $0$ & $111.6$ \\
+      3 & $+20\%$ & $133.9$ & $0.20\times(133.9-124) = 2.0$ & $131.9$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Management fees ignored for simplicity; NAV before fee $=$ NAV after fee $\times (1+r)$.
+    \item In year 3 the fund earns $\$22.3$M gross but fees are charged only on the $\$9.9$M recovery \emph{above} the high-water mark.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Life insurers price from mortality tables; annuity providers face systematic \emph{longevity risk} that cannot be diversified away.
+    \item P\&C insurers face volatile, correlated catastrophe losses; reinsurance and cat bonds spread that risk to capital markets.
+    \item Moral hazard and adverse selection are managed with deductibles, underwriting, and experience rating.
+    \item DB plans place investment and longevity risk on sponsors; DC plans place it on employees; the PBGC backstops private DB promises.
+    \item Mutual funds charge loads and expense ratios (fees compound); hedge funds charge ``2 and 20'' with high-water marks.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3: Financial Products, the Credit Crisis of 2007, and How Traders Manage Exposures (Ch.~5--7).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,253 @@
+% =========================================================
+% Corporate Finance -- Module 05
+% Equity Markets and Stock Valuation (Ch. 7)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Equity Markets and Stock Valuation}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Common Stock Basics}
+
+\begin{frame}{Features of Common Stock}
+  \begin{itemize}
+    \item \textbf{Residual claim:} shareholders receive what remains after all other claims.
+    \item \textbf{Limited liability:} losses capped at the amount invested.
+    \item \textbf{Voting rights:} elect the board of directors.
+      \begin{itemize}
+        \item \emph{Straight voting:} one share, one vote per director seat.
+        \item \emph{Cumulative voting:} votes can be concentrated on one candidate, helping minority shareholders.
+      \end{itemize}
+    \item \textbf{Classes of stock:} firms may create A and B shares with different voting rights.
+    \item \textbf{Dividends:} not a legal obligation of the firm; paid only when declared by the board.
+  \end{itemize}
+  \begin{alertblock}{Key Contrast}
+    Bondholders receive \emph{promised} payments; shareholders receive \emph{expected but uncertain} residual cash flows.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Cash Flows to a Stockholder}
+  \begin{itemize}
+    \item A shareholder receives dividends and the price at which the stock can later be sold:
+      \[
+        P_0 = \frac{D_1}{1+r} + \frac{P_1}{1+r}
+      \]
+    \item But $P_1$ itself equals the discounted value of $D_2$ and $P_2$, and so on.
+    \item Iterating forever:
+      \[
+        P_0 = \frac{D_1}{1+r} + \frac{D_2}{(1+r)^2} + \frac{D_3}{(1+r)^3} + \cdots
+        \qquad \text{(the dividend discount model)}
+      \]
+  \end{itemize}
+  \begin{block}{Implication}
+    A stock is worth the present value of \emph{all future dividends} --- even for investors planning to sell, because sale price reflects the dividends paid to subsequent buyers.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Dividend Discount Models}
+
+\begin{frame}{Zero-Growth Stock}
+  \begin{block}{Constant Dividend Forever}
+    If $D_1 = D_2 = \cdots = D$, the stock is a perpetuity:
+    \[
+      P_0 = \frac{D}{r}
+    \]
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    A stock pays \$4 per year forever; required return $12\%$:
+    \[
+      P_0 = \frac{4}{0.12} = \mathbf{\$33.33}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item This is exactly how preferred stock is valued (Module 3).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Constant-Growth (Gordon) Model}
+  \begin{block}{Gordon Growth Model}
+    Dividends grow at rate $g$ forever, $g < r$:
+    \[
+      P_0 = \frac{D_1}{r-g}
+      \qquad\text{where } D_1 = D_0 \times (1+g)
+    \]
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    $D_0 = \$3$, $g = 6\%$, $r = 15\%$:
+    \begin{itemize}
+      \item Next dividend: $D_1 = 3 \times 1.06 = \$3.18$.
+      \item Price: $P_0 = 3.18/(0.15-0.06) = \mathbf{\$35.33}$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item The model is extremely sensitive to $g$: at $g = 8\%$, $P_0 = 3.24/0.07 = \$46.29$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Any Holding Period Gives the Same Answer}
+  \begin{exampleblock}{Consistency Check}
+    Same stock ($D_1 = \$3.18$, $g = 6\%$, $r = 15\%$). A two-year investor:
+    \begin{itemize}
+      \item $D_2 = 3.18 \times 1.06 = \$3.37$.
+      \item Price in one year: $P_1 = D_2/(r-g) = 3.37/0.09 = \$37.45$.
+      \item $P_0 = (3.18 + 37.45)/1.15 = \$35.33$ --- identical to the direct Gordon answer.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{alertblock}{Message}
+    The investment horizon does not matter: price depends on the whole dividend stream, not on when the investor plans to sell.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Components of the Required Return}
+  \begin{block}{Rearranging the Gordon Model}
+    \[
+      r = \underbrace{\frac{D_1}{P_0}}_{\text{dividend yield}}
+      \;+\; \underbrace{g}_{\text{capital gains yield}}
+    \]
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    $P_0 = \$35.33$, $D_1 = \$3.18$, $g = 6\%$:
+    \begin{itemize}
+      \item Dividend yield: $3.18/35.33 = 9.0\%$.
+      \item Capital gains yield: $g = 6.0\%$.
+      \item Total expected return: $r = 15.0\%$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item With constant growth, price grows at the same $g$ as dividends: $\$35.33 \times 1.06 = \$37.45 = P_1$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Nonconstant (Supernormal) Growth}
+  \begin{itemize}
+    \item Young firms often grow faster than $r$ for a while --- the Gordon formula cannot be applied during that phase.
+    \item Strategy: \textbf{two-stage} approach:
+      \begin{enumerate}
+        \item forecast dividends during the abnormal growth years;
+        \item apply the Gordon model at the point growth becomes constant, then discount everything back.
+      \end{enumerate}
+  \end{itemize}
+  \begin{exampleblock}{Setup}
+    $D_0 = \$1.00$; growth is $20\%$ in years 1--3, then $5\%$ forever; $r = 10\%$.
+    \begin{itemize}
+      \item $D_1 = 1.20$, $D_2 = 1.44$, $D_3 = 1.728$.
+      \item $D_4 = 1.728 \times 1.05 = 1.8144$.
+      \item Terminal value: $P_3 = 1.8144/(0.10-0.05) = \$36.29$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Nonconstant Growth: The Valuation}
+  \begin{exampleblock}{Discounting Back at $r = 10\%$}
+    \[
+      P_0 = \frac{1.20}{1.10} + \frac{1.44}{(1.10)^2} + \frac{1.728 + 36.29}{(1.10)^3}
+    \]
+    \[
+      P_0 = 1.09 + 1.19 + 28.56 = \mathbf{\$30.84}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item Most of the value sits in the terminal price --- small changes in the long-run $g$ or $r$ matter a lot.
+    \item Always check that the terminal growth rate is below $r$ and economically plausible (e.g., near long-run GDP or industry growth).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Stock Market Organization}
+
+\begin{frame}{Primary and Secondary Markets}
+  \begin{itemize}
+    \item \textbf{Primary market:} the corporation sells newly issued shares to investors (IPOs and seasoned offerings); the firm receives the proceeds.
+    \item \textbf{Secondary market:} investors trade existing shares with each other; the corporation receives no cash.
+    \item Secondary markets give stocks liquidity, which is why investors accept lower required returns.
+    \item Secondary markets come in two forms:
+      \begin{itemize}
+        \item \emph{Auction markets:} trading at a physical location or electronically on an exchange floor.
+        \item \emph{Dealer markets:} dealers buy and sell for their own accounts over electronic networks.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The New York Stock Exchange (NYSE)}
+  \begin{itemize}
+    \item The largest and best-known auction-style exchange; members transact on a centralized (now hybrid electronic) market.
+    \item \textbf{Specialists (designated market makers):} maintain a fair and orderly market in assigned stocks, matching buy and sell orders and trading for their own accounts when needed.
+    \item Orders reach the floor through brokers; most routine trading is now executed electronically.
+    \item Listing requires minimum earnings, assets, and public float; listed firms face disclosure requirements.
+  \end{itemize}
+  \begin{block}{Why Listing Matters}
+    Listing improves a stock's liquidity and visibility, lowering the cost of capital for the firm.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Nasdaq and Dealer Markets}
+  \begin{itemize}
+    \item \textbf{Nasdaq:} an electronic, computer-linked network of dealers (originally ``no trading floor'').
+    \item \textbf{Market makers} post bid and ask quotes; they profit from the \emph{bid--ask spread}.
+    \item Multiple competing dealers per stock --- more competition than a single specialist system.
+    \item Nasdaq historically listed younger, technology-oriented firms; NYSE and Nasdaq compete for listings today.
+  \end{itemize}
+  \begin{block}{Bid--Ask Spread}
+    The ask (dealer's selling price) exceeds the bid (dealer's buying price); the spread is a transaction cost investors pay for liquidity.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Stock value $=$ PV of all expected dividends; the investor's horizon is irrelevant.
+    \item Zero growth: $P_0 = D/r$; constant growth: $P_0 = D_1/(r-g)$ with $g < r$.
+    \item Required return splits into dividend yield $D_1/P_0$ plus capital gains yield $g$.
+    \item Nonconstant growth: forecast early dividends explicitly, value the rest with the Gordon model, discount back.
+    \item Common stock is a residual, limited-liability claim with voting rights; dividends are discretionary.
+    \item Secondary markets (NYSE auction, Nasdaq dealer) provide the liquidity that supports primary market issuance.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 6 shifts from valuing securities to valuing investment projects: NPV and its rivals.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,244 @@
+% =========================================================
+% Financial Risk Management — Module 07
+% Market Risk VaR Estimation (Ch. 13--14)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Market Risk VaR Estimation}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~13--14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Historical Simulation}
+
+\begin{frame}{Two Approaches to Estimating VaR}
+  \begin{itemize}
+    \item \textbf{Historical simulation:} create scenarios from \emph{what actually happened} to market variables over the past 250--500 days.
+    \item \textbf{Model-building (variance--covariance) approach:} assume a joint distribution (usually normal) for market variables and compute VaR analytically.
+    \item Both produce a distribution of portfolio profit-and-loss from which the $X\%$ quantile is read off.
+    \item Regulators accept either (internal-models approach), and most banks use historical simulation for the trading book.
+  \end{itemize}
+  \begin{alertblock}{Key Trade-Off}
+    Historical simulation is data-hungry but assumption-light; the model-building approach is fast and analytic but leans heavily on normality.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Historical Simulation: The Five Steps}
+  \begin{enumerate}
+    \item Record the last $n$ days (typically $n = 250$--$500$) of percentage changes in every market variable.
+    \item Revalue the portfolio $n$ times: apply day $i$'s \emph{percentage change} to \emph{today's} values.
+    \item Obtain $n$ hypothetical portfolio values; convert to $n$ profit-and-loss numbers.
+    \item Sort the losses from the worst (largest) to the smallest.
+    \item The 99\% VaR with $n = 500$ is the \textbf{5th worst} loss ($1\%$ of 500 $= 5$ scenarios in the tail).
+  \end{enumerate}
+  \begin{block}{Worked Mini-Example}
+    $\$100$M equity portfolio, 500 days of scenarios. Largest losses (\$M): $2.4$, $1.8$, $1.6$, $1.2$, $1.1$. The 5th worst is $1.1$, so one-day 99\% VaR $= \$1.1$M.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Pros and Cons of Historical Simulation}
+  \begin{itemize}
+    \item \textbf{Pros:} no distributional assumption; captures fat tails and non-normality \emph{if} they occurred in the sample; naturally includes correlations; conceptually simple; used in stress testing too.
+    \item \textbf{Cons:} slow to react --- the worst day eventually drops out of the window and VaR falls; equal weights over all $n$ days; ``ghost effects'' when a big loss leaves the sample; limited tail data (5 scenarios for 99\%); position valuation must be repeated many times.
+  \end{itemize}
+  \begin{block}{Example of the Ghost Effect}
+    A $-10\%$ crash day enters the window: VaR jumps. After 500 days it silently disappears: VaR drops sharply even though risk is unchanged.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Improvement 1: Volatility Updating}
+  \begin{block}{EWMA-Scaled Scenarios}
+    Scale each historical return by the ratio of \emph{current} volatility to volatility on that day:
+    \begin{equation*}
+      u_i^{*} = u_i \times \frac{\sigma_{\text{today}}}{\sigma_{i,\text{original}}}
+    \end{equation*}
+    with each $\sigma$ estimated from EWMA ($\lambda = 0.94$).
+  \end{block}
+  \begin{itemize}
+    \item Scenarios from turbulent days are \emph{down}-scaled in calm markets, and vice versa --- the estimate reacts immediately to new volatility.
+    \item Removes much of the slow-reaction and ghost-effect problem.
+    \item Correlations between scenarios are preserved because all variables on day $i$ are scaled consistently.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Model-Building Approach}
+
+\begin{frame}{The Model-Building (Variance-Covariance) Approach}
+  \begin{block}{Core Assumptions}
+    \begin{itemize}
+      \item Percentage changes in market variables are (jointly) \textbf{normally} distributed with known volatilities and correlations.
+      \item Portfolio value changes are \textbf{linear} in the risk factors (no options, or delta-adjusted options).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Then portfolio P\&L is normal, and VaR $= z \times \sigma_P$ where $\sigma_P$ aggregates all factor volatilities.
+    \item Very fast: no simulation or revaluation needed; easy to update as positions change.
+    \item Originally popular because full revaluation of large books was computationally expensive (less binding today).
+    \item Weakness: normality and linearity --- exactly where reality is fatter and options are convex.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Two-Asset Portfolio VaR}
+  \begin{block}{Setup}
+    Stock A: $\$10$M, daily volatility $2\%$. Stock B: $\$5$M, daily volatility $1\%$. Correlation $\rho = 0.3$. Confidence $99\%$ ($z = 2.326$).
+  \end{block}
+  \begin{itemize}
+    \item Dollar volatilities: $\sigma_A = 10\text{M} \times 0.02 = \$200{,}000$; $\sigma_B = 5\text{M} \times 0.01 = \$50{,}000$.
+    \item Portfolio dollar variance:
+      \begin{equation*}
+        \sigma_P^2 = 200{,}000^2 + 50{,}000^2 + 2(0.3)(200{,}000)(50{,}000) = 48.5 \times 10^{9}
+      \end{equation*}
+      so $\sigma_P = \$220{,}227$.
+    \item Portfolio VaR $= 2.326 \times 220{,}227 \approx \$512{,}000$.
+    \item Sum of stand-alone VaRs: $465{,}200 + 116{,}300 = \$581{,}500$.
+    \item \textbf{Diversification benefit:} $581{,}500 - 512{,}000 \approx \$69{,}000$ thanks to $\rho = 0.3 < 1$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{When Linear Is Not Enough: Options}
+  \begin{itemize}
+    \item The linear model assumes $\Delta P \approx \sum_i \delta_i \Delta S_i$: exact for stocks and bonds, wrong for options.
+    \item An option's value is \emph{convex} in the underlying: deltas change as prices move.
+    \item Two remedies:
+      \begin{itemize}
+        \item \textbf{Delta approach:} replace each option by its delta-equivalent position in the underlying (works only for small moves).
+        \item \textbf{Delta-gamma (quadratic) approach:} add the curvature term.
+      \end{itemize}
+    \item Hull notes a weakness: a long ATM option has zero delta but real risk (gamma) --- the linear model would call it riskless.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    For books with large option positions, historical simulation (full revaluation) is usually preferred.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Quadratic (Delta-Gamma) Approximation}
+  \begin{block}{Quadratic Form}
+    \begin{equation*}
+      \Delta P \approx \sum_i \delta_i \Delta S_i
+      \;+\; \sum_i \frac{\gamma_i\, (\Delta S_i)^2}{2}
+    \end{equation*}
+    ($+ \sum_{i\ne j}\gamma_{ij}\Delta S_i \Delta S_j /2$ in the multivariate case.)
+  \end{block}
+  \begin{itemize}
+    \item First term $=$ linear (delta) part; second term $=$ curvature (gamma) part.
+    \item The quadratic P\&L is no longer exactly normal, so VaR is obtained from its moments (mean, variance, skewness) or by simulation of the quadratic.
+    \item Better captures a short ATM option: negative gamma creates real tail losses that the linear model misses.
+    \item Cost: more parameters, more complexity, still an approximation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Handling Interest Rates: Cash-Flow Mapping}
+  \begin{itemize}
+    \item The model-building approach handles a bond position by decomposing it into \emph{zero-coupon cash flows} and mapping them onto a small set of \textbf{standard maturity vertices} (e.g., 1 month, 3 months, \dots, 5 years, \dots, 30 years) with known daily volatilities and correlations.
+    \item A cash flow landing between vertices is split between the two nearest vertices so that the \textbf{duration is preserved} (refinements also preserve total variance).
+  \end{itemize}
+  \begin{block}{Worked Mini-Example}
+    A $\$1$M cash flow arrives in $5.25$ years. Split between the 5- and 6-year vertices with weights $w_5 + w_6 = 1$ and $5 w_5 + 6 w_6 = 5.25$: solving gives $w_5 = 0.75$, $w_6 = 0.25$ --- i.e., $\$750{,}000$ at 5 years and $\$250{,}000$ at 6 years. Each mapped amount is then treated as a zero-coupon position with its vertex volatility.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Validation and Comparison}
+
+\begin{frame}{Stress Testing}
+  \begin{itemize}
+    \item VaR answers ``what is typical bad luck?''; \textbf{stress testing} asks ``what would a severe crisis do?''
+    \item \textbf{Historical scenarios:} replay October 1987 (equities $-20\%$ in a day), 2007--2009 (spreads, housing, funding), March 2020 (liquidity disappearance).
+    \item \textbf{Prospective (hypothetical) scenarios:} shocks to prices, volatilities, correlations, credit spreads, and liquidity --- chosen with management judgment.
+    \item Regulators require stress testing alongside VaR and, since Basel 2.5, capital for \emph{stressed} VaR calibrated to a crisis year.
+    \item Results feed contingency planning: what would we do \emph{during} such a scenario?
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    VaR and stress tests are complements: VaR calibrates day-to-day risk appetite; stress tests check survival in the world VaR's data has never seen.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Back-Testing}
+  \begin{itemize}
+    \item Compare daily P\&L with the VaR that was in force: an \textbf{exception} is a loss beyond VaR.
+    \item At 99\% VaR, exceptions should occur on about $1\%$ of days --- roughly 2.5 in a 250-day year.
+    \item Basel traffic-light approach: \emph{green} ($\le 4$ exceptions), \emph{yellow} ($5$--$9$; multiplier rises), \emph{red} ($\ge 10$; model rejected).
+    \item Back-testing disciplines the model: systematically too many exceptions means volatility or tails are underestimated.
+  \end{itemize}
+  \begin{block}{Design Choices}
+    Decide which P\&L to test (clean P\&L excluding intraday trading), and test at more than one confidence level (e.g., also 97.5\%).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Comparing the Two Approaches}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.4cm}p{5.4cm}p{5.0cm}}
+      \toprule
+       & \textbf{Historical simulation} & \textbf{Model-building} \\
+      \midrule
+      Distribution assumption & None (past data) & Multivariate normal \\
+      Computation & Revaluation of many scenarios & Analytic, fast \\
+      Reaction to new volatility & Slow --- unless EWMA updating & Immediate \\
+      Nonlinear (options) books & Handled exactly by full revaluation & Needs delta-gamma approximations \\
+      Main weakness & Limited, equal-weighted data & Misses fat tails and correlation shifts \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Industry practice: historical simulation with volatility updating for the trading book; model-building for quick calculations and simple books.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Historical simulation: apply each of the last 250--500 days of market moves to today's portfolio and read the quantile (5th worst loss for 99\% with 500 scenarios).
+    \item It avoids distributional assumptions but reacts slowly; EWMA volatility scaling ($u_i^{*} = u_i\,\sigma_{\text{today}}/\sigma_i$) fixes much of that.
+    \item Model-building assumes normal, linear P\&L: our two-stock example gave $\sigma_P = \$220{,}227$ and 99\% VaR $\approx \$512{,}000$, with a $\$69{,}000$ diversification benefit.
+    \item Options require delta and delta-gamma adjustments; interest rate risk is handled by mapping cash flows to maturity vertices (5.25-year flow split 75/25 between 5 and 6 years).
+    \item VaR must be complemented by stress testing and validated by back-testing (about 2--3 exceptions per 250 days at 99\%).
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8: Bank Regulation --- Basel I, II, 2.5, III, and Solvency II (Ch.~15--18).
+  \end{block}
+\end{frame}
+
+\end{document}

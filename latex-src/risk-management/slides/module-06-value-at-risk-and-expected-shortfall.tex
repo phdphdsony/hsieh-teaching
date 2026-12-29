@@ -1,0 +1,264 @@
+% =========================================================
+% Financial Risk Management — Module 06
+% Value at Risk and Expected Shortfall (Ch. 9, 12)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Value at Risk and Expected Shortfall}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~9 and 12}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Value at Risk}
+
+\begin{frame}{What Is Value at Risk?}
+  \begin{block}{Definition}
+    \textbf{VaR} is the loss level over time horizon $T$ that will not be exceeded with probability $1 - X\%$.
+    ``We are $X\%$ certain that we will not lose more than $V$ dollars in time $T$.''
+  \end{block}
+  \begin{itemize}
+    \item Two choices define the measure: the \textbf{confidence level} $X$ (often 99\%) and the \textbf{horizon} $T$ (often 1 day or 10 days).
+    \item VaR converts many possible losses into one summary number that management can understand and limit.
+    \item Example reading: one-day 99\% VaR $= \$5$M means: on average, 1 day in 100 should produce a loss greater than \$5M.
+    \item VaR is a \emph{quantile} of the loss distribution --- not the maximum possible loss.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Horizon and Confidence Level Choices}
+  \begin{itemize}
+    \item \textbf{Banks (regulatory market risk):} 10-day horizon, 99\% confidence, capital $=$ higher of previous day's VaR and a multiplier ($\ge 3$) times the average (Module 8).
+    \item \textbf{Clearing members / hedge funds:} often much shorter horizons --- a few days of illiquidity can wipe out a leveraged fund.
+    \item \textbf{Insurers and pension funds (Solvency II / economic capital):} 1-year horizon, 99.5\% or 99.9\% confidence.
+    \item Non-bank corporations: horizons tied to budgeting cycles; VaR is less central.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    The confidence level sets how ``unusual'' the loss scenario must be; the horizon sets how long the position is assumed held. Different institutions choose different pairs --- comparisons are meaningless unless both match.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: One-Day 99\% VaR}
+  \begin{block}{Setup}
+    Portfolio value $\$10$M; daily return volatility $\sigma = 2\%$; mean return assumed zero; returns normal.
+  \end{block}
+  \begin{itemize}
+    \item Standard deviation of portfolio change: $\$10\text{M} \times 0.02 = \$200{,}000$.
+    \item 99\% quantile of a normal distribution: $z = 2.326$.
+    \item One-day 99\% VaR:
+      \begin{equation*}
+        \text{VaR} = 2.326 \times 200{,}000 = \$465{,}200
+      \end{equation*}
+    \item Meaning: on about 1 day in 100, the portfolio loses more than \$465,200.
+    \item At 95\% confidence ($z = 1.645$): VaR $= 1.645 \times 200{,}000 = \$329{,}000$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Scaling VaR Across Time}
+  \begin{block}{Square-Root-of-Time Rule}
+    If returns are independent and identically distributed with constant volatility,
+    \begin{equation*}
+      \text{VaR}(T\text{-day}) = \text{VaR}(1\text{-day}) \times \sqrt{T}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Our example, 10-day 99\% VaR: $465{,}200 \times \sqrt{10} = 465{,}200 \times 3.162 \approx \$1{,}471{,}000$.
+    \item Same idea as annualizing volatility ($\sigma_{\text{annual}} = \sigma_{\text{day}}\sqrt{252}$).
+    \item \textbf{Caveats:} ignores mean reversion of volatility (GARCH says vol reverts to $V_L$), ignores autocorrelation, and is exact only under normality/i.i.d.
+    \item Regulators nonetheless prescribe it for the 10-day market-risk VaR (from 1-day estimates).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Expected Shortfall}
+
+\begin{frame}{Expected Shortfall: Definition}
+  \begin{block}{Definition}
+    \textbf{ES} is the expected loss \emph{given that} the loss exceeds VaR at confidence level $X$:
+    \begin{equation*}
+      \text{ES}_{X} = E\bigl[\text{loss} \mid \text{loss} > \text{VaR}_{X}\bigr]
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Also called conditional VaR (CVaR) or tail loss.
+    \item ES answers the natural follow-up question: ``if things go beyond VaR, how bad is it \emph{on average}?''
+    \item ES uses all the information in the tail beyond the quantile --- not just one point of the distribution.
+    \item ES is sensitive to the estimated shape of the far tail; VaR is not.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: ES for the Same Portfolio}
+  \begin{block}{Setup}
+    Same portfolio: $\$10$M, daily $\sigma = 2\%$, 99\% confidence. VaR $= \$465{,}200$.
+  \end{block}
+  \begin{itemize}
+    \item For a normal distribution the tail expectation multiplier is $\dfrac{\phi(z)}{1-X}$ with $\phi$ the standard normal density.
+    \item $\phi(2.326) \approx 0.0267$, so the multiplier is $0.0267 / 0.01 = 2.67$.
+    \item One-day 99\% ES:
+      \begin{equation*}
+        \text{ES} = 2.67 \times 200{,}000 \approx \$533{,}000
+      \end{equation*}
+    \item Interpretation: on the 1\% of days that are worse than VaR, the average loss is about \$533,000.
+    \item ES $\ge$ VaR always --- here it is about $15\%$ larger.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Drawbacks of VaR}
+  \begin{itemize}
+    \item \textbf{No magnitude information:} VaR says nothing about losses \emph{beyond} the quantile.
+    \item \textbf{Not subadditive:} VaR of a combined portfolio can exceed the sum of parts --- it can penalize diversification.
+    \item \textbf{Manipulable:} two desks with identical VaR can carry very different tail risk.
+    \item \textbf{Depends on horizon/confidence conventions:} hard to aggregate across business lines using different ones.
+    \item Yet VaR remains popular: it is easy to explain, required by regulation, and convenient for setting desk limits and reporting.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    VaR tells you where the tail \emph{starts}; it does not tell you how deep the tail is.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Coherence: Why ES Is Preferred by Theorists}
+  \begin{block}{Coherent Risk Measure}
+    A measure $\rho$ is coherent if it is monotonic, translation invariant, positively homogeneous, and --- crucially --- \textbf{subadditive}:
+    \begin{equation*}
+      \rho(A + B) \le \rho(A) + \rho(B)
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{ES is coherent} (Artzner et al.); \textbf{VaR is not}, because VaR$(A+B) > $ VaR$(A) +$ VaR$(B)$ is possible.
+    \item Subadditivity makes ES consistent with diversification and allows capital to be \emph{added} across desks without paradoxes.
+    \item Example intuition: two positions each almost surely lose just under the 99\% VaR; together the joint loss can exceed the combined VaR with high probability.
+    \item This is why modern standards (the Fundamental Review of the Trading Book) moved to a $97.5\%$ \textbf{ES} as the market-risk measure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{VaR versus ES: A Comparison}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.6cm}p{5.0cm}p{5.0cm}}
+      \toprule
+       & \textbf{VaR} & \textbf{Expected shortfall} \\
+      \midrule
+      Question answered & ``How bad can losses get at the $X\%$ point?'' & ``How bad is the average of the worst $1-X\%$?'' \\
+      Tail information & Only the quantile & Uses the whole tail \\
+      Coherent (subadditive)? & No & Yes \\
+      Ease of verification & Simple back-testing of exceptions & Harder to back-test (few tail observations) \\
+      Regulatory role & Basel pre-FRTB; still widely used for limits & FRTB market-risk standard (97.5\%) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Both rely on the same inputs: positions, volatilities, correlations (Modules 5 and 7).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Decomposition and Regulatory Use}
+
+\begin{frame}{Marginal and Incremental VaR}
+  \begin{block}{Marginal VaR}
+    The rate of change of portfolio VaR with respect to the size of position $i$:
+    \begin{equation*}
+      \text{MVaR}_i = \frac{\partial\,\text{VaR}}{\partial w_i} = z\,\sigma_P\,\beta_i,
+      \qquad \beta_i = \frac{\mathrm{cov}(R_i, R_P)}{\sigma_P^2}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item $\beta_i$ is the position's beta relative to the whole portfolio (regression of $R_i$ on $R_P$).
+    \item High-$\beta$ positions contribute most to risk per dollar invested.
+    \item \textbf{Incremental VaR}: the change in VaR from \emph{adding or removing} an entire position (captures non-linear effects).
+    \item Use: identify which trades drive the desk's VaR; choose what to cut when a VaR limit binds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Component VaR}
+  \begin{block}{Definition}
+    \begin{equation*}
+      \text{Component VaR}_i = w_i \times \text{MVaR}_i
+      \quad \text{and} \quad
+      \sum_i \text{Component VaR}_i = \text{VaR}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Component VaR splits total VaR into pieces that \emph{add up exactly} --- each shows the position's contribution including diversification.
+    \item Worked example: $\$20$M portfolio, $\sigma_P = 2\%$/day, $z = 2.326$, so VaR $= \$930{,}400$.
+    \item Stock A: $\$12$M with $\beta_A = 0.9$; Stock B: $\$8$M with $\beta_B = 1.15$ (note $12(0.9) + 8(1.15) = 20$ as required).
+    \item Component A $= 12 \times 0.9 \times 0.0465 = \$502{,}000$; Component B $= 8 \times 1.15 \times 0.0465 = \$428{,}000$; total $= \$930{,}400$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Regulatory Use of VaR and ES}
+  \begin{itemize}
+    \item \textbf{Basel market risk (1996 amendment):} banks with approved internal models hold capital based on 10-day, 99\% VaR:
+      capital $= \max\bigl(VaR_{t-1},\, 3\times \overline{VaR}_{60}\bigr) +$ stressed-VaR add-on (Basel 2.5).
+    \item The multiplier of 3 (raised for back-testing exceptions) cushions model error and fat tails.
+    \item \textbf{FRTB (post-crisis, Module 8):} replaces VaR with \emph{97.5\% ES} on a liquidity-adjusted horizon and separates trading-desk capital from bank-level capital.
+    \item Back-testing: predicted 99\% one-day VaR should be exceeded about 1 day in 100 (about 2--3 exceptions per 250 days); too many exceptions raise the multiplier.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Practical Caveats When Using VaR/ES}
+  \begin{itemize}
+    \item \textbf{Volatility changes:} a constant-volatility VaR misses the jump on turbulent days --- use EWMA/GARCH updating (Module 5).
+    \item \textbf{Fat tails:} normal-based numbers understate 99\%+ losses; historical simulation or heavier-tailed models help.
+    \item \textbf{Liquidity:} the horizon should reflect how long it takes to exit the position without moving the price.
+    \item \textbf{Model risk:} VaR/ES are outputs of models; always pair them with stress testing (Module 10).
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    VaR and ES are summaries, not guarantees. A bank can run above VaR for many days in a row --- limits, capital, and stress tests provide the rest of the defense.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item VaR is the $X\%$ loss quantile over horizon $T$: with $\$10$M and $2\%$ daily vol, one-day 99\% VaR $= \$465{,}200$; the 10-day version scales by $\sqrt{10} \approx \$1.47$M.
+    \item ES is the average loss beyond VaR: about $\$533{,}000$ in the same example --- it uses the whole tail.
+    \item VaR is simple, reportable, and back-testable, but not subadditive; ES is coherent and is the FRTB standard.
+    \item Marginal, incremental, and component VaR locate which positions drive risk; components sum exactly to total VaR.
+    \item Regulators wrap internal-model VaR with multipliers, stressed VaR, and back-testing.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7: Estimating Market Risk VaR --- historical simulation and the model-building approach (Ch.~13--14).
+  \end{block}
+\end{frame}
+
+\end{document}

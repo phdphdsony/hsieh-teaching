@@ -1,0 +1,277 @@
+% =========================================================
+% Corporate Finance -- Module 06
+% Net Present Value and Other Investment Criteria (Ch. 8)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Net Present Value and Other Investment Criteria}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Net Present Value}
+
+\begin{frame}{The NPV Rule}
+  \begin{block}{Net Present Value}
+    \[
+      \text{NPV} = -C_0 + \frac{C_1}{1+r} + \frac{C_2}{(1+r)^2} + \cdots + \frac{C_T}{(1+r)^T}
+    \]
+    NPV measures how much value a project adds to the firm.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{NPV rule:} accept projects with $\text{NPV} > 0$; reject those with $\text{NPV} < 0$.
+    \item A project with NPV $= 0$ is exactly as good as financial-market investment at rate $r$ --- marginal, not worthwhile.
+    \item $r$ is the \emph{opportunity cost} of capital: what shareholders could earn elsewhere at comparable risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked NPV Example}
+  \begin{exampleblock}{Project X}
+    Cost today: \$600. Cash flows: \$200 per year for 4 years. Discount rate: $12\%$.
+    \[
+      \text{NPV} = -600 + 200 \times \frac{1-(1.12)^{-4}}{0.12}
+      = -600 + 200 \times 3.0374 = -600 + 607.47
+    \]
+    \[
+      \boxed{\text{NPV} = +\$7.47 > 0 \quad\Rightarrow\quad \text{accept}}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \interlinepenalty 10000
+    \item Project X returns \$607.47 of present value for a \$600 investment.
+    \item Accepting it makes the firm (and its shareholders) \$7.47 richer today.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why NPV Is the Best Criterion}
+  \begin{itemize}
+    \item NPV uses \textbf{cash flows} (not accounting earnings).
+    \item NPV uses \textbf{all} cash flows of the project.
+    \item NPV \textbf{discounts correctly}: it accounts for time value at the opportunity cost.
+    \item \textbf{Additivity:} the NPV of a bundle of projects is the sum of their NPVs.
+    \item Maximizing NPV is equivalent to maximizing firm value --- the corporate goal from Module 1.
+  \end{itemize}
+  \begin{alertblock}{Benchmarks}
+    Every alternative rule below is judged by whether it agrees with NPV; each fails in some situations.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Payback Rules}
+
+\begin{frame}{The Payback Period Rule}
+  \begin{block}{Definition}
+    The payback period is the time until cumulative cash flows recover the initial investment.
+    \emph{Rule:} accept if payback $\le$ a preset cutoff (e.g., 3 years).
+  \end{block}
+  \begin{exampleblock}{Project X}
+    Cumulative flows: \$200 (yr 1), \$400 (yr 2), \$600 (yr 3). Payback $= \mathbf{3}$ years.
+    With a 3-year cutoff: accept.
+  \end{exampleblock}
+  \begin{itemize}
+    \item \textbf{Problems:} ignores time value of money, ignores cash flows \emph{after} the cutoff, arbitrary cutoff.
+    \item \textbf{Advantages:} simple, biased toward liquidity, common in small firms and in countries with unstable currencies.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Discounted Payback}
+  \begin{block}{Definition}
+    Time until \emph{discounted} cumulative cash flows recover the investment. Still ignores post-cutoff flows.
+  \end{block}
+  \begin{exampleblock}{Project X at $r = 12\%$}
+    \small
+    \begin{center}
+      \begin{tabular}{crrr}
+        \toprule
+        Year & Cash flow & Discounted & Cumulative \\
+        \midrule
+        1 & 200 & 178.57 & 178.57 \\
+        2 & 200 & 159.44 & 338.01 \\
+        3 & 200 & 142.36 & 480.37 \\
+        4 & 200 & 127.10 & 607.47 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    Discounted payback $= 3 + 119.63/127.10 = \mathbf{3.94}$ years.
+    Note: discounted payback exceeds payback (3.00 years).
+  \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Average Accounting Return}
+
+\begin{frame}{Average Accounting Return (AAR)}
+  \begin{block}{Definition}
+    \[
+      \text{AAR} = \frac{\text{average net income}}{\text{average book value}}
+    \]
+    Rule: accept if AAR exceeds a benchmark accounting rate.
+  \end{block}
+  \begin{exampleblock}{Project X}
+    Depreciation $= 600/4 = 150$ per year, so net income $= 200 - 150 = 50$ per year.
+    Average book value $= (600+0)/2 = 300$.
+    \[
+      \text{AAR} = \frac{50}{300} = \mathbf{16.7\%}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item \textbf{Problems:} uses accounting income rather than cash flow, book values rather than market values, and ignores time value; the benchmark is arbitrary.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Internal Rate of Return}
+
+\begin{frame}{The IRR and the IRR Rule}
+  \begin{block}{Internal Rate of Return}
+    The IRR is the discount rate that makes NPV $= 0$:
+    \[
+      \text{IRR:} \quad -C_0 + \frac{C_1}{1+\text{IRR}} + \cdots + \frac{C_T}{(1+\text{IRR})^T} = 0
+    \]
+    \textbf{IRR rule:} accept if IRR $>$ required return.
+  \end{block}
+  \begin{exampleblock}{Project X}
+    Solve $-600 + 200 \times \text{AF}(\text{IRR},4) = 0$:
+    between $12\%$ (NPV $=+7.47$) and $13\%$ (NPV $=-4.05$):
+    \[
+      \text{IRR} \approx 12.6\% > 12\% \quad\Rightarrow\quad \text{accept}
+    \]
+    Same decision as NPV for this simple project.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Problem 1: Nonconventional Cash Flows}
+  \begin{itemize}
+    \item \textbf{Conventional} flows: $-$ then $+$ (one sign change, one IRR).
+    \item \textbf{Nonconventional} flows can change sign more than once $\Rightarrow$ multiple IRRs or none.
+  \end{itemize}
+  \begin{exampleblock}{Mining Project}
+    $-60$ (drill) $+155$ (year 1) $-100$ (year 2, land restoration). Solve
+    $-60 + \frac{155}{1+r} - \frac{100}{(1+r)^2} = 0$:
+    \[
+      \text{IRR}_1 = 25\%, \qquad \text{IRR}_2 = 33.3\%
+    \]
+    NPV is positive \emph{between} $25\%$ and $33.3\%$ and negative outside --- which IRR should we compare to the required return? The IRR rule breaks down.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Problem 2: Mutually Exclusive Projects}
+  \begin{itemize}
+    \item Mutually exclusive: taking one project means \emph{not} taking the other.
+    \item IRR can rank projects differently from NPV because it ignores \textbf{scale} and \textbf{timing}.
+  \end{itemize}
+  \begin{exampleblock}{Scale Problem ($r = 10\%$)}
+    \begin{center}
+      \begin{tabular}{lrrr}
+        \toprule
+        & Cash flows (\$) & IRR & NPV at $10\%$ \\
+        \midrule
+        Project A & $-100,\ +150$ & $50.0\%$ & \$36.36 \\
+        Project B & $-10{,}000,\ +12{,}000$ & $20.0\%$ & \$909.09 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    A wins on IRR, B wins on NPV --- and B creates \emph{far} more value. Choose B.
+  \end{exampleblock}
+  \begin{itemize}
+    \item With conflicts, \textbf{NPV wins}: it measures value added in dollars, not percentage terms.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Profitability Index and Practice}
+
+\begin{frame}{The Profitability Index (PI)}
+  \begin{block}{Definition}
+    \[
+      \text{PI} = \frac{\text{PV of future cash flows}}{\text{initial investment}}
+    \]
+    Rule: accept if PI $> 1$ (equivalently NPV $> 0$).
+  \end{block}
+  \begin{exampleblock}{Project X}
+    $\text{PI} = 607.47/600 = \mathbf{1.01}$ --- accept.
+  \end{exampleblock}
+  \begin{itemize}
+    \item PI is a ``bang per buck'' measure: useful when capital is \emph{rationed} and we must rank small vs.\ large projects.
+    \item Like IRR, it can mislead when comparing mutually exclusive projects of different sizes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Capital Budgeting in Practice}
+  \begin{itemize}
+    \item Surveys of large firms (e.g., Graham and Harvey, 2001): about three-quarters always or almost always use NPV or IRR; payback remains common, especially in smaller firms.
+    \item Firms typically combine methods: NPV/IRR for the decision, payback as a rough liquidity screen.
+    \item Hurdle rates are usually set by finance staff; the discount rate comes from the cost of capital (Module 9).
+  \end{itemize}
+  \begin{exampleblock}{Criteria Compared on Project X ($r = 12\%$)}
+    \begin{center}
+      \begin{tabular}{lcl}
+        \toprule
+        Criterion & Value & Decision vs.\ rule \\
+        \midrule
+        NPV & \$7.47 & Accept ($>0$) \\
+        IRR & $12.6\%$ & Accept ($>12\%$) \\
+        PI & 1.01 & Accept ($>1$) \\
+        Payback & 3.00 yrs & Accept (cutoff 3) \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item NPV is the gold standard: cash flows, all of them, discounted at the opportunity cost; accept NPV $>0$.
+    \item Payback is simple but ignores time value and post-cutoff flows; discounted payback fixes only the first flaw.
+    \item AAR mixes accounting income with book values --- unsuitable for decisions.
+    \item IRR agrees with NPV for conventional, independent projects, but fails with nonconventional flows (multiple IRRs) and can misrank mutually exclusive projects.
+    \item PI $=$ value per dollar invested, useful under capital rationing.
+    \item When rules conflict, follow NPV.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7 shows how to construct the cash flows that feed NPV: incremental, after-tax, and free of financing effects.
+  \end{block}
+\end{frame}
+
+\end{document}

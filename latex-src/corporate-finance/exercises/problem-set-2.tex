@@ -1,0 +1,239 @@
+% =========================================================
+% Problem Set 2 -- Corporate Finance: Modules 6-9 (Ross Ch. 8-12)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Corporate Finance --- Investment Decisions, Risk and Return, and the Cost of Capital}\\[6pt]
+  {\large Modules 6--9 (Ross, Chapters 8--12)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Ross, Westerfield, and Jaffe, \textit{Corporate Finance}, 11th edition, McGraw-Hill, Chapters 8--12}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Two projects are \emph{mutually exclusive}, and the NPV and IRR criteria rank them
+        differently. Which decision rule should you follow, and why?
+  \begin{enumerate}[label=(\alph*)]
+    \item Choose the project with the higher IRR, because IRR measures the return per dollar
+          invested.
+    \item Choose using the payback period, because it measures how quickly the investment is
+          recovered.
+    \item Choose the project with the higher NPV, because NPV measures the total dollars of
+          value created and is consistent with maximizing shareholder wealth; IRR can
+          mislead when project scale or cash flow timing differs.
+    \item The choice does not matter, because NPV and IRR always rank mutually exclusive
+          projects identically.
+  \end{enumerate}
+
+  \item A project costs \$10,000 today and produces cash inflows of \$6,000 in one year and
+        \$6,500 in two years. At a discount rate of 10\%, the NPV is closest to:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$-1,000
+    \item \$826
+    \item \$2,500
+    \item \$526
+  \end{enumerate}
+
+  \item Based on the historical record of U.S. capital markets over the long run, the asset
+        class with the \emph{highest} average annual return was:
+  \begin{enumerate}[label=(\alph*)]
+    \item U.S. Treasury bills
+    \item long-term government bonds
+    \item small-company stocks
+    \item large-company stocks
+  \end{enumerate}
+
+  \item The risk-free rate is 4\%, the market risk premium is 6\%, and a stock has a beta of
+        1.5. Under the CAPM, the stock's expected return is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 13.0\%
+    \item 9.0\%
+    \item 10.0\%
+    \item 12.0\%
+  \end{enumerate}
+
+  \item Which statement about diversification is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item Systematic risk can be eliminated by holding a sufficiently large portfolio.
+    \item Diversification reduces both systematic and unsystematic risk to zero.
+    \item In a well-diversified market, total risk is the relevant measure of a stock's risk.
+    \item Diversification reduces firm-specific (unsystematic) risk; systematic risk remains
+          and is the risk that the market rewards.
+  \end{enumerate}
+
+  \item A firm has a pre-tax cost of debt of 9\% and a marginal tax rate of 25\%. Its
+        after-tax cost of debt is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 2.25\%
+    \item 6.75\%
+    \item 9.00\%
+    \item 7.50\%
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Consider two mutually exclusive projects. The cost of capital is 10\%.
+  \begin{center}
+  \begin{tabular}{lrr}
+    \toprule
+    Cash flow & Project A & Project B \\
+    \midrule
+    Year 0 (today)    & \$-100    & \$-10,000 \\
+    Year 1            & 130       & 11,500 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the NPV and the IRR of each project.
+    \item If you can undertake only one project, which should you choose? Why does this
+          create a ranking conflict between NPV and IRR?
+    \item At approximately what discount rate (the ``crossover rate'') would you be
+          indifferent between the two projects?
+  \end{enumerate}
+
+  \item A project requires an investment of \$400,000 in equipment, which will be depreciated
+        straight-line to zero over a 4-year life. Annual sales are 5,000 units at \$100 per
+        unit; variable costs are \$60 per unit; fixed costs are \$40,000 per year. The tax
+        rate is 25\% and the required return is 12\%. (The equipment has no salvage value and
+        there is no net working capital requirement.)
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the project's operating cash flow (OCF).
+    \item Compute the project's NPV. Should the firm undertake the project?
+    \item Recompute the NPV if fixed costs rise to \$60,000 per year, all else equal, and
+          state the new decision.
+  \end{enumerate}
+
+  \item You invest a total of \$10,000: \$2,000 in Treasury bills (beta $= 0$), \$3,000 in
+        stock A (beta $= 1.2$), and \$5,000 in stock B (beta $= 1.4$). The risk-free rate is
+        4\% and the market risk premium is 6\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the beta of your portfolio.
+    \item Use the CAPM to compute the expected return of the portfolio.
+  \end{enumerate}
+
+  \item A firm has 4 million shares of common stock outstanding, each worth \$25 in the
+        market, and debt with a market value of \$50 million. The pre-tax cost of debt is 6\%,
+        the corporate tax rate is 25\%, and the risk-free rate is 3\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Using the CAPM with beta $= 1.5$ and a market risk premium of 6\%, compute the cost
+          of equity.
+    \item Compute the firm's weighted average cost of capital (WACC).
+    \item A new project has the same risk as the firm as a whole. What discount rate should
+          be used to evaluate it?
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} NPV measures the dollars of value added to shareholders and assumes
+reinvestment at the cost of capital, so it is the correct rule for mutually exclusive
+projects. IRR is a percentage that ignores scale and implicitly assumes reinvestment at the
+IRR itself, so it can rank projects of different sizes or timing incorrectly.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b) \$826.} NPV $=$ $-10{,}000 + 6{,}000/1.10 + 6{,}500/1.21 = -10{,}000 + 5{,}454.55
++ 5{,}371.90 = \$826.45 > 0$. The \$2,500 figure ignores discounting, and the negative figures
+misapply the formula.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c) Small-company stocks.} Over the long run small-company stocks earned the
+highest average return, but with the highest volatility; T-bills had the lowest average
+return and the lowest risk, consistent with the risk--return trade-off.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a) 13.0\%.} The CAPM gives $E(R) = R_f + \beta \times (E(R_M) - R_f) =
+4\% + 1.5 \times 6\% = 13\%$. The 10\% answer forgets to scale the premium by beta, and 9\%
+uses only beta times the premium.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d).} Diversification eliminates unsystematic (firm-specific) risk because news
+about individual firms tends to cancel out in a large portfolio. Systematic market risk
+affects all securities and cannot be diversified away, so only it is priced in the CAPM.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b) 6.75\%.} Because interest is tax deductible, the effective cost of debt is
+the pre-tax rate times $(1 - T_c)$: $9\% \times (1 - 0.25) = 6.75\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Project A: NPV $=$ $-100 + 130/1.10 = $ \textbf{\$18.18}; IRR $=$ 30\%
+($130/100 - 1$). Project B: NPV $=$ $-10{,}000 + 11{,}500/1.10 = $ \textbf{\$454.55}; IRR $=$
+15\%. (b) Choose \textbf{Project B} (higher NPV), even though A has the higher IRR --- the
+conflict arises because A is small-scale: its high percentage return is earned on only \$100,
+while B earns a lower percentage return on \$10,000 and creates much more value in dollars.
+(c) Setting NPV$_A$ $=$ NPV$_B$: $9{,}900 = 11{,}370/(1+r)$ gives a crossover rate of about
+$11{,}370/9{,}900 - 1 \approx$ \textbf{14.85\%}; above it A wins, below it B wins.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Depreciation $=$ 400,000/4 $=$ \$100{,}000; EBIT $=$ 500,000 $-$ 300,000 $-$
+40,000 $-$ 100,000 $=$ \$60{,}000; taxes $=$ \$15{,}000; OCF $=$ EBIT $-$ taxes $+$ depreciation
+$=$ 60,000 $-$ 15,000 + 100,000 $=$ \textbf{\$145,000}. (b) The 4-year annuity factor at 12\% is
+3.0373, so NPV $=$ $-400{,}000 + 145{,}000 \times 3.0373 = -$400,000 + 440,416 $=$
+\textbf{\$+40,416}; accept the project. (c) EBIT falls to \$40{,}000 and OCF to \$130{,000}; NPV
+$=$ $-400{,}000 + 130{,}000 \times 3.0373 = -$400,000 + 394,855 $=$ \textbf{\$-5,145}, so the
+project should be \textbf{rejected}.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Portfolio beta is the value-weighted average:
+$(2/10)(0) + (3/10)(1.2) + (5/10)(1.4) = 0 + 0.36 + 0.70 = $ \textbf{1.06}.
+(b) CAPM: $E(R_p) = 4\% + 1.06 \times 6\% = $ \textbf{10.36\%}.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $R_E = 3\% + 1.5 \times 6\% = $ \textbf{12\%}.
+(b) Market value: $E = 4\,\text{m} \times \$25 = \$100$m and $D = \$50$m, so $V = \$150$m.
+WACC $=$ (100/150)(12\%) $+$ (50/150)(6\%)(1 $-$ 0.25) $=$ 8\% $+$ 1.5\% $=$ \textbf{9.5\%}.
+(c) A project with the same risk as the firm should be discounted at the firm's WACC of
+\textbf{9.5\%}.
+\end{ansbox}
+
+\end{document}

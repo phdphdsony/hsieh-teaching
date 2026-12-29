@@ -1,0 +1,275 @@
+% =========================================================
+% Corporate Finance -- Module 07
+% Making Capital Investment Decisions (Ch. 9)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Making Capital Investment Decisions}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Identifying Relevant Cash Flows}
+
+\begin{frame}{Incremental Cash Flows and the Stand-Alone Principle}
+  \begin{block}{Key Principle}
+    A cash flow is \textbf{relevant} if and only if it changes because of the project: only \emph{incremental} cash flows count.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Stand-alone principle:} analyze the project as if it were a ``mini-firm,'' with its own revenues, costs, assets, and financing needs.
+    \item Project value is then the NPV of this mini-firm's cash flows.
+  \end{itemize}
+  \begin{alertblock}{The Question to Ask}
+    ``What happens to the firm's total cash flows if we accept this project --- compared with if we do not?''
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{What Counts and What Does Not}
+  \begin{itemize}
+    \item \textbf{Sunk costs:} already incurred, unavoidable $\Rightarrow$ \emph{exclude} (e.g., money spent on last year's market study).
+    \item \textbf{Opportunity costs:} the best forgone alternative use of an asset $\Rightarrow$ \emph{include}, even if no cash changes hands (using idle land we could sell or rent).
+    \item \textbf{Side effects (erosion / synergy):} effects on other product lines $\Rightarrow$ \emph{include} (new product cannibalizes an existing one).
+    \item \textbf{Net working capital:} initial outlay, changed along the way, \emph{recovered at the end} $\Rightarrow$ \emph{include}.
+    \item \textbf{Financing costs:} interest and dividends are \emph{excluded} --- the discount rate already prices capital.
+  \end{itemize}
+  \begin{alertblock}{Common Errors}
+    Including sunk costs or interest; forgetting opportunity costs and NWC recovery.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Depreciation, Taxes, and Salvage}
+  \begin{itemize}
+    \item Depreciation is a noncash expense, but it reduces taxable income:
+      \[
+        \text{tax saving from depreciation} = T \times D
+      \]
+      the \emph{depreciation tax shield}.
+    \item \textbf{Book value} $=$ original cost $-$ accumulated depreciation; \textbf{market value} is what the asset sells for.
+    \item \textbf{Salvage (after-tax):} if market value $MV$ exceeds book value $BV$, the gain is taxed:
+      \[
+        \text{After-tax salvage} = MV - T \times (MV - BV)
+      \]
+  \end{itemize}
+  \begin{exampleblock}{Example}
+    Equipment with book value \$200 sells for \$300; $T = 34\%$:
+    after-tax salvage $= 300 - 0.34 \times (300-200) = 300 - 34 = \$266$.
+  \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Pro Forma Statements and Project Cash Flow}
+
+\begin{frame}{Pro Forma Financial Statements}
+  \begin{itemize}
+    \item \textbf{Pro forma:} projected statements for the project's future years.
+    \item Line items: sales, variable costs, fixed costs, depreciation, taxes, net income.
+    \item From the pro formas we build \textbf{project cash flow}:
+      \[
+        \text{Project cash flow}
+        = \text{OCF} - \text{Capital spending} - \Delta\text{NWC}
+      \]
+    \item Depreciation appears only to compute taxes --- it is added back afterwards.
+  \end{itemize}
+  \begin{block}{Operating Cash Flow Formulas (all equivalent)}
+    \begin{align*}
+      \text{OCF} &= \text{EBIT} + D - \text{Taxes} \\
+      \text{OCF} &= \text{Net income} + D \\
+      \text{OCF} &= (\text{Sales} - \text{Costs})\,(1-T) + T\,D
+    \end{align*}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Setup}
+  \begin{exampleblock}{Project: new product line}
+    \begin{itemize}
+      \item Equipment cost: \$600; 4-year life; straight-line depreciation to zero; salvage value \$0.
+      \item Annual sales revenue: \$1{,}200; variable costs: \$600; fixed costs: \$150.
+      \item Tax rate: $34\%$; required return: $15\%$.
+      \item Initial net working capital: \$50, fully recovered at the end of year 4.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Depreciation: $600/4 = \$150$ per year.
+    \item Note: no interest expense in the pro forma --- financing costs are excluded by design.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pro Forma and OCF}
+  \begin{exampleblock}{Annual Pro Forma (years 1--4)}
+    \begin{center}
+      \begin{tabular}{lr}
+        \toprule
+        Item & Amount (\$) \\
+        \midrule
+        Sales & 1{,}200 \\
+        Variable costs & $-600$ \\
+        Fixed costs & $-150$ \\
+        Depreciation & $-150$ \\
+        \midrule
+        EBIT & 300 \\
+        Taxes ($34\%$) & $-102$ \\
+        \midrule
+        Net income & 198 \\
+        $+$ Depreciation & $+150$ \\
+        \midrule
+        \textbf{OCF} & \textbf{348} \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    Check: $(1{,}200-750)(1-0.34) + 0.34 \times 150 = 297 + 51 = 348$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Total Cash Flows and NPV}
+  \begin{exampleblock}{Cash Flows at $r = 15\%$}
+    \small
+    \begin{center}
+      \begin{tabular}{lrrrrr}
+        \toprule
+        & Yr 0 & Yr 1 & Yr 2 & Yr 3 & Yr 4 \\
+        \midrule
+        OCF & 0 & 348 & 348 & 348 & 348 \\
+        Capital spending & $-600$ & & & & \\
+        NWC & $-50$ & & & & $+50$ \\
+        \midrule
+        Total & $-650$ & 348 & 348 & 348 & 398 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \vspace{2mm}
+    \[
+      \text{NPV} = -650 + 348 \times 2.8550 + \frac{50}{(1.15)^4}
+      = -650 + 993.53 + 28.59 = \mathbf{+\$372.12}
+    \]
+    $\text{NPV} > 0$: \textbf{accept} the project.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Verifying with the Tax-Shield Formula}
+  \begin{itemize}
+    \item Base-case OCF via the shortcut:
+      \[
+        \text{OCF} = (\text{Sales} - \text{Costs})(1-T) + T \times D
+        = 450 \times 0.66 + 0.34 \times 150 = 297 + 51 = 348
+      \]
+    \item The depreciation term $T \times D = \$51$ per year is the \textbf{depreciation tax shield}.
+    \item Every extra \$1 of depreciation saves $T$ dollars of tax: accelerating depreciation raises project NPV.
+  \end{itemize}
+  \begin{alertblock}{Recap of the Recipe}
+    (1) build pro formas without interest; (2) compute OCF; (3) subtract capital spending and $\Delta$NWC; (4) discount at the required return.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{What-If Analysis and Break-Even}
+
+\begin{frame}{Sensitivity Analysis}
+  \begin{itemize}
+    \item \textbf{Sensitivity analysis:} change \emph{one} variable at a time and see how NPV responds --- identifies the critical estimates.
+  \end{itemize}
+  \begin{exampleblock}{Vary Sales by $+10\%$}
+    Sales rise from \$1{,}200 to \$1{,}320:
+    \begin{itemize}
+      \item New OCF $= (1{,}320-750)(0.66) + 51 = 376.2 + 51 = \$427.20$.
+      \item New NPV $= -650 + 427.2 \times 2.8550 + 28.59 = \mathbf{+\$598.25}$.
+      \item A $10\%$ sales error changes NPV by $\$226$ --- about $60\%$ of base NPV.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item \textbf{Scenario analysis:} change \emph{many} variables together (optimistic / base / pessimistic cases) to gauge overall risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Break-Even Analysis}
+  \begin{block}{Three Break-Even Points (per unit $P-v = \$2$)}
+    \begin{itemize}
+      \item \textbf{Accounting break-even:} $\text{NI} = 0$:
+        $Q^* = (\text{FC} + D)/(P-v)$.
+      \item \textbf{Cash break-even:} $\text{OCF} = 0$:
+        $Q^* = \text{FC}/(P-v)$.
+      \item \textbf{Financial break-even:} $\text{NPV} = 0$: the $Q$ that produces the OCF needed to earn the required return.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Example}
+    FC $= \$1{,}500$ (excluding depreciation), depreciation $D = \$600$, $P-v = \$2$:
+    \begin{itemize}
+      \item Cash break-even: $1{,}500/2 = \mathbf{750}$ units.
+      \item Accounting break-even: $(1{,}500+600)/2 = \mathbf{1{,}050}$ units.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Financial Break-Even}
+  \begin{exampleblock}{Continuing the Example}
+    Equipment \$3{,}000, 5-year straight-line ($D = 600$), $r = 15\%$, $T = 34\%$, FC $= 1{,}500$, $P - v = 2$.
+    \begin{itemize}
+      \item OCF that zeroes NPV: $3{,}000 = \text{OCF}^* \times 3.3522 \Rightarrow \text{OCF}^* = \$895.2$.
+      \item Solve $(2Q - 2{,}100)(0.66) + 600 = 895.2$:
+        \[
+          2Q = 2{,}100 + \frac{895.2 - 600}{0.66} = 2{,}547.2
+          \;\Rightarrow\; Q^* \approx \mathbf{1{,}274}\ \text{units}
+        \]
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Ordering: cash BE ($750$) $<$ accounting BE ($1{,}050$) $<$ financial BE ($1{,}274$).
+    \item \textbf{Operating leverage:} the more fixed costs, the further accounting break-even sits from financial break-even.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Use \textbf{incremental, after-tax} cash flows: include opportunity costs and side effects; exclude sunk costs and financing costs.
+    \item Depreciation matters only through its tax shield $T \times D$; salvage is taxed above book value.
+    \item Project cash flow $=$ OCF $-$ capital spending $-$ change in NWC; NWC is recovered at the end.
+    \item OCF can be computed three equivalent ways; the tax-shield form is fastest for sensitivity work.
+    \item Sensitivity and scenario analysis reveal which estimates drive NPV.
+    \item Break-even levels: cash $<$ accounting $<$ financial --- only past financial break-even does the project truly create value.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 8 turns to capital market history: what returns and risks have investors actually earned?
+  \end{block}
+\end{frame}
+
+\end{document}

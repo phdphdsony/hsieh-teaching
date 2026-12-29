@@ -1,0 +1,296 @@
+% =========================================================
+% Module 3: Risk, Return, and the Historical Record
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 5
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Risk, Return, and the Historical Record}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Measuring Returns}
+
+\begin{frame}{Holding-Period Returns}
+  \begin{block}{Definition}
+    The \textbf{holding-period return (HPR)} over one period is
+    \[
+      \text{HPR} = \frac{P_1 - P_0 + D_1}{P_0} = \text{capital gain rate} + \text{dividend yield}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Worked example: buy a stock at \$100, receive a \$4 dividend, sell at \$110:
+      \[
+        \text{HPR} = \frac{110 - 100 + 4}{100} = 14\%.
+      \]
+    \item Component decomposition: capital gain $= 10\%$, dividend yield $= 4\%$.
+    \item Multi-period HPRs chain multiplicatively: wealth grows by $\prod_t (1+r_t)$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Annualizing Returns: APR versus EAR}
+  \begin{itemize}
+    \item \textbf{APR}: periodic rate times the number of periods per year (simple interest).
+    \item \textbf{Effective annual rate (EAR)}: compounds the periodic rate:
+      \[
+        \text{EAR} = \left(1 + \frac{\text{APR}}{n}\right)^{n} - 1.
+      \]
+    \item With continuous compounding: $\text{EAR} = e^{\text{APR}} - 1$.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    APR $= 6\%$, monthly compounding ($n=12$):
+    \[
+      \text{EAR} = (1.005)^{12} - 1 = 6.17\%; \qquad \text{continuous: } e^{0.06}-1 = 6.18\%.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Always convert to EAR before comparing investment opportunities with different compounding conventions.
+  \end{itemize}
+\end{frame}
+
+\section{Averages and Risk Measures}
+
+\begin{frame}{Arithmetic versus Geometric Mean}
+  \begin{itemize}
+    \item \textbf{Arithmetic mean}: average of period returns; correct estimator of \emph{expected} future return.
+    \item \textbf{Geometric mean} (time-weighted): compound growth rate of actual wealth:
+      \[
+        g = \left[(1+r_1)(1+r_2)\cdots(1+r_T)\right]^{1/T} - 1.
+      \]
+    \item Worked example: returns $+20\%$ then $-10\%$:
+      \[
+        \text{arith.\ mean} = 5\%, \qquad g = \sqrt{1.20\times 0.90} - 1 = 3.92\%.
+      \]
+    \item The geometric mean is always below the arithmetic mean when returns vary; the gap is roughly $\sigma^2/2$ for long samples.
+  \end{itemize}
+  \begin{alertblock}{Takeaway}
+    Use the arithmetic mean for forward-looking valuation; use the geometric mean to describe realized growth of wealth.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Variance and Standard Deviation}
+  \begin{block}{Definitions}
+    \[
+      E(r) = \sum_s p_s\, r_s, \qquad
+      \sigma^2 = \sum_s p_s\,\bigl(r_s - E(r)\bigr)^2.
+    \]
+    For historical data, use the \emph{sample} versions with $T-1$ in the denominator.
+  \end{block}
+  \begin{block}{Worked Example}
+    Scenarios: boom with $p=0.6$, $r=+25\%$; recession with $p=0.4$, $r=-10\%$.
+    \begin{align*}
+      E(r) &= 0.6(25) + 0.4(-10) = 11\%, \\
+      \sigma^2 &= 0.6(14)^2 + 0.4(-21)^2 = 294, \qquad \sigma = 17.15\%.
+    \end{align*}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Risk Premiums and the Sharpe Ratio}
+  \begin{itemize}
+    \item \textbf{Risk premium}: excess return over the risk-free rate, $E(r) - r_f$; the reward for bearing risk.
+    \item \textbf{Sharpe ratio}: excess return per unit of total (volatility) risk:
+      \[
+        S = \frac{E(r) - r_f}{\sigma}.
+      \]
+    \item Continuing the example with $r_f = 4\%$:
+      \[
+        S = \frac{11\% - 4\%}{17.15\%} = 0.41.
+      \]
+    \item The Sharpe ratio is the slope of the capital allocation line --- the central tool of Modules 4 and 10.
+    \item Use it to compare risky portfolios; use absolute excess returns to value risky cash flows.
+  \end{itemize}
+\end{frame}
+
+\section{Return Distributions}
+
+\begin{frame}{The Normal Distribution and Stock Returns}
+  \begin{itemize}
+    \item Long samples of diversified stock returns are \emph{approximately} normal: symmetric, bell-shaped, described fully by $E(r)$ and $\sigma$.
+    \item Why normality is convenient:
+      \begin{itemize}
+        \item returns across periods aggregate via additivity (variances sum for independent periods);
+        \item two moments summarize everything; standard tables give probabilities;
+        \item portfolios of normals are normal.
+      \end{itemize}
+    \item In $N(E(r), \sigma)$: about 68\% of outcomes lie within $\pm 1\sigma$, 95\% within $\pm 1.96\sigma$.
+    \item Caution: real data show \emph{fat tails} and occasional jumps --- the normal model understates rare disasters.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Skewness and Kurtosis}
+  \begin{itemize}
+    \item \textbf{Skewness}: third standardized moment --- measures asymmetry.
+      \begin{itemize}
+        \item Negative skew: long left tail (crashes more likely than booms) --- typical of equity index returns.
+      \end{itemize}
+    \item \textbf{Kurtosis}: fourth standardized moment --- measures tail thickness relative to the normal (kurtosis $= 3$).
+      \begin{itemize}
+        \item Excess kurtosis $>0$ (leptokurtosis): more mass in the tails; extreme returns are more frequent.
+      \end{itemize}
+    \item Implications: mean--variance analysis may misstate downside risk; option prices reveal fat-tail expectations.
+  \end{itemize}
+  \begin{alertblock}{Practical Point}
+    Because of fat tails, backtest risk with tail measures (VaR, expected shortfall), not just $\sigma$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Value at Risk (VaR)}
+  \begin{block}{Definition}
+    The \textbf{5\% VaR} is the loss threshold exceeded in only 5\% of outcomes. Under normality:
+    \[
+      \text{VaR}_{5\%} = E(r) - 1.65\,\sigma.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Worked example: $E(r) = 11.7\%$, $\sigma = 20.3\%$ (roughly the U.S.\ large-stock record):
+      \[
+        \text{VaR}_{5\%} = 11.7 - 1.65(20.3) \approx -21.8\%.
+      \]
+    \item Interpretation: with 5\% probability, returns will be worse than $-21.8\%$ over the horizon.
+    \item VaR says nothing about \emph{how bad} outcomes beyond the threshold are (expected shortfall fills this gap).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Applying the Normal Model: Probability of Loss}
+  \begin{block}{Setup}
+    Large stocks: $E(r) = 11.7\%$, $\sigma = 20.3\%$, approximately normal. What is the probability of a negative year?
+  \end{block}
+  \begin{itemize}
+    \item Standardize the zero-return threshold:
+      \[
+        z = \frac{0 - 11.7}{20.3} = -0.58.
+      \]
+    \item From normal tables: $P(z < -0.58) \approx 28\%$.
+    \item So losses occurred in roughly 28\% of years --- consistent with the historical frequency.
+    \item A $-30\%$ year needs $z = \frac{-30 - 11.7}{20.3} = -2.05$: probability $\approx 2\%$.
+  \end{itemize}
+\end{frame}
+
+\section{The Historical Record}
+
+\begin{frame}{Historical Returns by Asset Class (U.S., 1926--2012)}
+  \begin{center}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      Asset class & Mean return & Std.\ deviation & Sharpe ratio \\
+      \midrule
+      Large-company stocks & $11.7\%$ & $20.3\%$ & $0.40$ \\
+      Small-company stocks & $16.5\%$ & $32.2\%$ & $0.40$ \\
+      Long-term Treasuries & $6.0\%$ & $7.8\%$ & $0.31$ \\
+      T-bills & $3.6\%$ & $3.2\%$ & $0.00$ \\
+      Inflation & $3.1\%$ & --- & --- \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Risk and average return rise together; T-bills barely beat inflation on average.
+    \item Even the stock market's remarkable record includes long drawdowns (e.g., 1929--1932, 2000--2002, 2008--2009).
+    \item Past averages are noisy estimates: standard errors of mean returns are large even after 80+ years.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Inflation and Real Returns}
+  \begin{block}{Fisher Equation}
+    Nominal returns must be deflated by inflation:
+    \[
+      1 + r_{\text{real}} = \frac{1 + r_{\text{nominal}}}{1 + \text{inflation}}
+      \quad\Longleftrightarrow\quad
+      r_{\text{real}} \approx r_{\text{nominal}} - \text{inflation}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Worked example: nominal $6\%$, inflation $2\%$:
+      \[
+        r_{\text{real}} = \frac{1.06}{1.02} - 1 = 3.92\% \approx 4\%.
+      \]
+    \item T-bills average only $\approx 0.5\%$ real; stocks have delivered $\approx 8\%$ real per year.
+    \item Unexpected inflation redistributes wealth; TIPS protect purchasing power directly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A First Look at Asset Allocation}
+  \begin{itemize}
+    \item Compare two portfolios using mean--variance (Sharpe) criteria with $r_f = 4\%$:
+    \begin{center}
+      \small
+      \begin{tabular}{lccc}
+        \toprule
+        Portfolio & $E(r)$ & $\sigma$ & Sharpe ratio \\
+        \midrule
+        All bonds & $6\%$ & $8\%$ & $0.25$ \\
+        All stocks & $11\%$ & $20\%$ & $0.35$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \item The stock portfolio offers more excess return per unit of total risk --- but an investor's \emph{feasible} mix also depends on risk aversion.
+    \item Mixing assets can do even better than either endpoint (diversification) --- the subject of Module 4.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Equity Risk Premium Debate}
+  \begin{itemize}
+    \item The historical average excess return of stocks over T-bills is large ($\approx 8\%$ nominal, $\approx 7\%$ real in some periods).
+    \item Explanations: high risk aversion, survivorship of the U.S.\ sample, lucky outcomes, lower volatilities available via diversification.
+    \item Forward-looking (dividend-growth) estimates are typically \emph{much lower} than trailing averages.
+    \item Consequence: the correct premium assumption drives every long-horizon plan --- retirement saving, pension funding, and valuation.
+  \end{itemize}
+  \begin{alertblock}{Guidance}
+    Treat historical averages as one input; blend with dividend yields, growth forecasts, and survey expectations.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item HPR decomposes into capital gains and income; annualize with EAR, not APR.
+    \item Arithmetic means estimate expected returns; geometric means measure realized growth.
+    \item The Sharpe ratio standardizes risk premiums; normality links mean and variance to probabilities, VaR, and tail risk.
+    \item History: stocks $\approx 11$--$17\%$ nominal with $20$--$32\%$ volatility; real T-bill returns near zero.
+    \item Real returns are what matter --- always deflate by inflation.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4: efficient diversification and the optimal risky portfolio --- Bodie, Kane, and Marcus, Ch.\ 6.
+  \end{block}
+\end{frame}
+
+\end{document}

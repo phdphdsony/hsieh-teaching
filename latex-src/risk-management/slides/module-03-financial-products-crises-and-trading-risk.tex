@@ -1,0 +1,267 @@
+% =========================================================
+% Financial Risk Management — Module 03
+% Financial Products, the Credit Crisis, and Trading Risk (Ch. 5--7)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Financial Products, Crises, and Trading Risk}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~5--7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Trading Basics}
+
+\begin{frame}{Long and Short Positions}
+  \begin{block}{Two Sides of a Trade}
+    \begin{itemize}
+      \item \textbf{Long position:} buy the asset now, sell later. Profit $= S_T - S_0$. Upside is unlimited; downside is bounded by the price paid.
+      \item \textbf{Short position:} sell a \emph{borrowed} asset now, buy it back later. Profit $= S_0 - S_T$. Profit is bounded; \emph{losses are potentially unlimited}.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Short selling requires a margin account: collateral posted with the broker.
+    \item A \textbf{short squeeze}: a rising price forces shorts to buy back, pushing the price up further (e.g., the GameStop episode of 2021).
+    \item Derivatives let traders create long or short exposure \emph{without} buying or shorting the underlying --- usually with leverage.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hedgers, Speculators, and Arbitrageurs}
+  \begin{itemize}
+    \item \textbf{Hedgers:} use derivatives to \emph{reduce} an existing business exposure (a farmer sells futures on the crop; an airline buys fuel futures).
+    \item \textbf{Speculators:} take positions to profit from expected price moves; futures and options provide large leverage on small margins.
+    \item \textbf{Arbitrageurs:} lock in riskless profits by trading mispriced combinations (e.g., spot versus futures); their trading keeps prices mutually consistent.
+  \end{itemize}
+  \begin{alertblock}{Where Risk Management Bites}
+    Most trading losses come from speculation (directional bets) and from imperfect hedges --- not from arbitrage. Limits, marks-to-market, and independent risk oversight exist to control exactly this.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Exotic Instruments and Their Dangers}
+  \begin{itemize}
+    \item Standard products (forwards, futures, swaps, vanilla options) have transparent payoffs and observable prices.
+    \item \textbf{Exotics} (barriers, range notes, inverse floaters, embedded-option bonds): leveraged payoffs often sold as ``yield enhancers'' with hidden option risk.
+  \end{itemize}
+  \begin{block}{Classic Disasters (Hull, Ch.~5)}
+    \begin{itemize}
+      \item \emph{Barings (1995):} rogue futures trader; \emph{Orange County (1994):} leveraged inverse floaters.
+      \item \emph{Metallgesellschaft (1993):} oil hedge horizon mismatch; \emph{Procter \& Gamble (1994):} exotic swaps.
+    \end{itemize}
+  \end{block}
+  \begin{alertblock}{Lessons}
+    Understand what you trade, mark to market, enforce limits --- and distrust what you cannot explain simply.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The 2007 Credit Crisis}
+
+\begin{frame}{Subprime Mortgages}
+  \begin{itemize}
+    \item U.S. housing boom of the 2000s: lax lending standards, high loan-to-value ratios, ``teaser-rate'' adjustable mortgages, and even NINJA loans (no income, no job, no assets verification).
+    \item \textbf{Prepayment risk:} borrowers repay early when rates fall or homes are sold --- the cash flows of mortgage pools are unpredictable.
+    \item Loans were funded and redistributed through \textbf{securitization} rather than held on bank balance sheets: \emph{originate to distribute}.
+    \item In 2006--2007 house prices stopped rising; teaser rates reset; delinquencies and foreclosures surged --- and the whole securitization machine reversed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Securitization: The ABS Waterfall}
+  \begin{itemize}
+    \item A pool of loans (mortgages, credit cards, auto loans) is sold to a \textbf{special purpose vehicle (SPV)}, which issues \textbf{asset-backed securities (ABS)} in tranches.
+    \item Typical tranches: \emph{senior} (rated AAA, ~80\% of the deal), \emph{mezzanine} (rated BBB, ~10\%), \emph{equity} (unrated, ~10\%).
+    \item \textbf{Waterfall rule:} losses hit the equity tranche first, then mezzanine, then senior; investors are paid senior first.
+  \end{itemize}
+  \begin{block}{Why AAA Tranches Sold}
+    Subordination plus pool diversification made the senior tranche look very safe --- and its yield was higher than same-rated corporate bonds. Pension funds, insurers, and banks bought it.
+  \end{block}
+\end{frame}
+
+\begin{frame}{ABS CDOs}
+  \begin{itemize}
+    \item The unsold \textbf{mezzanine (BBB) tranches} of many ABS deals were repackaged into a new structure: an \textbf{ABS CDO}.
+    \item The ABS CDO itself was tranched: its top tranche was often rated AAA even though the underlying assets were BBB-rated subprime.
+    \item This only ``worked'' with extreme assumptions: \emph{low default correlation} between mortgage pools and high recovery on defaults.
+    \item \textbf{Synthetic CDOs} built the same structure from credit default swaps --- no actual loans were even needed.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    You cannot create quality by repackaging risk. When house prices fell and defaults became correlated, the equity, mezzanine, \emph{and} senior tranches of ABS CDOs were wiped out together.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{What Went Wrong}
+  \begin{itemize}
+    \item \textbf{Asset quality:} teaser rates and loose underwriting guaranteed a wave of defaults once rates reset.
+    \item \textbf{Models:} rating agencies and investors underestimated house-price risk and default \emph{correlation} across pools.
+    \item \textbf{Incentives:} originators were paid for volume, not quality (originate to distribute); rating agencies were paid by issuers.
+    \item \textbf{Leverage and funding:} investment banks held AAA tranches funded with very short-term repo --- instantly runnable.
+    \item \textbf{Over-reliance on ratings:} investors bought AAA without independent analysis of the underlying.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lessons from the Crisis}
+  \begin{itemize}
+    \item Keep products simple and transparent: complexity hid risk from investors, boards, and regulators alike.
+    \item Correlations rise in downturns --- diversification assumptions calibrated in calm times fail exactly when needed.
+    \item Liquidity evaporates when confidence is lost; fire sales then deepen losses for \emph{everyone} holding similar assets.
+    \item Risk management must cover incentives, culture, and extreme scenarios --- not just VaR computed on calm-period data.
+    \item Aftermath: Basel 2.5 and Basel III (Module 8) tightened trading-book capital, liquidity, and leverage rules.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{How Traders Manage Exposures}
+
+\begin{frame}{The Greek Letters}
+  \begin{center}
+    \small
+    \begin{tabular}{llp{8.2cm}}
+      \toprule
+      \textbf{Greek} & \textbf{Definition} & \textbf{Meaning} \\
+      \midrule
+      Delta $\Delta$ & $\partial \Pi / \partial S$ & Sensitivity of the portfolio value to the price of the underlying \\
+      Gamma $\Gamma$ & $\partial \Delta / \partial S$ & How fast delta itself changes as $S$ moves (curvature) \\
+      Vega & $\partial \Pi / \partial \sigma$ & Sensitivity to volatility \\
+      Theta $\Theta$ & $\partial \Pi / \partial t$ & Time decay of option value \\
+      Rho & $\partial \Pi / \partial r$ & Sensitivity to the interest rate \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item $\Pi$ is the value of the whole trading portfolio.
+    \item Traders hedge (or offset) each exposure so total risk stays within limits set by management.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Delta Hedging: A Worked Sketch}
+  \begin{block}{Setup}
+    A bank has \emph{sold} 100,000 European call options (1{,}000 contracts of 100 shares each) on a non-dividend-paying stock.
+  \end{block}
+  \begin{itemize}
+    \item At inception $\Delta = 0.60$: buy $0.60 \times 100{,}000 = 60{,}000$ shares $\Rightarrow$ \textbf{delta-neutral}.
+    \item Check the hedge: if $S$ rises by $\$1$, the short options lose $\approx 100{,}000 \times 0.60 = \$60{,}000$, while the stock position gains $60{,}000 \times \$1 = \$60{,}000$.
+    \item Because a short call position is short delta, the hedge is to \emph{buy} the underlying.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Delta hedging is not a one-off transaction: delta changes with the stock price, so the position must be \emph{rebalanced} continuously.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Rebalancing the Delta Hedge}
+  \begin{center}
+    \small
+    \begin{tabular}{lcrl}
+      \toprule
+      \textbf{Week} & \textbf{Delta} & \textbf{Action} & \textbf{Shares held} \\
+      \midrule
+      0 & $0.60$ & Buy $60{,}000$ & $60{,}000$ \\
+      1 & $0.70$ & Buy $10{,}000$ & $70{,}000$ \\
+      2 & $0.62$ & Sell $8{,}000$ & $62{,}000$ \\
+      3 & $0.80$ & Buy $18{,}000$ & $80{,}000$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item New shares bought $=$ (new delta $-$ old delta) $\times$ number of shares covered.
+    \item Frequent rebalancing approximates continuous hedging: over many rebalances the bank's total cost converges to the option's theoretical value (Black--Scholes--Merton logic).
+    \item Less frequent rebalancing is cheaper but leaves gamma (path) risk between trades.
+  \end{itemize}
+  \begin{itemize}
+    \item Stop-loss rules (buy stock when the barrier is hit) work poorly: they buy high and sell low, and transaction costs destroy the hedge.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gamma and Vega Hedging}
+  \begin{itemize}
+    \item Delta changes as $S$ moves: $\Delta \Delta \approx \Gamma \, \Delta S$. A large $|\Gamma|$ forces constant rebalancing of the delta hedge.
+    \item \textbf{Gamma neutral:} add or subtract positions in \emph{traded options} so $\Gamma = 0$; the position then needs less frequent delta rebalancing.
+    \item \textbf{Vega neutral:} offset the portfolio's volatility exposure ($\text{Vega} = 0$) using options; a short option position loses money if implied volatility rises.
+    \item The underlying stock has delta but \emph{no} gamma or vega --- so gamma and vega can only be hedged with other options.
+    \item Banks typically delta-hedge with the underlying and manage gamma and vega across the whole options book.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Delta hedging removes small, immediate risk; gamma and vega hedging remove the risk that the \emph{hedge itself} becomes wrong as prices and volatility move.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Principal-Protected Notes}
+  \begin{block}{Structure}
+    A principal-protected note (PPN) $=$ zero-coupon bond (returns the principal at maturity) $+$ call options on an index or stock.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Worked example:} invest $\$1{,}000$ for 5 years; the zero-coupon rate is $5\%$.
+    \item Present value of the promised principal: $1000 / 1.05^{5} = \$783.53$.
+    \item Amount available to buy options: $1000 - 783.53 = \$216.47$.
+    \item If the 5-year at-the-money call costs $\$270$ per $\$1{,}000$ of index exposure, the participation rate is $216.47/270 \approx 80\%$: the investor receives 80\% of the index appreciation.
+  \end{itemize}
+  \begin{alertblock}{Caveats}
+    Protection depends on the \emph{issuer's} creditworthiness; fees reduce participation; if markets fall the investor gets only the principal back --- no interest.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Scenario Analysis and Limits in Practice}
+  \begin{itemize}
+    \item Before and after trading, desks run \textbf{scenario analyses}: shift $S$, volatility, and rates; revalue the book; report profit and loss.
+    \item Management imposes \textbf{limits}: position limits, delta/gamma/vega limits, VaR limits (Module 7), and stop-loss limits that close positions once losses pass a threshold.
+    \item An independent \emph{middle office} / risk management function monitors compliance --- the lesson of Barings, where the trader also controlled settlement.
+    \item Daily marking to market keeps both traders and managers honest about current exposures.
+  \end{itemize}
+  \begin{block}{Link Ahead}
+    Module 7 shows how VaR is computed for such books; Module 10 discusses the culture that keeps limits meaningful.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Long positions have bounded downside; short positions do not --- leverage magnifies both.
+    \item Hedgers offset exposures; speculators take bets; arbitrageurs enforce consistency; exotics hide dangerous option risk.
+    \item The 2007 crisis: weak subprime loans, securitization that assumed away correlation, misaligned incentives, and blind trust in ratings.
+    \item Traders manage books with the Greeks: delta hedged with the underlying; gamma and vega with options; scenario analysis and limits complete the toolkit.
+    \item Principal-protected notes combine a zero-coupon bond with call options --- safety of principal, reduced upside.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4: Interest Rate Risk --- duration, net interest income, and hedging with swaps and futures (Ch.~8).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,288 @@
+% =========================================================
+% Financial Risk Management — Module 09
+% Credit Risk (Ch. 19--21)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Credit Risk}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~19--21}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Estimating Default Probabilities}
+
+\begin{frame}{Credit Risk: The Three Ingredients}
+  \begin{block}{Expected Loss Decomposition}
+    \begin{equation*}
+      \text{EL} = \text{PD} \times \text{LGD} \times \text{EAD}
+    \end{equation*}
+    probability of default $\times$ loss given default $\times$ exposure at default.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{PD:} how likely is the counterparty to default? (ratings, bond prices, equity models)
+    \item \textbf{LGD $= 1 - $ recovery rate:} how much is lost after default? (seniority, collateral)
+    \item \textbf{EAD:} how much is at risk at the time of default? (loans, derivatives replacement cost)
+    \item Beyond expected loss, capital must cover \emph{unexpected} loss --- the credit VaR of Module 9's end and Module 10.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rating Agencies and Ratings}
+  \begin{center}
+    \small
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Moody's} & \textbf{S\&P} & \textbf{Meaning} \\
+      \midrule
+      Aaa & AAA & Highest quality, minimal risk \\
+      Aa & AA & Very high quality \\
+      A & A & Strong capacity to repay \\
+      Baa & BBB & Adequate capacity; lowest investment grade \\
+      Ba & BB & Speculative \\
+      B, Caa & B, CCC, CC & Highly speculative \\
+      C & D & In (or near) default \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Agencies: Moody's, S\&P, Fitch. Ratings \textbf{Baa3/BBB$-$ or better} are \emph{investment grade}.
+    \item Ratings blend quantitative and qualitative analysis; they drive covenants and Basel weights.
+    \item Post-2007 lesson: ratings are opinions; analyze the underlying independently.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Historical Default Probabilities}
+  \begin{center}
+    \small
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Rating} & \textbf{1-year default rate} & \textbf{10-year cumulative (approx.)} \\
+      \midrule
+      AAA/Aaa & $0.00\%$ & $0.1\%$ \\
+      AA/Aa & $0.02\%$ & $0.6\%$ \\
+      A/A & $0.05\%$ & $2\%$ \\
+      BBB/Baa & $0.17\%$ & $5\%$ \\
+      BB/Ba & $0.75\%$ & $15\%$ \\
+      B/B & $3\%$ & $30\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item (Illustrative averages over long samples; defaults cluster in recessions --- 2009 had the highest default rates since the 1930s.)
+    \item Cumulative default rates rise faster than linearly with horizon; ratings migration matters: bonds move down (and up) before defaulting.
+    \item Historical rates are \emph{real-world} probabilities; bond and equity models give \emph{risk-neutral} ones --- the two differ.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Recovery Rates}
+  \begin{itemize}
+    \item \textbf{LGD $= 1 - $ recovery rate.} Recovery depends on seniority and collateral.
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{lc}
+      \toprule
+      \textbf{Instrument (typical long-run averages)} & \textbf{Recovery rate} \\
+      \midrule
+      First-lien bank loans & $60\%$--$65\%$ \\
+      Senior secured bonds & $\sim 50\%$ \\
+      Senior unsecured bonds & $\sim 40\%$--$45\%$ \\
+      Subordinated bonds & $\sim 25\%$--$30\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Recovery is on \emph{face value} of the claim; legal process and collateral quality drive dispersion.
+    \item Recovery rates fall in recessions --- another systematic risk that raises credit losses exactly when defaults spike.
+    \item Basel IRB uses fixed supervisory LGDs ($45\%$ senior unsecured, $75\%$ subordinated) unless banks estimate their own (A-IRB).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Default Probabilities from Bond Prices}
+  \begin{block}{Spread-Based Estimate}
+    With a constant hazard (default intensity) $h$ and recovery rate $R$, the credit spread is approximately
+    \begin{equation*}
+      s \approx h \times (1 - R)
+      \qquad\Rightarrow\qquad
+      h \approx \frac{s}{1-R}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Example: a bond yields 150 bps over Treasuries; expected recovery $40\%$.
+    \item $h = 0.015 / 0.60 = 2.5\%$ per year --- the risk-neutral default intensity implied by the price.
+    \item Risk-neutral probabilities exceed real-world ones because investors demand a risk premium on top of expected default loss.
+    \item The excess over the risk-free rate compensates for defaults \emph{and} for bearing systematic (credit cycle) risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Merton Structural Model}
+  \begin{block}{Equity as a Call Option}
+    Firm value $V$ follows geometric Brownian motion; shareholders hold a call option on $V$ with strike equal to the debt $D$. The (risk-neutral) probability of default is
+    \begin{equation*}
+      P(\text{default}) = N(-d_2), \quad
+      d_2 = \frac{\ln(V_0/D) + (r - \sigma_V^2/2)\,T}{\sigma_V \sqrt{T}}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Worked example: $V_0 = 100$, $D = 70$ due in 1 year, $\sigma_V = 30\%$, $r = 5\%$.
+    \item $d_2 = \frac{\ln(100/70) + (0.05 - 0.045)}{0.3} = \frac{0.3567 + 0.005}{0.3} = 1.206$.
+    \item Default probability $= N(-1.206) \approx 11.4\%$.
+    \item Inputs $V_0$ and $\sigma_V$ are inferred from equity value and equity volatility (Moody's KMV-type models); rating-migration data supplements them.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Statistical Models for Retail and SME Credit}
+  \begin{itemize}
+    \item For loans without market prices (credit cards, mortgages, SME), banks use \textbf{statistical models} on borrower data.
+    \item Classic tools: discriminant analysis (Altman's Z-score for bankruptcy prediction), logistic regression, and modern machine-learning classifiers.
+    \item Typical inputs: leverage, profitability, liquidity ratios, payment history, macro variables.
+    \item Output: a \emph{score} mapped to a PD; combined with LGD/EAD models for expected loss (recall EL $=$ PD $\times$ LGD $\times$ EAD).
+    \item Model risk: correlations with the macro cycle, data drift, and discrimination/fairness issues must be monitored.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Credit Risk in Derivatives}
+
+\begin{frame}{CVA and DVA}
+  \begin{block}{Credit-Value Adjustment}
+    \textbf{CVA} adjusts the value of a derivative (or portfolio) for the possibility that the \emph{counterparty} defaults before paying what it owes:
+    \begin{equation*}
+      \text{CVA} \approx \overline{\text{LGD}} \times \text{expected exposure} \times \text{default probability}
+    \end{equation*}
+    (computed as a sum over time buckets, discounted).
+  \end{block}
+  \begin{itemize}
+    \item \textbf{DVA} is the symmetric term: the adjustment for \emph{our own} default --- we may avoid paying a counterparty in default states; it credits gains but is hard to monetize.
+    \item Since Basel III, CVA risk (changes in counterparty credit spreads) has its own capital charge.
+    \item CVA links credit risk to market risk: it moves with the counterparty's spread \emph{and} with the exposure (market) profile.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exposure at Default for Derivatives}
+  \begin{itemize}
+    \item For a loan, EAD is close to the notional; for derivatives it is the \textbf{replacement cost} if the counterparty defaults today or in the future.
+    \item Current exposure $= \max(\text{value of transactions to us}, 0)$; potential future exposure profiles evolve over time.
+    \item \textbf{Forward contracts:} exposure grows to a maximum at maturity (value is most uncertain at the end).
+    \item \textbf{Interest rate swaps:} exposure peaks roughly in the middle of the life (amortization of remaining payments vs.\ increasing rate uncertainty).
+    \item \textbf{Options bought outright:} exposure declines steadily toward zero as time value erodes.
+    \item Banks monitor exposure profiles with credit limits per counterparty and maturity bucket.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mitigants: Netting, Collateral, Triggers}
+  \begin{itemize}
+    \item \textbf{Netting:} a master agreement (ISDA) allows offsetting positive and negative values; with netting, default exposure is based on the \emph{net} portfolio value --- a huge reduction for two-way books.
+    \item \textbf{Collateralization:} daily margining (as in central clearing); reduces exposure but imports \emph{liquidity risk} (calls must be met in stress) and wrong-way corner cases.
+    \item \textbf{Downgrade triggers:} contracts allow collateral demands or termination when a counterparty is downgraded --- helpful, but they can turn a downgrade into an immediate funding crisis (AIG 2008).
+    \item \textbf{Credit derivatives:} credit default swaps transfer the default risk to third parties; buying protection is like insuring the exposure.
+    \item \textbf{Diversification of counterparties} and central clearing (with CCP margining) further contain exposure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Expected Loss and Required Spread}
+  \begin{block}{Setup}
+    A bank has a $\$20$M loan-equivalent exposure to a corporate counterparty. One-year PD $= 1.5\%$; LGD $= 40\%$ (recovery $60\%$).
+  \end{block}
+  \begin{itemize}
+    \item Expected loss $=$ PD $\times$ LGD $\times$ EAD $= 0.015 \times 0.40 \times 20{,}000{,}000 = \$120{,}000$ per year.
+    \item As a rate on exposure: $120{,}000 / 20{,}000{,}000 = 0.6\%$ --- the minimum credit spread needed just to cover expected loss.
+    \item Consistency check with bond prices: spread $\approx h(1-R)$ with $h = 1.5\%$ gives $0.015 \times 0.6 = 0.9\%$; the extra 30 bps is a risk premium.
+    \item Capital must still cover \emph{unexpected} loss: at 99.9\%, defaults far exceed the 1.5\% average (Basel IRB logic of Module 8).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Credit VaR}
+
+\begin{frame}{Credit VaR and CreditMetrics}
+  \begin{itemize}
+    \item \textbf{Credit VaR:} the loss level over a 1-year horizon that will not be exceeded at a $99.9\%$ confidence level (Basel's IRB calibration).
+    \item Long horizon because credit positions cannot be exited quickly; higher confidence because credit risk is far more skewed than market risk.
+    \item \textbf{CreditMetrics} approach:
+      \begin{enumerate}
+        \item Start from ratings of all exposures and a \emph{ratings transition matrix}.
+        \item Simulate correlated rating migrations and defaults using a factor model (copula logic of Module 5).
+        \item Revalue each bond/loan at its year-end rating (default $=$ recovery).
+        \item Build the portfolio loss distribution; read the 99.9\% quantile.
+      \end{enumerate}
+    \item Alternative frameworks: CreditRisk+ (actuarial/Poisson losses), Moody's KMV (Merton-based default frequencies).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit VaR versus Market Risk VaR}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.4cm}p{5.2cm}p{5.0cm}}
+      \toprule
+       & \textbf{Market risk VaR} & \textbf{Credit VaR} \\
+      \midrule
+      Horizon & 1--10 days & Typically 1 year \\
+      Confidence & 99\% (97.5\% ES under FRTB) & 99.9\% \\
+      Data & Rich daily price data & Sparse, lagged default data \\
+      Distribution & Roughly symmetric, some fat tails & Highly skewed, long right tail \\
+      Validation & Back-testing with many observations & Hard --- few extreme events observed \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Credit loss distributions are dominated by \emph{correlated} defaults: a 99.9\% year for a loan portfolio can be many times worse than the expected loss.
+    \item This is precisely why the Basel IRB capital formula used a 99.9\% WCDR (Module 8).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Credit risk $=$ PD $\times$ LGD $\times$ EAD: our example gave EL $= \$120{,}000$ on a \$20M exposure (0.6\%).
+    \item PD sources: ratings and history, bond spreads ($h \approx s/(1-R)$ gives 2.5\% from a 150 bp spread at $R=40\%$), and the Merton model ($N(-d_2) = 11.4\%$).
+    \item Recovery rises with seniority and collateral but falls in recessions, amplifying credit losses systematically.
+    \item Derivative credit risk: exposure profiles plus CVA/DVA; mitigated by netting, collateral, triggers, and credit derivatives.
+    \item Credit VaR: 1-year, 99.9\% loss quantile via CreditMetrics-style simulation of correlated rating migrations.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10: Operational Risk, Liquidity, Stress Testing, and Economic Capital (Ch.~22--28).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,331 @@
+% =========================================================
+% Module 8: Trading Strategies and Binomial Trees
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 12--13
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Trading Strategies and Binomial Trees}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~12--13}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Trading Strategies in Practice}
+
+\begin{frame}{When to Use Which Strategy}
+  \begin{itemize}
+    \item \textbf{Bull spread}: moderately bullish; buy low-strike call, sell
+          high-strike call --- caps cost and caps profit.
+    \item \textbf{Bear spread}: moderately bearish; buy high-strike put, sell
+          low-strike put.
+    \item \textbf{Butterfly}: expects the stock to finish near the middle
+          strike; long volatility of the \emph{shape} but short movement.
+    \item \textbf{Calendar spread}: expects short-term stasis and long-term
+          movement; exploits differential time decay.
+    \item \textbf{Straddle}: expects a large move (earnings, litigation),
+          unsure of direction.
+    \item \textbf{Strangle}: same view, cheaper, needs a larger move.
+    \item \textbf{Strip/Strap}: large move expected with directional bias
+          (down/up respectively).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bull Spread: Numeric Example}
+  \begin{itemize}
+    \item Stock at \$58. Buy 55-call for \$6, sell 60-call for \$3:
+          net cost \$3.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    $S_T$ & Long 55C & Short 60C & Total profit \\
+    \midrule
+    \$50 & $-6$ & $+3$ & $-3$ \\
+    \$55 & $-6$ & $+3$ & $-3$ \\
+    \$58 & $-3$ & $+3$ & $0$ \\
+    \$60 & $+1$ & $+3$ & $+4$ \\
+    \$65 & $+6$ & $-2$ & $+4$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{block}{Structure}
+    Max profit $= K_2 - K_1 - \text{cost} = 5 - 3 = \$4$; max loss $=$
+    cost $= \$3$. Breakeven at $K_1 + \text{cost} = \$58$.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{One-Step Binomial Trees}
+
+\begin{frame}{Straddle: Worked Example}
+  \begin{itemize}
+    \item Stock at \$62. Buy 62-call for \$5 and 62-put for \$4: total cost
+          \$9 (a \textbf{long straddle}).
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    $S_T$ & Call payoff & Put payoff & Total profit \\
+    \midrule
+    \$50 & 0 & $+12$ & $+3$ \\
+    \$56 & 0 & $+6$ & $-3$ \\
+    \$62 & 0 & 0 & $-9$ \\
+    \$70 & $+8$ & 0 & $-1$ \\
+    \$75 & $+13$ & 0 & $+4$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{block}{Structure}
+    Maximum loss \$9 at $S_T = K$; profits grow in \emph{either} direction;
+    breakevens at $K - 9 = \$53$ and $K + 9 = \$71$. The position profits from
+    realized volatility exceeding the volatility priced in the premiums.
+  \end{block}
+  \begin{itemize}
+    \item A short straddle is the opposite bet --- dangerous if a big move
+          arrives.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A One-Step Binomial Model}
+  \begin{block}{Setup}
+    Stock at $S_0$; in time $T$ it moves to $S_0 u$ (probability $p$ in the
+    real world) or $S_0 d$ with $d < 1 < u$. Value the derivative at maturity
+    as $f_u$ or $f_d$.
+  \end{block}
+  \begin{itemize}
+    \item No-arbitrage: build a portfolio of $\Delta$ shares long and one
+          option short that is \textbf{riskless}:
+    \[
+      S_0 u \Delta - f_u \;=\; S_0 d \Delta - f_d
+      \;\Rightarrow\;
+      \Delta = \frac{f_u - f_d}{S_0 u - S_0 d} .
+    \]
+    \item Riskless portfolio must earn $r$: value today
+          $= (S_0 u \Delta - f_u) e^{-rT}$, giving
+    \[
+      f \;=\; e^{-rT}\bigl[\pi f_u + (1-\pi) f_d\bigr],
+      \quad
+      \pi = \frac{e^{rT} - d}{u - d}.
+    \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Risk-Neutral Valuation}
+  \begin{block}{Key Idea}
+    The option price is its \textbf{expected payoff discounted at $r$}, where
+    the expectation uses the \textbf{risk-neutral} probabilities
+    $\pi$ (up) and $1-\pi$ (down) under which the stock earns exactly $r$:
+    \[
+      p\, u + (1-p)\, d \;=\; e^{rT}
+      \quad\Longleftrightarrow\quad
+      p = \frac{e^{rT} - d}{u - d} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $p$ is the probability of an up move in a world where investors are
+          risk-neutral; it is a \emph{mathematical} device, not the real-world
+          probability.
+    \item It does \emph{not} depend on the real probabilities or on risk
+          preferences: two fundamental theorems of asset pricing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked One-Step Example}
+  \begin{itemize}
+    \item Stock $S_0 = \$50$; $u = 1.2$, $d = 0.8$; $r = 5\%$ per year,
+          $T = 1$ year (one step).
+    \item European call, $K = \$50$. Up payoff: $60 - 50 = \$10$;
+          down payoff: \$0.
+  \end{itemize}
+  \begin{block}{Computation}
+    \[
+      p = \frac{e^{0.05} - 0.8}{1.2 - 0.8} = \frac{1.05127 - 0.8}{0.4} = 0.6282 ,
+    \]
+    \[
+      c = e^{-0.05}\bigl(0.6282 \times 10 + 0.3718 \times 0\bigr)
+        = 0.95123 \times 6.282 \approx \$5.98 .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Hedge check: $\Delta = (10 - 0)/(60 - 40) = 0.5$ shares short per
+          option makes the position riskless.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Multi-Step Trees}
+
+\begin{frame}{Deriving $u$ and $d$ from Volatility}
+  \begin{block}{Matching Volatility}
+    To match a stock with volatility $\sigma$ per year when each step has
+    length $\Delta t$:
+    \[
+      u = e^{\sigma \sqrt{\Delta t}}, \qquad
+      d = 1/u = e^{-\sigma \sqrt{\Delta t}},
+    \]
+      \[
+      p = \frac{a - d}{u - d},
+      \qquad
+      a = e^{r \Delta t} \;\; \text{(growth factor per step)} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item For $\sigma = 30\%$, $\Delta t = 1/12$ (monthly steps):
+          $u = e^{0.3 \times 0.2887} = e^{0.0866} = 1.0905$,
+          $d = 0.9170$.
+    \item More steps $\Rightarrow$ smoother trees converging to the
+          Black--Scholes--Merton price (Module 9).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-Step Tree: Setup}
+  \begin{itemize}
+    \item Stock $S_0 = 50$, $\sigma = 30\%$, $r = 5\%$, each step
+          $\Delta t = 1$ year... use the classic numbers:
+          $u = 1.2$, $d = 0.8$; $r = 5\%$, $\Delta t = 1$,
+          $a = e^{0.05} = 1.05127$.
+    \item $p = (1.05127 - 0.8)/(1.2 - 0.8) = 0.6282$ (each step).
+    \item Stock prices at the three terminal nodes:
+          $S_{uu} = 50 \times 1.44 = 72$, $S_{ud} = 50 \times 0.96 = 48$,
+          $S_{dd} = 50 \times 0.64 = 32$.
+    \item Price a \textbf{2-year European call}, $K = 50$:
+          payoffs 22, 0, 0.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-Step Tree: Worked Backwards}
+  \begin{block}{Roll back}
+    \begin{itemize}
+      \item Node up ($S = 60$):
+            $c_u = e^{-0.05} (0.6282 \times 22 + 0.3718 \times 0)
+            = 0.95123 \times 13.820 = \$13.15$.
+      \item Node down ($S = 40$):
+            $c_d = e^{-0.05} (0.6282 \times 0 + 0.3718 \times 0) = \$0$.
+      \item Root ($S = 50$):
+            $c_0 = e^{-0.05} (0.6282 \times 13.15 + 0.3718 \times 0)
+            = 0.95123 \times 8.261 = \$7.86$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item European put with $K = 50$: terminal payoffs 0 (uu), 2 (ud), 18 (dd).
+      \begin{itemize}
+        \item Node up ($S = 60$): $p_u = e^{-0.05}\,[p \times 0 + (1-p)\times 2]
+              = 0.95123 \times 0.3718 \times 2 = \$0.71$.
+        \item Node down ($S = 40$): $p_d = e^{-0.05}\,[p \times 2 + (1-p)\times 18]
+              = 0.95123 \times 7.9488 = \$7.56$.
+        \item Root: $p_0 = e^{-0.05}\,[p \times 0.71 + (1-p) \times 7.56]
+              = 0.95123 \times 3.255 = \$3.10$.
+      \end{itemize}
+    \item Parity check: $c_0 + K e^{-2r} = 7.86 + 50 \times 0.90484 = \$53.10$;
+          $p_0 + S_0 = 3.10 + 50 = \$53.10$. Parity holds exactly on the
+          European tree.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{American Options on Trees}
+  \begin{itemize}
+    \item At every node compute two values:
+      \begin{itemize}
+        \item \textbf{continuation} $= e^{-r \Delta t}\,[p\,f_u + (1-p)\,f_d]$;
+        \item \textbf{immediate exercise} $= \max(K - S, 0)$ (put) or
+              $\max(S - K, 0)$ (call).
+      \end{itemize}
+    \item Node value $= \max(\text{continuation},\ \text{exercise})$.
+    \item Worked example: American put, $K = 50$, same tree as before.
+      \begin{itemize}
+        \item Node up ($S = 60$): continuation $= e^{-0.05}(0.6282 \times 0
+              + 0.3718 \times 2) = \$0.71$; exercise $= 0$; value $\$0.71$.
+        \item Node down ($S = 40$): continuation $= e^{-0.05}(0.6282 \times 2
+              + 0.3718 \times 18) = \$7.56$; exercise $= 10$; value $\$10$.
+              \textbf{Exercise early!}
+        \item Root: continuation $= e^{-0.05}(0.6282 \times 0.71 + 0.3718
+              \times 10) = \$3.96$; exercise $= 0$; value $\$3.96$.
+      \end{itemize}
+    \item American put worth $\$3.96 >$ European $\$3.10$: early exercise
+          premium visible on the tree.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Delta on the Tree}
+  \begin{block}{Delta at a Node}
+    \[
+      \Delta \;=\; \frac{f_u - f_d}{S u - S d}
+    \]
+      is the hedge ratio at that node: number of shares to hold per option
+      short to be locally riskless.
+  \end{block}
+  \begin{itemize}
+    \item Two-step call example: at the root,
+          $\Delta = (13.15 - 0)/(60 - 40) = 0.6575$.
+    \item One step later, at the up node,
+          $\Delta = (22 - 0)/(72 - 48) = 0.9167$.
+    \item \textbf{Delta changes as the stock moves}: hedging must be dynamic ---
+          the seed of the Black--Scholes derivation (Module 9) and of Module 10.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Spreads and combinations build payoff profiles: bull/bear spreads
+          trade cost against capped profit; butterflies bet on small moves;
+          straddles/strangles/strips/straps bet on volatility with direction
+          bias.
+    \item Binomial trees value options by \textbf{no-arbitrage replication};
+          the hedged portfolio earns $r$, giving risk-neutral probability
+          $p = (e^{r\Delta t} - d)/(u-d)$.
+    \item $u = e^{\sigma\sqrt{\Delta t}}$, $d = 1/u$ match the stock's
+          volatility.
+    \item Multi-step trees: work backwards; for American options take the max
+          of continuation and exercise at every node.
+    \item \textbf{Delta} $=(f_u - f_d)/(Su - Sd)$ changes node by node ---
+          hedging is dynamic.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9: the Black--Scholes--Merton model --- lognormal prices, the BSM
+    formulas, and implied volatility (Hull Ch.~15).
+  \end{block}
+\end{frame}
+
+\end{document}

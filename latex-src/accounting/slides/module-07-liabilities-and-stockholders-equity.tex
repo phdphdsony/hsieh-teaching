@@ -1,0 +1,352 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 7
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Liabilities and Stockholders' Equity}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~7--8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Liabilities}
+
+\begin{frame}{Liabilities: An Overview}
+  \begin{itemize}
+    \item A liability is an obligation requiring a probable future transfer of resources, arising from a past transaction.
+    \item \textbf{Current liabilities}: due within one year or the operating cycle.
+      \begin{itemize}
+        \item accounts payable, wages payable, taxes payable,
+        \item accrued expenses, unearned (deferred) revenues,
+        \item current maturities of long-term debt.
+      \end{itemize}
+    \item \textbf{Long-term liabilities}: notes and bonds payable, lease obligations, deferred income taxes, pension liabilities.
+    \item Classification matters for liquidity analysis: the current ratio depends on it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Current Liabilities and Accruals}
+  \begin{itemize}
+    \item \textbf{Accrued liabilities} record expenses incurred but not yet paid (wages, interest, utilities).
+    \item \textbf{Unearned revenue} is cash received before goods or services are delivered---a liability until earned.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Receive \$6{,}000 for subscriptions in advance & & \\
+    \quad Cash & 6{,}000 & \\
+    \quad\quad Unearned Subscription Revenue & & 6{,}000 \\
+    \addlinespace
+    Later deliver half of the subscriptions & & \\
+    \quad Unearned Subscription Revenue & 3{,}000 & \\
+    \quad\quad Subscription Revenue & & 3{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Notes Payable and Interest}
+  \begin{block}{Worked Example}
+    Borrow \$30{,}000 on a 60-day, 8\% note: interest $= 30{,}000 \times 8\% \times 60/360 = \$400$.
+  \end{block}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    At issuance & & \\
+    \quad Cash & 30{,}000 & \\
+    \quad\quad Notes Payable & & 30{,}000 \\
+    \addlinespace
+    At maturity (or accrue interest at period end) & & \\
+    \quad Notes Payable & 30{,}000 & \\
+    \quad Interest Expense & 400 & \\
+    \quad\quad Cash & & 30{,}400 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item If the note crosses a fiscal year-end, interest must be accrued: the expense belongs to the period incurred.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bonds Payable: Key Terms}
+  \begin{itemize}
+    \item A bond is long-term debt split into many equal denominations, sold to many investors.
+    \item \textbf{Face (par) value}: amount repaid at maturity.
+    \item \textbf{Coupon (stated) rate}: fixed rate that determines the cash interest payment.
+    \item \textbf{Market rate}: yield investors demand at issuance.
+    \item The issue price depends on the relation between coupon and market rates:
+      \begin{itemize}
+        \item equal rates $\Rightarrow$ sell at \textbf{face value},
+        \item coupon $<$ market $\Rightarrow$ sell at a \textbf{discount},
+        \item coupon $>$ market $\Rightarrow$ sell at a \textbf{premium}.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bonds Issued at a Discount: Worked Example}
+  \begin{block}{Data}
+    Issue \$100{,}000 face value, 10-year, 10\% bonds (annual interest \$10{,}000) when the market rate is 12\%.
+    Present value of the payments at 12\% is about \textbf{\$88{,}700}.
+  \end{block}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts at issuance} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Cash & 88{,}700 & \\
+    Discount on Bonds Payable & 11{,}300 & \\
+    \quad Bonds Payable & & 100{,}000 \\
+    \addlinespace
+    Each interest payment (annual, straight-line) & & \\
+    \quad Interest Expense ($10{,}000 + 1{,}130$) & 11{,}130 & \\
+    \quad\quad Cash & & 10{,}000 \\
+    \quad\quad Discount on Bonds Payable & & 1{,}130 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Cash interest is fixed; \textbf{interest expense exceeds it} because the discount is extra borrowing cost.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interest Expense and Carrying Value Over Time}
+  \begin{center}
+  \small
+  \begin{tabular}{rrrr}
+    \toprule
+    \textbf{Year} & \textbf{Cash Interest} & \textbf{Interest Expense} & \textbf{Carrying Value} \\
+    \midrule
+    0 & & & 88{,}700 \\
+    1 & 10{,}000 & 11{,}130 & 89{,}830 \\
+    2 & 10{,}000 & 11{,}130 & 90{,}960 \\
+    3 & 10{,}000 & 11{,}130 & 92{,}090 \\
+    \midrule
+    10 & 10{,}000 & 11{,}130 & 100{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The carrying value \textbf{rises toward face value} as the discount is amortized.
+    \item At maturity the firm pays \$100{,}000 and the discount is fully amortized.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Effective Interest Idea}
+  \begin{equation}
+    \text{Interest expense} = \text{Market rate at issue} \times \text{Carrying value of the bonds}
+  \end{equation}
+  \begin{itemize}
+    \item Year 1: $12\% \times 88{,}700 = 10{,}644$; expense minus cash paid (10{,}000) amortizes the discount.
+    \item Straight-line amortization (used above for simplicity) is a close approximation permitted when results are not materially different.
+    \item The effective interest method applies \emph{GAAP's preferred} logic and is required under IFRS.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    A bond's true cost of borrowing is the \emph{market rate}, not the coupon rate printed on the certificate.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Leases: Operating vs.\ Finance}
+  \begin{center}
+  \small
+  \begin{tabular}{p{4.6cm}p{6.0cm}p{5.0cm}}
+    \toprule
+    \textbf{Feature} & \textbf{Operating Lease} & \textbf{Finance (Capital) Lease} \\
+    \midrule
+    Substance & Rental arrangement & In-substance purchase on credit \\
+    Balance sheet & Right-of-use asset and lease liability under current rules & Asset and liability recognized \\
+    Income statement & Straight-line lease expense & Interest expense plus amortization \\
+    Early years & Same expense each year & Higher total expense front-loaded \\
+    Classic indicators & No transfer of ownership & Ownership transfer, bargain purchase option, most of life or value \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Modern standards (ASC 842 / IFRS 16) bring most long-term leases onto the balance sheet.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Deferred Income Taxes}
+  \begin{itemize}
+    \item Book income (GAAP) and taxable income (tax law) measure different things on different schedules.
+    \item Example: accelerated tax depreciation vs.\ straight-line book depreciation.
+      \begin{itemize}
+        \item Early years: tax depreciation higher $\Rightarrow$ taxes payable lower than tax expense.
+        \item The difference is booked as a \textbf{deferred tax liability}.
+      \end{itemize}
+    \item The difference reverses in later years as the schedules cross.
+    \item Analysts read the deferred tax line to understand the gap between tax expense and cash taxes.
+  \end{itemize}
+\end{frame}
+
+\section{Stockholders' Equity}
+
+\begin{frame}{Stockholders' Equity: The Components}
+  \begin{center}
+  \small
+  \begin{tabular}{p{5.6cm}p{8.6cm}}
+    \toprule
+    \textbf{Component} & \textbf{What It Represents} \\
+    \midrule
+    Common stock (par value) & Legal capital per share issued \\
+    Additional paid-in capital & Amounts received above par \\
+    Preferred stock & Priority class: fixed dividend, priority in liquidation \\
+    Retained earnings & Cumulative earnings reinvested in the business \\
+    Treasury stock & Cost of shares repurchased (contra-equity) \\
+    Accumulated other comprehensive income & Certain gains and losses bypassing net income \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Equity equals what owners contributed plus what the firm earned and kept.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Issuing Common Stock: Worked Entry}
+  \begin{block}{Data}
+    Issue 10{,}000 shares of \$1 par common stock at \$25 per share for cash.
+  \end{block}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Cash ($10{,}000 \times 25$) & 250{,}000 & \\
+    \quad Common Stock ($10{,}000 \times 1$ par) & & 10{,}000 \\
+    \quad Additional Paid-In Capital & & 240{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Par value is largely a legal/bookkeeping concept; the market decides the issue price.
+    \item Issuing stock raises equity without adding debt or interest obligations.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Treasury Stock}
+  \begin{itemize}
+    \item Firms repurchase their own shares to support the price, for employee plans, or to return capital.
+    \item Treasury shares are \textbf{issued but not outstanding}: they carry no votes and receive no dividends.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Repurchase 1{,}000 shares at \$28 & & \\
+    \quad Treasury Stock (at cost) & 28{,}000 & \\
+    \quad\quad Cash & & 28{,}000 \\
+    \addlinespace
+    Reissue 400 shares at \$31 & & \\
+    \quad Cash & 12{,}400 & \\
+    \quad\quad Treasury Stock (at cost) & & 11{,}200 \\
+    \quad\quad Paid-In Capital from Treasury Stock & & 1{,}200 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Retained Earnings and Cash Dividends}
+  \begin{itemize}
+    \item Retained earnings accumulates net income less dividends declared (and any prior-period adjustments).
+    \item Dividend dates: \textbf{declaration} (liability created), \textbf{record} (who receives), \textbf{payment} (cash leaves).
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.8cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Declaration: \$1 per share on 10{,}000 shares & & \\
+    \quad Retained Earnings (or Dividends Declared) & 10{,}000 & \\
+    \quad\quad Dividends Payable & & 10{,}000 \\
+    \addlinespace
+    Payment & & \\
+    \quad Dividends Payable & 10{,}000 & \\
+    \quad\quad Cash & & 10{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Dividends are never an expense; they never appear on the income statement.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stock Dividends and Stock Splits}
+  \begin{itemize}
+    \item \textbf{Stock dividend}: distribute additional shares instead of cash; capitalizes retained earnings.
+      \begin{itemize}
+        \item 10\% dividend on 10{,}000 shares (par \$1, market \$27): transfer \$27{,}000 from retained earnings to common stock (\$1{,}000) and paid-in capital (\$26{,}000).
+      \end{itemize}
+    \item Total equity is unchanged---only its composition shifts.
+    \item \textbf{Stock split}: more shares at proportionally lower par and market value, e.g., a 2-for-1 split doubles shares and halves par.
+      \begin{itemize}
+        \item No journal entry: only a memorandum note.
+      \end{itemize}
+    \item Neither a stock dividend nor a split changes any investor's percentage ownership.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Splits and stock dividends are presentation devices; cash dividends are the real transfer of value.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Current liabilities include accruals and unearned revenue; classification drives liquidity ratios.
+    \item Bonds sell at face, discount, or premium depending on market vs.\ coupon rate; a discount means interest expense above cash interest and a carrying value that climbs toward \$100{,}000.
+    \item Finance leases are in-substance purchases; deferred taxes track book-tax timing differences.
+    \item Equity = contributed capital + retained earnings; treasury stock reduces equity; splits and stock dividends reshuffle but never create value.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8 examines the income statement in depth and the statement of cash flows.
+  \end{block}
+\end{frame}
+
+\end{document}

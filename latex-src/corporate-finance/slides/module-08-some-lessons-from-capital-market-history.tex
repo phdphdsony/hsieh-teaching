@@ -1,0 +1,281 @@
+% =========================================================
+% Corporate Finance -- Module 08
+% Some Lessons from Capital Market History (Ch. 10)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Some Lessons from Capital Market History}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~10}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Measuring Returns}
+
+\begin{frame}{Dollar Returns and Percentage Returns}
+  \begin{block}{Total Dollar Return}
+    \[
+      \text{Total dollar return} = \text{dividend (coupon) income} + \text{capital gain (loss)}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Percentage return splits into two yield components:
+      \[
+        R = \underbrace{\frac{D_{t+1}}{P_t}}_{\text{dividend yield}}
+        + \underbrace{\frac{P_{t+1}-P_t}{P_t}}_{\text{capital gains yield}}
+      \]
+    \item This is exactly the \textbf{holding-period return (HPR)} over one period.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    Buy a stock for \$37; one year later collect \$1.50 in dividends and sell for \$40.
+    \[
+      \text{Dollar return} = 1.50 + 3.00 = \$4.50;\quad
+      R = \frac{4.50}{37} = \mathbf{12.16\%}
+    \]
+    Dividend yield $= 4.05\%$; capital gains yield $= 8.11\%$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Multi-Year Returns}
+  \begin{itemize}
+    \item Holding-period return over $T$ years compounds single-period returns:
+      \[
+        1 + R_T = (1+R_1)(1+R_2)\cdots(1+R_T)
+      \]
+    \item Order of returns does not matter for compounded wealth --- but it does matter for averages computed the wrong way.
+    \item Annualizing: $(1+R_T)^{1/T} - 1$ converts a multi-year return into an average annual rate.
+  \end{itemize}
+  \begin{exampleblock}{Example}
+    Returns of $10\%$, $25\%$, and $-5\%$ over three years:
+    \[
+      (1.10)(1.25)(0.95) = 1.3063 \;\Rightarrow\; 30.63\%\ \text{total}
+    \]
+    Annualized: $(1.3063)^{1/3} - 1 = 9.4\%$ per year.
+  \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Historical Averages and Risk Premiums}
+
+\begin{frame}{The Historical Record: Average Returns}
+  \begin{exampleblock}{U.S.\ Averages, 1926--2016 (approximate, annual)}
+    \begin{center}
+      \begin{tabular}{lc}
+        \toprule
+        Asset class & Average return \\
+        \midrule
+        Large-company stocks & $11.9\%$ \\
+        Small-company stocks & $16.6\%$ \\
+        Long-term government bonds & $6.1\%$ \\
+        U.S.\ Treasury bills & $3.5\%$ \\
+        Inflation & $3.0\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+  \begin{itemize}
+    \item \textbf{Risk premium:} excess return of a risky asset over the risk-free rate.
+    \item Large stocks earned $11.9 - 3.5 \approx 8.4\%$ per year over T-bills --- compensation for bearing risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lesson One: Risk Requires Reward}
+  \begin{itemize}
+    \item Ranking by average return: small stocks $>$ large stocks $>$ bonds $>$ T-bills.
+    \item The same ranking orders the assets by \emph{volatility}: higher average returns never came free.
+    \item Worst single years: large stocks roughly $-37\%$ (1937-style years); T-bills never had a negative nominal year.
+    \item Long horizons reduce (but do not eliminate) the chance of losing to inflation.
+  \end{itemize}
+  \begin{alertblock}{Practical Message}
+    When someone promises high returns with low risk, history says: be skeptical.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Variance and Standard Deviation}
+  \begin{block}{Sample Variance and Standard Deviation}
+    \[
+      \mathrm{Var}(R) = \frac{\sum_{t=1}^{T}(R_t-\bar R)^2}{T-1},
+      \qquad
+      \mathrm{SD}(R) = \sqrt{\mathrm{Var}(R)}
+    \]
+    SD is the standard measure of total variability (volatility).
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    Returns: $10\%,\ 12\%,\ -5\%,\ 8\%$. Mean $\bar R = 6.25\%$.
+    \[
+      \mathrm{Var} = \frac{3.75^2 + 5.75^2 + (-11.25)^2 + 1.75^2}{3}
+                 = \frac{176.75}{3} = 58.92
+    \]
+    $\mathrm{SD} = \sqrt{58.92} = \mathbf{7.68\%}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Historical Volatility}
+  \begin{exampleblock}{U.S.\ Averages, 1926--2016 (approximate)}
+    \begin{center}
+      \begin{tabular}{lcc}
+        \toprule
+        Asset class & Average return & SD \\
+        \midrule
+        Large-company stocks & $11.9\%$ & $20.3\%$ \\
+        Small-company stocks & $16.6\%$ & $31.9\%$ \\
+        Long-term government bonds & $6.1\%$ & $8.3\%$ \\
+        U.S.\ Treasury bills & $3.5\%$ & $3.1\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Typical single-year stock returns scatter tens of percentage points around the mean.
+    \item T-bill SD is tiny --- but so is the reward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Normal Distribution and Confidence Ranges}
+  \begin{itemize}
+    \item Historical stock returns are well approximated by a \textbf{normal distribution}.
+    \item Approximate ranges from mean $\pm$ multiples of SD:
+      \begin{itemize}
+        \item 1 SD: $\approx 68\%$ of years; \quad 2 SD: $\approx 95\%$.
+      \end{itemize}
+  \end{itemize}
+  \begin{exampleblock}{One-Year Forecast for Large Stocks}
+    Mean $= 12\%$, SD $= 20\%$:
+    \begin{itemize}
+      \item $68\%$ range: $12\% \pm 20\% = [-8\%,\ +32\%]$.
+      \item $95\%$ range: $12\% \pm 40\% = [-28\%,\ +52\%]$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Diversifying across \emph{time} (long horizons) narrows average-return uncertainty: one-year SD $20\%$ shrinks to about $20\%/\sqrt{10} \approx 6.3\%$ for a 10-year average.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Arithmetic versus Geometric Averages}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \textbf{Arithmetic average:} simple mean of annual returns --- forecasts \emph{one typical year}.
+      \item \textbf{Geometric average:} compound annual rate:
+        $R_g = \bigl[(1+R_1)\cdots(1+R_T)\bigr]^{1/T} - 1$ --- describes \emph{actual realized growth}.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    Returns $+10\%,\ +25\%,\ -50\%$:
+    \begin{itemize}
+      \item Arithmetic: $(10+25-50)/3 = -5.0\%$.
+      \item Geometric: $(1.10 \times 1.25 \times 0.50)^{1/3} - 1 = \mathbf{-11.7\%}$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item The geometric average is always $\le$ the arithmetic average; the gap grows with volatility.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Which Average to Use?}
+  \begin{itemize}
+    \item Historical U.S.\ data: arithmetic large-stock average $\approx 12\%$; geometric $\approx 10\%$ --- a $2$-point gap from volatility drag.
+    \item \textbf{Geometric} answers: ``What did investors actually earn per year?''
+    \item \textbf{Arithmetic} answers: ``What return should I expect for a \emph{single} future year?'' It is the right input for NPV discount rates (Module 9).
+    \item A practical rule: use the arithmetic average for forecasting, the geometric for reporting history.
+  \end{itemize}
+  \begin{alertblock}{Why the Difference Matters}
+    Using the geometric average as a discount rate understates required returns; using the arithmetic overstates multi-year compounding. Know which one you are quoting.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Capital Market Efficiency}
+
+\begin{frame}{The Efficient Markets Hypothesis}
+  \begin{block}{EMH}
+    Stock prices already \textbf{reflect all available information}: expected returns are consistent with the risk the market sees.
+  \end{block}
+  \begin{itemize}
+    \item Logic: thousands of profit-seeking investors analyze public information instantly; any bargain disappears as soon as it is spotted.
+    \item Under the EMH, prices are right: they equal the discounted value of expected future cash flows at a fair risk-adjusted rate.
+    \item New information is incorporated \emph{essentially immediately} --- the typical response to earnings news happens in minutes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forms of Market Efficiency}
+  \begin{itemize}
+    \item \textbf{Weak form:} prices reflect all \emph{past price and volume} data $\Rightarrow$ technical analysis cannot beat the market.
+    \item \textbf{Semi-strong form:} prices reflect all \emph{public} information $\Rightarrow$ neither technical nor fundamental (public) analysis adds value.
+    \item \textbf{Strong form:} prices reflect \emph{all} information, public and private $\Rightarrow$ even insider information adds no advantage (generally rejected --- insiders do profit).
+  \end{itemize}
+  \begin{exampleblock}{Evidence}
+    Mutual funds rarely and persistently beat diversified index benchmarks after fees --- consistent with weak and semi-strong efficiency.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Implications of Market Efficiency}
+  \begin{itemize}
+    \item Prices are fair: you cannot systematically find over- or undervalued stocks with public data.
+    \item For \emph{corporate managers}: market prices are a credible measure of the value of what the firm does --- issuing overpriced stock is not a reliable source of ``easy'' financing gains.
+    \item Practical corollaries:
+      \begin{itemize}
+        \item Diversified index investing is a sensible default.
+        \item Active trading raises transaction costs without raising expected returns.
+      \end{itemize}
+    \item Caveats: bubbles and anomalies exist (e.g., momentum), but exploiting them is difficult and risky.
+  \end{itemize}
+  \begin{alertblock}{The EMH Does Not Say}
+    Prices are always ``right'' in hindsight, or that risk disappears --- it says \emph{risk-adjusted} expected returns are fair.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Total return $=$ dividend yield $+$ capital gains yield; multi-year wealth compounds multiplicatively.
+    \item History (1926--2016): stocks averaged about $12\%$ with SD near $20\%$; T-bills earned about $3.5\%$ with almost no volatility.
+    \item Lesson one: risk requires reward --- higher returns come only with higher volatility.
+    \item Variance/SD measure dispersion; a normal distribution lets us build $68\%$ and $95\%$ confidence ranges.
+    \item Geometric averages describe realized growth; arithmetic averages forecast a single year --- and always exceed the geometric.
+    \item EMH: prices reflect available information (weak, semi-strong, strong forms); actively searching for mispriced stocks rarely pays.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9 formalizes risk and return: portfolios, diversification, beta, and the cost of capital.
+  \end{block}
+\end{frame}
+
+\end{document}

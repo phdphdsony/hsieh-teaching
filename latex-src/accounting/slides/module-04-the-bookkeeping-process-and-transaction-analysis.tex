@@ -1,0 +1,357 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 4
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: The Bookkeeping Process and Transaction Analysis}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Horizontal Model}
+
+\begin{frame}{The Horizontal Model}
+  \begin{block}{Balance Sheet Components}
+    \[
+      \text{Assets} = \text{Liabilities} + \text{Owners' Equity}
+    \]
+    with owners' equity expanded into contributed capital and retained earnings:
+    \[
+      \text{OE} = \text{Common stock} + \text{Additional paid-in capital} + \text{Retained earnings}
+    \]
+  \end{block}
+  \begin{block}{Income Statement Components Feeding Retained Earnings}
+    \[
+      \text{Net income} = \text{Revenues} - \text{Expenses} - \text{Gains} + \text{Losses}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The horizontal model shows how every account belongs to one branch of the equation.
+    \item Revenues increase equity; expenses decrease equity; dividends decrease equity directly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Normal Balances in the Model}
+  \begin{center}
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Account Type} & \textbf{Branch} & \textbf{Increases By} & \textbf{Normal Balance} \\
+    \midrule
+    Assets & Balance sheet & Debit & Debit \\
+    Liabilities & Balance sheet & Credit & Credit \\
+    Common stock and APIC & Balance sheet & Credit & Credit \\
+    Retained earnings & Balance sheet & Credit & Credit \\
+    Revenues & Income statement & Credit & Credit \\
+    Expenses & Income statement & Debit & Debit \\
+    Contra assets (accum.\ depreciation) & Balance sheet & Credit & Credit \\
+    Dividends (contra equity) & Equity & Debit & Debit \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Contra accounts ``run against'' their related account and keep original amounts visible.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{T-Accounts}
+  \begin{center}
+  \small
+  \begin{tabular}{r@{\hspace{3ex}}c@{\hspace{3ex}}lr@{\hspace{9ex}}c@{\hspace{3ex}}l}
+    \toprule
+    \multicolumn{3}{c}{\textbf{Cash (Debit normal balance)}} & \multicolumn{3}{c}{\textbf{Accounts Payable (Credit normal balance)}} \\
+    \cmidrule(lr){1-3}\cmidrule(lr){4-6}
+    Debit & $|$ & Credit & Debit & $|$ & Credit \\
+    30{,}000 & $|$ & 25{,}000 & 6{,}000 & $|$ & 18{,}000 \\
+    20{,}000 & $|$ & 6{,}000 &       & $|$ & \\
+    9{,}000  & $|$ & 3{,}000 &       & $|$ & \\
+    \midrule
+    25{,}000 & $|$ &         &       & $|$ & 12{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item A T-account records increases and decreases on its two sides.
+    \item The bottom line shows the \textbf{ending balance}: Cash 25{,}000 debit; Accounts payable 12{,}000 credit.
+    \item T-accounts are the analyst's shorthand for tracing where a number came from.
+  \end{itemize}
+\end{frame}
+
+\section{Debits, Credits, and Journal Entries}
+
+\begin{frame}{Debit and Credit Rules}
+  \begin{itemize}
+    \item \textbf{Debit} means left side; \textbf{credit} means right side---nothing more.
+    \item Rules that make the equation balance:
+      \begin{itemize}
+        \item Assets and expenses increase with \textbf{debits}.
+        \item Liabilities, equity, and revenues increase with \textbf{credits}.
+      \end{itemize}
+    \item Every transaction is recorded with \textbf{equal debits and credits}: total debits $=$ total credits.
+    \item This double-entry equality is what keeps the accounting equation in balance after every event.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Debit and credit mean ``left'' and ``right,'' not ``good'' and ``bad.''
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Transaction Analysis: The Method}
+  \begin{itemize}
+    \item For each transaction, answer three questions:
+      \begin{enumerate}
+        \item \textbf{What accounts} are affected?
+        \item \textbf{Which direction}---increase or decrease---for each account?
+        \item \textbf{Do the amounts balance} in total debits and credits?
+      \end{enumerate}
+    \item Record the result as a journal entry, then post to the ledger.
+    \item Journal entries preserve the audit trail: date, accounts, amounts, and explanation.
+  \end{itemize}
+  \begin{block}{Worked Example (Kelman Co.)}
+    We will journalize eight transactions for a newly formed firm and follow them to the trial balance.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Journal Entries, Part I}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{p{9.0cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    (1) Owners invest cash for common stock & & \\
+    \quad Cash & 30{,}000 & \\
+    \quad\quad Common Stock & & 30{,}000 \\
+    \addlinespace
+    (2) Borrow cash with a note payable & & \\
+    \quad Cash & 20{,}000 & \\
+    \quad\quad Notes Payable & & 20{,}000 \\
+    \addlinespace
+    (3) Purchase equipment for cash & & \\
+    \quad Equipment & 25{,}000 & \\
+    \quad\quad Cash & & 25{,}000 \\
+    \addlinespace
+    (4) Purchase inventory on account & & \\
+    \quad Inventory & 18{,}000 & \\
+    \quad\quad Accounts Payable & & 18{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Worked Journal Entries, Part II}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{p{9.0cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    (5) Sell inventory on account: sale and cost & & \\
+    \quad Accounts Receivable & 15{,}000 & \\
+    \quad\quad Sales Revenue & & 15{,}000 \\
+    \quad Cost of Goods Sold & 10{,}000 & \\
+    \quad\quad Inventory & & 10{,}000 \\
+    (6) Pay suppliers on account & & \\
+    \quad Accounts Payable & 6{,}000 & \\
+    \quad\quad Cash & & 6{,}000 \\
+    (7) Collect from customers & & \\
+    \quad Cash & 9{,}000 & \\
+    \quad\quad Accounts Receivable & & 9{,}000 \\
+    (8) Pay wages & & \\
+    \quad Wages Expense & 3{,}000 & \\
+    \quad\quad Cash & & 3{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The Ledger and the Trial Balance}
+  \begin{center}
+  \footnotesize
+  Kelman Co.---Trial Balance before adjustments (all accounts have normal balances)
+  \end{center}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Account} & \textbf{Debit (\$)} & \textbf{Credit (\$)} \\
+    \midrule
+    Cash & 25{,}000 & \\
+    Accounts receivable & 6{,}000 & \\
+    Inventory & 8{,}000 & \\
+    Equipment & 25{,}000 & \\
+    Accounts payable & & 12{,}000 \\
+    Notes payable & & 20{,}000 \\
+    Common stock & & 30{,}000 \\
+    Sales revenue & & 15{,}000 \\
+    Cost of goods sold & 10{,}000 & \\
+    Wages expense & 3{,}000 & \\
+    \midrule
+    Totals & 77{,}000 & 77{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The trial balance proves debits equal credits: Assets $77{,}000$ $=$ Liabilities $32{,}000$ $+$ capital $30{,}000$ $+$ earnings $15{,}000$.
+  \end{itemize}
+\end{frame}
+
+\section{Adjusting and Closing the Books}
+
+\begin{frame}{Adjusting Entries: Accruals}
+  \begin{itemize}
+    \item \textbf{Accruals} record revenues earned or expenses incurred before cash moves.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{9.0cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Accrue wages not yet paid at year-end & & \\
+    \quad Wages Expense & 500 & \\
+    \quad\quad Wages Payable & & 500 \\
+    \addlinespace
+    (Likewise, earned-but-unbilled revenue is accrued by debiting a receivable and crediting revenue.) & & \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Adjusting entries are made \textbf{at the end of the period}, before the statements are prepared.
+    \item They bring the books into agreement with the accrual and matching principles.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Adjusting Entries: Deferrals}
+  \begin{itemize}
+    \item \textbf{Deferrals} deal with cash paid or received \emph{before} the related expense or revenue is recognized.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{9.0cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Recognize two months of insurance expired & & \\
+    \quad (policy of \$1{,}200 paid on November 1 for one year) & & \\
+    \quad Insurance Expense & 200 & \\
+    \quad\quad Prepaid Insurance & & 200 \\
+    \addlinespace
+    Record depreciation for the period & & \\
+    \quad Depreciation Expense & 250 & \\
+    \quad\quad Accumulated Depreciation---Equipment & & 250 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Prepaid assets and unearned revenues are the other two classic deferrals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Closing Entries}
+  \begin{itemize}
+    \item Closing entries transfer the period's revenues and expenses to \textbf{retained earnings} and reset the temporary accounts to zero.
+  \end{itemize}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{p{8.6cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Close revenue to Income Summary & & \\
+    \quad Sales Revenue & 15{,}000 & \\
+    \quad\quad Income Summary & & 15{,}000 \\
+    Close expenses to Income Summary & & \\
+    \quad Income Summary & 13{,}950 & \\
+    \quad\quad Cost of Goods Sold & & 10{,}000 \\
+    \quad\quad Wages Expense ($3{,}000 + 500$) & & 3{,}500 \\
+    \quad\quad Insurance Expense & & 200 \\
+    \quad\quad Depreciation Expense & & 250 \\
+    Close Income Summary (net income 1{,}050) & & \\
+    \quad Income Summary & 1{,}050 & \\
+    \quad\quad Retained Earnings & & 1{,}050 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{From Ledger to Financial Statements}
+  \begin{itemize}
+    \item The preparation sequence after transactions are recorded:
+      \begin{enumerate}
+        \item journalize and post transactions,
+        \item prepare the unadjusted trial balance,
+        \item journalize and post \textbf{adjusting entries},
+        \item prepare the adjusted trial balance,
+        \item prepare the financial statements,
+        \item journalize and post \textbf{closing entries},
+        \item prepare the post-closing trial balance.
+      \end{enumerate}
+    \item Income statement first (it feeds retained earnings), then balance sheet and cash flow statement.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Accounting Cycle Recap}
+  \begin{itemize}
+    \item Every period repeats the cycle: \textbf{analyze $\rightarrow$ journalize $\rightarrow$ post $\rightarrow$ adjust $\rightarrow$ close $\rightarrow$ report}.
+    \item For Kelman Co.\ we traced eight transactions, three adjustments, and one net income of \textbf{\$1{,}050} into retained earnings.
+    \item Understanding the cycle lets you reverse-engineer any statement figure back to its transactions.
+  \end{itemize}
+  \begin{block}{Why a User Should Care}
+    Statements are only as good as the entries beneath them; knowing the mechanics helps you spot where estimates and judgments enter the numbers.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The horizontal model organizes all accounts around Assets $=$ Liabilities $+$ Owners' Equity.
+    \item Debits increase assets and expenses; credits increase liabilities, equity, and revenues.
+    \item Every journal entry keeps total debits equal to total credits, so the equation always balances.
+    \item Adjusting entries apply accrual and matching; closing entries move net income into retained earnings.
+    \item Trial balance $\rightarrow$ adjustments $\rightarrow$ statements is the backbone of the cycle.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5 examines current assets: cash and its control, receivables, and inventory costing.
+  \end{block}
+\end{frame}
+
+\end{document}

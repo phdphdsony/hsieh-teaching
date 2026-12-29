@@ -1,0 +1,238 @@
+% =========================================================
+% Problem Set 2 -- Accounting: What the Numbers Mean
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Accounting --- Current Assets, Depreciation, Bonds and Equities, and the Statement of Cash Flows}\\[6pt]
+  {\large Accounting: What the Numbers Mean}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Marshall, McManus, and Viele, \textit{Accounting: What the Numbers Mean}, 12th edition, Chapters 5--10}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item A company estimates that 2\% of its year-end accounts receivable of \$350,000 will prove
+        to be uncollectible. Before adjustment, the Allowance for Bad Debts has a credit balance
+        of \$1,000. Bad Debts Expense for the year is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$8,000
+    \item \$7,000
+    \item \$6,000
+    \item \$5,000
+  \end{enumerate}
+
+  \item During a period of rising purchase prices, which inventory cost flow assumption
+        generally reports the \emph{highest} net income?
+  \begin{enumerate}[label=(\alph*)]
+    \item FIFO (first-in, first-out)
+    \item LIFO (last-in, first-out)
+    \item Weighted average
+    \item Specific identification
+  \end{enumerate}
+
+  \item A machine costs \$52,000, has an estimated residual value of \$4,000, and an estimated
+        useful life of 8 years. The annual straight-line depreciation expense is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$5,000
+    \item \$6,500
+    \item \$7,000
+    \item \$6,000
+  \end{enumerate}
+
+  \item Bonds with a face amount of \$200,000 and a stated (coupon) rate of 8\% are issued at
+        a price of 95 when the market rate of interest is 9\%. The cash proceeds from the
+        issuance and the initial amount of the discount are:
+  \begin{enumerate}[label=(\alph*)]
+    \item proceeds \$210,000 and a premium of \$10,000
+    \item proceeds \$190,000 and a discount of \$10,000
+    \item proceeds \$200,000 and a discount of \$0
+    \item proceeds \$195,000 and a discount of \$5,000
+  \end{enumerate}
+
+  \item A company has 4,000 shares of \$50 par value, 6\% cumulative preferred stock and
+        20,000 shares of common stock outstanding. Preferred dividends are one year in arrears.
+        If a total cash dividend of \$30,000 is declared, the common stockholders receive:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$0
+    \item \$10,000
+    \item \$12,000
+    \item \$6,000
+  \end{enumerate}
+
+  \item Which of the following is reported as a \emph{financing} activity in the statement of
+        cash flows?
+  \begin{enumerate}[label=(\alph*)]
+    \item Purchase of equipment for cash
+    \item Collection of a customer's account
+    \item Repayment of bonds payable at maturity
+    \item Payment of interest on bonds payable
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Golf Company's aging of accounts receivable at December 31 indicates that \$6,750 of its
+        \$180,000 of receivables will probably be uncollectible. Before year-end adjustment,
+        the Allowance for Bad Debts account has a \emph{debit} balance of \$250.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the amount of Bad Debts Expense for the year and prepare the adjusting entry.
+    \item On March 5 of the following year, the \$1,800 account of a customer is written off.
+          Prepare the entry, and state the effect of the write-off on net income and on total
+          assets.
+  \end{enumerate}
+
+  \item Hotel Company sells a single product. Data for the year:
+  \begin{center}
+  \begin{tabular}{lrr}
+    \toprule
+    Item & Units & Unit Cost / Price \\
+    \midrule
+    Beginning inventory & 100 & \$10 \\
+    Purchase during the year & 300 & 12 \\
+    Sales during the year & 250 & 20 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Operating expenses for the year were \$800. Compute (a) cost of goods sold, (b) gross profit,
+  and (c) ending inventory under both FIFO and LIFO (periodic system). (d) Which method reports
+  the higher net income, and by how much?
+
+  \item India Company purchased equipment for \$60,000. The equipment has an estimated residual
+        value of \$6,000 and an estimated useful life of 5 years.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the annual depreciation expense under the straight-line method.
+    \item Compute the double-declining-balance depreciation for year 1 and year 2, and the
+          book value of the equipment at the end of year 2.
+    \item Which method reports the higher net income in year 1?
+  \end{enumerate}
+
+  \item Juliet Company reported the following for the year:
+  \begin{itemize}
+    \item Net income: \$48,000
+    \item Depreciation expense: \$12,000
+    \item Gain on sale of equipment: \$1,000 (the cash proceeds are an investing inflow)
+    \item Accounts receivable increased: \$5,000
+    \item Merchandise inventory decreased: \$3,000
+    \item Accounts payable increased: \$2,000
+    \item Dividends paid: \$6,000
+    \item Bonds issued for cash: \$20,000
+  \end{itemize}
+  (a) Using the indirect method, compute net cash provided by operating activities.
+  (b) Classify the dividends paid, the bond issuance, and a purchase of land for cash into the
+  appropriate sections of the statement of cash flows.
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c) \$6,000.} The allowance must be adjusted to the estimated balance of
+2\% $\times$ 350,000 = \$7,000; since the allowance already has a \$1,000 credit balance, the
+adjusting entry records expense of only 7,000 $-$ 1,000 = \$6,000.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a) FIFO.} When prices rise, the older, cheaper units are assigned to cost of goods
+sold first, so FIFO reports the lowest cost of goods sold and therefore the highest net income
+(its balance sheet inventory is also the most nearly current).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (d) \$6,000.} Straight-line depreciation = (cost $-$ residual value) / life =
+(52,000 $-$ 4,000) / 8 = \$6,000 per year.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} A price of 95 means 95\% of face value, so proceeds = 0.95 $\times$ 200,000 =
+\$190,000 and the initial discount = 200,000 $-$ 190,000 = \$10,000. The discount is amortized
+so that the carrying amount rises toward \$200,000 at maturity and total interest expense
+exceeds the cash interest paid.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d) \$6,000.} Annual preferred dividend = 4,000 $\times$ \$50 $\times$ 6\% =
+\$12,000. Arrears (\$12,000) plus the current year (\$12,000) = \$24,000 goes to preferred
+first; the remaining 30,000 $-$ 24,000 = \$6,000 goes to the common stockholders.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} Borrowing and repaying principal are financing activities; buying equipment
+and land are investing activities; collecting receivables and paying interest are operating
+activities (interest paid is an operating item under U.S.\ GAAP).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) The allowance must end at \$6,750, but it now has a \$250 debit balance, so
+Bad Debts Expense = 6,750 + 250 = \textbf{\$7,000}; entry: Dr.\ Bad Debts Expense 7,000,
+Cr.\ Allowance for Bad Debts 7,000. (b) Write-off: Dr.\ Allowance for Bad Debts 1,800,
+Cr.\ Accounts Receivable 1,800. The write-off has \emph{no} effect on net income or total
+assets: the expense was recognized when the allowance was created, and the net realizable value
+of receivables is unchanged.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} FIFO: COGS = (100 $\times$ \$10) + (150 $\times$ \$12) = \textbf{\$2,800};
+gross profit = (250 $\times$ \$20) $-$ 2,800 = \textbf{\$2,200}; ending inventory =
+150 $\times$ \$12 = \textbf{\$1,800}. LIFO: COGS = 250 $\times$ \$12 = \textbf{\$3,000};
+gross profit = 5,000 $-$ 3,000 = \textbf{\$2,000}; ending inventory =
+(100 $\times$ \$10) + (50 $\times$ \$12) = \textbf{\$1,600}.
+(d) FIFO reports the higher net income, by \textbf{\$200} (the gross profit difference).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Straight-line = (60,000 $-$ 6,000)/5 = \textbf{\$10,800} per year.
+(b) DDB rate = 2/5 = 40\%: year 1 = 40\% $\times$ 60,000 = \textbf{\$24,000}; year 2 =
+40\% $\times$ (60,000 $-$ 24,000) = 40\% $\times$ 36,000 = \textbf{\$14,400}; book value at
+the end of year 2 = 60,000 $-$ 24,000 $-$ 14,400 = \textbf{\$21,600}.
+(c) \textbf{Straight-line}: its year-1 expense (\$10,800) is lower than DDB's (\$24,000), so
+income is higher.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) Net income 48,000 + depreciation 12,000 $-$ gain on sale 1,000 $-$ increase
+in receivables 5,000 + decrease in inventory 3,000 + increase in payables 2,000 =
+\textbf{\$59,000} net cash provided by operating activities.
+(b) Dividends paid: financing outflow; bond issuance: financing inflow; purchase of land:
+investing outflow.
+\end{ansbox}
+
+\end{document}

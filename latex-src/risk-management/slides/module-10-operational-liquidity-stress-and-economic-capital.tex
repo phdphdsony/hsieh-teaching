@@ -1,0 +1,234 @@
+% =========================================================
+% Financial Risk Management — Module 10
+% Operational Risk, Liquidity, Stress Testing, and Economic Capital (Ch. 22--28)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Operational Risk, Liquidity, and Economic Capital}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~22--28}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Operational Risk}
+
+\begin{frame}{Operational Risk: Definition and Categories}
+  \begin{block}{Basel Definition}
+    Risk of loss from inadequate or failed internal processes, people and systems, or from external events. Includes legal risk; excludes strategic and reputational risk.
+  \end{block}
+  \begin{itemize}
+    \item Basel loss categories: internal fraud; external fraud; employment practices and workplace safety; clients, products, and business practices; damage to physical assets; business disruption and system failures; execution, delivery, and process management.
+    \item Examples: rogue trading (Barings 1995, SocGen 2008), payment errors, cyber attacks, 9/11 physical destruction, mis-selling litigation.
+    \item Distinctive features: losses are rare but huge; internal data is scarce; culture and controls are the primary defense.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Calculating Operational Risk Capital}
+  \begin{itemize}
+    \item \textbf{Basic indicator approach (BIA):} capital $= 15\%$ of average gross income over three years.
+      Example: average gross income \$2B $\Rightarrow$ capital \$300M.
+    \item \textbf{Standardized approach:} business-line betas: $12\%$ retail banking/brokerage/asset management, $15\%$ commercial and agency banking, $18\%$ trading, corporate finance, payment settlement.
+    \item \textbf{Advanced measurement approach (AMA):} banks' own loss distribution models (frequency $\times$ severity); regulators later replaced AMA with a standardized measurement approach combining a business indicator and internal loss history.
+    \item Heavy-tailed: a few extreme scenarios dominate the tail --- capital at 99.9\% is driven by scenarios more than by data.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Operational risk models are inputs to management, not substitutes for controls, segregation of duties, and culture.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Scenario Analysis for Operational Risk}
+  \begin{itemize}
+    \item Internal loss databases cover small, frequent events; \emph{severe} events must come from \textbf{scenario analysis}.
+    \item Sources: expert panels, external databases (industry loss consortia), news, regulator reports.
+    \item Scenarios feed a Poisson-like frequency and severity distribution; the 99.9\% quantile sets capital.
+    \item Outputs drive mitigating actions: insurance (e.g., for fraud), process redesign, system redundancy.
+    \item Example scenario: ``major payment system outage for two days'' --- estimate revenue loss, penalties, recovery cost.
+  \end{itemize}
+  \begin{block}{Governance Point}
+    Scenarios must be owned by the business lines, challenged by risk management, and updated as operations change --- otherwise they go stale.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Scenario Analysis and Stress Testing}
+
+\begin{frame}{The Purpose of Stress Testing}
+  \begin{itemize}
+    \item VaR/ES describe \emph{ordinary} tail risk estimated from history; stress testing probes \emph{extreme} scenarios that may never (yet) have occurred.
+    \item Financial institutions run scenario analyses continuously --- it is one of their core activities.
+    \item Regulators require firm-level stress testing (e.g., CCAR/DFAST in the U.S.) and stressed VaR capital (Basel 2.5).
+    \item 2007--2009 lesson: many firms computed VaR meticulously but had not asked what would happen if correlations moved to 1 and funding dried up.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Stress testing answers the survival question: ``can we stay in business --- capital, liquidity, reputation --- if this scenario happens?''
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Designing Scenarios}
+  \begin{itemize}
+    \item \textbf{Historical scenarios:} replay October 1987 (equities $-20\%$ in a day), 1998 LTCM (flight to quality), 2007--2009 (housing, spreads, funding), March 2020 (liquidity vanishes).
+    \item \textbf{Prospective (hypothetical) scenarios:} severe-but-plausible shocks; choose variables and magnitudes with management and economists.
+    \item Stress at least: price levels, volatilities, correlations, credit spreads, funding availability, and \emph{joint} moves (rate up with spread widening).
+    \item \textbf{Reverse stress testing:} start from failure (``what breaks us?'') and work backward to the scenario that causes it.
+    \item Evaluate consequences for \emph{both} profit and liquidity; define management actions for each scenario.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lessons for Stress Testing from the Crisis}
+  \begin{itemize}
+    \item Historical data understates what is possible: the housing decline of 2007--2009 exceeded most models' worst case.
+    \item Correlations and volatilities must be stressed \emph{together} with levels; calm-period correlations fail in crashes (Module 5).
+    \item Liquidity is the binding constraint in systemic events --- asset sales then depress everyone's valuations (fire sales).
+    \item Results must reach decision-makers: scenario output belongs in board packs, funding plans, and contingency playbooks.
+  \end{itemize}
+  \begin{block}{Good Practice}
+    Combine firm-specific reverse stress tests with regulatory scenarios; test the \emph{response} (hedges unwinding, collateral calls), not just the P\&L.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Liquidity Risk}
+
+\begin{frame}{Trading Liquidity versus Funding Liquidity}
+  \begin{itemize}
+    \item \textbf{Trading (asset) liquidity:} ability to sell positions quickly \emph{near} fair value; depends on bid--ask spreads, market depth, and the size of the position.
+    \item \textbf{Funding liquidity:} ability to meet cash outflows as they come due --- deposits, collateral calls, maturing debt.
+    \item They interact: funding stress forces asset sales; sales hit prices (fire sales); price drops worsen funding (collateral haircuts rise).
+    \item Examples: Northern Rock (2007) lost wholesale funding and faced retail runs; Lehman and many money-market funds in 2008; March 2020 dash-for-cash.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Liquidity risk is self-reinforcing in a way market risk is not: the act of dealing with it makes everyone else's liquidity worse.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Managing Liquidity Risk}
+  \begin{itemize}
+    \item Hold a buffer of \textbf{high-quality liquid assets} (cash, government bills) sized against stressed outflows.
+    \item Match funding: limit reliance on short-term wholesale funding; diversify funding sources and maturities (a structural view --- the NSFR).
+    \item Maintain \textbf{contingency funding plans}: committed credit lines, tested collateral pools, a playbook with triggers and responsibilities.
+    \item Set limits and early-warning indicators: funding concentration, rollover rates, LCR projections, deposit outflow betas.
+    \item For trading liquidity: measure bid--ask spreads and depth; haircut or exclude illiquid positions; avoid crowding into the same exit.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basel III Liquidity Ratios: LCR and NSFR}
+  \begin{block}{Liquidity Coverage Ratio (short-term stress)}
+    \begin{equation*}
+      \text{LCR} = \frac{\text{HQLA}}{\text{net cash outflows in a 30-day stress}} \ge 100\%
+    \end{equation*}
+    Example: HQLA $\$8$B vs.\ outflows $\$16$B $\Rightarrow$ LCR $= 50\%$: non-compliant; add $\$8$B of HQLA or cut outflows.
+  \end{block}
+  \begin{block}{Net Stable Funding Ratio (structural)}
+    \begin{equation*}
+      \text{NSFR} = \frac{\text{available stable funding (ASF)}}{\text{required stable funding (RSF)}} \ge 100\%
+    \end{equation*}
+    ASF factors: capital and long-term funding count fully; stable retail deposits nearly fully; RSF factors: cash $0\%$, Treasuries low, corporate loans high.
+    Example: ASF $\$90$B, RSF $\$85$B $\Rightarrow$ NSFR $= 105.9\%$: compliant.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Economic Capital and Enterprise Risk Management}
+
+\begin{frame}{Economic Capital versus Regulatory Capital}
+  \begin{itemize}
+    \item \textbf{Economic capital:} the bank's own estimate of the capital needed to keep the probability of insolvency over one year below a chosen level (often 0.1\%, i.e., $99.9\%$ confidence) --- reflecting its \emph{risk appetite}.
+    \item Computed for each risk type (market, credit, operational, business) and aggregated with diversification effects.
+    \item Total capital held $=$ the larger of economic and regulatory capital, adjusted for strategy.
+    \item Simple illustration: expected loss \$60M; 99.9\% loss quantile \$240M $\Rightarrow$ economic capital $= 240 - 60 = \$180$M. If regulatory capital is \$150M, the internal view binds.
+    \item Aggregation matters: simple summing ignores diversification; too much credit leads to overstated capital.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: RAROC}
+  \begin{block}{Risk-Adjusted Return on Capital}
+    \begin{equation*}
+      \text{RAROC} = \frac{\text{revenues} - \text{costs} - \text{expected losses}}{\text{economic capital}}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Business unit: revenue $\$50$M; costs $\$30$M; expected credit losses $\$5$M; allocated economic capital $\$100$M.
+    \item $\text{RAROC} = (50 - 30 - 5)/100 = 15\%$.
+    \item Decision rule: expand if RAROC exceeds the hurdle rate ($15\% > 12\%$: value added).
+    \item Use: rank units, allocate economic capital, and price deals so each clears the hurdle.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    RAROC makes risk a cost: businesses must ``pay'' for the economic capital they consume, exactly as they pay for staff and systems.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Enterprise Risk Management and Risk Culture}
+  \begin{itemize}
+    \item \textbf{ERM:} one integrated view of all risks across the enterprise --- market, credit, operational, liquidity, business --- rather than silos.
+    \item Core tools: risk appetite statement, centralized limits, economic capital and RAROC allocation, firm-wide stress testing, a Chief Risk Officer independent of trading.
+    \item \textbf{Risk culture:} tone from the top; consequences for exceeding limits; no tolerance for unapproved products or off-books exposures.
+    \item Cultural failures recur in the case studies: Barings (uncontrollable trader), rogue trading generally, mis-selling, AIG's unhedged CDS book.
+    \item The board must ask not only ``what is our VaR?'' but ``what risks are we \emph{choosing} to run, and can we survive them?''
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A Critique of Financial Innovation}
+  \begin{itemize}
+    \item Hull's closing argument: innovation should be judged by whether it benefits society, not just the innovator's fees.
+    \item Genuine value: derivatives for hedging, securitization done prudently, electronic payments, index funds.
+    \item Questionable: products designed to exploit tax or regulatory rules, obscure payoffs sold to unsophisticated clients, complexity that hid risk (2007-era CDOs).
+    \item Incentives matter: originators, structurers, and rating agencies were all paid for volume, not for outcomes.
+    \item Recommendation: risk managers and boards should demand simple explanations --- if a product's risks cannot be explained clearly, do not trade it.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Operational risk: people, processes, systems, external events; BIA capital (15\% of gross income), models, and scenario analysis.
+    \item Stress testing complements VaR: scenarios, joint shocks, reverse stress tests, tested responses.
+    \item Liquidity: trading and funding risk reinforce each other; the LCR, NSFR, buffers, and contingency plans defend it.
+    \item Economic capital: the bank's own 99.9\% one-year buffer; our RAROC example: $15\%$ vs.\ a $12\%$ hurdle.
+    \item ERM and risk culture: one integrated view, independent oversight, honest escalation.
+  \end{itemize}
+  \begin{block}{End of Course}
+    Review Modules 1--10: risks, measurement, limits, regulation, and culture.
+  \end{block}
+\end{frame}
+
+\end{document}

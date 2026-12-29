@@ -1,0 +1,179 @@
+% =========================================================
+% Problem Set 3 (Investments) - Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Investments --- Bonds, Duration, Options, and Futures}\\[6pt]
+  {\large Investments}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Bodie, Z., Kane, A., Marcus, A. J., \textit{Investments}, 10th edition, McGraw-Hill, Chapters 14--16 and 20--22}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item Holding all else equal, which bond's price is \emph{most} sensitive to a change in market interest rates?
+  \begin{enumerate}[label=(\alph*)]
+    \item a 5-year bond with an 8\% coupon
+    \item a 5-year zero-coupon bond
+    \item a 30-year bond with an 8\% coupon
+    \item a 30-year zero-coupon bond
+  \end{enumerate}
+
+  \item A bond is selling at a discount, i.e., below its par value. Which of the following must be true?
+  \begin{enumerate}[label=(\alph*)]
+    \item the coupon rate exceeds the yield to maturity
+    \item the yield to maturity exceeds the coupon rate
+    \item the yield to maturity equals the coupon rate
+    \item the bond's current yield is below its coupon rate
+  \end{enumerate}
+
+  \item The one-year spot rate is 6\% and the two-year spot rate is 8\%. The implied one-year forward rate for the second year ($f_2$) is approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item 8.0\%
+    \item 9.0\%
+    \item 10.0\%
+    \item 14.0\%
+  \end{enumerate}
+
+  \item A farmer expects to harvest 5,000 bushels of wheat in three months, and each wheat futures contract covers 1,000 bushels. To hedge the crop's price risk, the farmer should:
+  \begin{enumerate}[label=(\alph*)]
+    \item buy 5 wheat futures contracts
+    \item sell 5 wheat futures contracts
+    \item buy 50 wheat futures contracts
+    \item sell 50 wheat futures contracts
+  \end{enumerate}
+
+  \item Buying a put option on shares of stock that you already own is called a:
+  \begin{enumerate}[label=(\alph*)]
+    \item covered call
+    \item protective put
+    \item straddle
+    \item collar
+  \end{enumerate}
+
+  \item An upward-sloping yield curve (term structure) implies that forward rates are generally:
+  \begin{enumerate}[label=(\alph*)]
+    \item lower than spot rates
+    \item higher than spot rates
+    \item equal to spot rates
+    \item unrelated to spot rates
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item A zero-coupon bond has a face value of \$1,000 and matures in exactly 2 years. The market rate (effective annual yield to maturity) is 10\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the bond's price today.
+    \item Compute its price one year from now if the yield is still 10\% (the bond will then have 1 year left).
+    \item Compute the one-year holding-period return implied by (a) and (b) and comment.
+  \end{enumerate}
+
+  \item A two-year bond pays annual coupons of 10\% on a face value of \$1,000 (next coupon \$100 in one year), and its yield to maturity is 10\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Show that the bond's price equals its par value.
+    \item Compute the bond's Macaulay duration.
+    \item A pension fund must pay a liability of \$10{,}000 exactly 2 years from now. Explain which instrument better immunizes this liability: this coupon bond or a 2-year zero-coupon bond, and why.
+  \end{enumerate}
+
+  \item You buy one call and one put on the same stock, each with strike price $K = \$50$. The call premium is \$4 and the put premium is \$3. Consider possible stock prices at expiration $S_T \in \{40, 45, 50, 55, 60\}$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Complete the payoff and profit table for the long call.
+    \item Complete the payoff and profit table for the long put.
+    \item State the breakeven terminal stock price for each position.
+  \end{enumerate}
+
+  \item An investor buys a share of stock for \$60 and simultaneously buys a put on it with strike price \$55 and premium \$2 (a protective put).
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the total payoff and profit of the combined position at expiration for $S_T = 40$, $S_T = 55$, and $S_T = 70$.
+    \item What is the floor value of the combined position at expiration, and what is the maximum possible loss?
+    \item What does the \$2 put premium represent in economic terms?
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (d).} Price sensitivity rises with maturity and falls with the coupon, and a zero pays nothing until maturity, so the 30-year zero has by far the longest duration and the largest price swing for a given rate change.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} Price below par means the bond's yield to maturity is above its coupon rate: investors accept a below-par price precisely because the promised yield is higher than the coupon. For discount bonds, $\text{YTM} > \text{current yield} > \text{coupon rate}$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} $1 + f_2 = (1.08)^2/1.06 = 1.1664/1.06 = 1.1004$, so $f_2 \approx 10.0\%$. This is the year-2 rate that makes the two-year spot a fair geometric average of $y_1$ and $f_2$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} The farmer is long the crop and fears a price decline, so he takes a \emph{short} futures position; hedging requires $5{,}000/1{,}000 = 5$ contracts. Losses in the cash market are then offset by gains on the futures.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} A put held against stock you own is a protective put: it insures the position by setting a minimum sale price. (A covered call is a call sold against owned stock; a straddle is a call plus a put with the same strike; a collar adds a short call to a protective put.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Long-term spot rates are averages of short-term spot and forward rates, so when the curve slopes upward the later forward rates must exceed the (lower) earlier spot rates.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) $P_0 = 1000/(1.10)^2 = 1000/1.21 = \$826.45$. (b) $P_1 = 1000/1.10 = \$909.09$. (c) HPR $= (909.09 - 826.45)/826.45 = 10\%$: a zero-coupon bond held while yields are unchanged earns exactly its yield to maturity, as its discount to face accretes at the YTM.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $P = 100/1.10 + 1100/(1.10)^2 = 90.91 + 909.09 = \$1{,}000$: coupon $=$ YTM, so the bond sells at par. (b) Duration $= [1 \times 90.91 + 2 \times 909.09]/1000 = 1909.09/1000 \approx 1.91$ years. (c) The 2-year zero: its duration of 2 years exactly matches the liability horizon, so a change in rates changes the zero's value just enough to still fund the \$10{,}000 payment; the coupon bond's duration of 1.91 years leaves a mismatch.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Call: payoff $\max(S_T - 50, 0) = 0, 0, 0, 5, 10$ and profit $= $ payoff $- 4 = -4, -4, -4, +1, +6$ at $S_T = 40, 45, 50, 55, 60$. (b) Put: payoff $\max(50 - S_T, 0) = 10, 5, 0, 0, 0$ and profit $= $ payoff $- 3 = +7, +2, -3, -3, -3$. (c) Breakevens: $S_T = \$54$ for the call and $S_T = \$47$ for the put.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) Total initial cost is $60 + 2 = \$62$. At $S_T = 40$: payoff $= 40 + 15 = 55$, profit $-7$; at $S_T = 55$: payoff $= 55 + 0 = 55$, profit $-7$; at $S_T = 70$: payoff $= 70 + 0 = 70$, profit $+8$. (b) The floor is the strike, \$55, so the maximum loss is $62 - 55 = \$7$ no matter how far the stock falls. (c) The premium is an insurance premium paid to cap the downside of the stock position.
+\end{ansbox}
+
+\end{document}

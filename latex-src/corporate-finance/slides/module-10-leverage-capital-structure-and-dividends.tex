@@ -1,0 +1,273 @@
+% =========================================================
+% Corporate Finance -- Module 10
+% Leverage, Capital Structure, and Dividends (Ch. 13--14)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Leverage, Capital Structure, and Dividends}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~13--14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Leverage and Risk}
+
+\begin{frame}{Business Risk versus Financial Risk}
+  \begin{itemize}
+    \item \textbf{Business risk:} the risk of the firm's \emph{operations} --- driven by sales variability, input prices, and \textbf{operating leverage} (fixed vs.\ variable costs).
+    \item \textbf{Financial risk:} the extra variability of equity returns caused by \textbf{financial leverage} (fixed-interest debt).
+    \item Leverage in either form magnifies both good and bad outcomes: fixed costs mean small sales changes produce large profit changes.
+  \end{itemize}
+  \begin{block}{Capital Structure}
+    The mix of debt and equity financing. The central question: does the choice of debt vs.\ equity affect firm value?
+  \end{block}
+\end{frame}
+
+\begin{frame}{EPS and EBIT: A Leverage Comparison}
+  \begin{exampleblock}{Trans Am Corp.: EBIT under three scenarios}
+    No-debt plan: 400 shares. Leverage plan: borrow \$8{,}000 at $12\%$ (interest \$960), buy back stock $\Rightarrow$ 200 shares.
+    \begin{center}
+      \begin{tabular}{lccc}
+        \toprule
+        & Recession & Expected & Expansion \\
+        EBIT & \$1{,}000 & \$2{,}000 & \$3{,}000 \\
+        \midrule
+        EPS, no debt (400 sh) & \$2.50 & \$5.00 & \$7.50 \\
+        EPS, with debt (200 sh) & \$0.20 & \$5.20 & \$10.20 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Leverage raises EPS when EBIT $> \$1{,}920$ and cuts it below that.
+    \item Debt is profitable \emph{on average} (\$5.20 vs.\ \$5.00) but far riskier for shareholders.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Break-Even EBIT and the Indifference Point}
+  \begin{block}{EPS Indifference}
+    \[
+      \frac{EBIT - I}{\text{shares}_L} = \frac{EBIT}{\text{shares}_U}
+    \]
+    For Trans Am: $(EBIT - 960)/200 = EBIT/400 \Rightarrow EBIT^* = \mathbf{\$1{,}920}$.
+  \end{block}
+  \begin{itemize}
+    \item Above \$1{,}920: the levered plan gives higher EPS; below: the unlevered plan wins.
+    \item \textbf{Operating leverage:} firms with high fixed costs face the same trade-off in operations --- a high break-even means high sensitivity of profit to sales.
+    \item \textbf{Degree of operating leverage (DOL)} $=$ percentage change in EBIT $/$ percentage change in sales.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Capital Structure: M\&M and Beyond}
+
+\begin{frame}{M\&M Propositions (No Taxes)}
+  \begin{block}{Modigliani--Miller, perfect markets (1958)}
+    \begin{itemize}
+      \item \textbf{Proposition I:} firm value is independent of capital structure:
+        $V_L = V_U$. Investors can replicate any leverage themselves (\emph{homemade leverage}).
+      \item \textbf{Proposition II:} equity return rises with leverage:
+        \[
+          R_E = R_A + (R_A - R_D)\,\frac{D}{E}
+        \]
+        cheap debt is exactly offset by rising cost of equity, so WACC stays flat.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Analogy: slicing a pizza --- how you slice it does not change its size.
+  \end{itemize}
+  \begin{alertblock}{Moral}
+    Capital structure is irrelevant \emph{in a frictionless world} --- so real-world relevance must come from the frictions: taxes, distress costs, incentives.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{M\&M Propositions with Corporate Taxes}
+  \begin{block}{M\&M (1963)}
+    \begin{itemize}
+      \item \textbf{Proposition I (taxes):} interest is deductible, so debt creates a tax shield and adds value:
+        \[
+          V_L = V_U + T_C \times D
+        \]
+      \item \textbf{Proposition II (taxes):}
+        \[
+          R_E = R_U + (R_U - R_D)\,\frac{D}{E}\,(1 - T_C)
+        \]
+        WACC \emph{falls} with leverage: $100\%$ debt would minimize it.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Numeric Illustration}
+    $V_U = \$1{,}000$; borrow $D = \$500$ at $R_D = 6\%$; $T_C = 25\%$:
+    $V_L = 1{,}000 + 0.25 \times 500 = \mathbf{\$1{,}125}$; equity worth $\$625$.
+    $R_E = 10\% + (10\%-6\%)(500/625)(0.75) = \mathbf{12.4\%}$.
+    Check: equity cash flow \$77.50 forever $= 12.4\% \times 625$. Value rose by exactly the shield $T_C D = \$125$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Bankruptcy Costs and the Static Trade-Off}
+  \begin{itemize}
+    \item Taxes push toward debt; but too much debt raises the probability of \textbf{financial distress}.
+    \item \textbf{Direct bankruptcy costs:} legal and administrative fees.
+    \item \textbf{Indirect costs:} lost customers, suppliers, employees, fire sales of assets --- occurring even \emph{before} formal bankruptcy.
+    \item \textbf{Agency costs of debt:} asset substitution (gamble for resurrection), underinvestment, and ``milking the firm'' through dividends.
+  \end{itemize}
+  \begin{block}{Static Trade-Off Theory}
+    \[
+      V_L = V_U + T_C \times D - \text{PV of financial distress costs}
+    \]
+    Optimal debt balances the tax shield against distress costs: an \emph{interior} optimum.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Observed Capital Structures}
+  \begin{itemize}
+    \item U.S.\ firms use widely different leverage: utilities and airlines carry much more debt than technology or pharmaceutical firms.
+    \item Differences line up with trade-off logic: stable, asset-rich cash flows support more debt; volatile, intangible-heavy firms borrow less.
+    \item Debt ratios are typically far below $100\%$ --- evidence that distress and other frictions matter.
+    \item Firms are slow to adjust: profitable firms often hold \emph{less} debt than predicted (also explained by agency/tax reasons --- using debt capacity to discipline free cash flow).
+  \end{itemize}
+  \begin{alertblock}{Summary of the Evidence}
+    Capital structure is \emph{not} irrelevant --- but there is no single magic ratio; the optimum is industry- and firm-specific.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Dividends and Payout Policy}
+
+\begin{frame}{Dividends: Types and Mechanics}
+  \begin{itemize}
+    \item \textbf{Cash dividends:} regular, extra, special, or liquidating.
+    \item \textbf{Stock dividends / splits:} shares distributed instead of cash (discussed shortly).
+  \end{itemize}
+  \begin{block}{Dividend Payment Chronology}
+    \begin{enumerate}
+      \item \textbf{Declaration date:} board approves the dividend.
+      \item \textbf{Ex-dividend date:} about two business days before the record date; buy after it $\Rightarrow$ no dividend. The price typically drops by roughly the dividend on this date.
+      \item \textbf{Date of record:} shareholders of record receive payment.
+      \item \textbf{Date of payment:} checks (or electronic credits) are sent.
+    \end{enumerate}
+  \end{block}
+  \begin{exampleblock}{Example}
+    Declared Sept.\ 29; ex-dividend Dec.\ 1; record Dec.\ 3; paid Dec.\ 28.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Does Dividend Policy Matter?}
+  \begin{itemize}
+    \item \textbf{Pie argument (M\&M, perfect markets):} the payout policy only splits the same total value between cash now and future capital gains --- firm value is unaffected.
+    \item \textbf{Homemade dividends:} an investor who wants cash can sell shares; one who wants reinvestment can use dividends to buy more shares. Policy is therefore irrelevant.
+  \end{itemize}
+  \begin{exampleblock}{Worked Illustration}
+    Firm worth \$5{,}000 (100 shares at \$50) pays \$10 per share as dividend:
+    \begin{itemize}
+      \item Share price drops to \$40; shareholder wealth stays at $40 + 10 = \$50$ per share.
+      \item Nothing created or destroyed --- only the timing of cash changed.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item In reality, \emph{taxes, transaction costs, and signaling} make the question interesting again.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Real-World Factors: Taxes and Signaling}
+  \begin{itemize}
+    \item \textbf{Taxes:} for many taxable investors, capital gains are (historically) tax-advantaged --- deferred, and taxed only on realization $\Rightarrow$ favors low payouts or repurchases.
+    \item \textbf{Clientele effect:} tax-exempt institutions (pension funds) prefer dividends; taxable individuals may prefer capital gains. Different clienteles are served by different payout styles.
+    \item \textbf{Dividend stability and signaling:} cutting a dividend is read as bad news; firms smooth dividends and raise them only when confident.
+    \item \textbf{Agency argument:} paying out cash reduces free cash flow that managers might waste on bad investments.
+    \item Survey evidence: managers view maintaining the dividend level as very important; payout policy is seen as secondary to investment decisions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stock Repurchases}
+  \begin{itemize}
+    \item The firm buys back its own shares (open market, tender offer, direct negotiation).
+    \item Economically close to a cash dividend, but with differences:
+      \begin{itemize}
+        \item Treated as capital gains for tax purposes --- often favorable to taxable investors.
+        \item Not a commitment: repurchases flex with cash availability, dividends are sticky.
+        \item Signals that management views shares as undervalued.
+      \end{itemize}
+  \end{itemize}
+  \begin{exampleblock}{Worked Illustration}
+    Firm with \$5{,}000 total value, 100 shares, pays out \$1{,}000:
+    \begin{itemize}
+      \item Cash dividend: price falls \$50 $\to$ \$40; 100 shares remain.
+      \item Repurchase: buys 20 shares at \$50; price stays \$50; 80 shares remain.
+      \item Remaining shareholders are equally well off either way --- but fewer shares raise future EPS.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Stock Dividends and Stock Splits}
+  \begin{itemize}
+    \item \textbf{Stock split:} shares outstanding increase with par value adjusted down (e.g., 2-for-1).
+    \item \textbf{Stock dividend:} same economic effect paid as shares (e.g., $10\%$ stock dividend $\approx$ 1.10-for-1 split).
+    \item Neither changes earnings, cash flows, or firm value --- only the number of pieces.
+  \end{itemize}
+  \begin{exampleblock}{Worked Illustration}
+    2-for-1 split on a firm with 10{,}000 shares, \$4 EPS, \$80 price:
+    \begin{itemize}
+      \item Shares: 20{,}000;\; EPS: \$2;\; price: \$40.
+      \item Total market value unchanged: \$800{,}000 before and after.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Rationales: keeping shares in a ``popular'' price range; signaling confidence; reverse splits prop up the price of distressed firms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Operating leverage (fixed costs) creates business risk; financial leverage (fixed interest) adds financial risk --- both magnify variability of equity returns.
+    \item Leverage raises EPS above the indifference EBIT (\$1{,}920 in our example) and lowers it below.
+    \item M\&M: without taxes, $V_L = V_U$ and $R_E$ rises to keep WACC flat; with taxes, $V_L = V_U + T_C D$ and WACC falls --- debt looks cheap.
+    \item Distress and agency costs push back: the static trade-off gives each firm an interior optimum, consistent with observed industry differences.
+    \item In perfect markets, payout policy only slices the pie; taxes, clienteles, signaling, and agency factors make it matter in practice.
+    \item Repurchases substitute (tax-favored) for dividends; splits and stock dividends change nothing real.
+  \end{itemize}
+  \begin{block}{End of the Corporate Finance Sequence}
+    You now have the full toolkit: value cash flows, measure risk, set the discount rate, and choose financing and payout policies to maximize firm value.
+  \end{block}
+\end{frame}
+
+\end{document}

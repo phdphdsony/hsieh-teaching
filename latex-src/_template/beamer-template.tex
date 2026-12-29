@@ -1,0 +1,93 @@
+% =========================================================
+% 範本：教學投影片（beamer）— 謝松霖教學網站
+% 編譯方式：pdflatex（連續兩次，目錄才會出現）
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Short Title]{Full Lecture Title}
+\subtitle{Course Name \\ Textbook Reference (Chapter X--Y)}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{First Topic}
+
+\begin{frame}{First Frame Title}
+  \begin{itemize}
+    \item Replace this with real content.
+    \item Keep 4--7 bullets per frame.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Put important definitions in blocks.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Math Example}
+  \begin{equation}
+    E(R_i) = R_f + \beta_i \bigl(E(R_M) - R_f\bigr)
+  \end{equation}
+  \begin{alertblock}{Key Intuition}
+    Highlight the economic intuition here.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Table Example}
+  \begin{tabular}{lcc}
+    \toprule
+    Asset & Expected Return & Standard Deviation \\
+    \midrule
+    Stock A & $8\%$ & $20\%$ \\
+    Stock B & $5\%$ & $10\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Recap point one.
+    \item Recap point two.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Briefly preview the next module.
+  \end{block}
+\end{frame}
+
+\end{document}

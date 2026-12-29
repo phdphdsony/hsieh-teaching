@@ -1,0 +1,305 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 8
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: The Income Statement and the Statement of Cash Flows}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~9--10}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Income Statement}
+
+\begin{frame}{Income Statement: Format and Components}
+  \begin{center}
+  \footnotesize
+  Cascade Company---Income Statement for the Year Ended December 31, Year 3 (in thousands)
+  \end{center}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lr}
+    \toprule
+    Net sales & 1{,}100 \\
+    Cost of goods sold & (660) \\
+    \midrule
+    Gross margin & 440 \\
+    Operating expenses & (300) \\
+    \midrule
+    Operating income & 140 \\
+    Interest expense & (20) \\
+    \midrule
+    Income before income taxes & 120 \\
+    Income tax expense & (40) \\
+    \midrule
+    Net income & 80 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Presenting \textbf{gross margin} and \textbf{operating income} helps users separate operating results from financing and taxes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Earnings per Share}
+  \begin{block}{Basic EPS}
+    \[
+      \text{EPS} = \frac{\text{Net income} - \text{Preferred dividends}}{\text{Average common shares outstanding}}
+      = \frac{80 - 10}{20} = \$3.50
+    \]
+    (amounts in thousands; shares in thousands)
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Diluted EPS} assumes convertible bonds, options, and warrants are exchanged for shares---the maximum potential dilution.
+    \item EPS is the headline number for investors, but it inherits every estimate in net income.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    EPS comparisons across firms are meaningless without noting share counts, stock splits, and one-time items.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Unusual and Nonrecurring Items}
+  \begin{itemize}
+    \item \textbf{Discontinued operations}: the results of a business component the firm has decided to exit, shown separately, net of tax.
+    \item \textbf{Changes in accounting principle}: applied retrospectively with restated prior years.
+    \item \textbf{Changes in estimate} (useful lives, bad debt rates): applied prospectively.
+    \item \textbf{Impairments and restructuring charges}: highlight the risk that ``one-time'' items recur.
+    \item Separating these items lets users compare \emph{sustainable} operating performance across years.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quality of Earnings}
+  \begin{itemize}
+    \item Reported net income involves judgments: the same facts can support different ``earnings.''
+    \item Higher-quality earnings are characterized by:
+      \begin{itemize}
+        \item steady accounting policies, consistently applied,
+        \item net income confirmed by \textbf{operating cash flow},
+        \item conservative estimates (low bad debt, realistic lives),
+        \item revenues from the core business, not one-time gains.
+      \end{itemize}
+    \item Warning signs: rising receivables outpacing sales, growing gaps between income and CFO, frequent ``nonrecurring'' charges.
+  \end{itemize}
+  \begin{block}{Analyst Habit}
+    Always read net income next to cash flow from operations---divergence is a signal, not noise.
+  \end{block}
+\end{frame}
+
+\section{The Statement of Cash Flows}
+
+\begin{frame}{Purpose of the Statement of Cash Flows}
+  \begin{itemize}
+    \item Net income is accrual-based; the cash flow statement answers: \emph{where did the cash go?}
+    \item It explains the change in cash and cash equivalents over the period.
+    \item It reveals whether operations generate cash, how growth is financed, and whether dividends are sustainable.
+    \item Investors, lenders, and managers use it as the reality check on the income statement.
+  \end{itemize}
+  \begin{equation}
+    \Delta \text{Cash} = \text{CFO} + \text{CFI} + \text{CFF}
+  \end{equation}
+  \begin{itemize}
+    \item Cash flows from \textbf{operating} (CFO), \textbf{investing} (CFI), and \textbf{financing} (CFF) activities.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Classification of Cash Flows}
+  \begin{center}
+  \small
+  \begin{tabular}{p{3.6cm}p{6.2cm}p{5.2cm}}
+    \toprule
+    \textbf{Category} & \textbf{Typical Inflows} & \textbf{Typical Outflows} \\
+    \midrule
+    Operating & Collections from customers; interest and dividends received & Payments to suppliers, employees, lenders for interest; taxes \\
+    Investing & Proceeds from selling plant assets or investments & Purchases of plant, property, and equipment; buying securities \\
+    Financing & Issuing stock or long-term debt & Repaying debt; buying back stock; paying dividends \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The classification follows the \emph{nature of the activity}, not the account title.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Indirect Method: Logic}
+  \begin{itemize}
+    \item Start with \textbf{net income} and adjust it to a cash basis:
+      \begin{itemize}
+        \item add back noncash expenses: depreciation, amortization, losses,
+        \item subtract noncash gains,
+        \item adjust for changes in working capital accounts.
+      \end{itemize}
+    \item Working capital rule of thumb:
+      \begin{itemize}
+        \item increase in receivables or inventory $\Rightarrow$ \emph{subtract} (cash was tied up),
+        \item increase in payables $\Rightarrow$ \emph{add} (cash was retained).
+      \end{itemize}
+    \item Most large firms present CFO by the indirect method.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Indirect-Method Operating Section}
+  \begin{center}
+  \small
+  Cascade Company---Year 3 (in thousands)
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lr}
+    \toprule
+    Net income & 80 \\
+    Add: Depreciation and amortization (noncash) & 40 \\
+    Less: Increase in accounts receivable & (10) \\
+    Add: Decrease in inventory & 15 \\
+    Add: Increase in accounts payable & 5 \\
+    \midrule
+    Net cash provided by operating activities & 130 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item CFO of \textbf{130} exceeds net income of \textbf{80}: a sign of healthy earnings quality.
+    \item Each adjustment undoes an accrual that did not involve cash this period.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Investing and Financing Sections}
+  \begin{center}
+  \small
+  \begin{tabular}{lr}
+    \toprule
+    \textbf{Investing activities} & \\
+    Purchase of property, plant, and equipment & (60) \\
+    \midrule
+    \textbf{Financing activities} & \\
+    Proceeds from long-term borrowing & 30 \\
+    Dividends paid & (25) \\
+    \midrule
+    Net change in cash ($130 - 60 + 30 - 25$) & 75 \\
+    Cash at beginning of year & 40 \\
+    \midrule
+    Cash at end of year & 115 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Cascade's pattern: operations fund the capital spending, with modest new borrowing and dividends.
+    \item The ending cash must tie to the balance sheet.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interpreting Cash Flow Patterns}
+  \begin{center}
+  \small
+  \begin{tabular}{cccp{7.2cm}}
+    \toprule
+    \textbf{CFO} & \textbf{CFI} & \textbf{CFF} & \textbf{Likely Story} \\
+    \midrule
+    + & $-$ & + & Growing firm: operations and borrowing fund expansion \\
+    + & $-$ & $-$ & Mature cash cow: funds its own growth, pays down debt \\
+    $-$ & + & + & Start-up or turnaround: losing cash, backed by investors \\
+    $-$ & $-$ & + & Struggling: selling assets while still borrowing \\
+    $-$ & + & $-$ & Distressed: shrinking to cover operating losses and debt \\
+    + & + & + & Every source positive---verify the details carefully \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Patterns are clues, not verdicts: read them together with the notes and the industry context.
+  \end{itemize}
+\end{frame}
+
+\section{Governance, Notes, and the Audit}
+
+\begin{frame}{Corporate Governance and Financial Reporting}
+  \begin{itemize}
+    \item \textbf{Board of directors}: oversees management on behalf of shareholders.
+    \item \textbf{Audit committee}: independent directors who hire and supervise the external auditor.
+    \item \textbf{Internal control}: policies that safeguard assets and ensure reliable reporting; management must assess it (Sarbanes--Oxley Section 404).
+    \item \textbf{External audit}: independent CPAs express an opinion on the statements.
+    \item Governance quality is part of \emph{earnings quality}: weak oversight invites aggressive accounting.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Notes to the Financial Statements}
+  \begin{itemize}
+    \item Notes carry information too dense for the statements themselves:
+      \begin{itemize}
+        \item significant accounting policies (inventory method, depreciation method, revenue recognition),
+        \item detail on debt: maturities, rates, covenants,
+        \item lease commitments, pension plans, and income tax reconciliations,
+        \item segment reporting and geographic data,
+        \item contingencies, litigation, and subsequent events.
+      \end{itemize}
+    \item Statements without notes are a summary, not the report.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Audit Report}
+  \begin{itemize}
+    \item The auditor's standard report addresses whether the statements are \textbf{fairly presented} in accordance with GAAP.
+    \item Key elements:
+      \begin{itemize}
+        \item opinion on the financial statements,
+        \item opinion on internal control over financial reporting (public companies),
+        \item basis for the opinion: independence, auditing standards, evidence obtained.
+      \end{itemize}
+    \item An \textbf{unqualified (clean) opinion} is the norm; qualified, adverse, or disclaimer opinions are red flags.
+  \end{itemize}
+  \begin{alertblock}{Remember}
+    ``Fairly presented'' means free of material misstatement---not a guarantee of exactness or of future performance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The income statement separates gross margin, operating income, and below-the-line items; EPS summarizes results per share.
+    \item Quality of earnings: consistent policies and CFO that confirms net income.
+    \item Cash flows are classified as operating, investing, and financing; the indirect method reconciles net income to CFO (Cascade: 80 income $\rightarrow$ 130 cash).
+    \item Cash flow patterns (CFO, CFI, CFF signs) reveal a firm's life-cycle story.
+    \item Governance, notes, and the audit report supply the context and credibility behind the numbers.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9 assembles ratios, common-size statements, and ROE disaggregation into a full analysis framework.
+  \end{block}
+\end{frame}
+
+\end{document}

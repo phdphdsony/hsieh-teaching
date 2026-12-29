@@ -1,0 +1,241 @@
+% =========================================================
+% Module 2: Securities Trading and Investment Companies
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 3-4
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Securities Trading and Investment Companies}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~3--4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Issuing and Trading Securities}
+
+\begin{frame}{IPOs and Underwriting}
+  \begin{itemize}
+    \item \textbf{Initial public offering (IPO)}: first sale of stock to the public by a private firm.
+    \item Underwritten by investment banks on a \emph{firm-commitment} basis (bank buys the issue) or \emph{best-efforts} basis.
+    \item \textbf{Shelf registration} (Rule 415): firms register issues in advance and sell pieces over two years.
+    \item \textbf{Private placements}: sales to a small group of institutional investors, avoiding full registration.
+  \end{itemize}
+  \begin{alertblock}{The IPO Underpricing Puzzle}
+    IPOs are typically sold below the first-day closing price --- average first-day returns are strongly positive. Issuers ``leave money on the table'' to reduce underwriter risk and reward informed demand.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Where Securities Trade}
+  \begin{itemize}
+    \item \textbf{Exchanges}: NYSE and other auction markets with designated market makers and centralized floors/history.
+    \item \textbf{Over-the-counter (OTC) dealer markets}: thousands of brokers trading via quotations (Nasdaq lists ~3{,}000 firms).
+    \item \textbf{Electronic communication networks (ECNs)}: computer order books that cross buy and sell orders directly.
+    \item \textbf{Dark pools}: off-exchange trading venues where orders are not displayed; used for large block trades.
+    \item Modern reality: algorithmic and high-frequency trading dominate order flow; most trading is electronic.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Types of Orders}
+  \begin{itemize}
+    \item \textbf{Market order}: execute immediately at the best available price --- fast, but price is uncertain.
+    \item \textbf{Limit order}: trade only at the limit price or better --- price certain, execution not (sits in the limit order book).
+    \item \textbf{Stop-loss order}: sell if price falls to a stated floor; \textbf{stop-buy}: buy if price rises to a stated ceiling.
+    \item Stops limit but do not guarantee prices: in fast markets execution may occur far below the stop level.
+  \end{itemize}
+  \begin{block}{Example}
+    You bought a stock at \$90 and leave a stop-loss at \$70. If news gaps the price from \$75 to \$62, your sell executes near \$62, not \$70.
+  \end{block}
+\end{frame}
+
+\section{Margin and Short Selling}
+
+\begin{frame}{Margin Trading: Mechanics}
+  \begin{itemize}
+    \item Buying \textbf{on margin}: borrow from the broker, using the securities as collateral; initial margin at least 50\% (Regulation T).
+    \item \textbf{Maintenance margin}: minimum equity fraction of market value (typically 30\%); falling below triggers a margin call.
+    \item Margin price trigger for a purchase at price $P_0$ with maintenance margin $m$:
+      \[
+        P^* = \frac{P_0\,(1-\text{initial margin})}{1-m}.
+      \]
+    \item Leverage magnifies both returns and losses; the broker charges interest on the loan.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Margin Trading: Worked Example}
+  \begin{block}{Setup}
+    Buy 100 shares at \$100 (position \$10{,}000) with 50\% initial margin: equity \$6{,}000, loan \$4{,}000. Maintenance margin $m = 30\%$.
+  \end{block}
+  \begin{itemize}
+    \item Price falls to \$70: assets $= \$7{,}000$; equity $= 7{,}000 - 4{,}000 = \$3{,}000$.
+    \item Margin ratio $= 3{,}000/7{,}000 = 42.9\% > 30\%$: no call yet.
+    \item Margin-call price:
+      \[
+        P^* = \frac{100\times(1-0.50)}{1-0.30} = \frac{50}{0.70} \approx \$57.14.
+      \]
+  \end{itemize}
+  \begin{alertblock}{Takeaway}
+    Below \$57.14 the broker demands more cash or securities --- or liquidates the position.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Short Selling}
+  \begin{itemize}
+    \item Borrow shares, sell them, and buy back later to return to the lender: profit if the price \emph{falls}.
+    \item Proceeds are held by the broker; the short seller must post margin and pay any dividends due.
+    \item Balance sheet at initiation (sell 100 shares at \$100; 50\% initial margin):
+    \begin{center}
+      \small
+      \begin{tabular}{lr}
+        \toprule
+        Assets & Liabilities and equity \\
+        \midrule
+        Sale proceeds \$10{,}000 & Short position \$10{,}000 (100 shares) \\
+        Initial margin \$5{,}000 & Equity \$5{,}000 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \item If the price falls to \$80: equity $= 15{,}000 - 8{,}000 = \$7{,}000$; gain $= \$2{,}000$, i.e., $2{,}000/5{,}000 = 40\%$ on margin.
+    \item Losses on short positions are unlimited as the price rises.
+  \end{itemize}
+\end{frame}
+
+\section{Costs and Regulation}
+
+\begin{frame}{Transaction Costs}
+  \begin{itemize}
+    \item \textbf{Commissions}: explicit fees per trade (near zero today for online equity trades).
+    \item \textbf{Bid--ask spread}: buy at the ask, sell at the bid --- an implicit round-trip cost.
+    \item \textbf{Price impact}: large orders move prices against the trader; block trading costs more.
+    \item Total cost matters for high-turnover strategies; low-turnover indexing minimizes it.
+  \end{itemize}
+  \begin{block}{Example}
+    Bid \$49.90, ask \$50.10 on a \$50 stock: the spread alone costs $0.20/50.10 \approx 0.40\%$ on a round trip.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Regulation of Securities Markets}
+  \begin{itemize}
+    \item \textbf{Securities Act of 1933}: full disclosure at issuance; \textbf{Securities Exchange Act of 1934}: created the SEC and ongoing disclosure.
+    \item \textbf{Insider trading} on material nonpublic information is illegal; short-swing profits are disgorgeable.
+    \item \textbf{SIPC} insures brokerage accounts up to \$500{,}000 (of which \$250{,}000 in cash) against broker failure.
+    \item \textbf{Circuit breakers}: marketwide trading halts during extreme price moves (reformed after the 2010 ``flash crash'').
+    \item Self-regulation by exchanges and FINRA; post-2008 reforms (e.g., Dodd-Frank) tightened derivatives and bank trading rules.
+  \end{itemize}
+\end{frame}
+
+\section{Investment Companies}
+
+\begin{frame}{Investment Companies and Net Asset Value}
+  \begin{itemize}
+    \item An \textbf{investment company} pools investor money and manages a portfolio; investors own shares of the fund.
+    \item \textbf{Net asset value (NAV)} per share:
+      \[
+        \text{NAV} = \frac{\text{Market value of assets} - \text{Liabilities}}{\text{Shares outstanding}}.
+      \]
+    \item Worked example: securities worth \$205 million, liabilities \$5 million, 10 million shares:
+      \[
+        \text{NAV} = \frac{205 - 5}{10} = \$20.00 \text{ per share}.
+      \]
+    \item Family of funds: sponsors (e.g., Fidelity, Vanguard) offer many funds with transfer privileges.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Open-End versus Closed-End Funds}
+  \begin{itemize}
+    \item \textbf{Open-end funds}: stand ready to redeem shares at NAV; size changes with investor flows; new shares issued.
+    \item \textbf{Closed-end funds}: fixed share count; shares trade on exchanges at \emph{discounts or premiums} to NAV.
+    \item Closed-end discounts puzzle: average discount is persistent (management fees, illiquidity, tax timing options).
+    \item \textbf{Unit investment trusts}: fixed passive portfolios; \textbf{REITs}: real estate vehicles similar to closed-end funds.
+  \end{itemize}
+  \begin{alertblock}{Key Difference}
+    Open-end flows always occur at NAV; closed-end prices are set by the secondary market, so you can buy at, say, a 10\% discount to NAV.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Mutual Fund Fees}
+  \begin{itemize}
+    \item \textbf{Front-end load}: sales charge at purchase (historically up to 8.5\%); discounted ``low-load'' versions common.
+    \item \textbf{Back-end (redemption) load}: charge when shares are sold, often declining with holding period.
+    \item \textbf{12b-1 fees}: annual marketing/distribution charges (up to 1\%); funds with them but no load are ``12b-1 funds.''
+    \item \textbf{Operating expense ratio}: ongoing management/administrative costs, e.g., 0.2\% (index funds) to 1.5\%+ (active equity funds).
+  \end{itemize}
+  \begin{block}{Worked Example}
+    \$10{,}000 invested 20 years at a gross 8\% return: net 7.5\% grows to $\approx\$42{,}500$; net 6.5\% grows to $\approx\$35{,}200$. A 1\% expense difference costs $\approx\$7{,}300$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Money Market Funds and ETFs}
+  \begin{itemize}
+    \item \textbf{Money market funds}: hold short-term instruments; maintain NAV at \$1.00/share (no taxes on trading gains; since 2016 some float for institutional funds).
+    \item Low returns but high liquidity; typically check-writing privileges.
+    \item \textbf{Exchange-traded funds (ETFs)}: shares track an index but trade intraday on exchanges like stocks.
+    \item ETF advantages: low expense ratios, tax efficiency, tradability (short selling, margin, options).
+    \item ETFs vs.\ index mutual funds: for most buy-and-hold savers the difference is small; traders prefer ETFs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How Well Do Funds Perform?}
+  \begin{itemize}
+    \item Evidence (BKM Ch.\ 4): \textbf{gross} returns of active funds roughly match benchmarks, but \textbf{net} of fees, most funds underperform index funds.
+    \item The percentage of funds beaten by the S\&P 500 is high in most years; underperformance reflects fees, turnover, and cash drag.
+    \item \textbf{Persistence} of superior performance is weak: top funds in one period rarely repeat in the next.
+    \item \textbf{Style analysis}: regress fund returns on factor/index returns to infer a fund's exposure profile.
+    \item Look for long-run \emph{net} alpha, low expenses, and consistency --- not last year's winner.
+  \end{itemize}
+  \begin{block}{Practical Rule}
+    Cost is the most reliable predictor of future fund performance: cheaper funds tend to outperform expensive ones.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item IPOs are underpriced; secondary trading occurs on exchanges, dealer markets, ECNs, and dark pools.
+    \item Order type (market/limit/stop) trades off speed of execution against price certainty.
+    \item Margin magnifies returns; short selling profits from declines but has unlimited downside.
+    \item Investment companies differ in structure (open vs.\ closed end) and cost (loads, 12b-1, expense ratios); ETFs dominate for indexing.
+    \item Net of fees, most active funds lag passive benchmarks, and performance does not persist reliably.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3: risk, return, and the historical record --- Bodie, Kane, and Marcus, Ch.\ 5.
+  \end{block}
+\end{frame}
+
+\end{document}

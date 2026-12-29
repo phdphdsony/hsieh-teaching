@@ -1,0 +1,273 @@
+% =========================================================
+% Module 4: Efficient Diversification
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 6
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Efficient Diversification}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~6}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Two-Asset Portfolios}
+
+\begin{frame}{Expected Return and Risk of a Portfolio}
+  \begin{block}{Formulas (weights $w_A + w_B = 1$)}
+    \[
+      E(r_P) = w_A E(r_A) + w_B E(r_B),
+    \]
+    \[
+      \sigma_P^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2\,w_A w_B\,\mathrm{Cov}(r_A, r_B).
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Portfolio expected return is a \emph{weighted average}; portfolio variance generally is \emph{not}.
+    \item The covariance term is the engine of diversification: whenever $\mathrm{Cov} < \sigma_A\sigma_B$, portfolio risk is less than the weighted average of individual risks.
+    \item This is the mathematics behind ``do not put all your eggs in one basket.''
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Covariance and Correlation}
+  \begin{block}{Definitions}
+    \[
+      \mathrm{Cov}(r_A, r_B) = E\bigl[(r_A - E(r_A))(r_B - E(r_B))\bigr],
+      \qquad
+      \rho_{AB} = \frac{\mathrm{Cov}(r_A, r_B)}{\sigma_A\,\sigma_B}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $\rho$ ranges from $-1$ (perfectly inversely related) to $+1$ (perfectly related).
+    \item $\mathrm{Cov} = \rho\,\sigma_A\sigma_B$; so $\sigma_P^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2 w_A w_B \rho \sigma_A\sigma_B$.
+    \item Diversification benefit depends on correlation, \emph{not} on covariance units.
+    \item International stocks, bonds, and commodities typically have $\rho < 1$ with equities --- hence their role in portfolios.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Correlation and Diversification}
+  \begin{block}{Special Cases}
+    \begin{itemize}
+      \item $\rho = +1$: $\sigma_P = w_A\sigma_A + w_B\sigma_B$ --- a straight weighted average; \emph{no} diversification benefit.
+      \item $\rho = 0$: $\sigma_P^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2$; risk falls below the weighted average.
+      \item $\rho = -1$: $\sigma_P = |w_A\sigma_A - w_B\sigma_B|$; a perfect hedge can drive risk to zero.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Illustration ($w_A = w_B = 0.5$, $\sigma_A = 20\%$, $\sigma_B = 30\%$)}
+    \[
+      \sigma_P = 25\% \ (\rho=1), \quad 19.6\% \ (\rho=0.2), \quad 18.0\% \ (\rho=0), \quad 5\% \ (\rho=-1).
+    \]
+  \end{block}
+\end{frame}
+
+\section{The Mean-Variance Frontier}
+
+\begin{frame}{The Minimum-Variance Portfolio}
+  \begin{block}{Frontier Logic}
+    For each target return, choose weights to minimize $\sigma_P$; the resulting set of portfolios traces the \textbf{mean-variance frontier}. Its lowest-risk point is the \textbf{minimum-variance portfolio}.
+  \end{block}
+  \begin{block}{Minimum-Variance Weights}
+    \[
+      w_A^{MV} = \frac{\sigma_B^2 - \mathrm{Cov}}{\sigma_A^2 + \sigma_B^2 - 2\,\mathrm{Cov}},
+      \qquad w_B^{MV} = 1 - w_A^{MV}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Portfolios on the frontier above the minimum-variance point are \textbf{efficient}: no other portfolio offers both higher return and lower risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Portfolio Risk and Return}
+  \begin{block}{Data}
+    \begin{center}
+      \small
+      \begin{tabular}{lccc}
+        \toprule
+        Stock & $E(r)$ & $\sigma$ & Weight \\
+        \midrule
+        A & $10\%$ & $20\%$ & $0.40$ \\
+        B & $16\%$ & $30\%$ & $0.60$ \\
+        \bottomrule
+      \end{tabular}
+      \qquad $\rho_{AB} = 0.20$.
+    \end{center}
+  \end{block}
+  \begin{itemize}
+    \item Covariance: $\mathrm{Cov} = \rho\,\sigma_A\sigma_B = 0.20 \times 20 \times 30 = 120$.
+    \item Expected return:
+      \[
+        E(r_P) = 0.4(10) + 0.6(16) = 13.6\%.
+      \]
+    \item Variance:
+      \[
+        \sigma_P^2 = 0.16(400) + 0.36(900) + 2(0.4)(0.6)(120) = 64 + 324 + 57.6 = 445.6,
+      \]
+      so $\sigma_P = 21.1\%$ --- well below the weighted average of $26\%$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Minimum-Variance Portfolio}
+  \begin{itemize}
+    \item Apply the formula to stocks A and B ($\mathrm{Cov} = 120$):
+      \[
+        w_A^{MV} = \frac{900 - 120}{400 + 900 - 240} = \frac{780}{1060} = 0.736,
+        \qquad w_B^{MV} = 0.264.
+      \]
+    \item Expected return and risk:
+      \[
+        E(r_P) = 0.736(10) + 0.264(16) = 11.58\%,
+      \]
+      \[
+        \sigma_P^2 = 216.7 + 62.7 + 46.6 = 326.0 \;\Rightarrow\; \sigma_P = 18.1\%.
+      \]
+    \item Compare: portfolio risk $18.1\%$ is below \emph{either} asset's own risk --- diversification can beat the least risky component.
+  \end{itemize}
+\end{frame}
+
+\section{Adding the Risk-Free Asset}
+
+\begin{frame}{The Capital Allocation Line}
+  \begin{block}{CAL}
+    Combine the risk-free asset with risky portfolio $P$ (weight $y$ in $P$):
+    \[
+      E(r_C) = r_f + y\,\bigl[E(r_P) - r_f\bigr],
+      \qquad
+      \sigma_C = y\,\sigma_P.
+    \]
+    The CAL is the straight line through $(0, r_f)$ and $(\sigma_P, E(r_P))$; its slope is the Sharpe ratio of $P$.
+  \end{block}
+  \begin{itemize}
+    \item Every feasible complete portfolio lies on the line for some $y$ (borrowing means $y > 1$).
+    \item The best risky portfolio $P$ is the one whose CAL is \emph{tangent} to the efficient frontier --- the highest Sharpe ratio.
+    \item Investors then pick their position $y$ on that optimal CAL according to risk aversion.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Optimal Risky Portfolio}
+  \begin{block}{Tangency Weights ($r_f = 4\%$)}
+    With excess returns $6$ (A) and $12$ (B) and $\mathrm{Cov}=120$:
+    \[
+      w_A^{*} = \frac{(E_A - r_f)\sigma_B^2 - (E_B - r_f)\,\mathrm{Cov}}
+      {(E_A - r_f)\sigma_B^2 + (E_B - r_f)\sigma_A^2 - (E_A - r_f + E_B - r_f)\,\mathrm{Cov}}
+      = \frac{5400 - 1440}{5400 + 4800 - 2160} = \frac{3960}{8040} = 0.49.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Optimal mix: $w_A^{*} = 0.49$, $w_B^{*} = 0.51$.
+    \item Portfolio statistics: $E(r_P) = 13.05\%$, $\sigma_P = 19.7\%$.
+    \item Sharpe ratio:
+      \[
+        S = \frac{13.05 - 4}{19.7} = 0.46 \quad \text{(slope of the optimal CAL)}.
+      \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Complete Portfolios and Risk Aversion}
+  \begin{block}{Mean-Variance Utility}
+    \[
+      U = E(r_C) - \tfrac{1}{2} A\,\sigma_C^2,
+      \qquad
+      y^{*} = \frac{E(r_P) - r_f}{A\,\sigma_P^2}.
+    \]
+    Higher risk aversion $A$ means a smaller allocation $y^{*}$ to the risky portfolio.
+  \end{block}
+  \begin{block}{Worked Example ($A = 4$, using decimals)}
+    \[
+      y^{*} = \frac{0.1305 - 0.04}{4 \times 0.0389} = \frac{0.0905}{0.1555} \approx 0.58.
+    \]
+    The investor places 58\% of wealth in the tangency portfolio and 42\% in T-bills.
+  \end{block}
+\end{frame}
+
+\section{Markowitz Portfolio Selection}
+
+\begin{frame}{Markowitz Portfolio Selection in Practice}
+  \begin{itemize}
+    \item Inputs needed: $E(r_i)$, $\sigma_i$ for each asset and all pairwise covariances --- $n$ means, $n$ variances, $n(n-1)/2$ covariances.
+    \item Compute the frontier by quadratic optimization; then combine with $r_f$ to find the tangency portfolio.
+    \item \textbf{Two-fund separation}: every mean-variance investor holds a mix of just two funds --- the risk-free asset and the same tangency portfolio.
+    \item Practical difficulties: estimation error in covariances explodes with $n$; means are measured with huge noise.
+    \item Remedies: constrain short sales, use factor/index models to shrink the covariance matrix.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Systematic versus Firm-Specific Risk}
+  \begin{itemize}
+    \item As the number of securities grows, portfolio variance approaches the \emph{average covariance}, not zero.
+    \item Decompose: $\sigma_i^2 = \beta_i^2 \sigma_M^2 + \sigma^2(e_i)$.
+      \begin{itemize}
+        \item \textbf{Systematic (market) risk}: $\beta_i^2\sigma_M^2$ --- cannot be diversified away.
+        \item \textbf{Firm-specific risk}: $\sigma^2(e_i)$ --- diversifiable in large portfolios.
+      \end{itemize}
+    \item In a 50-stock portfolio, roughly $90\%$ of firm-specific variance can be eliminated (for uncorrelated residuals).
+    \item Implication: only systematic risk should earn a risk premium --- the foundation of the CAPM in Module 5.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Index Model}
+  \begin{block}{Single-Index Regression}
+    \[
+      r_i - r_f = \alpha_i + \beta_i\,(r_M - r_f) + e_i,
+    \]
+    where $e_i$ is firm-specific news with mean zero, uncorrelated with the market and across firms.
+  \end{block}
+  \begin{itemize}
+    \item Covariance simplifies: $\mathrm{Cov}(r_i, r_j) = \beta_i\beta_j\sigma_M^2$ for $i \neq j$.
+    \item Variance: $\sigma_i^2 = \beta_i^2\sigma_M^2 + \sigma^2(e_i)$.
+    \item $R^2$ of the regression measures the share of variance that is systematic (typically 25--50\% for stocks).
+    \item The index model slashes input estimation from thousands of covariances to $n$ betas plus residual risks.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Portfolio risk depends on weights, variances, and covariances; correlation below $+1$ creates diversification gains.
+    \item The minimum-variance portfolio and the efficient frontier summarize risky combinations.
+    \item Adding the risk-free asset yields the CAL; the tangency portfolio maximizes the Sharpe ratio, and $y^{*}$ sets overall exposure by risk aversion.
+    \item Diversification eliminates firm-specific but not systematic risk --- a key preview of asset-pricing theory.
+    \item The index model makes Markowitz analysis practical by compressing the covariance matrix.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5: CAPM, APT, and market efficiency --- Bodie, Kane, and Marcus, Ch.\ 7--9.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,331 @@
+% =========================================================
+% Module 6: Swaps
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 7
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Swaps}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Mechanics of Interest Rate Swaps}
+
+\begin{frame}{Plain Vanilla Interest Rate Swap}
+  \begin{block}{Definition}
+    In a \textbf{plain vanilla interest rate swap}, one party agrees to pay a
+    \textbf{fixed} rate and receive a \textbf{floating} rate (LIBOR/SOFR) on a
+    \textbf{notional principal} for a number of years. Only interest
+    differences are exchanged; the notional itself is never exchanged.
+  \end{block}
+  \begin{itemize}
+    \item Typical terms: quarterly or semiannual payments, 2--30 year maturities.
+    \item The floating side is set at the \emph{beginning} of each period and
+          paid at the \emph{end}.
+    \item Market convention: the fixed rate is quoted against LIBOR flat;
+          \textbf{swap rate} = that fixed rate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A Worked Vanilla Swap Example}
+  \begin{itemize}
+    \item Microsoft and Intel enter a 3-year swap, notional \$100 million.
+    \item Microsoft pays fixed 5\%, receives 6-month LIBOR; payments
+          semiannual (\$2.5M fixed each period).
+    \item Suppose LIBOR turns out to be 4.8\%, 5.2\%, 5.0\%, 5.4\%, 5.6\%, 5.9\%
+          at the six reset dates.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{ccccc}
+    \toprule
+    Period & LIBOR (\%) & Float rec'd (\$M) & Fixed paid (\$M) & Net to MS (\$M) \\
+    \midrule
+    1 & 4.8 & 2.40 & 2.50 & $-0.10$ \\
+    2 & 5.2 & 2.60 & 2.50 & $+0.10$ \\
+    3 & 5.0 & 2.50 & 2.50 & 0.00 \\
+    4 & 5.4 & 2.70 & 2.50 & $+0.20$ \\
+    5 & 5.6 & 2.80 & 2.50 & $+0.30$ \\
+    6 & 5.9 & 2.95 & 2.50 & $+0.45$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Intel has the mirror-image position: pays floating, receives fixed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Financial Institution's Role}
+  \begin{itemize}
+    \item Counterparties rarely meet directly: a bank typically stands between
+          two firms, taking a small \textbf{bid--offer spread} (e.g.,
+          $2$--$4$ bps on the fixed rate).
+    \item The bank hedges its residual exposure with other swaps, futures, or
+          options; it is \emph{not} relying on the two firms' offsetting needs.
+    \item The swap market is enormous: hundreds of trillions of dollars of
+          notional outstanding --- larger than the government bond market.
+    \item Credit risk: only the net interest (and, in a currency swap,
+          principals) is at risk; default on one side does not create a loss
+          as large as the notional.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Using Swaps to Transform Liabilities and Assets}
+
+\begin{frame}{Transforming a Liability}
+  \begin{block}{Floating to Fixed}
+    A firm borrowing at \textbf{floating} rates (e.g., LIBOR $+\,1\%$) can pay
+    fixed by entering a swap: pay fixed $s$, receive floating.
+    Total cost: $(\text{LIBOR} + 1\%) + s - \text{LIBOR} = s + 1\%$
+    --- a \textbf{synthetic fixed-rate loan}.
+  \end{block}
+  \begin{block}{Fixed to Floating}
+    A firm borrowing \textbf{fixed} at, say, 6\% can swap to floating:
+    receive fixed 6\%, pay floating LIBOR $-\,x$; net cost LIBOR $-\,x + 6\%
+    - 6\% = $ LIBOR $-\,x$ --- a \textbf{synthetic floating-rate loan}.
+  \end{block}
+  \begin{itemize}
+    \item Same logic transforms \textbf{assets}: convert a floating-rate
+          investment to fixed (receive-fixed swap) or vice versa.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparative Advantage Argument}
+  \begin{block}{The Classic Setup}
+    \begin{tabular}{lcc}
+      \toprule
+      & Fixed borrowing & Floating borrowing \\
+      \midrule
+      Company A (credit-stronger) & $10.0\%$ & LIBOR $+\,0.30\%$ \\
+      Company B & $11.2\%$ & LIBOR $+\,1.00\%$ \\
+      \bottomrule
+    \end{tabular}
+    \[
+      \text{A's fixed advantage} = 1.20\%, \quad
+      \text{A's floating advantage} = 0.70\%
+      \;\Rightarrow\; \text{total gain} = 0.50\% .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item A borrows \textbf{fixed} (its comparative advantage), B borrows
+          \textbf{floating}; they swap: A pays B (via the bank) LIBOR $+\,0.30\%$;
+          B pays A (via the bank) $10.95\%$.
+    \item Result: A funds floating at LIBOR $+\,0.30\%$; B funds fixed at
+          $11.0\%$; each saves $0.50\%$ minus the bank spread.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Critique of the Comparative Advantage Argument}
+  \begin{itemize}
+    \item The fixed/floating spread differences reflect \textbf{contract
+          structures}, not true credit quality differences:
+    \begin{itemize}
+      \item Floating-rate loans are periodically repriced --- the lender can
+            raise the spread after B's credit deteriorates; the fixed rate
+            locks the spread for the whole life.
+      \item So B's apparent ``advantage'' in floating rates is largely
+            compensation for its worse credit, which the swap locks in for
+            the bank/counterparty.
+    \end{itemize}
+    \item The swap effectively makes B's credit-risk profile look fixed to its
+          lender --- and someone must bear that credit risk.
+    \item In practice, swaps are driven by \textbf{hedging needs, balance-sheet
+          management, and market views}, not by textbook comparative advantage.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Determining Swap Rates and Valuation}
+
+\begin{frame}{Determining the Swap Rate}
+  \begin{block}{Swap Rate as a Par Yield}
+    The fixed rate $s$ on a new swap is set so the swap has \textbf{zero value
+    at initiation}: $s$ equals the \textbf{par yield} on LIBOR/SOFR-quality
+    bonds of the same maturity.
+    \[
+      \text{Value to fixed payer} = B_{\text{float}} - B_{\text{fix}} = 0 .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The floating leg of a freshly-set swap is worth par (its notional):
+          receiving LIBOR flat on \$100 is like owning a par floating-rate bond.
+    \item Hence $s$ = par yield on the fixed side for the same maturity,
+          built from the swap zero curve (bootstrapped from quoted swap rates).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Swap-Pricing Example}
+  \begin{itemize}
+    \item 2-year swap, quarterly payments on both sides; notional \$100M.
+    \item LIBOR/SOFR zero rates (continuous): 3m 5.0\%, 6m 5.2\%, 9m 5.35\%,
+          12m 5.5\%, 15m 5.6\%, 18m 5.7\%, 21m 5.75\%, 24m 5.8\%.
+  \end{itemize}
+  \begin{block}{Compute the Fixed Rate $s$}
+    Discount factors $e^{-z t}$:
+    $0.98758,\ 0.97434,\ 0.96085,\ 0.94674,\ 0.93190,\ 0.91708,\ 0.90138,\ 0.88573$.
+    \[
+      \sum_{i=1}^{8} DF_i = 7.5056,
+      \qquad
+      s \times 100 \times \frac{7.5056}{4} = 100
+      \;\Rightarrow\;
+      s = \frac{400}{7.5056} \times \frac{1}{1} = 5.33\% .
+    \]
+    More precisely: $s = 100 \times (1 - DF_8)\big/\bigl(0.25 \sum DF_i\bigr)
+    = 100 \times 0.11427 / 1.8764 = 6.09\%$ \emph{per annum, quarterly
+    compounding}.
+  \end{block}
+  \begin{itemize}
+    \item The 2-year swap rate $\approx 6.09\%$ (quarterly, act/360 basis),
+          close to the par yield of the curve.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Valuing a Swap as Two Bonds}
+  \begin{block}{Formula (fixed-for-floating, from fixed payer's view)}
+    \[
+      V_{\text{swap}} \;=\; B_{\text{float}} \;-\; B_{\text{fix}},
+    \]
+      with
+      $B_{\text{fix}} = \sum_{i} c_i\, e^{-r_i t_i} + L\, e^{-r_n t_n}$
+      and
+      $B_{\text{float}} = L\, e^{-r^* t^*} + (\text{next payment accrued})$,
+      where $L$ = notional and $t^*$ = next floating reset date.
+  \end{block}
+  \begin{itemize}
+    \item Just after a reset date, $B_{\text{float}} = L$ exactly.
+    \item Worked example: notional \$100M, pay 6\% annual, receive 1-year
+          LIBOR flat, 2 years left; LIBOR just reset at 5\%; zero rates:
+          1y 5.2\%, 2y 5.5\% (continuous).
+    \[
+      B_{\text{fix}} = 6 e^{-0.052} + 106 e^{-0.11}
+      = 5.696 + 94.962 = \$100.66\text{M},
+    \]
+    \[
+      B_{\text{float}} = (100 + 5) e^{-0.052} = \$99.75\text{M}
+      \;\Rightarrow\;
+      V = 99.75 - 100.66 = -\$0.91\text{M}.
+    \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Valuing a Swap as a Portfolio of Forwards}
+  \begin{itemize}
+    \item A swap $=$ a strip of \textbf{forward contracts} on the floating rate,
+          one per payment date, all with delivery price equal to the swap rate.
+    \item Value to fixed payer at time $t_i$ payment:
+          $L \times (k - F_i) \times \tau_i \times e^{-r_i t_i}$, where $k$ =
+          fixed rate, $F_i$ = forward rate for period $i$, $\tau_i$ = period
+          length in years.
+    \item Worked example (same swap): forwards for the two years,
+          $F_1 = 5.26\%$, $F_2 = 5.80\%$; fixed $k = 6\%$; notional \$100M:
+    \[
+      V_1 = 100(0.06 - 0.0526) e^{-0.052} = \$0.70\text{M},\quad
+      V_2 = 100(0.06 - 0.058) e^{-0.11} = \$0.19\text{M},
+    \]
+      \[
+      V_{\text{swap}} = 0.70 + 0.19 = +\$0.89\text{M}
+      \quad\text{(value to \emph{fixed receiver})}.
+    \]
+    \item Matches the bond approach (opposite sign convention for fixed payer).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Currency Swaps and Credit Risk}
+
+\begin{frame}{Currency Swaps}
+  \begin{block}{Definition}
+    A \textbf{currency swap} exchanges \textbf{principal and interest in two
+    currencies}. Principal amounts are set to be approximately equal at the
+    initial exchange rate; they are re-exchanged at maturity.
+  \end{block}
+  \begin{itemize}
+    \item Example: Intel pays GBP 5\% on \pounds 20M, receives 6\% USD on
+          \$30M, principals exchanged at start and end.
+    \item Uses: convert a USD borrowing into a GBP borrowing, or hedge a
+          foreign-currency asset.
+    \item Valuation: $V_{\text{swap}} = B_D - S_0 B_F$ (domestic bond value
+          minus spot-rate-scaled foreign bond value).
+    \item Key difference vs.\ interest rate swap: \textbf{principal} is at
+          risk because of FX movements, so currency swap default exposure is
+          much larger.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Risk in Swaps}
+  \begin{itemize}
+    \item A swap is always \textbf{worth positive to one side and negative to
+          the other}; only the party in a positive-value position bears credit
+          risk, and only up to the value of the swap (not the notional).
+    \item Exposure profile: small at start, peaks near the middle of the life,
+          declines toward maturity as remaining payments shrink.
+    \item Mitigation: collateral agreements (CSAs), netting clauses,
+          central clearing for standard swaps, break clauses, credit triggers.
+    \item Counterparty credit adjustment (CVA) reduces the value of a swap to
+          reflect possible default.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item A vanilla swap exchanges fixed for floating on a notional; it
+          transforms liabilities and assets (synthetic fixed or floating debt).
+    \item The comparative-advantage story produces shared savings, but it
+          mostly reflects credit and contract structure, not free money.
+    \item \textbf{Swap rate} = par yield from the swap zero curve, set so the
+          swap is worth zero at initiation.
+    \item Valuation: $V = B_{\text{float}} - B_{\text{fix}}$ (two bonds) or as
+          a portfolio of forward rate agreements; both give identical answers.
+    \item Currency swaps exchange principals and interest in two currencies;
+          their credit exposure is larger because principal is at risk.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7: option markets --- calls and puts, put--call parity, bounds,
+    and early exercise (Hull Ch.~10--11).
+  \end{block}
+\end{frame}
+
+\end{document}

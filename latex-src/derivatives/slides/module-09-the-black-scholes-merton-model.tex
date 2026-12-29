@@ -1,0 +1,298 @@
+% =========================================================
+% Module 9: The Black-Scholes-Merton Model
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 15
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: The Black--Scholes--Merton Model}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~15}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Lognormal Property of Stock Prices}
+
+\begin{frame}{From Wiener Process to Stock Prices}
+  \begin{block}{Model of a Stock Price}
+    The BSM framework assumes the stock price follows the process
+    \[
+      dS \;=\; \mu S\, dt \;+\; \sigma S\, dz ,
+    \]
+      with $\mu$ = expected return (drift), $\sigma$ = volatility, and $dz$
+      a Wiener process. The \textbf{percentage} change in $S$ is normal.
+  \end{block}
+  \begin{itemize}
+    \item Discrete approximation: $\Delta S / S = \mu \Delta t + \sigma
+          \varepsilon \sqrt{\Delta t}$, $\varepsilon \sim N(0,1)$.
+    \item The standard deviation of the proportional change in
+          $\Delta t$ is $\sigma \sqrt{\Delta t}$: volatility scales with
+          the square root of time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lognormal Distribution}
+  \begin{block}{Result}
+    $\ln S_T$ is normally distributed:
+    \[
+      \ln S_T \;\sim\; N\!\left(\ln S_0 + \bigl(\mu - \tfrac{\sigma^2}{2}\bigr) T,
+      \;\sigma^2 T\right).
+    \]
+    $S_T$ is \textbf{lognormal}: positive, right-skewed.
+  \end{block}
+  \begin{itemize}
+    \item Standard deviation of $\ln(S_T/S_0)$: $\sigma \sqrt{T}$.
+    \item Confidence interval: with 95\% probability,
+          $\ln S_T$ lies within $1.96\,\sigma \sqrt{T}$ of its mean.
+    \item Worked example: $S_0 = 40$, $\mu = 16\%$, $\sigma = 20\%$,
+          $T = 1$ year:
+          $\ln S_T \sim N(\ln 40 + 0.16 - 0.02,\, 0.04)
+          = N(3.869,\, 0.04)$, so SD $= 0.20$.
+    \item 95\% interval for $\ln S_T$: $3.869 \pm 0.392
+          = [3.477, 4.261] \Rightarrow S_T \in [32.4, 70.8]$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Distribution of the Rate of Return}
+  \begin{itemize}
+    \item Expected continuously compounded return over $T$:
+          $\mu - \sigma^2/2$ (volatility subtracts from growth --- the
+          \textbf{volatility drag}).
+    \item The continuously compounded annualized return realized over $T$,
+          $\eta = \frac{1}{T}\ln(S_T/S_0)$, is normal with
+          SD $\sigma / \sqrt{T}$: uncertainty per year \textbf{falls} with
+          horizon.
+    \item Examples: $\sigma = 20\%$: 1-year SD of return $= 20\%$;
+          4-year SD $= 20\%/\sqrt{4} = 10\%$.
+    \item Empirically, volatility is not constant (regimes, crashes), but
+          lognormality remains the workhorse assumption behind BSM.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Black-Scholes-Merton Formulas}
+
+\begin{frame}{The BSM Pricing Formulas}
+  \begin{block}{European Call and Put (non-dividend stock)}
+    \[
+      c \;=\; S_0\, N(d_1) \;-\; K e^{-rT}\, N(d_2),
+    \]
+    \[
+      p \;=\; K e^{-rT}\, N(-d_2) \;-\; S_0\, N(-d_1),
+    \]
+      with
+    \[
+      d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)\,T}{\sigma \sqrt{T}},
+      \qquad
+      d_2 = d_1 - \sigma \sqrt{T} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $N(\cdot)$ = standard normal cumulative distribution.
+    \item $N(d_2)$ = risk-neutral probability that the call finishes in the
+          money; $S_0 N(d_1)$ = expected stock received conditional on exercise.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked BSM Example}
+  \begin{itemize}
+    \item $S_0 = 42$, $K = 40$, $r = 10\%$, $\sigma = 20\%$, $T = 0.5$
+          (Hull's classic example).
+    \[
+      d_1 = \frac{\ln(42/40) + (0.10 + 0.02)\,0.5}{0.20 \sqrt{0.5}}
+          = \frac{0.04879 + 0.06}{0.14142} = 0.7693 ,
+    \]
+    \[
+      d_2 = 0.7693 - 0.1414 = 0.6278 .
+    \]
+    \item $N(0.7693) = 0.7791$, $N(0.6278) = 0.7347$.
+    \[
+      c = 42 \times 0.7791 - 40\, e^{-0.05} \times 0.7347
+        = 32.722 - 27.961 = \$4.76 .
+    \]
+    \item Put: $N(-0.7693) = 0.2209$, $N(-0.6278) = 0.2653$:
+    \[
+      p = 40 \times 0.95123 \times 0.2653 - 42 \times 0.2209
+        = 10.097 - 9.278 = \$0.81 .
+    \]
+    \item Parity check: $c + Ke^{-rT} = 4.76 + 38.05 = 42.81$;
+          $p + S_0 = 0.81 + 42 = 42.81$. \checkmark
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limiting Cases of the BSM Formulas}
+  \begin{itemize}
+    \item As $T \to \infty$ (no dividends): $c \to S_0$ and $p \to 0$
+          --- a perpetual call \emph{is} the stock.
+    \item As $\sigma \to 0$: the stock becomes a bond; the call is worth
+          $\max(S_0 - K e^{-rT}, 0)$ and the put
+          $\max(K e^{-rT} - S_0, 0)$ --- the lower bounds are attained.
+    \item Deep in the money: $N(d_1) \to 1$, $N(d_2) \to 1$, so
+          $c \approx S_0 - K e^{-rT}$; the delta approaches 1.
+    \item Deep out of the money: $N(d_1), N(d_2) \to 0$; both options are
+          nearly worthless, and theta/vanish.
+    \item Exercise becomes imminent ($S_0 \to K e^{-rT}$ boundary, American
+          put): early exercise value peaks near the money.
+  \end{itemize}
+  \begin{alertblock}{Sanity Check}
+    Every price formula must collapse to these limits; if a computed option
+    value violates them, an input (usually $\sigma$ or $r$) is wrong.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Risk-Neutral Valuation}
+  \begin{block}{Principle}
+    In a no-arbitrage world, any derivative can be valued by
+    \emph{discounting its expected payoff at the risk-free rate}, where the
+    expectation is taken under the \textbf{risk-neutral measure}
+    (drift $r$ replaces $\mu$).
+    \[
+      c \;=\; e^{-rT}\, \widehat{E}\bigl[\max(S_T - K, 0)\bigr] .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Under BSM assumptions the option can be perfectly hedged by a
+          dynamically rebalanced stock--cash portfolio, so its value cannot
+          depend on risk preferences.
+    \item The expected growth rate of the stock $\mu$ disappears from the
+          formula --- only $\sigma$ matters for pricing.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Volatility and Dividends}
+
+\begin{frame}{Implied Volatility and Volatility Smiles}
+  \begin{block}{Definition}
+    The \textbf{implied volatility} of an option is the value of $\sigma$
+    that makes the BSM price equal to the market price:
+    find $\sigma$ with $c_{\text{BSM}}(\sigma) = c_{\text{market}}$.
+  \end{block}
+  \begin{itemize}
+    \item Inverting the BSM formula gives a market-consistent volatility
+          quote; ``vol'' is the language in which options trade.
+    \item \textbf{Volatility smile (preview)}: implied vol varies with strike
+          --- index options show downward-sloping smiles (crash fear),
+          currency options show U-shaped smiles, commodity smiles tilt up.
+    \item The smile tells us the lognormal assumption is imperfect; term
+          structure and smiles guide more advanced models (jump-diffusion,
+          stochastic vol, Heston).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Expected Return and Volatility Estimates}
+  \begin{itemize}
+    \item Historical volatility: estimate SD of $\ln(S_{i+1}/S_i)$ over daily
+          intervals; annualize by $\sqrt{252}$ trading days.
+    \item Example: 20 daily returns with sample SD $0.0155$:
+          daily vol $= 1.55\%$; annual vol
+          $= 0.0155 \sqrt{252} = 0.246 \approx 24.6\%$.
+    \item $\mu$ (real-world expected return) is \emph{not} needed for BSM
+          pricing --- remarkable consequence of hedging.
+    \item $\sigma$ \emph{is} needed and is the hardest input: use historical
+          estimates, GARCH-type forecasts, or implied vols.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dividends: European Options}
+  \begin{block}{Known Dividend Yield}
+    Replace $S_0$ by $S_0 e^{-qT}$ in the BSM formulas (or use $r - q$ in
+    $d_1$):
+    \[
+      c = S_0 e^{-qT} N(d_1) - K e^{-rT} N(d_2), \qquad
+      d_1 = \frac{\ln(S_0/K) + (r - q + \sigma^2/2) T}{\sigma \sqrt{T}} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Worked example: $S_0 = 42$, $K = 40$, $r = 10\%$, $q = 4\%$,
+          $\sigma = 20\%$, $T = 0.5$:
+          $d_1 = (0.04879 + 0.03 \times 0.5)/0.14142 = (0.04879 + 0.015)
+          /0.14142 = 0.4509$; $d_2 = 0.3095$.
+          $N(d_1) = 0.6739$, $N(d_2) = 0.6216$:
+    \[
+      c = 42 \times 0.98020 \times 0.6739 - 38.049 \times 0.6216
+        = 27.733 - 23.652 = \$4.08 .
+    \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{American Calls on Dividend-Paying Stocks}
+  \begin{itemize}
+    \item Early exercise can be optimal \textbf{just before ex-dividend
+          dates}: the dividend leaves the stock, reducing the call's value;
+          the call holder may capture it by exercising.
+    \item Rule: exercise early only if the dividend exceeds the ``interest
+          saved on $K$'' plus the insurance value of the remaining optionality.
+    \item In BSM terms, use \textbf{Black's approximation}: value the option
+      \begin{enumerate}
+        \item as if it matures just before the final ex-dividend date;
+        \item as if it matures at $T$ with $S_0$ reduced by the present value
+              of dividends;
+      \end{enumerate}
+      and take the \textbf{larger}.
+    \item For no dividends at all, early exercise is never optimal (Module 7).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item BSM assumes proportional (normal) changes in $S$; hence $S_T$ is
+          \textbf{lognormal} and $\ln S_T$ is normal with SD $\sigma\sqrt T$.
+    \item Return uncertainty per year falls as $\sigma/\sqrt{T}$; volatility
+          drag reduces expected compounded growth to $\mu - \sigma^2/2$.
+    \item \textbf{BSM formulas}: $c = S_0 N(d_1) - K e^{-rT} N(d_2)$,
+          $p = K e^{-rT} N(-d_2) - S_0 N(-d_1)$; example: $c = \$4.76$,
+          $p = \$0.81$ for $S_0=42$, $K=40$, $r=10\%$, $\sigma=20\%$, $T=0.5$.
+    \item Pricing is risk-neutral: $\mu$ drops out; only $\sigma$ matters.
+    \item Implied volatility inverts the formula; smiles show model limits.
+          Dividends: replace $S_0 \to S_0 e^{-qT}$; American calls may be
+          exercised before ex-dividend dates (Black's approximation).
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10: the Greeks --- delta hedging, gamma, theta, vega, rho, and
+    portfolio insurance (Hull Ch.~19).
+  \end{block}
+\end{frame}
+
+\end{document}

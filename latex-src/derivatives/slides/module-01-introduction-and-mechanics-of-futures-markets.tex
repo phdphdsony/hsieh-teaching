@@ -1,0 +1,353 @@
+% =========================================================
+% Module 1: Introduction and Mechanics of Futures Markets
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 1--2
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Introduction and Mechanics of Futures Markets}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~1--2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{What Derivatives Are}
+
+\begin{frame}{What Is a Derivative?}
+  \begin{block}{Definition}
+    A \textbf{derivative} is a financial instrument whose value \textbf{derives from}
+    (depends on) the value of an underlying variable: an asset price, an interest rate,
+    an exchange rate, a commodity price, or even a non-financial variable
+    (temperature, a credit event).
+  \end{block}
+  \begin{itemize}
+    \item The main underlyings in this course: stocks, stock indices, currencies,
+          bonds, interest rates, and commodities.
+    \item Derivatives are \textbf{contracts}: their payoff is a function of the
+          underlying price path.
+    \item Historically grown out of agricultural and commodity markets; today the
+          largest markets are in interest rates and credit derivatives.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Four Main Types of Derivatives}
+  \begin{block}{Taxonomy}
+    \begin{itemize}
+      \item \textbf{Forward contract}: OTC agreement to buy/sell an asset at a
+            fixed price on a specified future date; settled only at maturity.
+      \item \textbf{Futures contract}: the same idea, but exchange-traded and
+            \emph{marked to market daily}.
+      \item \textbf{Option}: the \emph{right}, not the obligation, to buy (call)
+            or sell (put) at a fixed strike price.
+      \item \textbf{Swap}: an agreement to exchange cash flows in the future,
+            e.g., fixed for floating interest payments.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Forwards/swaps: obligations for both parties; symmetric payoffs.
+    \item Options: obligation for the seller (writer) only; asymmetric payoffs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exchange-Traded versus OTC Markets}
+  \begin{itemize}
+    \item \textbf{Exchange-traded} (CME Group, ICE, Eurex): standardized contracts,
+          central counterparty clearing, transparent prices, margining.
+    \item \textbf{OTC} (over the counter): negotiated between two parties
+          (banks, dealers, corporates); flexible terms but counterparty credit risk.
+          Post-2008 reform: many standard OTC trades are now cleared centrally and
+          reported to trade repositories; margin rules apply.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lll}
+    \toprule
+    Feature & Exchange-Traded & OTC \\
+    \midrule
+    Contract terms & Standardized & Negotiated \\
+    Credit risk & Almost none (clearing house) & Counterparty risk \\
+    Liquidity & High & Lower \\
+    Regulation & Exchange + regulators & Reporting / clearing mandates \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Ways Derivatives Are Used}
+
+\begin{frame}{Use 1: Hedging}
+  \begin{block}{Hedging}
+    Hedging = taking a derivatives position that \textbf{offsets} an existing or
+    anticipated exposure to a price, interest rate, or exchange rate.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Short hedge} for someone who owns the asset or will sell it:
+          sell futures so that gains/losses on the futures offset losses/gains on the asset.
+    \item \textbf{Long hedge} for someone who will need to buy the asset:
+          buy futures to lock in a purchase price.
+    \item Hedging converts an uncertain outcome into a (nearly) certain one;
+          the firm trades expected upside for reduced risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hedging Example: An Oil Producer}
+  \begin{itemize}
+    \item Producer will sell 1{,}000 barrels in three months.
+    \item Spot oil: \$60.00/barrel; 3-month futures price: \$58.00/barrel.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    Spot price in 3 months & \$50 & \$58 & \$66 \\
+    \midrule
+    Revenue from oil (\$) & 50{,}000 & 58{,}000 & 66{,}000 \\
+    Short futures gain (\$) & +8{,}000 & 0 & $-8{,}000$ \\
+    \textbf{Total realized (\$)} & \textbf{58{,}000} & \textbf{58{,}000} & \textbf{58{,}000} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{alertblock}{Key Intuition}
+    The futures position makes total revenue independent of the oil price:
+    the producer has effectively locked in \$58 per barrel today.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Use 2: Speculation}
+  \begin{itemize}
+    \item Speculators take positions \emph{because they have a view} on where prices
+          will move; they accept risk in exchange for expected profit.
+    \item Derivatives provide \textbf{leverage}: a small initial outlay controls a
+          large notional amount.
+    \item Compare: \$50{,}000 invested in stock vs.\ in call options on that stock.
+          Options can produce a multiple of the stock's profit (or a 100\% loss).
+    \item Speculators are useful: they provide the liquidity that hedgers need.
+    \item Futures speculation requires posting margin only, so effective leverage
+          is much larger than in the cash market.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Use 3: Arbitrage}
+  \begin{block}{Definition}
+    An \textbf{arbitrage} is a riskless profit from a combination of trades that
+    exploits \textbf{mispricing} between markets, with no net investment.
+  \end{block}
+  \begin{itemize}
+    \item Example: a stock trades at \$100 in New York and its dollar-equivalent
+          price is \$102 in London $\Rightarrow$ buy in New York, sell in London.
+    \item The "law of one price" keeps forward/futures prices tightly linked to
+          spot prices through \textbf{cash-and-carry arbitrage} (Module 4).
+    \item Arbitrageurs keep markets efficient; most textbook pricing formulas
+          are derived from no-arbitrage arguments.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Criticisms and the Case for Derivatives}
+  \begin{alertblock}{Criticisms}
+    \begin{itemize}
+      \item Derivatives add speculative leverage; large losses (Barings 1995,
+            Orange County 1994) attract headlines.
+      \item "Weapons of mass destruction" view: complexity and interconnectedness
+            can amplify crises (2007--2008 credit crisis; CDOs and mortgage-backed
+            derivatives).
+    \end{itemize}
+  \end{alertblock}
+  \begin{block}{The Case For}
+    \begin{itemize}
+      \item Losses usually stem from \emph{misuse} (inadequate controls,
+            concealed positions), not from the instruments themselves.
+      \item Derivatives let firms hedge risks cheaply; farmers, airlines, banks
+            and pension funds all manage risk with them.
+      \item They improve price discovery and make markets more complete and
+            efficient.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Mechanics of Futures Markets}
+
+\begin{frame}{Futures Contract Specification}
+  \begin{itemize}
+    \item An exchange specifies: the \textbf{underlying asset} (grade/quality),
+          \textbf{contract size}, \textbf{delivery months}, \textbf{delivery
+          arrangements} (location, physical vs.\ cash settlement),
+          and \textbf{tick size} (minimum price move).
+    \item Examples (CME Group): corn, 5{,}000 bushels, cents per bushel;
+          crude oil, 1{,}000 barrels, \$ per barrel; S\&P 500 index futures,
+          \$250 per index point, cash settled.
+    \item Prices are quoted per unit of the asset; the contract notional equals
+          \textit{quoted price $\times$ contract size}.
+    \item \textbf{Position limits} and \textbf{price limits} (max daily move)
+          may apply, depending on the contract.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Convergence of Futures to Spot Price}
+  \begin{itemize}
+    \item As delivery approaches, the futures price \textbf{converges} to the
+          spot price of the asset.
+    \item Reason: if at delivery the futures price $F_T$ exceeded the spot $S_T$,
+          traders would short futures and buy the asset for delivery (riskless
+          profit $F_T - S_T$); the reverse if $F_T < S_T$.
+    \item Two convergence mechanisms:
+      \begin{itemize}
+        \item \textbf{Physical delivery}: short chooses delivery location/time;
+              long pays the settlement price and receives the asset.
+        \item \textbf{Cash settlement}: contract settled at the final settlement
+              price equal to the spot (e.g., stock index futures, Eurodollar).
+      \end{itemize}
+    \item The party with the \textbf{short position} retains flexibility: choice
+          of delivery date within the month, grade, and location.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Daily Settlement and Margin Accounts}
+  \begin{block}{Marking to Market}
+    Each day the contract is settled: gains are added to, and losses subtracted
+    from, a \textbf{margin account}. This eliminates the accumulation of credit
+    risk over the contract's life.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Initial margin}: deposit required to open a position.
+    \item \textbf{Maintenance margin}: a lower level; if equity falls below it,
+          a \textbf{margin call} requires topping back up to the initial margin.
+    \item The clearing house stands between buyer and seller; members post
+          margin to the clearing house, which nets positions.
+    \item Worked example follows on the next frame.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Margin Example: Long One Corn Futures}
+  \begin{itemize}
+    \item Long December corn at 430 cents/bushel; contract 5{,}000 bushels.
+    \item Initial margin \$2{,}000; maintenance margin \$1{,}500.
+    \item 1 cent/bushel move = \$50 per contract.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    Day & Settle (cents) & Daily gain (\$) & Margin account (\$) \\
+    \midrule
+    0 (open) & 430 & --- & 2{,}000 \\
+    1 & 426 & $-200$ & 1{,}800 \\
+    2 & 424 & $-100$ & 1{,}700 \\
+    3 & 419 & $-250$ & 1{,}450 $\to$ margin call \\
+    4 & 421 & +100 & 2{,}100 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item On day 3, equity \$1{,}450 $<$ \$1{,}500 $\Rightarrow$ deposit
+          \$550 to restore the \$2{,}000 initial margin.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reading Futures Quotes}
+  \begin{itemize}
+    \item A typical quote shows: \textbf{open}, \textbf{high}, \textbf{low},
+          \textbf{settlement} price, \textbf{change} from prior settlement,
+          and \textbf{open interest} (number of outstanding contracts).
+    \item \textbf{Settlement price}: price used for daily marking to market.
+    \item \textbf{Volume} = number of trades in the day; open interest measures
+          positions still open.
+    \item Open interest is lower for the near delivery month just after a new
+          contract starts trading and lower for the far months; volume and open
+          interest decline as the delivery month matures.
+  \end{itemize}
+  \begin{block}{Terminology}
+    \textbf{Long} = will buy; \textbf{short} = will sell. Buying to close a
+    previously sold position is \emph{offset} (most futures positions are
+    closed out by offset, not by delivery).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Traders, Orders, and Regulation}
+  \begin{itemize}
+    \item Trader types: \textbf{commissions brokers} (execute for clients) vs.
+          \textbf{locals} (trade own account); styles: scalpers (minutes/day),
+          day traders, position traders.
+    \item Order types: \textbf{market}, \textbf{limit}, \textbf{stop (stop-loss)},
+          \textbf{stop-limit}, \textbf{market-if-touched}, \textbf{fill-or-kill}.
+    \item Electronic trading has largely replaced open outcry; exchanges are
+          now demutualized and listed companies.
+    \item Regulation: CFTC (futures) and SEC (options on securities) in the
+          U.S.; exchanges set position limits and monitor trading;
+          clearing houses manage default risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{OTC Markets and Their Development}
+  \begin{itemize}
+    \item OTC trading grew enormously since the 1980s: interest rate swaps,
+          currency swaps, forward rate agreements, credit default swaps.
+    \item Banks act as market makers in "securities synthesized from derivatives",
+          matching counterparties on both sides of a trade.
+    \item \textbf{Post-2008 reforms}: standard swaps must be cleared centrally;
+          trades reported to repositories; higher capital and margin for
+          bilateral trades.
+    \item Clearing houses impose margining on cleared OTC derivatives, sharply
+          reducing counterparty credit risk relative to the pre-crisis model.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Derivatives (forwards, futures, options, swaps) derive value from
+          underlying variables; they are used to \textbf{hedge}, to
+          \textbf{speculate}, and to \textbf{arbitrage}.
+    \item Hedging trades uncertainty for certainty; speculation provides leverage
+          and liquidity; arbitrageurs enforce no-arbitrage pricing.
+    \item Futures markets: standardized contracts, \textbf{daily settlement}
+          through margin accounts, convergence of futures to spot at delivery,
+          and a clearing house as central counterparty.
+    \item OTC markets are flexible but credit-sensitive; post-2008 they are
+          increasingly cleared and reported.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 2: hedging strategies using futures --- basis risk, the optimal
+    hedge ratio, and beta hedging with stock index futures (Hull Ch.~3).
+  \end{block}
+\end{frame}
+
+\end{document}

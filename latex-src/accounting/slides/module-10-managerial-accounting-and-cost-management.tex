@@ -1,0 +1,304 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 10
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Managerial Accounting and Cost Management}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~12--16}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Managerial Accounting and Cost Concepts}
+
+\begin{frame}{Managerial vs.\ Financial Accounting}
+  \begin{center}
+  \small
+  \begin{tabular}{p{3.8cm}p{5.4cm}p{5.4cm}}
+    \toprule
+    \textbf{Attribute} & \textbf{Managerial} & \textbf{Financial} \\
+    \midrule
+    User & Managers inside the firm & Investors and creditors outside \\
+    Rules & None; reports fit the decision & GAAP required \\
+    Time focus & Future: budgets and plans & Past: completed periods \\
+    Level of detail & Product, department, activity & Firm as a whole \\
+    Frequency & Daily to continuous & Quarterly and annual \\
+    Verification & No external audit & Independent audit \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Managerial accounting is defined by the decisions it supports, not by rules it follows.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cost Classification by Behavior}
+  \begin{itemize}
+    \item \textbf{Variable costs} change in total with activity: direct materials, sales commissions.
+    \item \textbf{Fixed costs} stay constant in total within the relevant range: rent, salaries, insurance.
+    \item \textbf{Semivariable (mixed) costs} contain both elements: utility bills, delivery costs.
+    \item Per-unit and total behave oppositely:
+      \begin{itemize}
+        \item variable cost per unit is constant; total varies,
+        \item fixed cost per unit falls as volume rises; total is constant.
+      \end{itemize}
+  \end{itemize}
+  \begin{block}{Relevant Range}
+    Cost behavior descriptions hold only within the activity range the firm actually expects to operate in.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Product Costs vs.\ Period Costs}
+  \begin{center}
+  \small
+  \begin{tabular}{p{5.0cm}p{5.2cm}p{4.2cm}}
+    \toprule
+    \textbf{Cost} & \textbf{Classification} & \textbf{When Expensed} \\
+    \midrule
+    Direct materials & Product cost (inventory) & When goods are sold \\
+    Direct labor & Product cost (inventory) & When goods are sold \\
+    Manufacturing overhead & Product cost (inventory) & When goods are sold \\
+    Selling expenses & Period cost & Immediately \\
+    Administrative expenses & Period cost & Immediately \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Product costs ``attach'' to inventory and follow it through the balance sheet into COGS.
+    \item Period costs never touch inventory---matching puts them straight on the income statement.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Product Costing Overview}
+  \begin{itemize}
+    \item Total manufacturing cost $=$ \textbf{direct materials} $+$ \textbf{direct labor} $+$ \textbf{manufacturing overhead}.
+    \item Overhead (indirect materials, supervision, depreciation) must be allocated to products using a rate, e.g., per machine hour or per direct labor hour.
+    \item \textbf{Job-order costing}: costs accumulated by identifiable job or batch (construction, custom machinery).
+    \item \textbf{Process costing}: costs averaged over continuous output (refineries, chemicals).
+    \item Costing choice shapes reported unit cost and thus pricing decisions.
+  \end{itemize}
+\end{frame}
+
+\section{Cost-Volume-Profit Analysis}
+
+\begin{frame}{Contribution Margin}
+  \begin{block}{Definitions}
+    \[
+      \text{Unit CM} = \text{Price} - \text{Variable cost per unit}
+      \qquad
+      \text{CM ratio} = \frac{\text{CM}}{\text{Price}}
+    \]
+  \end{block}
+  \begin{block}{Worked Example}
+    Price \$50, variable cost \$30 per unit:
+    \[
+      \text{Unit CM} = 50 - 30 = \$20
+      \qquad
+      \text{CM ratio} = \frac{20}{50} = 40\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Each unit sold contributes \$20 toward covering fixed costs, then toward profit.
+    \item Contribution margin replaces gross margin when analyzing decisions about volume and price.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Break-Even Analysis: Units and Dollars}
+  \begin{block}{Break-Even Formulas}
+    \[
+      \text{BE units} = \frac{\text{Fixed costs}}{\text{Unit CM}} = \frac{60{,}000}{20} = 3{,}000 \text{ units}
+    \]
+    \[
+      \text{BE dollars} = \frac{\text{Fixed costs}}{\text{CM ratio}} = \frac{60{,}000}{0.40} = \$150{,}000
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Check: 3{,}000 units $\times$ \$50 $=$ \$150{,}000 of sales---identical answer.
+    \item Below 3{,}000 units the firm loses money; above it, each unit adds \$20 of profit.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Margin of Safety and Target Profit}
+  \begin{block}{Margin of Safety}
+    Expected sales are 4{,}000 units (\$200{,}000):
+    \[
+      \text{MOS} = 200{,}000 - 150{,}000 = \$50{,}000 \quad (25\% \text{ of expected sales})
+    \]
+  \end{block}
+  \begin{block}{Target Profit}
+    Units needed to earn \$40{,}000:
+    \[
+      \frac{\text{Fixed costs} + \text{Target profit}}{\text{Unit CM}} = \frac{60{,}000 + 40{,}000}{20} = 5{,}000 \text{ units}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The margin of safety measures how far sales can fall before losses begin.
+  \end{itemize}
+\end{frame}
+
+\section{Budgeting and Standards}
+
+\begin{frame}{Cost Planning: The Operating Budget}
+  \begin{itemize}
+    \item A budget is a \textbf{quantitative plan} expressed in dollars and units for a future period.
+    \item The \textbf{master budget} assembles supporting schedules:
+      \begin{itemize}
+        \item sales budget (the starting point, from the sales forecast),
+        \item production budget in units (sales $+$ desired ending inventory $-$ beginning inventory),
+        \item purchases of materials, direct labor, and overhead budgets,
+        \item selling and administrative expense budget,
+        \item budgeted income statement.
+      \end{itemize}
+    \item Budgets coordinate departments and set benchmarks for later evaluation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Cash Budget}
+  \begin{itemize}
+    \item Converts accrual-based plans into expected \textbf{cash receipts and payments}.
+    \item Sections:
+      \begin{itemize}
+        \item cash receipts (collections subject to credit terms and delays),
+        \item cash payments (suppliers, wages, overhead, taxes, capital spending),
+        \item financing (borrowings and repayments to keep a minimum cash balance).
+      \end{itemize}
+    \item Profitable firms can still run out of cash---the cash budget exposes the timing gap.
+  \end{itemize}
+  \begin{alertblock}{Why Both Budgets?}
+    The income statement plans profitability; the cash budget plans survival.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Standard Costs and Variance Analysis}
+  \begin{itemize}
+    \item A \textbf{standard cost} is a carefully set cost per unit of input, per unit of output.
+    \item Differences from actual costs are \textbf{variances}, split into price and usage (quantity) effects.
+  \end{itemize}
+  \begin{block}{Worked Materials Variance}
+    Standard: 2 kg at \$5 per kg; actual output 1{,}000 units used 2{,}100 kg at \$4.80 per kg.
+    \[
+      \text{Price variance} = (4.80 - 5.00) \times 2{,}100 = \$420 \text{ F}
+    \]
+    \[
+      \text{Usage variance} = (2{,}100 - 2{,}000) \times 5.00 = \$500 \text{ U}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Cheap material (favorable price) caused waste (unfavorable usage)---a classic trade-off.
+  \end{itemize}
+\end{frame}
+
+\section{Relevant Costs for Decisions}
+
+\begin{frame}{Relevant Cost Principles}
+  \begin{itemize}
+    \item A cost or benefit is \textbf{relevant} if it differs between the alternatives and lies in the future.
+    \item \textbf{Sunk costs} are never relevant: the money is already spent.
+    \item \textbf{Allocated common fixed costs} usually do not change---beware of them in analyses.
+    \item Focus on \textbf{incremental (differential) costs and revenues} only.
+  \end{itemize}
+  \begin{block}{Key Intuition}
+    Ask not ``what does it cost?'' but ``what does the cost \emph{become} if we choose this alternative?''
+  \end{block}
+\end{frame}
+
+\begin{frame}{Special Order Decision: Worked Example}
+  \begin{itemize}
+    \item Capacity 10{,}000 units; currently making 8{,}000 at \$50. A customer offers \$34 per unit for 2{,}000 units.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & \textbf{Per Unit (\$)} & \textbf{Total (\$)} \\
+    \midrule
+    Offer price & 34 & 68{,}000 \\
+    Variable cost & 30 & 60{,}000 \\
+    \midrule
+    Incremental contribution margin & 4 & 8{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Fixed costs exist either way: they are \textbf{irrelevant}.
+    \item Accept if spare capacity exists and regular sales are unaffected---the offer adds \$8{,}000 of profit.
+    \item Caution: the discounted price must not leak into the regular market.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Make-or-Buy Decision: Worked Example}
+  \begin{center}
+  \small
+  \begin{tabular}{p{6.6cm}rr}
+    \toprule
+    & \textbf{Make (\$)} & \textbf{Buy (\$)} \\
+    \midrule
+    Purchase price from supplier (5{,}000 units) & & 130{,}000 \\
+    Direct materials & 60{,}000 & \\
+    Direct labor & 40{,}000 & \\
+    Variable overhead & 10{,}000 & \\
+    Allocated fixed overhead (unavoidable) & 40{,}000 & 40{,}000 \\
+    \midrule
+    Total & 150{,}000 & 170{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Relevant comparison: variable cost \$110{,}000 to make vs.\ \$130{,}000 to buy $\Rightarrow$ \textbf{make} and save \$20{,}000.
+    \item Allocated fixed overhead appears on both sides, so it cancels.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Managerial accounting serves internal decisions: future-oriented, unregulated, detailed.
+    \item Classify costs by behavior (fixed, variable) and by attachment (product vs.\ period).
+    \item CVP: with \$20 unit CM and \$60{,}000 fixed costs, break-even is 3{,}000 units (\$150{,}000); target profit of \$40{,}000 needs 5{,}000 units.
+    \item Budgets plan operations and cash; standard costs create variances that diagnose problems.
+    \item Relevant costs only: special order accepted for \$8{,}000 incremental CM; make rather than buy, saving \$20{,}000.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    You now have the full toolkit: from the accounting equation to ratio analysis to management decisions---\emph{know what the numbers mean}.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,104 @@
+% Syllabus — Advanced Derivatives (companion module)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=4pt,topsep=5pt}
+\newtcolorbox{infobox}{colback=NTHUPurple!6,colframe=NTHUPurple!70,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm}
+
+\begin{document}
+
+\begin{center}
+  {\color{NTHUPurple}\Huge\bfseries Advanced Derivatives}\\[6pt]
+  {\large\itshape Companion Module to Options, Futures, and Other Derivatives}\\[8pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small 15-Week Self-Paced Online Course $\;\cdot\;$ Teaching Website Edition}
+\end{center}
+
+\vspace{4pt}\rule{\textwidth}{1pt}\vspace{8pt}
+
+\section*{Course Information}
+
+\begin{infobox}
+\textbf{Level:} Advanced undergraduate / beginning graduate\\
+\textbf{Format:} Online / distance learning (self-paced modules with weekly study plan)\\
+\textbf{Duration:} 15 weeks (4--6 hours of study per week)\\
+\textbf{Prerequisites:} An introductory course in derivatives (e.g., the website's \textit{Options, Futures, and Other Derivatives} module) and a quantitative background\\
+\textbf{Language:} All teaching materials are in English\\
+\textbf{Textbook:} Hull, J.~C., \textit{Options, Futures, and Other Derivatives}, 11th edition (Global Edition), Pearson
+\end{infobox}
+
+\section*{Course Description}
+
+This module is intended for students who have a quantitative background and wish to
+deepen their knowledge of the way in which derivatives can be analyzed. Topics include
+Wiener processes and It\^o's lemma, the Black--Scholes differential equation, numerical
+procedures (binomial and trinomial trees, Monte Carlo simulation, finite difference
+methods), credit derivatives, exotic options, martingale pricing, and interest rate
+models. The emphasis is on understanding the models behind modern pricing desks rather
+than on the products alone.
+
+\section*{Learning Outcomes}
+
+After completing this module, students should be able to:
+\begin{enumerate}
+  \item model asset price dynamics with Wiener processes and apply It\^o's lemma;
+  \item derive and interpret the Black--Scholes differential equation and the roles of replication and no-arbitrage;
+  \item implement binomial trees, Monte Carlo simulation, and finite difference methods for option valuation;
+  \item describe the main families of credit derivatives and the mechanics of CDS valuation;
+  \item classify exotic options and outline the valuation issues they raise;
+  \item explain the martingale approach and equivalent martingale measures;
+  \item outline the major equilibrium and no-arbitrage interest rate models (Vasicek, Cox--Ingersoll--Ross, Ho--Lee, Hull--White, LIBOR market model).
+\end{enumerate}
+
+\section*{Weekly Study Plan}
+
+\begin{longtable}{@{}p{1.6cm}p{7.2cm}p{7.2cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Topic} & \textbf{Reading / Materials} \\
+\midrule
+\endhead
+1 & Introduction; Wiener processes and It\^o's lemma & Hull Ch.~14 \\
+2 & The Black--Scholes--Merton model and the differential equation & Hull Ch.~15 (esp.\ 15.6--15.9) \\
+3--4 & Numerical procedures: binomial and trinomial trees; Monte Carlo simulation; finite difference methods & Hull Ch.~21 \\
+5 & Alternatives to Black--Scholes: volatility smiles and the elasticity approach & Hull Ch.~20; Sec.~27.1--27.3 \\
+6--7 & Credit derivatives & Sec.~24.2; Ch.~25 \\
+8--9 & Exotic options and their valuation & Hull Ch.~26; Sec.~27.4--27.8 \\
+10 & Martingales and measures & Hull Ch.~28 \\
+11--13 & Interest rate derivatives: equilibrium models, no-arbitrage models, tree implementation, swaps revisited & Hull Ch.~29--34 \\
+14 & Energy and commodity derivatives; real options & Hull Ch.~35--36 \\
+15 & Course review & Hull Ch.~37 \\
+\bottomrule
+\end{longtable}
+
+\section*{Assessment (Suggested Scheme for Distance Learning)}
+
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Component & Weight & Notes \\
+\midrule
+Weekly reading and videos & --- & Self-paced study \\
+Online self-tests & 30\% & Topic quizzes with instant feedback \\
+Problem sets & 30\% & Three problem sets (Weeks 4, 9, 13) \\
+Final self-assessment & 40\% & Cumulative online final quiz \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\section*{Study Suggestions for Distance Learners}
+
+\begin{itemize}
+  \item Work with pencil and paper for It\^o calculus, and with a spreadsheet (or Python/R) for the numerical methods.
+  \item Program the binomial tree yourself before using library routines; the exercise reveals most common misconceptions.
+  \item Chapters 28--33 are mathematically demanding: allow twice the suggested time if this is your first exposure to continuous-time finance.
+\end{itemize}
+
+\end{document}

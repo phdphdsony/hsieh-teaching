@@ -1,0 +1,266 @@
+% =========================================================
+% Financial Risk Management — Module 04
+% Interest Rate Risk (Ch. 8)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Interest Rate Risk}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Interest Rates and the Term Structure}
+
+\begin{frame}{Types of Interest Rates and Their Determinants}
+  \begin{itemize}
+    \item \textbf{Treasury rates:} yields on government bonds --- the benchmark ``risk-free'' rates.
+    \item \textbf{Reference rates:} unsecured bank borrowing rates (historically LIBOR; now largely replaced by risk-free overnight rates such as SOFR).
+    \item \textbf{Repo rates:} secured borrowing rates using collateral; typically below reference rates.
+    \item \textbf{Central bank rates:} policy rates (e.g., the federal funds rate) steer all other rates.
+  \end{itemize}
+  \begin{block}{Determinants of the Level of Rates}
+    \begin{itemize}
+      \item Demand and supply of funds (household saving, corporate investment).
+      \item Monetary policy and expected inflation.
+      \item The macroeconomic cycle: rates usually rise in expansions, fall in recessions.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Term Structure and Yield Curve}
+  \begin{itemize}
+    \item The \textbf{yield curve} plots yields against maturity; it is usually \emph{upward sloping}, sometimes flat, inverted, or humped.
+    \item \textbf{Expectations theory:} long rates reflect the average of expected future short rates (explains why curves move together).
+    \item \textbf{Liquidity preference theory:} investors demand a premium for lending long, biasing the curve upward.
+    \item \textbf{Market segmentation:} supply and demand in each maturity segment shape the curve separately.
+    \item An \emph{inverted} curve (short rates above long rates) has historically preceded U.S. recessions.
+  \end{itemize}
+  \begin{alertblock}{Why Banks Care}
+    Banks borrow short and lend long: the level \emph{and the shape} of the curve drive net interest income.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Net Interest Income Management}
+
+\begin{frame}{The Repricing Gap Approach}
+  \begin{block}{Definitions}
+    \begin{align*}
+      \text{Rate-sensitive assets (RSA)} &: \text{assets repricing within the horizon } T \\
+      \text{Rate-sensitive liabilities (RSL)} &: \text{liabilities repricing within } T \\
+      \text{Gap} &= \text{RSA} - \text{RSL}, \qquad
+      \Delta \text{NII} \approx \text{Gap} \times \Delta R
+    \end{align*}
+  \end{block}
+  \begin{itemize}
+    \item A \emph{positive} gap: NII rises when rates rise. A \emph{negative} gap: NII falls when rates rise.
+    \item Choose the horizon $T$ (3 months, 1 year) and bucket assets/liabilities by their \emph{next repricing date}.
+    \item Banks set target gaps deliberately, taking a view on rates --- that is a (partly speculative) management choice.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Repricing Gap}
+  \begin{center}
+    \small
+    \begin{tabular}{lrr}
+      \toprule
+      \textbf{Item} & \textbf{Amount (\$M)} & \textbf{Reprices within 1 year?} \\
+      \midrule
+      Floating-rate loans & $80$ & Yes (RSA) \\
+      5-year fixed-rate securities & $20$ & No \\
+      Cash & $5$ & No \\
+      Short-term deposits & $95$ & Yes (RSL) \\
+      Long-term debt & $0$ & --- \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Gap $= 80 - 95 = -15$ (\$M).
+    \item If all rates rise by $1\%$: $\Delta \text{NII} \approx -15 \times 0.01 = -\$0.15$M per year.
+    \item If rates fall by $1\%$, NII rises by about $\$0.15$M: the bank is positioned to \emph{benefit from falling rates}.
+    \item To neutralize: increase short-term assets or swap some floating income into fixed (see hedging frame).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two Approaches: NII versus Market Value}
+  \begin{itemize}
+    \item \textbf{NII (income) approach:} asks how a rate change affects next year's net interest income --- a \emph{flow} measure (gap analysis).
+    \item \textbf{Market-value (duration) approach:} asks how a rate change affects the \emph{value of equity} today --- a \emph{stock} measure.
+    \item They can disagree: a positive gap can be good for NII while the market value of long assets falls.
+    \item Regulators increasingly focus on the market-value view (economic value of equity), which is where \textbf{duration} enters.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Gap analysis measures risk over one repricing period; duration measures the sensitivity of the whole balance sheet's value to rates.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Duration Analysis}
+
+\begin{frame}{Duration: Definition}
+  \begin{block}{Macaulay Duration}
+    The weighted average time to receive the bond's cash flows, weights $=$ present value shares:
+    \begin{equation*}
+      D = \sum_{i=1}^{n} t_i \, \frac{C_i\, e^{-y t_i}}{P}
+    \end{equation*}
+    where $P=\sum_i C_i e^{-yt_i}$ is the bond price and $y$ the (continuously compounded) yield.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Modified duration:} $D^{*} = D$ (adjusting for compounding) measures percentage price change per unit change in yield:
+      $\Delta P \approx -D \, P \, \Delta y / (1+y)$.
+    \item A zero-coupon bond has duration $=$ maturity; coupons pull duration below maturity.
+    \item Longer duration $\Rightarrow$ more sensitive to rates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Duration of a 5\% Coupon Bond}
+  \begin{itemize}
+    \item 3-year bond, $5\%$ annual coupon, face value $100$, yield $5\%$ (price $=100$).
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{rrrrr}
+      \toprule
+      $t$ & Cash flow & PV at $5\%$ & Weight & $t \times$ Weight \\
+      \midrule
+      1 & $5$   & $4.762$  & $0.0476$ & $0.0476$ \\
+      2 & $5$   & $4.535$  & $0.0454$ & $0.0907$ \\
+      3 & $105$ & $90.703$ & $0.9070$ & $2.7211$ \\
+      \midrule
+      Total & & $100.000$ & $1.0000$ & $2.8594$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Duration $D \approx 2.86$ years (less than maturity 3 because of the coupons).
+    \item Price impact of $+1\%$ yield: $\Delta P \approx -2.86 \times 100 \times 0.01 \approx -\$2.72$ per $\$100$ face.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Duration of a Bond Portfolio}
+  \begin{block}{Portfolio Duration}
+    The duration of a portfolio is the \emph{value-weighted average} of the durations of its components:
+    \begin{equation*}
+      D_P = \sum_i w_i \, D_i, \qquad w_i = \frac{V_i}{\sum_j V_j}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Example: $\$10$M of bond A with $D_A = 2.5$, $\$15$M of bond B with $D_B = 7$.
+    \item $D_P = \frac{10 \times 2.5 + 15 \times 7}{25} = \frac{130}{25} = 5.2$ years.
+    \item A $+1\%$ yield rise costs about $5.2\%$ of portfolio value: $\Delta P \approx -0.052 \times 25\text{M} = -\$1.3$M.
+    \item Caution: the weighted average assumes a \emph{parallel} shift --- all yields move by the same amount.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A Bank's Interest Rate Exposure: The Equity View}
+  \begin{block}{Change in Equity from a Parallel Shift}
+    \begin{equation*}
+      \Delta E \approx -\bigl(D_A - k\, D_L\bigr) \times A \times \frac{\Delta y}{1+y},
+      \qquad k = \frac{L}{A}
+    \end{equation*}
+    with assets $A$, liabilities $L$, and durations $D_A$, $D_L$.
+  \end{block}
+  \begin{itemize}
+    \item Example: $A = \$100$M, $L = \$90$M ($k = 0.9$), $D_A = 4$ years, $D_L = 1$ year.
+    \item If $\Delta y = +1\%$: $\Delta E \approx -(4 - 0.9\times 1)\times 100 \times 0.01 = -\$3.1$M.
+    \item Equity falls from $\$10$M to $\$6.9$M --- a $31\%$ loss from a $1\%$ rate move.
+    \item Immunization: choose the liability mix so $D_A = k D_L$ to make $\Delta E \approx 0$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hedging Interest Rate Risk with Futures}
+  \begin{block}{Number of Contracts}
+    \begin{equation*}
+      N^{*} = \frac{D_P \times P_{\text{portfolio}}}{D_{\text{F}} \times P_{\text{F}}}
+    \end{equation*}
+    where $P_F$ is the futures contract price and $D_F$ the duration of the underlying (cheapest-to-deliver) bond.
+  \end{block}
+  \begin{itemize}
+    \item Example: portfolio worth $\$10$M with $D_P = 5.2$; T-bond futures priced at $\$95{,}000$ with $D_F = 9.2$.
+    \item $N^{*} = \dfrac{5.2 \times 10{,}000{,}000}{9.2 \times 95{,}000} \approx 59.5$.
+    \item To reduce duration: \textbf{short} about 60 contracts; to increase duration: \textbf{long}.
+    \item Also used to lock in a rate temporarily (e.g., ahead of a bond issuance or a loan pricing date).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hedging with Interest Rate Swaps}
+  \begin{itemize}
+    \item A swap exchanges fixed for floating payments on a notional principal --- an instrument to \emph{change} the fixed/floating mix without altering the balance sheet.
+    \item Bank with \emph{floating-rate assets} (loans) funded by \emph{fixed-rate} deposits: NII falls if rates fall.
+    \item Hedge: enter a swap to \textbf{receive fixed, pay floating} --- the floating payments received replace lost loan income when rates fall.
+    \item The reverse mismatch (fixed assets, floating liabilities) is hedged by \emph{paying fixed, receiving floating}.
+    \item Swap notional is set so that the change in swap value offsets the desired change in NII or in equity value.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Swaps convert a floating-rate book into a fixed-rate book (or vice versa) at low transaction cost.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Nonparallel Yield Curve Shifts}
+  \begin{itemize}
+    \item Duration analysis assumes \textbf{parallel shifts}; real curves twist: short rates move one way, long rates the other.
+    \item \textbf{Steepening/flattening} changes the \emph{spread} between long and short rates --- very relevant to banks that borrow short and lend long.
+    \item \textbf{Principal component analysis (PCA)} shows curve movements are well described by three factors: \emph{level} (explains most of the movement), \emph{steepness} (slope), and \emph{curvature}.
+    \item A portfolio can be hedged so it is immune to each of the three factors (level-, slope-, curvature-neutral).
+  \end{itemize}
+  \begin{block}{Practical Note}
+    Hedging against level plus steepness covers most curve risk; pure curvature exposure is usually small but can be hedged with butterfly positions.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Rates are driven by monetary policy, inflation expectations, and the cycle; the curve reflects expectations, liquidity preference, and market segmentation.
+    \item The \textbf{gap approach}: $\Delta \mathrm{NII} \approx \text{Gap} \times \Delta R$ (example: gap $-15$M, $-\$0.15$M per $+1\%$ rise).
+    \item \textbf{Duration} measures value sensitivity: the 3-year coupon bond had $D \approx 2.86$; the portfolio averaged to $5.2$ years; the bank's equity fell $\$3.1$M on a $+1\%$ shift.
+    \item Neutralize with futures ($N^{*} \approx 60$ contracts short) or convert with swaps (receive fixed to hedge falling rates).
+    \item Real curves shift nonparallel: PCA factors (level, steepness, curvature) refine the hedge.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5: Volatility, Correlation, and Copulas --- the statistical machinery behind VaR (Ch.~10--11).
+  \end{block}
+\end{frame}
+
+\end{document}

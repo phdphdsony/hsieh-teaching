@@ -1,0 +1,254 @@
+% =========================================================
+% Problem Set 1 -- Accounting: What the Numbers Mean
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Accounting --- The Accounting Environment, Financial Statements, and Transaction Analysis}\\[6pt]
+  {\large Accounting: What the Numbers Mean}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Marshall, McManus, and Viele, \textit{Accounting: What the Numbers Mean}, 12th edition, Chapters 1--4}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following statements best describes the difference between financial
+        accounting and managerial accounting?
+  \begin{enumerate}[label=(\alph*)]
+    \item Managerial accounting serves mainly external users; financial accounting serves
+          internal decision makers.
+    \item Financial accounting reports follow no formal rules; managerial accounting reports
+          must comply with generally accepted accounting principles (GAAP).
+    \item Financial accounting is directed mainly toward external users (investors, creditors,
+          and regulators); managerial accounting serves internal decision makers.
+    \item Managerial accounting is more heavily regulated than financial accounting.
+  \end{enumerate}
+
+  \item At the end of its first year of operations, a company has total assets of \$86,000 and
+        total liabilities of \$32,000. What is total stockholders' equity?
+  \begin{enumerate}[label=(\alph*)]
+    \item \$118,000
+    \item \$54,000
+    \item \$32,000
+    \item \$86,000
+  \end{enumerate}
+
+  \item Which financial statement reports the revenues, expenses, and net income of an entity
+        \emph{for a period of time}?
+  \begin{enumerate}[label=(\alph*)]
+    \item Balance sheet
+    \item Statement of cash flows
+    \item Statement of changes in stockholders' equity
+    \item Income statement
+  \end{enumerate}
+
+  \item The president of a company uses \$5,000 of company cash for a personal vacation. The
+        accountant records the payment as a withdrawal that reduces stockholders' equity rather
+        than as a company expense. Which accounting concept supports this treatment?
+  \begin{enumerate}[label=(\alph*)]
+    \item The cost principle
+    \item The entity (separate economic entity) assumption
+    \item The going-concern assumption
+    \item The conservatism convention
+  \end{enumerate}
+
+  \item At year-end a firm has cash of \$22,000, accounts receivable of \$28,000, merchandise
+        inventory of \$40,000, accounts payable of \$30,000, and a short-term note payable of
+        \$15,000. The current ratio is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 1.5
+    \item 0.5
+    \item 2.0
+    \item 3.0
+  \end{enumerate}
+
+  \item If a firm fails to record the year-end adjusting entry to accrue \$4,000 of wages earned
+        by employees but not yet paid, then at year-end:
+  \begin{enumerate}[label=(\alph*)]
+    \item liabilities are understated and net income is overstated
+    \item assets are understated and net income is understated
+    \item liabilities are overstated and net income is understated
+    \item expenses are overstated and stockholders' equity is overstated
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Delta Company reported net income of \$36,000 for the year. Selected balance sheet data:
+
+  \begin{center}
+  \begin{tabular}{lr}
+    \toprule
+    Item & Amount \\
+    \midrule
+    Total assets, January 1 & \$200,000 \\
+    Total assets, December 31 & 280,000 \\
+    Total stockholders' equity, January 1 & 100,000 \\
+    Total stockholders' equity, December 31 & 140,000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  Calculate (a) return on assets (ROA), using \emph{average} total assets, and
+  (b) return on equity (ROE), using \emph{average} stockholders' equity.
+
+  \item Using the accounting equation (\( \text{Assets} = \text{Liabilities} +
+        \text{Stockholders' Equity} \)), compute the missing amount for each independent case:
+
+  \begin{center}
+  \begin{tabular}{lrrr}
+    \toprule
+    Case & Assets & Liabilities & Stockholders' Equity \\
+    \midrule
+    A & \$120,000 & \$45,000 & ? \\
+    B & ?         & 60,000   & \$90,000 \\
+    C & 210,000   & ?        & 130,000 \\
+    D & 95,000    & 38,000   & ? \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  In addition, Case D's stockholders' equity rose from \$44,000 at the beginning of the year to
+  its year-end balance shown above, with no additional investment and no dividends. What was
+  Case D's net income for the year?
+
+  \item Echo Company completed the following transactions during its first month of operations.
+        Prepare the journal entry for each transaction.
+  \begin{enumerate}[label=(\alph*)]
+    \item Issued 5,000 shares of \$1 par value common stock for \$40,000 cash.
+    \item Purchased equipment for \$18,000; paid \$6,000 cash and signed a one-year,
+          9\% note payable for the balance.
+    \item Performed services for customers on account, \$12,000.
+    \item Collected \$7,000 cash from customers on account.
+    \item Paid \$2,000 of the note payable plus one month of interest on the entire
+          remaining note balance.
+    \item Paid wages of \$3,500.
+  \end{enumerate}
+  Which of these transactions increased total stockholders' equity?
+
+  \item Fox Company's accounting records show the following balances at December 31, before
+        year-end adjustments:
+  \begin{itemize}
+    \item Prepaid Insurance: \$2,400 (a 12-month policy purchased on September 1).
+    \item Unearned Service Revenue: \$6,000 received in advance; \$4,500 of the services
+          had been earned by December 31.
+    \item Wages earned by employees during December, to be paid in January: \$2,800.
+    \item Office Equipment: depreciation for the year, \$1,900.
+    \item Office Supplies: account balance \$1,700; a physical count shows \$400 on hand.
+  \end{itemize}
+  (a) Prepare the adjusting entry required for each item. (b) Compute the total effect of
+  these adjustments on net income for the year.
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Financial accounting is oriented toward external users (investors, creditors,
+regulators) and must follow GAAP; managerial accounting serves internal decision makers and is
+not bound by GAAP, so it may use any format or level of detail that managers find useful.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b) \$54,000.} The accounting equation gives
+Assets \$86,000 $-$ Liabilities \$32,000 = Stockholders' equity \$54,000.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (d) Income statement.} The income statement covers a \emph{period of time} and
+reports revenues and expenses; the balance sheet is a point-in-time statement, and the
+statement of cash flows also covers a period but classifies cash receipts and payments.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b) Entity assumption.} The entity assumption requires that the transactions of the
+business be kept separate from the personal transactions of its owners, so a withdrawal is a
+return of owners' equity, not an expense of the business.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c) 2.0.} Current assets = \$22,000 + \$28,000 + \$40,000 = \$90,000; current
+liabilities = \$30,000 + \$15,000 = \$45,000; current ratio = 90,000 / 45,000 = 2.0.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} Omitting the accrual means wages payable (a liability) is never recorded, so
+liabilities are understated; the wage expense is also omitted, so expenses are understated and
+net income (and stockholders' equity) is overstated.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Average total assets = (200,000 + 280,000)/2 = \$240,000, so
+ROA = 36,000 / 240,000 = \textbf{15\%}. (b) Average stockholders' equity =
+(100,000 + 140,000)/2 = \$120,000, so ROE = 36,000 / 120,000 = \textbf{30\%}.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} Case A: Equity = 120,000 $-$ 45,000 = \textbf{\$75,000}.
+Case B: Assets = 60,000 + 90,000 = \textbf{\$150,000}.
+Case C: Liabilities = 210,000 $-$ 130,000 = \textbf{\$80,000}.
+Case D: Equity = 95,000 $-$ 38,000 = \textbf{\$57,000}. Net income = change in equity with no
+investments or dividends = 57,000 $-$ 44,000 = \textbf{\$13,000}.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} Entries:
+(a) Dr.\ Cash 40,000; Cr.\ Common Stock 5,000, Cr.\ Additional Paid-In Capital 35,000.
+(b) Dr.\ Equipment 18,000; Cr.\ Cash 6,000, Cr.\ Notes Payable 12,000.
+(c) Dr.\ Accounts Receivable 12,000; Cr.\ Service Revenue 12,000.
+(d) Dr.\ Cash 7,000; Cr.\ Accounts Receivable 7,000.
+(e) Dr.\ Notes Payable 2,000 and Interest Expense 90 (= 12,000 $\times$ 9\% $\times$ 1/12);
+Cr.\ Cash 2,090.
+(f) Dr.\ Wages Expense 3,500; Cr.\ Cash 3,500.
+Stockholders' equity increased through (a) paid-in capital and (c) revenue.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} Adjustments:
+(a) Dr.\ Insurance Expense 800; Cr.\ Prepaid Insurance 800 (4 months $\times$ \$200).
+(b) Dr.\ Unearned Service Revenue 4,500; Cr.\ Service Revenue 4,500.
+(c) Dr.\ Wages Expense 2,800; Cr.\ Wages Payable 2,800.
+(d) Dr.\ Depreciation Expense 1,900; Cr.\ Accumulated Depreciation 1,900.
+(e) Dr.\ Supplies Expense 1,300; Cr.\ Office Supplies 1,300 (1,700 $-$ 400).
+Total effect: net income decreases by 800 + 4,500 + 2,800 + 1,900 + 1,300 = \textbf{\$11,300}.
+\end{ansbox}
+
+\end{document}

@@ -1,0 +1,289 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 6
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Noncurrent Assets}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~6}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Acquisition Cost and Depreciation}
+
+\begin{frame}{Noncurrent Assets: Overview}
+  \begin{center}
+  \small
+  \begin{tabular}{p{4.6cm}p{5.2cm}p{4.8cm}}
+    \toprule
+    \textbf{Category} & \textbf{Examples} & \textbf{Cost Expensed As} \\
+    \midrule
+    Property, plant, and equipment & Land, buildings, machinery & Depreciation (except land) \\
+    Intangible assets & Patents, trademarks, goodwill & Amortization (goodwill tested for impairment) \\
+    Natural resources & Mines, oil and gas reserves, timber & Depletion \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Common idea: capitalize the cost, then \textbf{expense it over the periods benefited}.
+    \item These assets represent capacity: they support operations for many periods.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Acquisition Cost}
+  \begin{itemize}
+    \item Record assets at \textbf{historical cost}: all outlays needed to get the asset ready for use (purchase price, freight, installation).
+    \item \textbf{Land} is not depreciated because its usefulness does not get used up.
+    \item A \textbf{lump-sum purchase} must be allocated among the assets based on relative appraised values.
+  \end{itemize}
+  \begin{block}{Worked Example: Lump-Sum Allocation}
+    Pay \$500{,}000 for land, building, and equipment appraised at 150{,}000, 300{,}000, and 150{,}000 (total 600{,}000).
+    \[
+      \text{Land: } 500{,}000 \times \tfrac{150}{600} = 125{,}000
+      \quad
+      \text{Building: } 250{,}000
+      \quad
+      \text{Equipment: } 125{,}000
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Depreciation Concept}
+  \begin{itemize}
+    \item Depreciation is the \textbf{systematic allocation} of a depreciable asset's cost over its useful life.
+    \item It is a cost-allocation process---\emph{not} a valuation process and not a measure of market value decline.
+    \item Book value $=$ cost $-$ accumulated depreciation; it falls toward estimated salvage value.
+    \item Depreciation expense does \textbf{not} require cash: it is added back in the statement of cash flows.
+    \item Estimates involved: useful life and salvage value.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Depreciation spreads a past cash payment over future periods; ignoring it overstates income.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Straight-Line Depreciation: Worked Example}
+  \begin{block}{Data}
+    Machine cost \$42{,}000; estimated salvage \$2{,}000; useful life 5 years.
+  \end{block}
+  \begin{equation}
+    \text{Annual depreciation} = \frac{42{,}000 - 2{,}000}{5} = 8{,}000 \text{ per year}
+  \end{equation}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Year} & \textbf{Depreciation (\$)} & \textbf{Accum.\ Depr.} & \textbf{Book Value} \\
+    \midrule
+    1 & 8{,}000 & 8{,}000 & 34{,}000 \\
+    2 & 8{,}000 & 16{,}000 & 26{,}000 \\
+    3 & 8{,}000 & 24{,}000 & 18{,}000 \\
+    4 & 8{,}000 & 32{,}000 & 10{,}000 \\
+    5 & 8{,}000 & 40{,}000 & 2{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Double-Declining-Balance: Worked Example}
+  \begin{itemize}
+    \item Rate $= 2 / \text{life} = 2/5 = 40\%$ applied to \emph{book value}, ignoring salvage until the floor is reached.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Year} & \textbf{Depreciation (\$)} & \textbf{Accum.\ Depr.} & \textbf{Book Value} \\
+    \midrule
+    1 & 16{,}800 & 16{,}800 & 25{,}200 \\
+    2 & 10{,}080 & 26{,}880 & 15{,}120 \\
+    3 & 6{,}048 & 32{,}928 & 9{,}072 \\
+    4 & 3{,}629 & 36{,}557 & 5{,}443 \\
+    5 & 3{,}443 & 40{,}000 & 2{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item In year 5 the remaining book value above salvage (3{,}443) is depreciated in full.
+    \item Totals match straight-line: \textbf{\$40{,}000} of total depreciation either way.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparing Straight-Line and DDB}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    \textbf{Depreciation (\$)} & \textbf{Yr 1} & \textbf{Yr 2} & \textbf{Yr 3} & \textbf{Yr 4} & \textbf{Yr 5} \\
+    \midrule
+    Straight-line & 8{,}000 & 8{,}000 & 8{,}000 & 8{,}000 & 8{,}000 \\
+    Double-declining-balance & 16{,}800 & 10{,}080 & 6{,}048 & 3{,}629 & 3{,}443 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item DDB front-loads expense: lower early income, higher later income.
+    \item Accelerated methods better match assets whose productivity declines with age.
+    \item Firms may use straight-line for book reporting and accelerated methods for tax purposes.
+  \end{itemize}
+  \begin{block}{Method Choice Is a Judgment}
+    Comparing firms with different depreciation methods requires adjustment before their margins are comparable.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Units-of-Production Depreciation}
+  \begin{itemize}
+    \item Depreciate in proportion to \textbf{usage}, best when wear depends on activity.
+    \[
+      \text{Rate per unit} = \frac{\text{Cost} - \text{Salvage}}{\text{Total estimated units}}
+    \]
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Same machine: $(42{,}000 - 2{,}000) / 100{,}000 \text{ units} = \$0.40$ per unit.
+    Year 1 usage is 24{,}000 units, so depreciation $= 24{,}000 \times 0.40 = \$9{,}600$.
+  \end{block}
+  \begin{itemize}
+    \item Expense varies with output: high activity years bear more depreciation.
+    \item Requires reliable usage records for each period.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Depreciation, Cash Flow, and Taxes}
+  \begin{itemize}
+    \item Depreciation reduces income but \textbf{not cash}---cash left when the asset was bought.
+    \item In the indirect method statement of cash flows, depreciation is added back to net income.
+    \item Tax depreciation (MACRS in the U.S.) is accelerated and often differs from book depreciation.
+    \item This difference creates \textbf{deferred income taxes}, discussed in Module 7.
+  \end{itemize}
+  \begin{alertblock}{Common Misreading}
+    ``High depreciation means the firm is cash-poor''---wrong: depreciation is a noncash expense.
+  \end{alertblock}
+\end{frame}
+
+\section{Later Costs and Disposal}
+
+\begin{frame}{Repairs, Maintenance, and Improvements}
+  \begin{center}
+  \small
+  \begin{tabular}{p{5.4cm}p{4.6cm}p{4.6cm}}
+    \toprule
+    \textbf{Type of Outlay} & \textbf{Accounting} & \textbf{Effect} \\
+    \midrule
+    Ordinary repairs and maintenance & Expense in period incurred & Net income falls; assets unchanged \\
+    Betterments and improvements & Capitalize; depreciate over remaining life & Assets and future income rise \\
+    Extraordinary repairs extending life & Capitalize or reduce accumulated depreciation & Depreciation changes prospectively \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The dividing line is whether the outlay \textbf{extends the useful life or increases capacity}.
+    \item Managers may be tempted to capitalize costs to inflate current earnings---watch the notes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Disposal of Plant Assets: Worked Entry}
+  \begin{block}{Data}
+    Machine cost \$42{,}000; accumulated depreciation \$26{,}000 (book value \$16{,}000); sold for \$18{,}000 cash.
+  \end{block}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.6cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Cash & 18{,}000 & \\
+    Accumulated Depreciation---Equipment & 26{,}000 & \\
+    \quad Equipment & & 42{,}000 \\
+    \quad Gain on Sale of Equipment & & 2{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Gain or loss $=$ proceeds $-$ book value: $18{,}000 - 16{,}000 = 2{,}000$ gain.
+    \item Selling below book value produces a loss; removing both cost and accumulated depreciation keeps the equation balanced.
+  \end{itemize}
+\end{frame}
+
+\section{Intangibles and Natural Resources}
+
+\begin{frame}{Intangible Assets and Amortization}
+  \begin{itemize}
+    \item Intangibles lack physical substance but confer long-term rights: patents, copyrights, trademarks, franchises, goodwill.
+    \item \textbf{Amortization} spreads finite-lived intangible cost over the benefited periods (often straight-line).
+    \item Goodwill arises only in \textbf{business combinations} (purchase price above the fair value of net assets) and is not amortized---it is tested annually for impairment.
+    \item Internally generated ``brands'' and ``staff knowledge'' are not assets under GAAP.
+  \end{itemize}
+  \begin{block}{Example}
+    A patent purchased for \$60{,}000 with a 10-year legal life: amortization \$6{,}000 per year.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Natural Resources and Depletion}
+  \begin{itemize}
+    \item Natural resources (ore bodies, oil reserves, timber) are recorded at cost, including exploration and development.
+    \item \textbf{Depletion} allocates the cost over the units extracted---units-of-production logic.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Mine with depletable cost \$5{,}000{,}000 and estimated reserves of 2{,}500{,}000 tons:
+    \[
+      \text{Depletion rate} = \frac{5{,}000{,}000}{2{,}500{,}000} = \$2.00 \text{ per ton}
+    \]
+    Extracting 300{,}000 tons this year: depletion expense $= 300{,}000 \times 2.00 = \$600{,}000$.
+  \end{block}
+  \begin{itemize}
+    \item Depleted cost attaches to inventory until the ore or oil is sold, then flows to COGS.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Noncurrent assets are capitalized at acquisition cost and expensed over the benefit period.
+    \item Straight-line: \$8{,}000 per year for our \$42{,}000 machine; DDB front-loads the same \$40{,}000 total.
+    \item Repairs are expensed; improvements are capitalized.
+    \item Disposal produces a gain or loss equal to proceeds minus book value.
+    \item Intangibles are amortized (goodwill is impaired instead); natural resources are depleted by units extracted.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7 covers liabilities---including bonds payable and leases---and stockholders' equity.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,350 @@
+% =========================================================
+% Module 7: Option Markets and Properties of Options
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 10--11
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Option Markets and Properties of Options}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~10--11}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Calls, Puts, and Positions}
+
+\begin{frame}{Calls and Puts}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \textbf{Call option}: right (no obligation) to \textbf{buy} the
+            asset at the strike price $K$ by/on date $T$.
+      \item \textbf{Put option}: right (no obligation) to \textbf{sell} the
+            asset at the strike price $K$ by/on date $T$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{European}: exercise only at maturity;
+          \textbf{American}: exercise any time up to maturity.
+    \item Buyer pays the \textbf{premium} up front; the seller (writer) receives
+          it and bears the obligation.
+    \item In/out of the money: $S > K$ call is \emph{in the money};
+          $S < K$ put is in the money.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Payoffs and Profits}
+  \begin{block}{Payoff formulas at maturity}
+    \[
+      \text{Call buyer: } \max(S_T - K,\, 0) - c,
+      \qquad
+      \text{Put buyer: } \max(K - S_T,\, 0) - p .
+    \]
+    \[
+      \text{Call seller: } -\max(S_T - K, 0) + c,
+      \qquad
+      \text{Put seller: } -\max(K - S_T, 0) + p .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Example: buy a call on a stock, $K = \$60$, premium $c = \$5$.
+          If $S_T = \$70$: payoff $\$10$, profit $\$5$. If $S_T = \$55$:
+          payoff $\$0$, profit $-\$5$.
+    \item Buyer's loss is capped at the premium; seller's loss can be very
+          large (call writing) --- the famous asymmetry.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Payoff Table: Four Basic Positions}
+  \begin{center}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{4}{c}{Stock price at maturity $S_T$} \\
+    Position & \$50 & \$60 & \$70 & \$80 \\
+    \midrule
+    Long call, $K=60$, $c=\$5$ & $-5$ & $-5$ & $+5$ & $+15$ \\
+    Short call, $K=60$, $c=\$5$ & $+5$ & $+5$ & $-5$ & $-15$ \\
+    Long put, $K=60$, $p=\$4$ & $+6$ & $-4$ & $-4$ & $-4$ \\
+    Short put, $K=60$, $p=\$4$ & $-6$ & $+4$ & $+4$ & $+4$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{alertblock}{Key Intuition}
+    Options enable \emph{nonlinear} payoffs: convexity to the stock price.
+    The four positions are mirror images; every option is a zero-sum transfer
+    between buyer and writer (before transaction costs).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Option Markets: Listings and Margins}
+  \begin{itemize}
+    \item Organized exchanges (CBOE, 1973; now many worldwide) list standardized
+          calls and puts on stocks, indices, ETFs, futures, currencies.
+    \item Terms: expiration months, strike grid (e.g., \$2.5, \$5, \$10 spacing),
+          one contract $=$ 100 shares.
+    \item \textbf{Margin}: writers must post margin; long option buyers pay the
+          full premium. Types of orders (market, limit, stop) like futures.
+    \item \textbf{Warrants}, \textbf{employee stock options}, and
+          \textbf{convertible bonds} are related instruments issued by firms.
+    \item \textbf{Over-the-counter} options are flexible and negotiated;
+          post-2008 they face clearing and margin mandates.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Combinations and Spreads}
+
+\begin{frame}{Spreads}
+  \begin{block}{Definitions}
+    A \textbf{spread} combines options of the \emph{same type} (two calls or
+    two puts) with different strikes or maturities.
+    \begin{itemize}
+      \item \textbf{Bull call spread}: buy call at $K_1$, sell call at
+            $K_2 > K_1$; profit if stock rises; capped payoff
+            $K_2 - K_1 - (c_1 - c_2)$.
+      \item \textbf{Bear spread}: buy put at $K_2$, sell put at $K_1$ (or the
+            call version); profits if the stock falls.
+      \item \textbf{Butterfly spread}: buy 1 call at $K_1$, sell 2 calls at
+            $K_2 = (K_1 + K_3)/2$, buy 1 call at $K_3$; profits if the stock
+            stays \emph{near} $K_2$.
+      \item \textbf{Calendar spread}: sell a near-dated call, buy a
+            longer-dated call with the same strike; profits from time decay of
+            the short option.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Butterfly Spread: Worked Example}
+  \begin{itemize}
+    \item Stock at \$61; calls with strikes \$55, \$60, \$65 cost
+          \$10, \$7, \$5 respectively.
+    \item Butterfly: buy \$55 call (\$10), sell 2 \$60 calls ($2 \times \$7$),
+          buy \$65 call (\$5): total cost $= 10 - 14 + 5 = \$1$.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    $S_T$ & Long 55C & Short 2 $\times$ 60C & Long 65C \\
+    \midrule
+    \$50 & 0 & 0 & 0 \\
+    \$60 & +5 & 0 & 0 \\
+    \$62 & +7 & $-4$ & 0 \\
+    \$65 & +10 & $-10$ & 0 \\
+    \$70 & +15 & $-20$ & +5 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Payoff peaks at $S_T = \$60$ (worth $\$5$), zero cost $\$1$
+          $\Rightarrow$ max profit \$4, occurs only in a narrow range.
+    \item The butterfly is a bet on \textbf{low volatility} around \$60.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Straddles, Strangles, Strips, and Straps}
+  \begin{itemize}
+    \item \textbf{Straddle}: buy a call and a put with the same $K$, same $T$.
+          Big payoff if the stock moves far in \emph{either} direction
+          (volatility bet). Cost $c + p$.
+    \item \textbf{Strangle}: buy an out-of-the-money call ($K_2$) and an
+          out-of-the-money put ($K_1$): cheaper than a straddle, but needs a
+          bigger move.
+    \item \textbf{Strip}: 2 puts + 1 call with the same $K$; profits more if
+          the stock \emph{falls}.
+    \item \textbf{Strap}: 2 calls + 1 put with the same $K$; profits more if
+          the stock \emph{rises}.
+    \item All of these are trades on volatility and direction bias, not on
+          level alone.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Properties of Option Prices}
+
+\begin{frame}{Factors Affecting Option Prices}
+  \begin{center}
+  \begin{tabular}{lcccc}
+    \toprule
+    Variable increases & $c$ (call) & $p$ (put) & $C$ (Am.\ call) & $P$ (Am.\ put) \\
+    \midrule
+    Stock price $S_0$ & $+$ & $-$ & $+$ & $-$ \\
+    Strike price $K$ & $-$ & $+$ & $-$ & $+$ \\
+    Time to maturity $T$ & $+$ & $+$ & $+$ & $+$ \\
+    Volatility $\sigma$ & $+$ & $+$ & $+$ & $+$ \\
+    Risk-free rate $r$ & $+$ & $-$ & $+$ & $-$ \\
+    Dividends $D$ & $-$ & $+$ & $-$ & $+$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Volatility is the exception: more risk \emph{helps} option holders
+          (downside is capped, upside is open).
+    \item For European puts, longer $T$ is not always $+$ (hold-to-maturity
+          effect), but for American puts it is.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Upper and Lower Bounds}
+  \begin{block}{Bounds (no-arbitrage)}
+    \[
+      c \le S_0, \qquad c \ge \max\!\bigl(S_0 - K e^{-rT},\, 0\bigr),
+    \]
+    \[
+      p \le K e^{-rT}, \qquad p \ge \max\!\bigl(K e^{-rT} - S_0,\, 0\bigr),
+    \]
+      for European options on a non-dividend stock; American bounds:
+      $C \ge c$ and $P \ge p$, with $C \ge \max(S_0 - K, 0)$,
+      $P \ge \max(K - S_0, 0)$.
+  \end{block}
+  \begin{itemize}
+    \item Example: $S_0 = 42$, $K = 40$, $r = 10\%$, $T = 0.5$, $c = \$5$:
+    \[
+      S_0 - K e^{-rT} = 42 - 40 e^{-0.05} = 42 - 38.05 = \$3.95 \;\le\; c = 5 ,
+    \]
+      so no arbitrage; but if $c = \$3$, buy the call, short the stock:
+      riskless profit $\approx \$0.95$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Put--Call Parity}
+  \begin{block}{European, non-dividend stock}
+    \[
+      c \;+\; K e^{-rT} \;=\; p \;+\; S_0
+    \]
+    \emph{Proof by arbitrage}: portfolio A (call $+$ cash $Ke^{-rT}$) and
+    portfolio B (put $+$ stock) both give
+    $\max(S_T, K)$ at maturity, so they must cost the same today.
+  \end{block}
+  \begin{itemize}
+    \item With a \textbf{known dividend} income $I$ (present value):
+    \[
+      c + K e^{-rT} \;=\; p + S_0 - I ;
+    \]
+      with continuous dividend yield $q$: $c + K e^{-rT} = p + S_0 e^{-qT}$.
+    \item Any violation creates an immediate arbitrage (buy the cheap portfolio,
+          sell the rich one).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Put--Call Parity: Numeric Check}
+  \begin{itemize}
+    \item Data: $S_0 = 42$, $K = 40$, $r = 10\%$, $T = 0.5$, $c = \$5$,
+          $p = \$1.05$, no dividends.
+    \item Check:
+    \[
+      c + K e^{-rT} = 5 + 40 e^{-0.05} = 5 + 38.05 = \$43.05 ,
+    \]
+    \[
+      p + S_0 = 1.05 + 42 = \$43.05 .
+    \]
+    \item Parity holds exactly; the two portfolios are interchangeable.
+  \end{itemize}
+  \begin{alertblock}{If parity failed}
+    Suppose $p = \$1.50$: sell the put and short the stock (\$43.50 in),
+    buy the call and lend $Ke^{-rT}$ (\$43.05 out): lock in $\$0.45$ today
+    with zero future risk.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Early Exercise: American Calls}
+  \begin{block}{Result}
+    It is \textbf{never optimal to exercise an American call early} on a
+    non-dividend-paying stock.
+    \begin{itemize}
+      \item Exercising converts the option to stock and kills its insurance
+            value; you pay $K$ sooner (losing interest).
+      \item Selling the call in the market always beats exercising:
+            $C \ge \max(S_0 - K e^{-rT}, 0) > \max(S_0 - K, 0)$ for $r > 0$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{With dividends}: exercise may be optimal just before an
+          \emph{ex-dividend date} if the dividend is large enough; the option
+          is otherwise still held to maturity.
+    \item Early exercise of an American call on dividend-paying stock can be
+          necessary because dividends leave the option holder while boosting
+          no one's claim.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Early Exercise: American Puts}
+  \begin{itemize}
+    \item An American put \emph{may} be exercised early --- when it is deep
+          \emph{in the money}, the interest on $K$ beats the insurance value
+          of waiting.
+    \item Exercise threshold: exercise when $S_0$ falls low enough; the
+          critical price depends on $K, r, T, \sigma$.
+    \item Hence $P \ge p$ strictly: early-exercise optionality has value.
+    \item Rule of thumb: the higher $r$ and the lower $\sigma$, the more
+          attractive early exercise becomes.
+  \end{itemize}
+  \begin{block}{Effect of Dividends on Puts}
+    Dividends \textbf{reduce} the attractiveness of early exercise of an
+    American put (ex-dividend drops push the stock down later); with large
+    dividends, an American put can even be worth less than early exercise
+    suggests and may be optimally held.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Calls and puts give rights; buyers pay premiums, writers bear
+          obligations; payoffs are nonlinear (convex) in $S_T$.
+    \item Spreads (bull, bear, butterfly, calendar) and combinations
+          (straddle, strangle, strip, strap) build payoff shapes for
+          directional and volatility views.
+    \item No-arbitrage bounds:
+          $c \ge \max(S_0 - Ke^{-rT},0)$,
+          $p \ge \max(Ke^{-rT} - S_0, 0)$.
+    \item \textbf{Put--call parity}: $c + Ke^{-rT} = p + S_0$ (no dividends);
+          $c + Ke^{-rT} = p + S_0 - I$ with dividends.
+    \item American calls on non-dividend stocks are never exercised early;
+          deep-in-the-money American puts may be.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 8: trading strategies in practice and binomial trees ---
+    risk-neutral valuation and delta (Hull Ch.~12--13).
+  \end{block}
+\end{frame}
+
+\end{document}

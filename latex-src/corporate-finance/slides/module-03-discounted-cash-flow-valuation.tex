@@ -1,0 +1,284 @@
+% =========================================================
+% Corporate Finance -- Module 03
+% Discounted Cash Flow Valuation (Ch. 5)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Discounted Cash Flow Valuation}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The DCF Approach}
+
+\begin{frame}{Discounted Cash Flow Valuation}
+  \begin{block}{The DCF Principle}
+    The value of any asset is the \textbf{present value of its expected future cash flows}, discounted at the opportunity cost of capital:
+    \[
+      \text{Value} = \frac{C_1}{1+r} + \frac{C_2}{(1+r)^2} + \frac{C_3}{(1+r)^3} + \cdots
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Two ingredients: the \emph{cash flow stream} and the \emph{discount rate}.
+    \item Tools from Module 2 (FV, PV, annuities, perpetuities, EAR) are applied to realistic contracts.
+    \item Real cash flows rarely come in tidy single lumps --- DCF teaches us to combine tools.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Valuing Uneven Cash Flows}
+  \begin{itemize}
+    \item With irregular flows, discount (or compound) each one individually and sum.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    Cash flows: \$100 in year 1, \$200 in year 2, \$300 in year 3; $r = 6.5\%$.
+    \[
+      \text{PV} = \frac{100}{1.065} + \frac{200}{(1.065)^2} + \frac{300}{(1.065)^3}
+      = 93.90 + 176.44 + 248.03 = \mathbf{\$518.37}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item Strategy for mixed streams: treat constant-payment stretches as annuities; treat lumps as single amounts; discount the sub-totals to today.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Delayed Annuities}
+  \begin{itemize}
+    \item An annuity whose first payment arrives several periods from now:
+      \begin{enumerate}
+        \item value the annuity as of \emph{one period before the first payment};
+        \item discount that value back to today.
+      \end{enumerate}
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    \$500 per year for 4 years, first payment in year 4 (payments in years 4--7); $r = 8\%$.
+    \begin{itemize}
+      \item Value at end of year 3:
+        $500 \times \frac{1-(1.08)^{-4}}{0.08} = 500 \times 3.3121 = \$1{,}656.05$.
+      \item Discount 3 years to today:
+        $\text{PV} = 1{,}656.05/(1.08)^3 = 1{,}656.05/1.2597 = \mathbf{\$1{,}314.98}$.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{alertblock}{Common Mistake}
+    Discounting the annuity factor from the wrong date --- always anchor to one period \emph{before} the first payment.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Perpetuities in Practice}
+
+\begin{frame}{Perpetuities: Preferred Stock and Consols}
+  \begin{itemize}
+    \item A \textbf{consol} is a bond that pays a fixed coupon forever (British consols).
+    \item \textbf{Preferred stock} typically promises a fixed dividend with no maturity date.
+    \item Both are valued with the perpetuity formula:
+      \[
+        \text{PV} = \frac{C}{r}
+      \]
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    Preferred stock pays \$6 per year forever; investors require $12\%$:
+    \[
+      \text{PV} = \frac{6}{0.12} = \mathbf{\$50.00}
+    \]
+    If the required return falls to $10\%$, the price rises to $6/0.10 = \$60$: prices move inversely with rates.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Buying a Business}
+  \begin{exampleblock}{Should you buy the firm?}
+    A small business generates \$5{,}000 of after-tax cash flow per year, starting next year and continuing forever. Comparable investments earn $15\%$.
+    \[
+      \text{PV} = \frac{5{,}000}{0.15} = \mathbf{\$33{,}333.33}
+    \]
+    \begin{itemize}
+      \item If the asking price is below \$33{,}333: buy.
+      \item If the asking price is above \$33{,}333: decline.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Variation: cash flows grow at $4\%$ per year instead of staying flat:
+      $\text{PV} = 5{,}000/(0.15-0.04) = \$45{,}454.55$.
+    \item Growth is valuable: each extra point of $g$ raises the multiplier sharply.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Comparing Rates: EAR}
+
+\begin{frame}{Comparing Investments with Different Compounding}
+  \begin{block}{Rule}
+    Never compare quoted APRs when compounding frequencies differ --- convert everything to the \textbf{effective annual rate} first:
+    \[
+      \text{EAR} = \left(1 + \frac{\text{APR}}{m}\right)^{m} - 1
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $m = 2$: semiannual; $m = 12$: monthly; $m = 365$: daily.
+    \item Quoted rates are marketing; EAR is economics.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked EAR Example}
+  \begin{exampleblock}{Which deposit is better?}
+    \begin{itemize}
+      \item Bank A: $10\%$ APR, compounded semiannually:
+        $\text{EAR} = (1+0.10/2)^2 - 1 = (1.05)^2 - 1 = \mathbf{10.25\%}$.
+      \item Bank B: $9.8\%$ APR, compounded daily:
+        $\text{EAR} = (1+0.098/365)^{365} - 1 = \mathbf{10.30\%}$.
+    \end{itemize}
+    Bank B wins despite the \emph{lower} quoted rate --- daily compounding is frequent enough to overcome it.
+  \end{exampleblock}
+  \begin{itemize}
+    \item Continuous compounding limit: $\text{EAR} = e^{\text{APR}} - 1$.
+    \item For a fraction of a year $T$: use $(1+\text{APR}/m)^{mT}$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Loan Amortization}
+
+\begin{frame}{Loan Types Revisited}
+  \begin{itemize}
+    \item \textbf{Interest-only:} borrower pays interest each period and the entire principal at maturity (bond-like).
+    \item \textbf{Fully amortized:} level payments that cover interest plus gradual principal repayment; balance reaches zero at maturity.
+    \item \textbf{Partially amortized:} level payments for a while, then a large \emph{balloon} payment at the end.
+    \item Mortgages, car loans, and many corporate loans are amortized structures.
+  \end{itemize}
+  \begin{block}{Payment Formula}
+    \[
+      C = \frac{\text{Loan amount}}{\text{annuity PV factor}}
+      = \frac{\text{Loan amount}}{\bigl(1-(1+r)^{-t}\bigr)/r}
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{A Full Amortization Schedule}
+  \begin{exampleblock}{\$10{,}000 loan, $7\%$ annual rate, 4 equal annual payments}
+    \small
+    Payment: $C = 10{,}000/3.3872 = \$2{,}952.28$.
+    \begin{center}
+      \begin{tabular}{rrrrr}
+        \toprule
+        Year & Payment & Interest & Principal & Balance \\
+        \midrule
+        1 & 2{,}952.28 & 700.00 & 2{,}252.28 & 7{,}747.72 \\
+        2 & 2{,}952.28 & 542.34 & 2{,}409.94 & 5{,}337.78 \\
+        3 & 2{,}952.28 & 373.65 & 2{,}578.63 & 2{,}759.15 \\
+        4 & 2{,}952.28 & 193.14 & 2{,}759.14 & 0.00 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \footnotesize (Sums may differ by cents due to rounding.)
+  \end{exampleblock}
+  \begin{itemize}
+    \item Interest $=$ rate $\times$ prior balance; total payments are constant.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Balloon and Partial Amortization}
+  \begin{itemize}
+    \item Suppose only \$2{,}000 of the \$10{,}000 loan is to be amortized over 4 years at $7\%$, with the remaining \$8{,}000 due as a balloon.
+    \item Payment on the amortized part:
+      $C = 2{,}000/3.3872 = \$590.34$ per year.
+    \item Total payment each year: \$590.34 plus \$560 interest on the balloon portion ($= 8{,}000 \times 0.07$), i.e.\ \$1{,}150.34.
+    \item Final year: \$1{,}150.34 $+$ \$8{,}000 balloon.
+  \end{itemize}
+  \begin{alertblock}{Moral}
+    Lower periodic payments always come at the price of a larger final obligation --- read loan contracts carefully.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{DCF Preview: Bonds and Stocks}
+
+\begin{frame}{Valuing a Bond with DCF}
+  \begin{block}{Bond Cash Flows}
+    A bond promises fixed coupons $C$ each period plus face value $F$ at maturity:
+    \[
+      P_0 = C \times \frac{1-(1+r)^{-T}}{r} + \frac{F}{(1+r)^T}
+    \]
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    6-year bond, \$80 annual coupon, \$1{,}000 face, required return $8\%$:
+    \[
+      P_0 = 80 \times 4.6229 + \frac{1{,}000}{(1.08)^6} = 369.83 + 630.17 = \$1{,}000
+    \]
+    Coupon rate $=$ required return $\Rightarrow$ bond sells exactly at \textbf{par}.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Valuing a Stock with DCF}
+  \begin{block}{Growing Dividends}
+    If dividends grow at rate $g$ forever ($g < r$):
+    \[
+      P_0 = \frac{D_1}{r-g}
+    \]
+    the same growing-perpetuity formula applied to dividends.
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    Next year's dividend $D_1 = \$2$; dividends grow $5\%$ forever; required return $12\%$:
+    \[
+      P_0 = \frac{2}{0.12-0.05} = \mathbf{\$28.57}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item Modules 4 and 5 develop bond and stock valuation in full detail.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item DCF: value $=$ PV of expected cash flows; combine single-amount and annuity tools for realistic streams.
+    \item Delayed annuities: value at one period before the first payment, then discount back.
+    \item Perpetuities and growing perpetuities price preferred stock, consols, and going concerns.
+    \item Compare financial products only on EAR, never on quoted APR.
+    \item Amortization schedules reveal the shifting interest/principal mix; partial amortization creates balloon risk.
+    \item Bond and stock prices are direct applications of the same DCF logic.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4 turns to interest rates and bond valuation: yields, interest rate risk, and the term structure.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,275 @@
+% =========================================================
+% Module 7: Equity Valuation Models
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 18
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Equity Valuation Models}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~18}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Fundamentals of Valuation}
+
+\begin{frame}{Book Value, Market Value, and Comparables}
+  \begin{itemize}
+    \item \textbf{Book value}: accounting net worth --- assets minus liabilities at historical cost; a poor proxy for value.
+    \item \textbf{Liquidation value}: floor value from selling assets piecemeal.
+    \item \textbf{Replacement cost / Tobin's q}: market value of the firm relative to replacement cost of assets.
+    \item \textbf{Comparables}: value multiples (P/E, P/B, price-to-sales) relative to similar firms --- quick but crude.
+    \item True economic value is the present value of \emph{future} cash flows --- the dividend discount model.
+  \end{itemize}
+  \begin{alertblock}{Warning}
+    Multiples summarize other inputs; they do not substitute for a cash-flow forecast.
+  \end{alertblock}
+\end{frame}
+
+\section{Dividend Discount Models}
+
+\begin{frame}{The Dividend Discount Model}
+  \begin{block}{General DDM}
+    The value of a stock is the PV of all expected dividends (holding period does not matter):
+    \[
+      V_0 = \frac{D_1}{1+k} + \frac{D_2}{(1+k)^2} + \frac{D_3}{(1+k)^3} + \cdots
+      = \sum_{t=1}^{\infty} \frac{D_t}{(1+k)^t}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $k$: required rate of return (CAPM: $r_f + \beta\,\text{premium}$).
+    \item Selling in the future is consistent with the DDM: the sale price equals the PV of dividends \emph{from then on}.
+    \item For the market as a whole, the DDM is internally consistent --- aggregate dividends equal aggregate earnings.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Constant-Growth (Gordon) Model}
+  \begin{block}{Gordon Model}
+    If dividends grow forever at rate $g < k$:
+    \[
+      V_0 = \frac{D_1}{k - g}, \qquad D_1 = D_0(1+g).
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Derived from the perpetuity formula after growing each dividend at $g$.
+    \item The denominator $(k-g)$ is the net discount rate: value is extremely sensitive to both inputs.
+    \item Works best for mature firms with stable payout policies; fails when $g \geq k$.
+  \end{itemize}
+  \begin{block}{Quick Sensitivity Check}
+    Doubling $D_1$ doubles $V_0$; but a 1-point rise in $g$ can change $V_0$ dramatically (next slides).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: The Gordon Model}
+  \begin{block}{Setup}
+    A firm just paid a dividend $D_0 = \$3.81$; dividends grow at $g = 5\%$ forever; required return $k = 12\%$.
+  \end{block}
+  \begin{itemize}
+    \item Next dividend:
+      \[
+        D_1 = 3.81 \times 1.05 = \$4.00.
+      \]
+    \item Value today:
+      \[
+        V_0 = \frac{4.00}{0.12 - 0.05} = \frac{4.00}{0.07} = \$57.14.
+      \]
+    \item If the market price were \$48, the stock plots above its fair value line: buy.
+    \item Check consistency: at \$57.14, next year's total return is $k = 12\%$: dividend yield $4/57.14 = 7\%$ plus growth $5\%$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sensitivity: Value and the Inputs $k$ and $g$}
+  \begin{itemize}
+    \item Holding $D_1 = \$4.00$ fixed, vary the inputs:
+    \begin{center}
+      \small
+      \begin{tabular}{lccc}
+        \toprule
+        & $g = 4\%$ & $g = 5\%$ & $g = 6\%$ \\
+        \midrule
+        $k = 11\%$ & \$57.14 & \$66.67 & \$80.00 \\
+        $k = 12\%$ & \$50.00 & \$57.14 & \$66.67 \\
+        $k = 13\%$ & \$44.44 & \$50.00 & \$57.14 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \item Value falls as $k$ rises and rises as $g$ rises --- nonlinearly as $(k-g)$ shrinks.
+    \item Practical rule: perform sensitivity analysis; a point estimate is only the center of a range.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Plowback Ratio and Growth}
+  \begin{block}{Growth Accounting}
+    With earnings retention (plowback) ratio $b$ and return on equity ROE:
+    \[
+      g = \text{ROE} \times b,
+      \qquad
+      D_1 = E_1 (1-b).
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Growth comes from reinvesting earnings at positive ROE, not from time itself.
+    \item Example: ROE $= 15\%$, $b = 60\%$ $\Rightarrow$ $g = 0.60 \times 15\% = 9\%$.
+    \item Retention creates value only if ROE exceeds the required return $k$; otherwise plowback destroys value.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Multistage Growth Models}
+  \begin{itemize}
+    \item Real firms rarely grow at one constant rate: use a \textbf{two- (or multi-) stage} model.
+    \item Stage 1: rapid growth $g_1$ for $T$ years, forecast dividends year by year.
+    \item Stage 2: constant growth $g_2$ thereafter; terminal value via the Gordon model:
+      \[
+        V_T = \frac{D_{T+1}}{k - g_2}.
+      \]
+    \item Discount all dividends and the terminal value to today.
+    \item Most of the value usually sits in the terminal term --- be conservative with $g_2$ (below $k$ and below long-run GDP-plus-inflation growth).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Two-Stage Model}
+  \begin{block}{Setup}
+    $D_1 = \$2.00$, growth $15\%$ for two more years, then $5\%$ forever; $k = 10\%$.
+  \end{block}
+  \begin{itemize}
+    \item Stage-1 dividends: $D_1 = 2.00$; $D_2 = 2.00(1.15) = 2.30$; $D_3 = 2.30(1.15) = 2.645$.
+    \item Terminal value at year 3: $V_3 = \frac{D_4}{k - g_2} = \frac{2.645 \times 1.05}{0.10 - 0.05} = \frac{2.777}{0.05} = 55.54$.
+    \item Discount to today:
+      \[
+        V_0 = \frac{2.00}{1.10} + \frac{2.30}{1.21} + \frac{2.645 + 55.54}{1.331}
+      = 1.82 + 1.90 + 43.71 = \$47.43.
+      \]
+  \end{itemize}
+  \begin{alertblock}{Note}
+    The terminal value's PV (\$41.73 of \$47.43) dominates --- terminal growth assumptions deserve the most scrutiny.
+  \end{alertblock}
+\end{frame}
+
+\section{Growth Opportunities}
+
+\begin{frame}{Present Value of Growth Opportunities (PVGO)}
+  \begin{block}{Decomposition}
+    \[
+      V_0 = \frac{E_1}{k} + \text{PVGO},
+      \qquad \text{PVGO} = V_0 - \frac{E_1}{k}.
+    \]
+    $E_1/k$ is the no-growth value (all earnings paid out); PVGO adds the value of future growth investments.
+  \end{block}
+  \begin{block}{Worked Example}
+    $E_1 = \$5$, $k = 12\%$, ROE $= 15\%$, $b = 60\%$ ($g = 9\%$, $D_1 = 5 \times 0.4 = \$2$):
+    \[
+      V_0 = \frac{2}{0.12 - 0.09} = \$66.67; \quad \frac{E_1}{k} = \$41.67; \quad \text{PVGO} = \$25.00.
+    \]
+    Growth creates value here because ROE ($15\%$) exceeds $k$ ($12\%$).
+  \end{block}
+\end{frame}
+
+\begin{frame}{P/E Ratios and Growth}
+  \begin{itemize}
+    \item Forward P/E from the DDM:
+      \[
+        \frac{P_0}{E_1} = \frac{1-b}{k - g} = \frac{1-b}{k - \text{ROE}\times b}.
+      \]
+    \item No-growth firm ($b=0$): $\text{P/E} = 1/k$. In the example: $1/0.12 = 8.3$.
+    \item With $b = 60\%$, ROE $= 15\%$: $\text{P/E} = 0.4/0.03 = 13.3$ --- growth raises the multiple when ROE $> k$.
+    \item P/E rises with $g$, falls with $k$; high-P/E stocks are ``growth stocks,'' low-P/E stocks ``value stocks.''
+    \item \textbf{PEG ratio} $= \text{P/E} / (g \times 100)$: compares multiples across growth rates.
+  \end{itemize}
+  \begin{alertblock}{Pitfall}
+    Comparing P/Es across firms with different $k$, $g$, and accounting standards is misleading.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pitfalls of the DDM in Practice}
+  \begin{itemize}
+    \item Firms that pay \emph{no} dividends (young growth firms) need earnings- or FCF-based variants.
+    \item Sensitive to $k$ and $g$: small input changes produce large value changes.
+    \item $g$ assumptions must be sustainable: no firm outgrows the economy forever.
+    \item Share repurchases complicate the dividend stream --- treat buybacks as distributed cash.
+    \item Analysts therefore use several models and compare --- triangulate, then decide.
+  \end{itemize}
+\end{frame}
+
+\section{Free Cash Flow Valuation}
+
+\begin{frame}{Free Cash Flow Approaches}
+  \begin{block}{Free Cash Flow to the Firm (FCFF)}
+    \[
+      \text{FCFF} = \text{EBIT}(1 - t) + \text{Depreciation} - \text{Capital spending} - \Delta\text{NWC}.
+    \]
+    Discount at the \textbf{weighted average cost of capital (WACC)} to get firm value; subtract net debt for equity value.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{FCFE} (to equity): FCFF $-$ after-tax interest $+$ net borrowing; discount at $k_e$.
+    \item Advantages: works for non-dividend payers; forces explicit assumptions on investment and margins.
+    \item Disadvantages: long, input-heavy forecasts; garbage in, garbage out.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: FCFF Valuation}
+  \begin{block}{Setup}
+    EBIT $= \$120$M; tax rate $= 25\%$; depreciation $\$30$M; capital spending $\$40$M; $\Delta$NWC $\$10$M. FCFF grows $3\%$ forever; WACC $= 8\%$; net debt $= \$400$M.
+  \end{block}
+  \begin{itemize}
+    \item FCFF this year: $120(0.75) + 30 - 40 - 10 = \$70$M.
+    \item Firm value (perpetuity):
+      \[
+        V_F = \frac{70 \times 1.03}{0.08 - 0.03} = \frac{72.1}{0.05} = \$1{,}442\text{M}.
+      \]
+    \item Equity value: $1{,}442 - 400 = \$1{,}042$M.
+    \item Compare with the market capitalization: cheaper implies buy, richer implies sell.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Intrinsic value is the PV of expected cash flows; book values and multiples are only inputs.
+    \item The DDM generalizes; the Gordon model $D_1/(k-g)$ fits mature steady growers; multistage models handle transitions.
+    \item $g = \text{ROE} \times b$: retention drives growth only when ROE exceeds $k$; PVGO measures the value of growth.
+    \item P/E ratios follow the same economics: $(1-b)/(k-g)$; growth stocks carry high multiples because PVGO is high.
+    \item Free cash flow models value firms with no dividends; always triangulate across models and stress-test $k$ and $g$.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8: bond prices and yields --- Bodie, Kane, and Marcus, Ch.\ 14.
+  \end{block}
+\end{frame}
+
+\end{document}

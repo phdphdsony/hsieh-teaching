@@ -1,0 +1,232 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Financial Risk Management --- Risk Types, Financial Institutions, and Interest Rate Risk}\\[6pt]
+  {\large Financial Risk Management}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: John C.\ Hull, \textit{Risk Management and Financial Institutions}, 5th edition, Wiley (Chapters 1--8)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item A trader at a bank circumvents internal risk limits and conceals losing
+  positions for months before the fraud is discovered. In the standard risk
+  taxonomy, this loss is best classified as:
+  \begin{enumerate}[label=(\alph*)]
+    \item market risk
+    \item credit risk
+    \item operational risk
+    \item liquidity risk
+  \end{enumerate}
+
+  \item Which statement about a typical commercial bank's balance sheet is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item Loans are usually the largest asset category and deposits the largest liability.
+    \item Banks finance themselves mainly with long-term bonds rather than deposits.
+    \item Banks hold most of their assets in the form of corporate equities.
+    \item Bank assets are, on average, repriced more frequently than bank liabilities.
+  \end{enumerate}
+
+  \item A life insurance company sells a large block of 20-year fixed-payment
+  annuities. Its profitability is most threatened by:
+  \begin{enumerate}[label=(\alph*)]
+    \item mortality rates coming in higher than expected
+    \item policyholders living longer than expected while reinvestment yields fall
+    \item a decline in equity market volatility
+    \item an increase in competition among term-life insurers
+  \end{enumerate}
+
+  \item Which of the following correctly distinguishes hedge funds from mutual funds?
+  \begin{enumerate}[label=(\alph*)]
+    \item Mutual funds may take short positions; hedge funds may not.
+    \item Hedge funds typically may use leverage and short selling and often
+    impose lock-up periods that restrict investor redemptions.
+    \item Hedge funds must publish an end-of-day net asset value for retail investors.
+    \item Mutual funds charge management fees, while hedge funds are prohibited
+    from charging any performance-based fee.
+  \end{enumerate}
+
+  \item A trader is long 1{,}000 call options, each written on 100 shares, and each
+  option has a delta of 0.6. To make the total position delta neutral, the trader should:
+  \begin{enumerate}[label=(\alph*)]
+    \item buy 6{,}000 shares
+    \item sell 6{,}000 shares
+    \item sell 60{,}000 shares
+    \item buy 60{,}000 shares
+  \end{enumerate}
+
+  \item All four bonds below are priced at the same yield to maturity. Which bond
+  has the \emph{highest} Macaulay duration?
+  \begin{enumerate}[label=(\alph*)]
+    \item a 5-year zero-coupon bond
+    \item a 5-year bond paying 8\% annual coupons
+    \item a 10-year bond paying 2\% annual coupons
+    \item a 10-year bond paying 8\% annual coupons
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Sunstate Bank reports the following balance sheet for the coming 12 months
+  (all in \$ millions): rate-sensitive assets of \$600 earning on average 5.0\%;
+  fixed-rate assets of \$300 earning 7.0\%; rate-sensitive liabilities of \$400
+  costing 2.0\%; fixed-rate liabilities of \$400 costing 4.0\%; and equity of \$100.
+  \begin{enumerate}[label=(\alph*)]
+    \item Verify that the balance sheet balances, and compute projected net
+    interest income (interest income minus interest expense) for the next year.
+    \item Suppose all market rates rise by 1 percentage point, applied only to the
+    rate-sensitive items. Compute the new net interest income and the change,
+    and confirm that the change equals $(\text{RSA} - \text{RSL}) \times \Delta R$.
+  \end{enumerate}
+
+  \item A bond portfolio contains \$40 million in short-maturity bonds with
+  duration 2.8 years and \$60 million in long-maturity bonds with duration 7.6 years.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the duration of the bond portfolio.
+    \item Using the duration approximation, estimate the percentage and dollar
+    change in the portfolio's value if yields on all bonds rise by 50 basis points.
+    \item What is the approximate new value of the portfolio?
+  \end{enumerate}
+
+  \item LifeTerm Insurance sells 10{,}000 one-year term life policies, each with a
+  death benefit of \$250{,}000. The probability that any one insured dies during
+  the year is 0.4\%, and deaths are independent across policyholders.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected number of claims next year.
+    \item Compute the total expected payout and the expected loss per policy.
+    \item What one-year premium per policy would break even if the insurer loads
+    the expected cost by 25\% for expenses and profit?
+  \end{enumerate}
+
+  \item Riverbend Bank has total assets of \$1{,}000 million with duration 4.0 years
+  and total liabilities of \$900 million with duration 1.5 years (equity is \$100 million).
+  \begin{enumerate}[label=(\alph*)]
+    \item If all interest rates rise by 1 percentage point, use the duration
+    approximation to estimate the change in the value of assets, the change in the
+    value of liabilities, and the new value of the bank's equity.
+    \item In one or two sentences, explain why this bank is exposed to rising
+    interest rates.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Operational risk is the risk of loss from inadequate or failed
+internal processes, people and systems, or from external events; trader fraud and
+circumvention of limits are the classic examples. Borrower default is credit risk
+and adverse price moves are market risk.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a).} Banks lend long (loans are the largest asset) and fund themselves
+with short-term deposits (the largest liability). This maturity transformation is
+exactly why banks are exposed to interest rate risk when rates rise.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} An annuity pays as long as the annuitant lives, so the insurer
+loses if policyholders live longer than the mortality tables predict (longevity
+risk). Low reinvestment yields compound the problem because the premiums received
+upfront earn less than assumed.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Hedge funds typically use leverage, short selling and derivatives,
+and often impose lock-up periods; mutual funds offer daily redemption at published
+NAV and are restricted in shorting and leverage. Hedge funds commonly charge both a
+management fee and an incentive (performance) fee.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} The position delta is $1{,}000 \times 100 \times 0.6 = +60{,}000$
+share-equivalents, so a short position of 60{,}000 shares makes the total delta zero.
+If the stock price falls slightly, the gain on the short stock offsets the loss on the calls.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} Duration increases with maturity and decreases with the coupon
+rate, and a zero-coupon bond has duration equal to its maturity. The 10-year 2\%
+coupon bond (duration roughly 9.2 years) therefore has the highest duration; the
+5-year zero is only 5 years.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) NII = \$27 million.} Balance: assets $600+300 = 900$ equal
+liabilities plus equity $400+400+100 = 900$. Interest income
+$= 600(0.05) + 300(0.07) = 30+21 = 51$; interest expense $= 400(0.02)+400(0.04) = 8+16 = 24$;
+so NII $= 51-24 = 27$.
+\textbf{(b) New NII = \$29 million, up \$2 million.} After the 1-point rise:
+income $= 600(0.06)+21 = 57$, expense $= 400(0.03)+16 = 28$, NII $= 29$.
+The repricing gap is $600-400 = 200$, so $\Delta \text{NII} = 200 \times 0.01 = 2$. \checkmark
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) 5.68 years.} Portfolio duration $= 0.4(2.8) + 0.6(7.6) = 1.12 + 4.56 = 5.68$.
+\textbf{(b) Falls 2.84\%, i.e., \$2.84 million.} $\Delta P/P \approx -D\,\Delta y = -5.68 \times 0.005 = -0.0284$,
+so $\Delta P \approx -0.0284 \times 100\,\text{m} = -2.84$ million.
+\textbf{(c) About \$97.16 million.} Because duration approximates only the first-order
+effect, the actual decline would be slightly smaller (convexity).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) 40 claims.} Expected deaths $= 10{,}000 \times 0.004 = 40$.
+\textbf{(b) \$10 million total, \$1{,}000 per policy.} Expected payout
+$= 40 \times 250{,}000 = 10{,}000{,}000$, i.e., $10{,}000{,}000/10{,}000 = 1{,}000$ per policy.
+\textbf{(c) Premium = \$1{,}250 per policy.} With a 25\% loading the break-even
+premium is $1{,}000 \times 1.25 = 1{,}250$; total premiums of \$12.5 million cover the
+expected \$10 million of claims plus expenses and profit.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) Equity falls \$26.5 million to about \$73.5 million.}
+$\Delta A \approx -4.0 \times 0.01 \times 1{,}000 = -40$;
+$\Delta L \approx -1.5 \times 0.01 \times 900 = -13.5$;
+$\Delta E = -40-(-13.5) = -26.5$, so equity falls from \$100 million to \$73.5 million.
+\textbf{(b)} The bank has a duration mismatch: asset duration (4.0) far exceeds
+liability duration (1.5), so asset values fall more than liability values when
+rates rise, eroding equity.
+\end{ansbox}
+
+\end{document}

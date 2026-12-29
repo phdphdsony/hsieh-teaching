@@ -1,0 +1,179 @@
+% =========================================================
+% Problem Set 2 (Investments) - Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Investments --- CAPM, Market Efficiency, and Equity Valuation}\\[6pt]
+  {\large Investments}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Bodie, Z., Kane, A., Marcus, A. J., \textit{Investments}, 10th edition, McGraw-Hill, Chapters 7--9 and 17--18}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item In the CAPM, beta ($\beta$) measures a stock's:
+  \begin{enumerate}[label=(\alph*)]
+    \item total risk, as measured by the standard deviation of returns
+    \item firm-specific (idiosyncratic) risk
+    \item systematic (market-related) risk
+    \item liquidity risk
+  \end{enumerate}
+
+  \item If the risk-free rate is 3\%, the expected market return is 9\%, and a stock has $\beta = 1.5$, the stock's expected return according to the CAPM is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 9.0\%
+    \item 10.5\%
+    \item 12.0\%
+    \item 13.5\%
+  \end{enumerate}
+
+  \item Under the \emph{semi-strong} form of market efficiency, abnormal profits could in principle be earned only by trading on:
+  \begin{enumerate}[label=(\alph*)]
+    \item past price and volume patterns
+    \item publicly available information such as annual reports
+    \item material private (inside) information
+    \item dividend calendars, which are publicly known
+  \end{enumerate}
+
+  \item If markets are efficient, a stock's price should respond to a \emph{surprise} earnings announcement by:
+  \begin{enumerate}[label=(\alph*)]
+    \item adjusting essentially immediately to the new information
+    \item drifting slowly upward (or downward) for several weeks
+    \item not reacting at all, since earnings are unpredictable
+    \item reacting only after analysts publish their reports
+  \end{enumerate}
+
+  \item Which of the following industries is the most \emph{cyclical}, i.e., most sensitive to the business cycle?
+  \begin{enumerate}[label=(\alph*)]
+    \item food products
+    \item electric utilities
+    \item automobiles
+    \item pharmaceuticals
+  \end{enumerate}
+
+  \item Using the constant-growth (Gordon) dividend discount model with $D_1 = \$2$, $k = 10\%$, and $g = 4\%$, the stock's intrinsic value is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$20.00
+    \item \$25.00
+    \item \$33.33
+    \item \$50.00
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item The risk-free rate is $r_f = 4\%$ and the market risk premium is $E(r_M) - r_f = 6\%$. A stock has $\beta = 0.8$, and an analyst forecasts its expected return at 10\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the stock's expected (required) return according to the CAPM.
+    \item Compute the stock's alpha and state whether it lies above or below the security market line (SML).
+    \item Based on your answer, is the stock overvalued or undervalued, and what trading action follows?
+  \end{enumerate}
+
+  \item A firm's expected earnings per share next year are $E_1 = \$5$. The payout ratio is 60\% (plowback ratio $b = 40\%$), the return on reinvested earnings is $\text{ROE} = 15\%$, and the required return is $k = 10\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the growth rate $g$ and the expected dividend $D_1$.
+    \item Use the constant-growth model to compute the stock's intrinsic value $P_0$.
+    \item Compute the present value of growth opportunities (PVGO) and interpret it.
+  \end{enumerate}
+
+  \item A portfolio is invested 30\% in stock A ($\beta_A = 1.5$) and 70\% in stock B ($\beta_B = 0.5$). The risk-free rate is $2\%$ and the expected return on the market is $E(r_M) = 8\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the portfolio's beta.
+    \item Use the CAPM to compute the portfolio's expected return.
+    \item Which stock contributes more systematic risk per dollar invested, and why?
+  \end{enumerate}
+
+  \item A stock sells for \$40. Analysts forecast a dividend of \$2 next year and a price of \$44 one year from now. The risk-free rate is $4\%$, the stock's beta is $1.0$, and the market risk premium is $5\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the stock's expected holding-period return over the coming year.
+    \item Compute the required return implied by the CAPM.
+    \item Is the stock overvalued or undervalued relative to the CAPM benchmark? Briefly justify.
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Beta measures the sensitivity of a stock's return to the market return, i.e., its systematic (non-diversifiable) risk. Only systematic risk is priced, because firm-specific risk can be diversified away.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c).} $E(r) = r_f + \beta\,[E(r_M) - r_f] = 3\% + 1.5 \times (9\% - 3\%) = 3\% + 9\% = 12\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} Semi-strong efficiency says prices already reflect all \emph{publicly available} information, so neither technical analysis nor analysis of public data earns abnormal profits. Only information not yet in the price (private inside information) could, in principle, beat the market.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} In an efficient market prices adjust rapidly and correctly to new (surprise) information; the predictable component of earnings was already priced in. Slow drifts would violate efficiency and be exploitable.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} Automobiles are a durable-goods industry: purchases can be postponed in recessions, so sales and profits swing strongly with the cycle. Food, utilities, and pharmaceuticals are classic defensive industries.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} $P_0 = D_1/(k - g) = 2/(0.10 - 0.04) = 2/0.06 = \$33.33$. The model is very sensitive to the $(k-g)$ denominator, which is why small changes in $g$ move value a lot.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) $E(r) = 4\% + 0.8 \times 6\% = 8.8\%$. (b) $\alpha = 10\% - 8.8\% = +1.2\%$, so the stock plots \emph{above} the SML. (c) It offers more return than required for its risk, so it is undervalued; the trading rule is to buy.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $g = \text{ROE} \times b = 15\% \times 0.40 = 6\%$ and $D_1 = 0.60 \times \$5 = \$3$. (b) $P_0 = D_1/(k-g) = 3/(0.10 - 0.06) = \$75$. (c) $\text{PVGO} = P_0 - E_1/k = 75 - 5/0.10 = \$25$: a quarter of the value comes from reinvesting earnings at ROE above $k$ (the no-growth value is \$50).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) $\beta_P = 0.3(1.5) + 0.7(0.5) = 0.45 + 0.35 = 0.8$. (b) $E(r_P) = 2\% + 0.8 \times (8\% - 2\%) = 2\% + 4.8\% = 6.8\%$. (c) Stock A: its beta of 1.5 means each dollar invested in A carries 1.5 times the market's systematic risk, versus only 0.5 for B.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $\text{HPR} = (2 + 44 - 40)/40 = 6/40 = 15\%$. (b) Required return $= 4\% + 1.0 \times 5\% = 9\%$. (c) The expected return (15\%) exceeds the required return (9\%), so $\alpha = +6\%$: the stock is undervalued and should be bought.
+\end{ansbox}
+
+\end{document}

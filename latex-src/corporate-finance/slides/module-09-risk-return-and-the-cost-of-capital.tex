@@ -1,0 +1,307 @@
+% =========================================================
+% Corporate Finance -- Module 09
+% Risk, Return, and the Cost of Capital (Ch. 11--12)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Risk, Return, and the Cost of Capital}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~11--12}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Portfolio Risk and Return}
+
+\begin{frame}{Expected Return and Variance}
+  \begin{block}{For a Single Asset}
+    \[
+      E(R) = \sum_s p_s R_s,
+      \qquad
+      \mathrm{Var}(R) = \sum_s p_s \bigl(R_s - E(R)\bigr)^2
+    \]
+    where $p_s$ is the probability of state $s$.
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    Returns: $30\%$ (boom), $10\%$ (normal), $-10\%$ (recession) with probabilities $0.25,\,0.50,\,0.25$:
+    \begin{itemize}
+      \item $E(R) = 0.25(0.30) + 0.50(0.10) + 0.25(-0.10) = \mathbf{10\%}$.
+      \item $\mathrm{Var} = 0.25(0.20)^2 + 0.25(-0.20)^2 = 0.02$;
+            $\mathrm{SD} = \sqrt{0.02} = \mathbf{14.1\%}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Portfolio Expected Return}
+  \begin{block}{Weighted Average}
+    \[
+      E(R_P) = \sum_i w_i\, E(R_i)
+    \]
+    Portfolio expected return is always the weighted average of component expected returns.
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    $50\%$ in Stock A ($E(R_A) = 10\%$), $50\%$ in Stock B ($E(R_B) = 7.5\%$):
+    \[
+      E(R_P) = 0.5 \times 10\% + 0.5 \times 7.5\% = \mathbf{8.75\%}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item Risk, however, is \emph{not} a simple weighted average --- that is where diversification enters.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Covariance, Correlation, and Portfolio Variance}
+  \begin{block}{Portfolio Variance (two assets)}
+    \[
+      \mathrm{Var}(R_P) = w_A^2\sigma_A^2 + w_B^2\sigma_B^2
+      + 2\,w_A w_B\,\rho_{A,B}\,\sigma_A\sigma_B
+    \]
+    $\rho$ (correlation) measures how returns move together, from $-1$ to $+1$.
+  \end{block}
+  \begin{itemize}
+    \item $\rho = +1$: no diversification benefit; SD is the weighted average.
+    \item $\rho = 0$: SD is \emph{below} the weighted average.
+    \item $\rho < 0$: offsetting assets can hedge each other almost completely.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    The diversification benefit comes from the covariance term: combining assets that do \emph{not} move together lowers total risk.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Diversification Example}
+  \begin{exampleblock}{Portfolio: 50\% A, 50\% B}
+    \begin{center}
+      \begin{tabular}{lccc}
+        \toprule
+        State & Prob. & Stock A & Stock B \\
+        \midrule
+        Boom & 0.25 & $30\%$ & $10\%$ \\
+        Normal & 0.50 & $10\%$ & $5\%$ \\
+        Recession & 0.25 & $-10\%$ & $10\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \begin{itemize}
+      \item A and B are \textbf{uncorrelated} ($\rho \approx 0$).
+      \item $\sigma_A = 14.1\%$, $\sigma_B = 2.5\%$: weighted average $= 8.3\%$.
+      \item Portfolio returns: $20\%,\,7.5\%,\,0\%$ $\Rightarrow$ $\sigma_P = \mathbf{7.2\%} < 8.3\%$.
+    \end{itemize}
+    Diversification reduced risk below the simple average.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Systematic versus Unsystematic Risk}
+  \begin{block}{Two Kinds of Risk}
+    \begin{itemize}
+      \item \textbf{Systematic (market) risk:} affects \emph{all} firms --- interest rates, inflation, recessions, wars. \emph{Cannot} be diversified away.
+      \item \textbf{Unsystematic (unique) risk:} firm- or industry-specific --- a strike, a product recall, a regulatory win. \emph{Can} be diversified away.
+    \end{itemize}
+    \[
+      \text{Total risk} = \text{systematic risk} + \text{unsystematic risk}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item In a large portfolio, unsystematic shocks wash out across holdings; what remains is the common market component.
+    \item Evidence: a single stock's SD $\approx 50\%$, but a large diversified portfolio's SD $\approx 20\%$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Diversification Works}
+  \begin{itemize}
+    \item Adding stocks at first cuts risk sharply; beyond roughly 20--30 stocks across industries, gains flatten.
+    \item The floor of risk left standing is the \textbf{systematic} component.
+    \item Since investors can eliminate unsystematic risk for free, \emph{markets do not pay for it}: only systematic risk carries a risk premium.
+  \end{itemize}
+  \begin{alertblock}{Consequence for Valuation}
+    The relevant risk of any investment is its \textbf{systematic risk} --- measured by \textbf{beta} --- not its total volatility.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Beta, the SML, and the CAPM}
+
+\begin{frame}{Beta: Measuring Systematic Risk}
+  \begin{block}{Definition}
+    \[
+      \beta_i = \frac{\mathrm{Cov}(R_i, R_M)}{\mathrm{Var}(R_M)}
+    \]
+    $\beta$ measures how sensitive a stock's return is to market movements.
+  \end{block}
+  \begin{itemize}
+    \item Risk-free asset: $\beta = 0$; market portfolio: $\beta = 1$.
+    \item $\beta = 2$: stock amplifies market moves twice over; $\beta = 0.5$: half as volatile.
+    \item \textbf{Portfolio beta} is the weighted average of component betas:
+      \[
+        \beta_P = \sum_i w_i \beta_i
+      \]
+      Example: 50\% at $\beta = 0.8$ and 50\% at $\beta = 1.4$ gives $\beta_P = 1.1$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Security Market Line (CAPM)}
+  \begin{block}{Capital Asset Pricing Model}
+    \[
+      E(R_i) = R_f + \beta_i \bigl(E(R_M) - R_f\bigr)
+    \]
+    Expected return $=$ risk-free rate $+$ beta $\times$ market risk premium. The graph of this line is the \textbf{SML}.
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    $R_f = 4\%$, $E(R_M) = 12\%$, $\beta = 1.2$:
+    \[
+      E(R_i) = 4\% + 1.2 \times (12\% - 4\%) = 4\% + 9.6\% = \mathbf{13.6\%}
+    \]
+    With $\beta = 0.8$: $E(R) = 4\% + 0.8 \times 8\% = 10.4\%$.
+  \end{exampleblock}
+  \begin{itemize}
+    \item Slope $= E(R_M)-R_f$ is the \emph{reward for bearing systematic risk} (historically about $8\%$ in the U.S.).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Using the SML: Fairly Priced and Mispriced Assets}
+  \begin{itemize}
+    \item Assets plotting \emph{on} the SML are fairly priced.
+    \item Above the SML (expected return too high for its beta): \textbf{undervalued} --- buy.
+    \item Below the SML: \textbf{overvalued} --- sell or avoid.
+    \item Arbitrage by investors pushes prices back to the SML.
+  \end{itemize}
+  \begin{block}{The CAPM Is a Benchmark}
+    Beta is estimated from historical returns against a market index; estimates are noisy, so treat CAPM outputs as inputs to judgment, not exact answers.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Cost of Capital}
+
+\begin{frame}{Estimating the Cost of Equity}
+  \begin{block}{Two Approaches (average their answers)}
+    \begin{itemize}
+      \item \textbf{Dividend growth model:}
+        $R_E = D_1/P_0 + g$.
+      \item \textbf{SML approach:}
+        $R_E = R_f + \beta_E \bigl(E(R_M) - R_f\bigr)$.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    $D_0 = \$2$, $g = 5\%$, $P_0 = \$30$, $R_f = 4\%$, $E(R_M) = 12\%$, $\beta = 0.9$:
+    \begin{itemize}
+      \item Dividend growth: $R_E = 2(1.05)/30 + 0.05 = 7\% + 5\% = \mathbf{12\%}$.
+      \item SML: $R_E = 4\% + 0.9 \times 8\% = \mathbf{11.2\%}$.
+      \item Average estimate: $R_E \approx \mathbf{11.6\%}$.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Cost of Debt and Preferred Stock}
+  \begin{itemize}
+    \item \textbf{Cost of debt $R_D$:} the yield investors currently demand on the firm's bonds (its \emph{market} YTM) --- not the coupon on old issues.
+    \item Because interest is tax-deductible, the \textbf{after-tax} cost is what matters:
+      \[
+        R_D \times (1 - T_C)
+      \]
+    \item \textbf{Cost of preferred:} $R_P = D / P_0$ --- a perpetuity of preferred dividends; no tax adjustment.
+  \end{itemize}
+  \begin{exampleblock}{Example}
+    Bonds with market YTM $8\%$; tax rate $34\%$:
+    after-tax cost of debt $= 8\% \times 0.66 = \mathbf{5.28\%}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{The Weighted Average Cost of Capital (WACC)}
+  \begin{block}{WACC Formula (with taxes)}
+    \[
+      \text{WACC}
+      = \frac{E}{V} R_E + \frac{D}{V} R_D (1-T_C),
+      \qquad V = E + D
+    \]
+    $E$, $D$ are \emph{market} values of equity and debt.
+  \end{block}
+  \begin{itemize}
+    \item WACC is the overall required return on the firm's \emph{existing} assets --- the correct discount rate for projects with the same risk and same capital structure.
+    \item Use market-value weights; book weights can distort the answer badly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked WACC Example}
+  \begin{exampleblock}{Global Connections Ltd.}
+    Market equity $E = \$40$ million; market debt $D = \$20$ million.
+    $R_E = 12\%$ (SML); $R_D = 8\%$ (bond YTM); tax rate $T_C = 34\%$.
+    \begin{itemize}
+      \item Weights: $E/V = 40/60 = 0.667$;\; $D/V = 20/60 = 0.333$.
+      \item After-tax cost of debt: $8\% \times (1-0.34) = 5.28\%$.
+      \[
+        \text{WACC} = 0.667 \times 12\% + 0.333 \times 5.28\%
+                 = 8.00\% + 1.76\% = \mathbf{9.76\%}
+      \]
+    \end{itemize}
+    A new project of \emph{average risk} for this firm must earn more than $9.76\%$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Divisional and Project Costs of Capital}
+  \begin{itemize}
+    \item Different divisions have different risk: a regulated utility unit and a speculative venture should \emph{not} share one discount rate.
+    \item Use a \textbf{divisional WACC}: build from pure-play comparables' betas where possible.
+    \item Using one firm-wide WACC systematically favors \emph{risky} projects (they are undercharged) and penalizes safe ones (they are overcharged).
+  \end{itemize}
+  \begin{alertblock}{Correcting the Logic}
+    With a single WACC below the true required rate of risky projects, high-risk divisions look too attractive; the firm drifts toward risk without reward.
+  \end{alertblock}
+  \begin{itemize}
+    \item Issues: subjective rates, flotation costs, and choosing the right comparable firms remain open judgment calls.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Expected returns are probability-weighted averages; portfolio expected return is the weighted average of its parts.
+    \item Portfolio risk depends on correlations: uncorrelated assets give SD below the weighted average --- diversification in action.
+    \item Total risk splits into systematic + unsystematic; diversification removes the unsystematic part, so only systematic risk earns a premium.
+    \item CAPM/SML: $E(R) = R_f + \beta\,(E(R_M)-R_f)$; beta is the price-relevant measure of risk.
+    \item Cost of equity: dividend-growth and SML estimates, averaged; cost of debt is the market YTM adjusted for taxes.
+    \item WACC blends these with \emph{market-value} weights; divisions with different risk need different rates.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10 closes the course with leverage, capital structure, and dividend policy.
+  \end{block}
+\end{frame}
+
+\end{document}

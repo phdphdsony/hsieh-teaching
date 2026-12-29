@@ -1,0 +1,273 @@
+% =========================================================
+% Module 10: Options and Futures Markets
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 20-22
+% (with a performance-evaluation note from Ch. 24)
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Options and Futures Markets}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~20--22}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Options: Payoffs and Strategies}
+
+\begin{frame}{Option Basics: Calls and Puts}
+  \begin{itemize}
+    \item \textbf{Call option}: right (not obligation) to \emph{buy} the asset at the exercise (strike) price $X$ by expiration $T$.
+    \item \textbf{Put option}: right to \emph{sell} at $X$ by $T$.
+    \item Writer (seller) takes the opposite side and collects the premium.
+    \item In-the-money: call with $S_T > X$, put with $S_T < X$; otherwise at- or out-of-the-money.
+    \item American options exercise anytime; European only at expiration.
+  \end{itemize}
+  \begin{block}{Payoffs at Expiration (to the holder)}
+    \[
+      C_T = \max(S_T - X,\, 0), \qquad P_T = \max(X - S_T,\, 0).
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Payoffs and Profits: A Worked Example}
+  \begin{block}{Setup}
+    Stock at $S_0 = \$100$. Call ($X = 100$) costs \$10; put ($X = 100$) costs \$7.
+  \end{block}
+  \begin{center}
+    \small
+    \begin{tabular}{ccccc}
+      \toprule
+      $S_T$ & Call payoff & Call profit & Put payoff & Put profit \\
+      \midrule
+      \$80 & \$0 & $-\$10$ & \$20 & \$13 \\
+      \$100 & \$0 & $-\$10$ & \$0 & $-\$7$ \\
+      \$120 & \$20 & \$10 & \$0 & $-\$7$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Call break-even: $S_T = X + C = \$110$; put break-even: $S_T = X - P = \$93$.
+    \item Buyers face limited downside (the premium) and unlimited upside (call) or downside protection (put).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Covered Call}
+  \begin{itemize}
+    \item \textbf{Covered call}: hold the stock and write a call against it --- the short call is ``covered'' by the share.
+    \item Data: $S_0 = \$100$, call premium \$10 ($X = 100$).
+    \item If $S_T \geq 100$: deliver the share at 100; total profit is capped at $100 - 100 + 10 = \$10$.
+    \item If $S_T = 90$: stock loses \$10, keep \$10 premium $\rightarrow$ profit \$0; break-even at \$90.
+    \item Effect: collect income and \emph{sell away} upside beyond $X$; payoff looks like a short put.
+    \item naked (uncovered) call writing carries unlimited losses --- the risky alternative.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Protective Put}
+  \begin{itemize}
+    \item \textbf{Protective put}: buy the stock plus a put on it --- a portfolio insurance floor.
+    \item Data: $S_0 = \$100$, put premium \$7 ($X = 100$); total cost \$107.
+    \item If $S_T < 100$: exercise the put, sell at 100; worst profit $= 100 - 107 = -\$7$.
+    \item If $S_T = 130$: profit $= 130 - 107 = \$23$ --- upside is intact, downside is floored.
+    \item The put premium is the ``insurance premium''; wider insurance (lower $X$) costs less.
+  \end{itemize}
+  \begin{alertblock}{Takeaway}
+    Covered call $=$ selling upside insurance; protective put $=$ buying downside insurance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Spreads and Straddles}
+  \begin{itemize}
+    \item \textbf{Bullish spread}: buy a low-$X$ call, sell a high-$X$ call --- cheaper bullish bet with capped payoff.
+    \item \textbf{Collar}: hold stock, buy a low-$X$ protective put, sell a high-$X$ call --- floor and cap financed by the premium received.
+    \item \textbf{Straddle}: buy a call and a put with the same $X$ and $T$ --- bet on volatility in either direction.
+    \item Data: call \$10, put \$7 at $X = 100$ $\rightarrow$ straddle cost \$17; profits if $S_T > \$117$ or $S_T < \$83$.
+    \item Long straddles profit from realized volatility above what the premiums imply; option sellers take the other side.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Put-Call Parity}
+  \begin{block}{European Options, No Dividends}
+    \[
+      C + \frac{X}{(1+r_f)^T} = S_0 + P.
+    \]
+    Buy call + lend PV of $X$ $\;\Leftrightarrow\;$ buy stock + buy put: identical payoffs $= \max(S_T, X)$.
+  \end{block}
+  \begin{itemize}
+    \item The parity relationship is enforced by arbitrage; deviations are tiny in liquid markets.
+    \item Rearranged: $P = C - S_0 + \text{PV}(X)$ --- puts and calls are linked through the underlying.
+    \item Violations (or American options with dividends) require care: parity holds exactly for European options.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Put-Call Parity and Arbitrage}
+  \begin{block}{Setup}
+    $S_0 = \$100$, $X = \$100$, $r_f = 5\%$, $T = 1$ year, market put price \$7.02. What must the call cost?
+    \[
+      C = S_0 + P - \frac{X}{1.05} = 100 + 7.02 - 95.24 = \$11.78.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Suppose the market call trades at \$10 (too cheap). Arbitrage:
+      \begin{itemize}
+        \item buy the call (\$10), short the stock (\$100), lend \$95.24 at $5\%$;
+        \item net cash today: $100 - 10 - 95.24 = -\$5.24$ (funded by credit).
+      \end{itemize}
+    \item At $T$: portfolio pays $\max(S_T - 100, 0) - S_T + 105.24 \geq \$5.24$ in every state.
+    \item Riskless profit with zero net investment --- arbitrage forces the call back to \$11.78.
+  \end{itemize}
+\end{frame}
+
+\section{Futures Markets}
+
+\begin{frame}{Futures Contracts and Mechanics}
+  \begin{itemize}
+    \item A \textbf{futures contract} obliges the long to buy (and the short to sell) the asset at delivery price $F_0$ at date $T$.
+    \item Standardized, exchange-traded, cleared by the exchange: commodity, financial, index, and currency futures.
+    \item \textbf{Marking to market}: daily settlement of gains/losses through the margin account; margins posted at initiation.
+    \item Cash-settled contracts (e.g., index futures) pay the difference instead of delivering the asset.
+    \item Payoff to long at delivery: $S_T - F_0$; to short: $F_0 - S_T$.
+  \end{itemize}
+  \begin{block}{Contrast with Options}
+    Futures are obligations with zero net supply; options are rights with premiums --- hedging sets differ accordingly.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Futures Pricing and Convergence}
+  \begin{itemize}
+    \item No-arbitrage (\textbf{spot-futures parity}) for an investment asset with carrying cost:
+      \[
+        F_0 = S_0\,(1 + r_f + \text{storage} - \text{yield})^{T}.
+      \]
+      For stock index futures: $F_0 = S_0 (1 + r_f - d)^T$ with dividend yield $d$.
+    \item At delivery, $F_T = S_T$ (convergence); the futures price tracks spot in lockstep as $T \rightarrow 0$.
+    \item If $F_0$ exceeds parity, arbitrageurs buy spot and sell futures until the gap closes.
+  \end{itemize}
+  \begin{block}{Example}
+    Index at 1{,}500, dividend yield $2\%$, rate $5\%$, 1-year futures: $F_0 = 1500 \times 1.03 = \$1{,}545$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Hedging with Futures and Basis Risk}
+  \begin{itemize}
+    \item \textbf{Short hedge}: sell futures against inventory or long spot positions (farmers, bond dealers).
+    \item \textbf{Long hedge}: buy futures to lock in a future purchase price (manufacturers, index trackers).
+    \item The \textbf{basis} is $b_t = S_t - F_t$; at delivery it is zero, but closing early leaves basis risk:
+      \[
+        \text{effective price} = F_0 + b_T \quad \text{(short hedge)}.
+      \]
+    \item Basis risk replaces price risk: you are exposed to moves in the basis, not the absolute price.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Wheat: $S_0 = 5.00$, $F_0 = 5.20$ (short hedge). Later: $S_1 = 4.60$, $F_1 = 4.75$.
+    Cash sale 4.60 $+$ futures gain $0.45$ $=$ 5.05 --- a 0.05 shortfall versus today's spot, caused by the basis moving from $-0.20$ to $-0.15$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Hedging a Stock Portfolio}
+  \begin{block}{Setup}
+    Portfolio value \$10M, beta $1.2$; index futures at 2{,}500 with \$250 multiplier (notional \$625{,}000 per contract).
+  \end{block}
+  \begin{itemize}
+    \item Contracts to short:
+      \[
+        N = \beta \times \frac{\text{portfolio value}}{\text{notional per contract}}
+          = 1.2 \times \frac{10{,}000{,}000}{625{,}000} = 19.2.
+      \]
+    \item Short 19 contracts: the combined position's beta falls to about zero.
+    \item The hedge freezes the current value --- it locks in today's price level, removing market risk (but not stock-selection risk).
+    \item To \emph{raise} beta, buy futures instead.
+  \end{itemize}
+\end{frame}
+
+\section{Performance Evaluation Note}
+
+\begin{frame}{A Brief Look at Performance Evaluation (Ch.\ 24)}
+  \begin{block}{Risk-Adjusted Measures}
+    \[
+      \text{Sharpe: } \frac{r_P - r_f}{\sigma_P}, \qquad
+      \text{Treynor: } \frac{r_P - r_f}{\beta_P}, \qquad
+      \alpha = r_P - \bigl[r_f + \beta_P (r_M - r_f)\bigr].
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Sharpe} penalizes total risk --- the right measure when the fund is the whole portfolio.
+    \item \textbf{Treynor and alpha} penalize only systematic risk --- right when the fund is one piece of a diversified portfolio.
+    \item \textbf{Information ratio}: $\alpha / \sigma(e)$ --- active return per unit of residual risk.
+    \item Measurement noise (one bad/best year) and style drift make performance hard to infer; diversify managers and use long samples.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Comparing Two Funds}
+  \begin{block}{Data ($r_f = 4\%$, market return $10\%$)}
+    \begin{center}
+      \small
+      \begin{tabular}{lccc}
+        \toprule
+        Fund & Return & $\sigma$ & $\beta$ \\
+        \midrule
+        A & $12\%$ & $18\%$ & $1.2$ \\
+        B & $10\%$ & $12\%$ & $0.9$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{itemize}
+    \item Sharpe: A $= 8/18 = 0.44$; B $= 6/12 = 0.50$ $\rightarrow$ B wins.
+    \item Treynor: A $= 8/1.2 = 6.67$; B $= 6/0.9 = 6.67$ $\rightarrow$ tie.
+    \item Alpha: A $= 12 - (4 + 1.2 \times 6) = +0.8\%$; B $= 10 - (4 + 0.9 \times 6) = +0.6\%$ $\rightarrow$ A wins.
+    \item Lesson: the ranking depends on whether the fund is used as a total portfolio (Sharpe) or blended into a larger one (Treynor/alpha).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Option payoffs are $\max(S_T - X, 0)$ and $\max(X - S_T, 0)$; strategies mix rights into floors, caps, and volatility bets.
+    \item Covered calls sell upside; protective puts buy downside insurance; spreads and collars reshape payoffs at modest cost.
+    \item Put-call parity links call, put, stock, and bond prices through pure arbitrage.
+    \item Futures settle daily by marking to market; hedging trades price risk for (much smaller) basis risk.
+    \item Performance evaluation must match the risk measure to the role of the fund in the investor's portfolio.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    This completes the ten-module sequence: from markets and instruments, through risk-return analytics and valuation, to derivatives and evaluation. Review Modules 3, 4, and 8--9 for the core quantitative toolkit.
+  \end{block}
+\end{frame}
+
+\end{document}

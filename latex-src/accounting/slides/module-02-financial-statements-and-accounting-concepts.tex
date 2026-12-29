@@ -1,0 +1,292 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 2
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Financial Statements and Accounting Concepts}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Financial Statements}
+
+\begin{frame}{The Four Financial Statements}
+  \begin{itemize}
+    \item Financial reporting rests on four statements prepared \textbf{as of a point in time} or \textbf{for a period of time}:
+      \begin{itemize}
+        \item \textbf{Balance sheet}: assets, liabilities, and owners' equity at a \emph{date}.
+        \item \textbf{Income statement}: revenues, expenses, and net income for a \emph{period}.
+        \item \textbf{Statement of retained earnings}: change in retained earnings during the period.
+        \item \textbf{Statement of cash flows}: operating, investing, and financing cash flows for the period.
+      \end{itemize}
+    \item The statements are \textbf{interrelated}: each one feeds the next.
+    \item Notes and the auditor's report complete the annual report.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Accounting Equation}
+  \begin{equation}
+    \text{Assets} \;=\; \text{Liabilities} \;+\; \text{Owners' Equity}
+  \end{equation}
+  \begin{itemize}
+    \item \textbf{Assets}: probable future economic resources obtained or controlled by the entity (cash, receivables, inventory, equipment).
+    \item \textbf{Liabilities}: obligations to transfer resources to outside parties (payables, notes, bonds).
+    \item \textbf{Owners' equity}: the residual interest of the owners after liabilities are satisfied.
+    \item The equation must always balance---that is why it is the backbone of the balance sheet and of the bookkeeping system.
+  \end{itemize}
+  \begin{block}{Key Point}
+    For a corporation, owners' equity $=$ contributed capital (common stock, additional paid-in capital) $+$ retained earnings.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Balance Sheet: Layout}
+  \begin{center}
+  \small
+  Cascade Company---Balance Sheet as of December 31, Year 2 (in thousands)
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lr@{\hspace{7ex}}lr}
+    \toprule
+    \textbf{Assets} & & \textbf{Liabilities and Owners' Equity} & \\
+    \midrule
+    Cash & 40 & Accounts payable & 180 \\
+    Accounts receivable & 100 & Wages payable & 20 \\
+    Inventory & 160 & Total current liabilities & 200 \\
+    Total current assets & 300 & Long-term debt & 200 \\
+    Property, plant, and equipment (net) & 500 & Total liabilities & 400 \\
+    & & Common stock & 250 \\
+    & & Retained earnings & 150 \\
+    \midrule
+    Total assets & 800 & Total liabilities and owners' equity & 800 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Balance Sheet: Classification}
+  \begin{itemize}
+    \item \textbf{Current assets}: cash and assets expected to be converted to cash or consumed within one year or the operating cycle.
+    \item \textbf{Current liabilities}: obligations expected to be paid within one year using current assets.
+    \item Long-term assets: property, plant, and equipment; intangibles; long-term investments.
+    \item Long-term liabilities: notes and bonds maturing beyond one year.
+  \end{itemize}
+  \begin{equation}
+    \text{Working capital} \;=\; \text{Current assets} \;-\; \text{Current liabilities}
+  \end{equation}
+  \begin{alertblock}{Key Intuition}
+    Working capital measures the cushion of short-term resources available to run the business: for Cascade, $300 - 200 = 100$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Income Statement: Layout}
+  \begin{center}
+  \footnotesize
+  Cascade Company---Income Statement for the Year Ended December 31, Year 2 (in thousands)
+  \end{center}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lr}
+    \toprule
+    Net sales & 1{,}000 \\
+    Cost of goods sold & (640) \\
+    \midrule
+    Gross margin & 360 \\
+    Operating expenses & (240) \\
+    \midrule
+    Operating income & 120 \\
+    Interest expense & (20) \\
+    \midrule
+    Income before income taxes & 100 \\
+    Income tax expense & (30) \\
+    \midrule
+    Net income & 70 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Presenting \textbf{gross margin} and \textbf{operating income} separates operations from financing and taxes.
+    \item Net income flows into retained earnings and closes the loop with the balance sheet.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Statement of Retained Earnings}
+  \begin{center}
+  \small
+  Cascade Company---Statement of Retained Earnings for Year 2 (in thousands)
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lr}
+    \toprule
+    Retained earnings, December 31, Year 1 & 110 \\
+    Add: Net income for Year 2 & 70 \\
+    Less: Cash dividends declared & (30) \\
+    \midrule
+    Retained earnings, December 31, Year 2 & 150 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Retained earnings is the \textbf{cumulative reinvested earnings} of the firm, not a pot of cash.
+    \item The ending balance appears on the balance sheet; net income comes from the income statement.
+    \item Dividends are a \emph{distribution of earnings}, never an expense.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Statement of Cash Flows}
+  \begin{center}
+  \small
+  \begin{tabular}{p{4.2cm}p{5.4cm}p{5.4cm}}
+    \toprule
+    \textbf{Activity} & \textbf{What It Reports} & \textbf{Examples} \\
+    \midrule
+    Operating & Cash from earnings-related activities & Collections from customers; payments to suppliers and employees \\
+    Investing & Cash from buying and selling long-term assets & Purchases of plant and equipment; sales of securities \\
+    Financing & Cash from owners and creditors & Issuing or repaying debt; issuing stock; paying dividends \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The statement explains the \textbf{change in cash} over the period.
+    \item The ending cash balance must equal cash on the balance sheet at the same date.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How the Statements Interconnect}
+  \begin{itemize}
+    \item \textbf{Income statement} $\rightarrow$ \textbf{statement of retained earnings}: net income is added to beginning retained earnings.
+    \item \textbf{Statement of retained earnings} $\rightarrow$ \textbf{balance sheet}: ending retained earnings appears in owners' equity.
+    \item \textbf{Statement of cash flows} $\rightarrow$ \textbf{balance sheet}: the net change in cash reconciles beginning to ending cash.
+    \item Every number on the balance sheet at one date also appears in the next period's cash flow and earnings stories.
+  \end{itemize}
+  \begin{block}{Reading Strategy}
+    Start with the income statement (performance), then the cash flow statement (liquidity reality check), then the balance sheet (financial position).
+  \end{block}
+\end{frame}
+
+\section{Accounting Concepts and Principles}
+
+\begin{frame}{Entity and Going Concern}
+  \begin{itemize}
+    \item \textbf{Entity assumption}: the business is accounted for separately from its owners and from other entities.
+      \begin{itemize}
+        \item The owner's personal house is not a firm asset, even in a proprietorship.
+      \end{itemize}
+    \item \textbf{Going concern assumption}: we assume the entity will operate long enough to use its assets and fulfill its objectives.
+    \item Going concern justifies historical cost: equipment is carried at cost because we expect to \emph{use} it, not liquidate it.
+  \end{itemize}
+  \begin{alertblock}{If the Assumption Fails}
+    If liquidation is imminent, financial statements switch to liquidation values---a different picture entirely.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Cost, Objectivity, and Materiality}
+  \begin{itemize}
+    \item \textbf{Cost principle}: assets are initially recorded at their \emph{historical cost}---the fair value of what was given up to acquire them.
+    \item \textbf{Objectivity}: entries should rest on verifiable evidence (invoices, contracts, bank records).
+    \item \textbf{Materiality}: an item is material if knowing about it would change a user's decision.
+      \begin{itemize}
+        \item Immaterial items may be handled in the easiest reasonable way.
+      \end{itemize}
+    \item Cost plus objectivity makes the auditor's job possible: numbers can be traced to evidence.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Accrual Accounting and Matching}
+  \begin{itemize}
+    \item \textbf{Accrual accounting}: recognize revenue when \emph{earned} and expenses when \emph{incurred}---not when cash moves.
+    \item \textbf{Matching principle}: the expenses of a period are matched with the revenues they help generate.
+      \begin{itemize}
+        \item Cost of goods sold is matched against sales of the same goods.
+        \item Depreciation spreads an asset's cost over the periods it is used.
+      \end{itemize}
+    \item Accrual net income can differ sharply from cash flow---hence the importance of the cash flow statement.
+  \end{itemize}
+  \begin{block}{Example}
+    Sell in March on credit, collect in April: revenue is earned in March; the receivable bridges the gap until cash arrives.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Revenue Recognition, Conservatism, and Disclosure}
+  \begin{itemize}
+    \item \textbf{Revenue recognition}: record revenue when it is \emph{earned}---goods delivered or services performed---and collection is reasonably assured.
+    \item \textbf{Conservatism}: when in doubt, choose the alternative with the \emph{less favorable} effect on net income and equity.
+      \begin{itemize}
+        \item Anticipate losses; do not anticipate gains.
+      \end{itemize}
+    \item \textbf{Full disclosure}: the notes must present anything that affects interpretation of the statements.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Conservatism protects statement users from optimistic reporting; disclosure ensures they see the full story behind the totals.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Notes to the Financial Statements}
+  \begin{itemize}
+    \item Notes are an integral part of the statements---reading statements without notes is like reading a book without footnotes.
+    \item Typical contents:
+      \begin{itemize}
+        \item summary of significant accounting policies (e.g., depreciation method, inventory method),
+        \item detail on specific accounts (debt maturities, lease terms, inventories by category),
+        \item contingencies and litigation,
+        \item subsequent events after the balance sheet date,
+        \item segment data for diversified firms.
+      \end{itemize}
+    \item The \textbf{auditor's report} attaches an independent opinion on whether the statements are fairly presented.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Four statements: balance sheet (position), income statement (performance), statement of retained earnings, and statement of cash flows.
+    \item Assets $=$ Liabilities $+$ Owners' Equity is the backbone of reporting.
+    \item Concepts that shape the numbers: entity, going concern, cost, objectivity, accrual, matching, revenue recognition, conservatism, materiality, and full disclosure.
+    \item Always read the notes and the auditor's opinion with the statements.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3 shows how to interpret financial statement data using ratios: liquidity, activity, profitability, and leverage.
+  \end{block}
+\end{frame}
+
+\end{document}

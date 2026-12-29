@@ -1,0 +1,276 @@
+% =========================================================
+% Financial Risk Management — Module 08
+% Bank Regulation: Basel I, II, 2.5, III, and Solvency II (Ch. 15--18)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Bank Regulation, Basel, and Solvency}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~15--18}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Why Banks Are Regulated}
+
+\begin{frame}{Why Regulate Banks?}
+  \begin{itemize}
+    \item \textbf{Deposit insurance:} insured depositors do not monitor the bank --- moral hazard must be offset by capital and supervision (Module 1).
+    \item \textbf{Too big to fail:} uninsured creditors of large banks behave like insured ones when they expect a rescue.
+    \item \textbf{Systemic risk:} bank failures spread through interbank exposures, fire sales, and payment systems; the social cost exceeds the private cost.
+    \item \textbf{Externalities of leverage:} banks choose leverage rationally as individuals, but together they create instability.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Regulation exists to make banks internalize the costs their failure imposes on society --- capital is the main instrument.
+  \end{alertblock}
+  \begin{itemize}
+    \item The Basel Committee on Banking Supervision (est.\ 1974) coordinates the international rules.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Basel I, II, and 2.5}
+
+\begin{frame}{Basel I (1988)}
+  \begin{itemize}
+    \item First international capital standard: capital $\ge$ \textbf{8\% of risk-weighted assets (RWA)}.
+    \item Risk weights (illustrative): $0\%$ government bonds, $20\%$ OECD bank exposures, $50\%$ residential mortgages, $100\%$ corporate loans.
+    \item Off-balance-sheet items converted to credit equivalents by \emph{credit conversion factors}.
+    \item Capital tiers: \textbf{Tier 1} (equity and qualifying preferred) and \textbf{Tier 2} (loan-loss reserves, subordinated debt, etc.).
+  \end{itemize}
+  \begin{block}{Criticisms}
+    Similar capital for all corporate loans regardless of borrower quality; ignores netting and diversification; easy for banks to game (regulatory arbitrage); no trading-book or operational-risk charges.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The 1996 Market Risk Amendment}
+  \begin{itemize}
+    \item Added a capital charge for the \textbf{trading book} (instruments held to profit from price movements), separate from the banking book.
+    \item Banks with approved \emph{internal models} compute \textbf{10-day, 99\% VaR}.
+    \item Capital for market risk $= \max\bigl(\text{previous day's VaR},\; \text{multiplier} \times \text{average VaR over 60 days}\bigr)$ with the multiplier at least 3, increased if back-testing exceptions are frequent.
+    \item Positions held for banking purposes (loans) stay under the credit-risk rules --- creating the tricky boundary between the two books.
+  \end{itemize}
+  \begin{block}{Link to Module 7}
+    This amendment made VaR the official language of trading-book risk and triggered the back-testing framework we studied.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Basel II (2004): Three Pillars}
+  \begin{center}
+    \small
+    \begin{tabular}{lp{9.2cm}}
+      \toprule
+      \textbf{Pillar} & \textbf{Content} \\
+      \midrule
+      1: Minimum capital & Credit, market, and operational risk charges (RWA based) \\
+      2: Supervisory review & Internal capital adequacy assessments; supervisors can demand more \\
+      3: Market discipline & Disclosure of capital, exposures, and risk management practices \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Credit risk: \textbf{standardized approach} (external ratings) or \textbf{internal ratings-based (IRB)} approaches.
+    \item Operational risk: basic indicator, standardized, or advanced approaches.
+    \item Goal: align regulatory capital with economic capital; recognized collateral, guarantees, and netting.
+    \item Never fully implemented in the U.S.\ before the crisis exposed its weaknesses (low capital against trading-book tail risk).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Risk Capital: Standardized Approach}
+  \begin{itemize}
+    \item Uses external credit ratings to set risk weights. Illustrative Basel II weights:
+  \end{itemize}
+  \begin{center}
+    \small
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Exposure} & \textbf{Rating} & \textbf{Risk weight} \\
+      \midrule
+      Sovereign & AAA to AA$-$ & $0\%$ \\
+      Sovereign & A to A$-$ & $20\%$--$50\%$ \\
+      Bank/corporate & AAA to AA$-$ & $20\%$ \\
+      Corporate & A & $50\%$ \\
+      Corporate & BBB to BB$-$ & $100\%$ \\
+      Corporate & Below BB$-$ & $150\%$ \\
+      Corporate & Unrated & $100\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Capital $= 8\% \times$ risk weight $\times$ exposure (after collateral/haircuts).
+    \item Example: $\$100$M corporate loan rated BBB: RWA $= \$100$M, capital $= \$8$M.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Risk Capital: IRB Approaches}
+  \begin{itemize}
+    \item \textbf{Foundation IRB (F-IRB):} bank estimates \emph{probability of default (PD)}; supervisor supplies LGD ($45\%$ senior unsecured, $75\%$ subordinated), EAD, and maturity $M = 2.5$.
+    \item \textbf{Advanced IRB (A-IRB):} bank estimates PD, LGD, EAD, and $M$ with supervisory approval.
+    \item Capital formula per unit exposure uses a one-year, 99.9\% ``worst-case default rate'' (WCDR) and a correlation $\rho$ that falls as PD rises.
+  \end{itemize}
+  \begin{block}{Worked Illustration (PD $=1\%$, LGD $=45\%$, $M=2.5$)}
+    $\rho \approx 0.193$; WCDR $= N\!\left(\frac{N^{-1}(0.01) + \sqrt{0.193}\,N^{-1}(0.999)}{\sqrt{1-0.193}}\right) \approx 14.1\%$.
+    Capital $\approx$ LGD $\times$ (WCDR $-$ PD) $= 0.45 \times (0.141 - 0.01) \approx \$5.9$ per \$100 exposure.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Operational Risk Capital (Basel II and After)}
+  \begin{itemize}
+    \item \textbf{Basic indicator approach (BIA):} capital $= 15\%$ of average gross income over three years. Example: average gross income \$2B $\Rightarrow$ capital \$300M.
+    \item \textbf{Standardized approach (TSA):} same, but with business-line betas $\beta = 12\%$ (retail banking), $15\%$ (commercial banking), $18\%$ (trading, corporate finance, payment settlement).
+    \item \textbf{Advanced measurement approach (AMA):} banks' own internal models from loss data and scenario analysis (used by the largest banks).
+    \item Basel III-era revisions replaced AMA with a \textbf{standardized measurement approach} combining a business indicator with banks' internal loss histories.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basel 2.5 (2009): Fixing the Trading Book}
+  \begin{itemize}
+    \item Post-crisis response to losses in trading books that Basel II capital had badly underestimated.
+    \item \textbf{Stressed VaR:} a second VaR calibrated to a 12-month period of \emph{crisis} conditions (e.g., 2008) --- capital now reflects both current and stressed volatilities.
+    \item \textbf{Incremental risk charge (IRC):} 1-year, 99.9\% capital for default and rating migration risk in the trading book (with liquidity horizons).
+    \item \textbf{Comprehensive risk capital charge:} specifically for correlation-dependent products (ABS and ABS CDO tranches) whose losses IRC understated.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Calm-period VaR told banks little about crisis risk; Basel 2.5 forced the models to look at a crisis year.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Basel III and Solvency II}
+
+\begin{frame}{Basel III: Capital Quality and Buffers}
+  \begin{center}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      & \textbf{Required} & \textbf{With conservation buffer} & \textbf{Plus max. buffers} \\
+      \midrule
+      CET1 & $4.5\%$ & $7.0\%$ & up to $9.5\%$ \\
+      Tier 1 & $6.0\%$ & $8.5\%$ & up to $11.0\%$ \\
+      Total capital & $8.0\%$ & $10.5\%$ & up to $13.0\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Capital \emph{quality}: CET1 (common shares $+$ retained earnings) is the core; deductions for items that are not loss-absorbing.
+    \item \textbf{Capital conservation buffer:} $2.5\%$ CET1; breaching it restricts dividends and bonuses (not a license withdrawal).
+    \item \textbf{Countercyclical buffer:} 0--2.5\% at supervisors' discretion in credit booms.
+    \item Systemically important banks (G-SIBs): an extra surcharge (up to about $2.5\%$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Meeting the Basel III Floor}
+  \begin{block}{Bank Position}
+    RWA $= \$50$B; CET1 $= \$3.4$B; Tier 1 $= \$3.9$B; total capital $= \$5.0$B.
+  \end{block}
+  \begin{itemize}
+    \item CET1 ratio: $3.4/50 = 6.8\%$; required with conservation buffer: $7.0\%$ $\Rightarrow$ \textbf{shortfall of $0.2\%$} $= \$0.1$B.
+    \item Tier 1 ratio: $3.9/50 = 7.8\%$; required $8.5\%$ $\Rightarrow$ shortfall $= \$0.35$B.
+    \item Total ratio: $5.0/50 = 10.0\%$; required $10.5\%$ $\Rightarrow$ shortfall $= \$0.25$B.
+    \item The binding constraint is Tier 1: to restore compliance the bank needs about \$0.35B of additional Tier 1 capital --- or must shrink RWA to at most $3.9/0.085 \approx \$45.9$B, a cut of about \$4B.
+    \item Bonus limits apply meanwhile: the buffer breach restricts distributions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Leverage Ratio and the Liquidity Ratios}
+  \begin{itemize}
+    \item \textbf{Simple leverage ratio:} capital $\ge 3\%$ of \emph{total} (unweighted) exposure --- a backstop against RWA manipulation.
+      Example: capital $\$5$B, total exposure $\$180$B $\Rightarrow$ $2.8\% < 3\%$: short by about $\$0.4$B.
+    \item \textbf{Liquidity coverage ratio (LCR):}
+      $\text{LCR} = \dfrac{\text{high-quality liquid assets (HQLA)}}{\text{net cash outflows over 30 stressed days}} \ge 100\%$.
+      Example: HQLA $\$8$B, outflows $\$16$B $\Rightarrow$ LCR $= 50\%$: must add \$8B of HQLA or cut outflows.
+    \item \textbf{Net stable funding ratio (NSFR):}
+      $\text{NSFR} = \dfrac{\text{available stable funding (ASF)}}{\text{required stable funding (RSF)}} \ge 100\%$.
+      Example: ASF $\$90$B, RSF $\$85$B $\Rightarrow$ NSFR $= 105.9\%$: compliant.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solvency II for Insurance Companies}
+  \begin{center}
+    \small
+    \begin{tabular}{lp{9.4cm}}
+      \toprule
+      \textbf{Pillar} & \textbf{Content} \\
+      \midrule
+      1: Quantitative & Solvency Capital Requirement (SCR) at a $99.5\%$ one-year VaR; Minimum Capital Requirement (MCR) as an absolute floor \\
+      2: Supervisory review & Internal models, ORSA-style own risk assessments, supervisory intervention \\
+      3: Disclosure & Public reporting (Solvency and Financial Condition Reports) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item SCR: standard formula or approved internal model; capital tiers differ in loss-absorbency (Tier 1 counts fully).
+    \item MCR is roughly 25\%--45\% of SCR in practice; falling below MCR suspends the license.
+    \item Economics parallels Basel: more risk $\Rightarrow$ more capital; internal models reward good risk measurement.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Where Regulation Is Heading}
+  \begin{itemize}
+    \item Basel 2.5 and Basel III responded to the crisis; the \textbf{Fundamental Review of the Trading Book (FRTB)} goes further:
+      \begin{itemize}
+        \item Replaces 99\% VaR with \textbf{97.5\% expected shortfall}.
+        \item Moves liquidity horizons into the measure; separates desks' internal models from the standardized fallback.
+      \end{itemize}
+    \item Minimum ratios tightened over time: Basel I's flat 8\% became Basel III's CET1-based structure with buffers, leverage backstop, and liquidity rules.
+    \item Macro-prudential tools (countercyclical buffers, G-SIB surcharges, stress testing) supplement the firm-level view.
+  \end{itemize}
+  \begin{block}{Course Link}
+    Module 10 covers economic capital, RAROC, and stress testing --- the internal counterparts of these external rules.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Regulation counters deposit-insurance moral hazard, TBTF, and systemic risk; capital is the core instrument.
+    \item Basel I: 8\% of RWA. The 1996 amendment added 10-day 99\% VaR with a $\ge 3$ multiplier for the trading book.
+    \item Basel II's pillars added IRB credit capital (PD $1\%$, LGD $45\%$ $\Rightarrow$ \$5.9 per \$100) and operational risk charges (BIA: 15\% of gross income).
+    \item Basel 2.5 added stressed VaR and the IRC; Basel III added capital-quality rules, buffers, a 3\% leverage ratio, and the LCR/NSFR.
+    \item Solvency II mirrors Basel for insurers: SCR at 99.5\% one-year VaR, MCR floor, three pillars.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9: Credit Risk --- default probabilities, recovery, CVA, and credit VaR (Ch.~19--21).
+  \end{block}
+\end{frame}
+
+\end{document}

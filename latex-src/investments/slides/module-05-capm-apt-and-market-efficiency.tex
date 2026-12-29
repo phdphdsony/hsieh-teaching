@@ -1,0 +1,260 @@
+% =========================================================
+% Module 5: CAPM, APT, and Market Efficiency
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 7-9
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: CAPM, APT, and Market Efficiency}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~7--9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Capital Asset Pricing Model}
+
+\begin{frame}{Assumptions of the CAPM}
+  \begin{itemize}
+    \item Investors are mean-variance optimizers using Markowitz analysis (Module 4).
+    \item Competitive, price-taking markets; frictionless trading (no taxes or transaction costs).
+    \item A common risk-free rate exists, and investors can lend and borrow unlimited amounts at that rate.
+    \item Homogeneous expectations: all investors share the same estimates of $E(r)$, $\sigma$, and covariances.
+    \item All assets are publicly traded, infinitely divisible, and short sales are unrestricted.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    Under these assumptions every investor holds the \emph{same} tangency portfolio --- so in equilibrium that portfolio must be the market portfolio $M$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Equilibrium: From Demand to the Market Portfolio}
+  \begin{itemize}
+    \item For any stock, all investors demand the same fraction of it relative to total risk budget; prices adjust until demand equals supply.
+    \item In equilibrium, the aggregate risky portfolio equals the \textbf{market portfolio} $M$: value-weighted across all assets.
+    \item The relevant risk of an asset is its contribution to $M$'s risk --- captured by $\beta_i$:
+      \[
+        \beta_i = \frac{\mathrm{Cov}(r_i, r_M)}{\sigma_M^2}.
+      \]
+    \item The marginal investor requires compensation only for systematic risk.
+  \end{itemize}
+  \begin{block}{Result}
+    Two-fund separation holds: everyone combines the risk-free asset with the same (market) risky portfolio.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Security Market Line}
+  \begin{block}{CAPM Pricing Equation (SML)}
+    \[
+      E(r_i) = r_f + \beta_i \bigl[E(r_M) - r_f\bigr].
+    \]
+    $\beta_i = \mathrm{Cov}(r_i, r_M)/\sigma_M^2$; the slope is the market risk premium $E(r_M) - r_f$.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{CML} describes \emph{efficient portfolios} (return vs.\ total risk $\sigma$); \textbf{SML} prices \emph{individual assets} (return vs.\ $\beta$).
+    \item Stocks plotting \emph{above} the SML are underpriced (positive $\alpha$); below, overpriced (negative $\alpha$).
+    \item Alpha: $\alpha_i = E(r_i) - r_f - \beta_i\bigl[E(r_M) - r_f\bigr]$ --- the key number in active management.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Applying the SML: Worked Example}
+  \begin{block}{Setup}
+    $r_f = 3\%$; market risk premium $= 7\%$; $\mathrm{Cov}(r_i, r_M) = 245$; $\sigma_M^2 = 196$; your forecast $E(r_i) = 13\%$.
+  \end{block}
+  \begin{itemize}
+    \item Estimate beta:
+      \[
+        \beta_i = \frac{245}{196} = 1.25.
+      \]
+    \item Fair (CAPM) return:
+      \[
+        r_f + \beta_i \times \text{premium} = 3\% + 1.25 \times 7\% = 11.75\%.
+      \]
+    \item Alpha:
+      \[
+        \alpha_i = 13\% - 11.75\% = +1.25\% > 0.
+      \]
+    \item Conclusion: the stock plots above the SML --- it is underpriced; buy it (an active bet that $M$ is not efficient in your view).
+  \end{itemize}
+\end{frame}
+
+\section{Index Models and Beta Estimation}
+
+\begin{frame}{The Index Model and Beta Estimation}
+  \begin{block}{Regression}
+    \[
+      r_i - r_f = \alpha_i + \beta_i (r_M - r_f) + e_i.
+    \]
+    Estimate $\beta_i$ as $\widehat{\beta} = \mathrm{Cov}(r_i, r_M)/\sigma_M^2$ using time-series data (e.g., 60 monthly returns).
+  \end{block}
+  \begin{itemize}
+    \item Total risk decomposes: $\sigma_i^2 = \beta_i^2\sigma_M^2 + \sigma^2(e_i)$.
+    \item $R^2 = \beta_i^2\sigma_M^2 / \sigma_i^2$: share of variance explained by the market (often 25--50\%).
+    \item Example: $\beta = 1.25$, $\sigma_M = 14\%$, $\sigma(e_i) = 18\%$:
+      \[
+        \text{systematic} = 1.25^2(196) = 306; \quad \text{residual} = 324; \quad R^2 \approx 0.49.
+      \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Beta Estimation in Practice}
+  \begin{itemize}
+    \item \textbf{Measurement error}: true betas drift; raw estimates are noisy --- hence \emph{adjusted} betas (e.g., shrink toward 1.0: $\beta_{adj} = 0.67\,\widehat{\beta} + 0.33$).
+    \item \textbf{Prediction}: betas are more stable than alphas; industry characteristics help forecast them.
+    \item \textbf{Index choice}: broad value-weighted index (S\&P 500, Wilshire 5000, international index).
+    \item \textbf{Rolling regressions} reveal beta instability; option-implied betas are an alternative measure.
+    \item Alpha estimation is even noisier than beta: a large standard error makes statistical significance rare.
+  \end{itemize}
+  \begin{alertblock}{Takeaway}
+    Estimation error means real-world security analysis blends statistical estimates with judgment.
+  \end{alertblock}
+\end{frame}
+
+\section{Multifactor Models and APT}
+
+\begin{frame}{From CAPM to Multifactor Models}
+  \begin{itemize}
+    \item Empirical failures of the single-beta CAPM (size, value effects) motivated extra factors.
+    \item A multifactor model:
+      \[
+        r_i - r_f = \alpha_i + \beta_{i1}F_1 + \beta_{i2}F_2 + \cdots + \beta_{iK}F_K + e_i,
+      \]
+      with expected return
+      \[
+        E(r_i) - r_f = \sum_{k=1}^{K} \beta_{ik}\, E(\text{premium}_k).
+      \]
+    \item Macroeconomic factors: GDP growth, interest rates, inflation, oil prices.
+    \item Style factors: market excess return, size, value, momentum, profitability.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Arbitrage Pricing Theory (APT)}
+  \begin{itemize}
+    \item Requires only \emph{no arbitrage} among well-diversified portfolios --- not mean-variance equilibrium.
+    \item Well-diversified portfolios have negligible residual variance, so factor exposures alone determine returns.
+    \item Linear pricing: each unit of factor risk must earn the same premium in every well-diversified portfolio; otherwise arbitrage restores equality.
+    \item APT is a pricing \emph{identity} without naming the factors; the CAPM names exactly one (the market).
+    \item Multifactor versions (e.g., the Fama-French three-factor model) can be read as APT with empirically chosen factors.
+  \end{itemize}
+  \begin{block}{Mini Example}
+    Two factors with premia $6\%$ (market) and $2\%$ (inflation surprise): a portfolio with betas $(1.2, 0.8)$ must earn
+    $E(r) - r_f = 1.2(6) + 0.8(2) = 8.8\%$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Fama-French Factor Models}
+  \begin{block}{Three-Factor Model}
+    \[
+      r_i - r_f = \alpha_i + \beta_i^{M}(r_M - r_f) + \beta_i^{S}\text{SMB} + \beta_i^{H}\text{HML} + e_i.
+    \]
+    \textbf{SMB}: small minus big (size); \textbf{HML}: high minus low book-to-market (value).
+  \end{block}
+  \begin{itemize}
+    \item Historically, small-cap and ``value'' stocks earned higher average returns than the CAPM predicted.
+    \item Interpretations: systematic risk factors (distress, illiquidity) versus market inefficiency or data mining.
+    \item \textbf{Carhart momentum factor} (WML) adds recent 12-month winners minus losers.
+    \item Fama-French-Carhart four-factor regressions are now standard for evaluating fund alphas.
+  \end{itemize}
+\end{frame}
+
+\section{The Efficient Market Hypothesis}
+
+\begin{frame}{The Efficient Market Hypothesis (EMH)}
+  \begin{itemize}
+    \item Prices fully reflect available information --- new information is incorporated essentially instantly.
+    \item \textbf{Weak form}: prices reflect all past price/volume data $\Rightarrow$ technical analysis cannot earn abnormal profits.
+    \item \textbf{Semi-strong form}: prices reflect all \emph{public} information $\Rightarrow$ fundamental analysis cannot outperform after costs.
+    \item \textbf{Strong form}: prices reflect \emph{all} information, including inside information (falsely contradicted by insider profits).
+    \item Random walk logic: if current prices embed expectations, price changes must be unpredictable.
+  \end{itemize}
+  \begin{block}{Event Studies}
+    Abnormal returns around announcement dates measure how fast and how accurately markets process news.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Testing the EMH: The Joint Hypothesis Problem}
+  \begin{itemize}
+    \item Any test of market efficiency is simultaneously a test of a \emph{pricing model}: expected returns must be specified.
+    \item An ``anomaly'' may reflect market inefficiency \emph{or} a wrong benchmark (e.g., CAPM beta missing risk factors).
+    \item Example: small-firm ``excess'' returns may be compensation for illiquidity and distress risk.
+    \item Therefore the EMH can never be conclusively rejected or verified --- results are model-relative.
+  \end{itemize}
+  \begin{alertblock}{Interpretation Rule}
+    Ask: is this abnormal return a free lunch, or the price of bearing risk the model ignored?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Market Anomalies}
+  \begin{itemize}
+    \item \textbf{Small-firm (January) effect}: small caps outperform, concentrated in January.
+    \item \textbf{Reversal effects}: long-horizon losers outperform winners (De Bondt--Thaler); short-term momentum coexists with long-term reversal.
+    \item \textbf{Post-earnings-announcement drift}: prices keep moving in the news direction for months.
+    \item \textbf{Value premium}: high book-to-market stocks beat low book-to-market stocks.
+    \item \textbf{Book-to-market and dividend yield} predict returns cross-sectionally better than beta alone.
+    \item Caveats: many anomalies shrink after publication; transaction costs and small-sample luck matter.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Behavioral Finance and the Critique}
+  \begin{itemize}
+    \item Psychology evidence: investors exhibit \textbf{overconfidence}, \textbf{conservatism}, \textbf{framing}, and \textbf{mental accounting}.
+    \item Forecasts are insufficiently revised after new evidence (conservatism), feeding earnings-announcement drift.
+    \item Representativeness: extrapolating small samples causes bubbles and subsequent reversals.
+    \item \textbf{Limits to arbitrage}: fundamental risk, implementation costs, and noise-trader risk keep mispricings alive.
+    \item Behavioral forces explain bubbles (e.g., dot-com, housing) and some anomalies that risk-based models struggle to fit.
+  \end{itemize}
+  \begin{alertblock}{Balanced View}
+    Markets are ``efficient enough'' that most investors gain from low-cost diversification; active bets require real skill.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Under CAPM assumptions, all investors hold the market portfolio and expected returns follow the SML: $E(r) = r_f + \beta\,\text{premium}$.
+    \item Index-model regressions estimate betas; $R^2$ separates systematic from diversifiable risk.
+    \item APT prices factor exposures by no-arbitrage; Fama-French size, value, and momentum factors capture CAPM misspecification.
+    \item The EMH comes in three forms; every test depends on a pricing model (joint hypothesis problem).
+    \item Anomalies and behavioral critiques temper, but do not overturn, the case for passive, low-cost investing.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 6: macroeconomic and industry analysis --- Bodie, Kane, and Marcus, Ch.\ 17.
+  \end{block}
+\end{frame}
+
+\end{document}

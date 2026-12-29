@@ -1,0 +1,310 @@
+% =========================================================
+% Module 4: Determination of Forward and Futures Prices
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 5
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Determination of Forward and Futures Prices}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Setting the Stage}
+
+\begin{frame}{Investment Assets vs.\ Consumption Assets}
+  \begin{block}{Classification}
+    \begin{itemize}
+      \item \textbf{Investment asset}: held by significant numbers of people
+            purely for investment (stocks, bonds, gold, silver).
+      \item \textbf{Consumption asset}: held primarily for consumption or
+            production (oil, copper, corn, live cattle).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Forward/futures prices for \textbf{investment} assets are pinned down
+          tightly by \textbf{no-arbitrage} arguments.
+    \item Consumption assets are not usually held by arbitrageurs (short selling
+          is hard), so their futures prices are only \emph{bounded} by
+          no-arbitrage: a \textbf{convenience yield} loosens the link
+          (later in this module).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Short Selling}
+  \begin{block}{Definition}
+    \textbf{Short selling} = selling an asset you do not own, borrowing the
+    shares from a broker and selling them; you must later buy them back
+    (``short covering'') and return them.
+  \end{block}
+  \begin{itemize}
+    \item Short seller pays any dividends the shares pay while the position is
+          open, and posts margin with the broker.
+    \item Short sale proceeds typically earn little or no interest; if only
+          part of the proceeds can be invested, arbitrage bounds loosen.
+    \item Shorting is essential to the arbitrage arguments that follow.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{No-Arbitrage Pricing}
+
+\begin{frame}{Forward Price of a No-Income Asset}
+  \begin{block}{Case 1: Asset paying no income}
+    Notation: $S_0$ spot price today, $T$ delivery date, $r$ risk-free rate
+    (continuous compounding, maturing at $T$), $F_0$ forward price.
+    \[
+      \boxed{\,F_0 \;=\; S_0\, e^{rT}\,}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Arbitrage if $F_0 > S_0 e^{rT}$}: borrow $S_0$, buy the asset,
+          short the forward; at $T$ deliver for $F_0$, repay $S_0 e^{rT}$,
+          profit $F_0 - S_0 e^{rT} > 0$, riskless.
+    \item \textbf{Arbitrage if $F_0 < S_0 e^{rT}$}: short the asset, invest the
+          proceeds at $r$, take a long forward; at $T$ buy for $F_0$, return the
+          asset, profit $S_0 e^{rT} - F_0 > 0$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked No-Arbitrage Example}
+  \begin{itemize}
+    \item Spot gold $S_0 = \$1{,}600$ per ounce; 1-year risk-free rate
+          $r = 5\%$ (continuous compounding).
+    \item Fair 1-year forward price:
+          $F_0 = 1600\, e^{0.05 \times 1} = 1600 \times 1.05127 = \$1{,}682.03$.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lc}
+    \toprule
+    Actual forward price & Arbitrage trade \\
+    \midrule
+    \$1{,}700 (too high) & Borrow \$1{,}600, buy gold, sell forward \\
+    & Costless now; profit $\approx 1700 - 1682.03 = \$17.97$ at $T$ \\
+    \$1{,}650 (too low) & Short gold, invest \$1{,}600, buy forward \\
+    & Profit $\approx 1682.03 - 1650 = \$32.03$ at $T$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{alertblock}{Key Intuition}
+    The forward price is the \emph{financed} spot price: buying forward is
+    equivalent to buying spot with borrowed money.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Known Income: Coupon-Paying Bond}
+  \begin{block}{Case 2: Asset with known income}
+    Let $I$ be the present value of all income paid by the asset during the
+    life of the forward (discounted at $r$).
+    \[
+      \boxed{\,F_0 \;=\; (S_0 - I)\, e^{rT}\,}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Intuition: buying forward spares you the financing of the asset
+          \emph{and} the forgone coupons; the income is deducted from spot first.
+    \item Applies to coupon bonds: income $=$ coupons.
+    \item Same two-sided arbitrage argument: if $F_0 > (S_0 - I)e^{rT}$,
+          buy spot (financed), sell forward; otherwise the reverse.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Known Dividend Yield}
+  \begin{block}{Case 3: Asset paying a known yield $q$}
+    \[
+      \boxed{\,F_0 \;=\; S_0\, e^{(r-q)T}\,}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item A stock index is the classic case: $q$ is the average dividend yield
+          on the index (in Section 4 we apply this to index arbitrage).
+    \item If $q > r$, the forward price is \textbf{below} the spot:
+          holding the asset earns more than cash.
+    \item For a currency, replace $q$ by the foreign interest rate $r_f$:
+          covered interest parity, $F_0 = S_0 e^{(r - r_f)T}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Index and Currency Forwards}
+  \begin{itemize}
+    \item \textbf{Index}: S\&P 500 at $S_0 = 1{,}300$, dividend yield
+          $q = 2\%$, $r = 5\%$, 3 months ($T = 0.25$):
+    \[
+      F_0 = 1300\, e^{(0.05-0.02)(0.25)} = 1300\, e^{0.0075} = 1309.79 .
+    \]
+    \item \textbf{Currency}: GBP spot $\$1.6200$, USD rate $r = 4\%$,
+          GBP rate $r_f = 6\%$, 3 months:
+    \[
+      F_0 = 1.6200\, e^{(0.04-0.06)(0.25)} = 1.6200 \times 0.99501 = \$1.6119 .
+    \]
+    \item Low-interest currencies trade at a \textbf{forward premium};
+          high-interest currencies at a discount.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cost of Carry}
+  \begin{block}{General Formula}
+    \[
+      F_0 \;=\; S_0\, e^{cT} ,
+    \]
+      where \textbf{cost of carry} $c$ = cost of financing the asset
+      $+$ storage costs $-$ income received.
+  \end{block}
+  \begin{itemize}
+    \item No income, storage cost $u$ (yield): $F_0 = S_0 e^{(r+u)T}$.
+    \item Investment asset with yield $q$: $c = r - q$.
+    \item Consumption asset with storage cost $u$ and convenience yield $y$:
+          $c = r + u - y$.
+    \item \textbf{Convenience yield} $y$: the benefit from holding the physical
+          commodity (ability to keep a production process running, profit from
+          temporary local shortages). It is implied, not observed:
+    \[
+      y \;=\; r + u - \frac{1}{T}\ln\!\bigl(F_0/S_0\bigr) .
+    \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Consumption Assets: Backwardation and Contango}
+  \begin{itemize}
+    \item For consumption assets, arbitrage \textbf{bounds} hold because the
+          short sale of the physical commodity is usually impossible:
+    \[
+      F_0 \;\le\; S_0\, e^{(r+u)T}
+      \qquad\text{(upper bound; lower bound is looser)}.
+    \]
+    \item The tighter the inventory, the larger the convenience yield and the
+          smaller $F_0$ relative to $S_0 e^{rT}$.
+    \item \textbf{Backwardation}: futures price below spot (large $y$;
+          seasonal demand, low inventories).
+    \item \textbf{Contango}: futures price above spot (typical when
+          $r + u > y$).
+    \item On the delivery month boundary the futures price of a consumption
+          asset can drop as the ``near'' contract matures.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Valuing Forward Contracts and Index Arbitrage}
+
+\begin{frame}{Value of a Forward Contract}
+  \begin{block}{Formulas}
+    A long forward contract with delivery price $K$ entered some time ago has
+    value \emph{today}:
+    \[
+      f \;=\; S_0 - K e^{-rT}
+      \qquad\text{(no-income asset)} .
+    \]
+    More generally:
+    \[
+      f \;=\; (F_0 - K)\, e^{-rT} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item At inception $K$ is chosen so that $f = 0$ (delivery price $=$
+          current forward price); afterward the contract value moves with $F_0$.
+    \item Worked example: gold, $S_0 = 1600$, $r=5\%$, $T=1$; old contract with
+          $K = 1650$: $f = 1600 - 1650 e^{-0.05} = 1600 - 1569.60 = \$30.40$;
+          check: $(F_0 - K)e^{-rT} = (1682.03-1650) \times 0.95123 = 30.47$
+          (rounding).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forwards vs.\ Futures Prices}
+  \begin{itemize}
+    \item If interest rates are \textbf{deterministic} and the same for all
+          maturities, forward and futures prices are \textbf{equal} (provable).
+    \item With stochastic rates they differ slightly:
+      \begin{itemize}
+        \item Futures price correlates \emph{positively} with interest rates
+              $\Rightarrow$ futures price slightly \textbf{above} the forward
+              price (long futures gains can be reinvested at high rates).
+        \item Negative correlation $\Rightarrow$ futures price slightly below.
+      \end{itemize}
+    \item For maturities of a few months the difference is small enough to
+          ignore; we will treat $F_0$ and futures prices as identical.
+    \item Daily settlement also creates ``timing of gains'' differences, the
+          source of the same correlation argument.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stock Index Futures Arbitrage}
+  \begin{itemize}
+    \item Fair index futures: $F_0 = S_0 e^{(r-q)T}$.
+    \item \textbf{Index arbitrage}: if $F_0$ is too high, buy the stocks in the
+          index (weighted) and sell futures; if too low, short the stocks and
+          buy futures.
+    \item Executed by program trading; deviations are small and short-lived.
+    \item Practical frictions: transaction costs, dividend uncertainty,
+          synchronized execution, and capital constraints.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    No-arbitrage links the spot and futures markets in both directions: big
+    futures buy/sell programs move stock prices too.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Investment assets are tightly priced by arbitrage; consumption assets
+          only bounded, with a \textbf{convenience yield} loosening the link.
+    \item Forward prices:
+          $F_0 = S_0 e^{rT}$ (no income),
+          $F_0 = (S_0 - I)e^{rT}$ (known income),
+          $F_0 = S_0 e^{(r-q)T}$ (known yield);
+          general form $F_0 = S_0 e^{cT}$ with cost of carry $c$.
+    \item Currency forwards satisfy covered interest parity
+          $F_0 = S_0 e^{(r-r_f)T}$.
+    \item Value of an outstanding forward: $f = (F_0 - K)e^{-rT}$; forwards and
+          futures prices coincide when rates are deterministic.
+    \item Backwardation vs.\ contango reflect storage costs and convenience yield.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5: interest rate futures --- Treasury bond futures and conversion
+    factors, cheapest-to-deliver, Eurodollar and SOFR futures, duration-based
+    hedging (Hull Ch.~6).
+  \end{block}
+\end{frame}
+
+\end{document}

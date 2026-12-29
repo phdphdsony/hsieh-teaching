@@ -1,0 +1,300 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 3
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Fundamental Interpretations of Financial Data}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Foundations of Ratio Analysis}
+
+\begin{frame}{Why Ratios? Bases for Comparison}
+  \begin{itemize}
+    \item A raw number means little in isolation: ratios express one quantity \textbf{relative} to another.
+    \item Bases for comparison:
+      \begin{itemize}
+        \item \textbf{Trend (time-series) analysis}: the same firm over several years.
+        \item \textbf{Cross-section analysis}: different firms at the same point in time.
+        \item \textbf{Industry averages}: benchmarks from comparable firms.
+      \end{itemize}
+    \item Judgments about liquidity, profitability, and leverage all require a comparison base.
+  \end{itemize}
+  \begin{block}{Key Question}
+    Relative to \emph{what}? A ratio is informative only when compared with trend, peers, or targets.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Mini Balance Sheet: Cascade Company}
+  \begin{center}
+  \small
+  Cascade Company---Balance Sheet as of December 31, Year 2 (in thousands)
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lr@{\hspace{9ex}}lr}
+    \toprule
+    Cash & 40 & Accounts payable & 180 \\
+    Accounts receivable & 100 & Wages payable & 20 \\
+    Inventory & 160 & Total current liabilities & 200 \\
+    Total current assets & 300 & Long-term debt & 200 \\
+    Property, plant, and equipment (net) & 500 & Total liabilities & 400 \\
+    & & Common stock & 250 \\
+    & & Retained earnings & 150 \\
+    \midrule
+    Total assets & 800 & Total liabilities and owners' equity & 800 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item For simplicity, assume beginning balances equal ending balances, so averages equal ending values.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mini Income Statement: Cascade Company}
+  \begin{center}
+  \small
+  Cascade Company---Income Statement for the Year Ended December 31, Year 2 (in thousands)
+  \end{center}
+  \begin{center}
+  \small
+  \begin{tabular}{lr}
+    \toprule
+    Net sales & 1{,}000 \\
+    Cost of goods sold & (640) \\
+    \midrule
+    Gross margin & 360 \\
+    Operating expenses & (240) \\
+    \midrule
+    Operating income & 120 \\
+    Interest expense & (20) \\
+    \midrule
+    Income before income taxes & 100 \\
+    Income tax expense & (30) \\
+    \midrule
+    Net income & 70 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item We will compute every ratio in this module from these two statements.
+  \end{itemize}
+\end{frame}
+
+\section{Liquidity and Activity Ratios}
+
+\begin{frame}{Liquidity Ratios}
+  \begin{itemize}
+    \item Liquidity measures the ability to meet \textbf{short-term obligations}.
+  \end{itemize}
+  \begin{block}{Current Ratio}
+    \[
+      \text{Current ratio} = \frac{\text{Current assets}}{\text{Current liabilities}} = \frac{300}{200} = 1.5
+    \]
+  \end{block}
+  \begin{block}{Acid-Test (Quick) Ratio}
+    \[
+      \text{Acid-test ratio} = \frac{\text{Cash} + \text{Accounts receivable}}{\text{Current liabilities}} = \frac{40 + 100}{200} = 0.7
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The acid-test ratio excludes inventory, the least liquid current asset.
+    \item Rule-of-thumb values (1.0 and 0.5) vary widely by industry---compare, do not memorize.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Activity Ratios: Inventory Turnover}
+  \begin{itemize}
+    \item Activity measures how \textbf{efficiently} assets are employed.
+  \end{itemize}
+  \begin{block}{Inventory Turnover}
+    \[
+      \text{Inventory turnover} = \frac{\text{Cost of goods sold}}{\text{Average inventory}} = \frac{640}{160} = 4.0 \text{ times}
+    \]
+    \[
+      \text{Days' sales in inventory} = \frac{365}{4.0} \approx 91 \text{ days}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Higher turnover means inventory moves faster and ties up less capital.
+    \item Compare with industry norms: a grocer turns inventory weekly; a jeweler may take a year.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Activity Ratios: Receivables and Total Assets}
+  \begin{block}{Accounts Receivable Turnover}
+    \[
+      \text{AR turnover} = \frac{\text{Net sales}}{\text{Average AR}} = \frac{1{,}000}{100} = 10.0 \text{ times}
+      \qquad
+      \text{DSO} = \frac{365}{10.0} \approx 37 \text{ days}
+    \]
+  \end{block}
+  \begin{block}{Asset Turnover}
+    \[
+      \text{Asset turnover} = \frac{\text{Net sales}}{\text{Average total assets}} = \frac{1{,}000}{800} = 1.25 \text{ times}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Days' sales outstanding (DSO) shows how long customers take to pay.
+    \item Asset turnover summarizes the productivity of the whole asset base.
+  \end{itemize}
+\end{frame}
+
+\section{Profitability and Leverage}
+
+\begin{frame}{Profitability: Margin Ratios}
+  \begin{itemize}
+    \item Profitability links income statement results to sales and to assets.
+  \end{itemize}
+  \begin{block}{Three Margins}
+    \[
+      \text{Gross margin ratio} = \frac{360}{1{,}000} = 36\%
+      \qquad
+      \text{Operating margin} = \frac{120}{1{,}000} = 12\%
+      \qquad
+      \text{Net profit margin} = \frac{70}{1{,}000} = 7\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Gross margin}: pricing power and production efficiency.
+    \item \textbf{Operating margin}: control of operating expenses.
+    \item \textbf{Net margin}: everything, including financing costs and taxes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Return on Assets and the DuPont Idea}
+  \begin{block}{Return on Assets (ROA)}
+    \[
+      \text{ROA} = \frac{\text{Net income}}{\text{Average total assets}} = \frac{70}{800} = 8.75\%
+    \]
+    \[
+      \text{ROA} = \underbrace{\text{Net profit margin}}_{\text{profitability}} \times \underbrace{\text{Asset turnover}}_{\text{efficiency}}
+      = 7\% \times 1.25 = 8.75\%
+    \]
+  \end{block}
+  \begin{alertblock}{Key Intuition}
+    The same ROA can come from high margins with slow turnover (jeweler) or thin margins with fast turnover (grocer).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Return on Equity and Financial Leverage}
+  \begin{block}{Three-Way DuPont Decomposition}
+    \[
+      \text{ROE} = \frac{\text{Net income}}{\text{Average equity}}
+      = \frac{\text{NI}}{\text{Sales}} \times \frac{\text{Sales}}{\text{Assets}} \times \frac{\text{Assets}}{\text{Equity}}
+    \]
+    \[
+      \text{ROE}_{\text{Cascade}} = 7\% \times 1.25 \times \frac{800}{400} = 7\% \times 1.25 \times 2.0 = 17.5\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The third factor, \textbf{assets-to-equity}, is the \emph{financial leverage} multiplier.
+    \item Leverage amplifies returns to owners---up or down.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Leverage Ratios}
+  \begin{block}{Debt Ratio}
+    \[
+      \text{Debt ratio} = \frac{\text{Total liabilities}}{\text{Total assets}} = \frac{400}{800} = 50\%
+    \]
+  \end{block}
+  \begin{block}{Times Interest Earned}
+    \[
+      \text{Times interest earned} = \frac{\text{Operating income}}{\text{Interest expense}} = \frac{120}{20} = 6.0 \text{ times}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The debt ratio shows the share of assets financed by creditors.
+    \item Times interest earned shows the safety margin for meeting interest payments.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ratio Summary: Cascade Company, Year 2}
+  \begin{center}
+  \small
+  \begin{tabular}{llr}
+    \toprule
+    \textbf{Family} & \textbf{Ratio} & \textbf{Value} \\
+    \midrule
+    Liquidity & Current ratio & 1.5 \\
+    Liquidity & Acid-test ratio & 0.7 \\
+    Activity & Inventory turnover / days' sales in inventory & 4.0 / 91 days \\
+    Activity & AR turnover / days' sales outstanding & 10.0 / 37 days \\
+    Activity & Asset turnover & 1.25 \\
+    Profitability & Gross margin / operating margin / net margin & 36\% / 12\% / 7\% \\
+    Profitability & ROA / ROE & 8.75\% / 17.5\% \\
+    Leverage & Debt ratio / times interest earned & 50\% / 6.0 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Interpreting Ratios: Cautions}
+  \begin{itemize}
+    \item Ratios rest on accounting choices: LIFO vs.\ FIFO, depreciation methods, lease classification.
+    \item Year-end balance sheet figures may not represent the year as a whole (seasonality).
+    \item Cross-section comparisons need similar firms: size, mix, and accounting policies should match.
+    \item A ratio is a \emph{screen}, not a verdict: unusual values deserve investigation, not automatic conclusions.
+    \item Always ask whether one big transaction or estimate is driving the ratio.
+  \end{itemize}
+  \begin{alertblock}{Remember}
+    Ratio analysis identifies \emph{questions}; it rarely proves \emph{answers}.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Compare ratios against trend, cross-section, and industry benchmarks.
+    \item Liquidity: current ratio 1.5, acid-test 0.7 for Cascade.
+    \item Activity: inventory 4.0 turns (91 days), AR 10.0 turns (37 days), assets 1.25 turns.
+    \item Profitability: margins 36\%, 12\%, 7\%; ROA 8.75\%; ROE 17.5\% via margin $\times$ turnover $\times$ leverage.
+    \item Leverage: debt ratio 50\%, times interest earned 6.0.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4 explains the bookkeeping process that generates the statements we have been analyzing.
+  \end{block}
+\end{frame}
+
+\end{document}

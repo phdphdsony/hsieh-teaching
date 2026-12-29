@@ -1,0 +1,223 @@
+% =========================================================
+% Problem Set 1 -- Corporate Finance: Modules 1-5 (Ross Ch. 1-7)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Corporate Finance --- Financial Statements, Time Value of Money, and Asset Valuation}\\[6pt]
+  {\large Modules 1--5 (Ross, Chapters 1--7)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Ross, Westerfield, and Jaffe, \textit{Corporate Finance}, 11th edition, McGraw-Hill, Chapters 1--7}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item A firm generated cash flow from assets of \$500 during the year and its cash flow to
+        creditors was \$300. According to the cash flow identity, the cash flow to stockholders
+        was:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$800
+    \item \$200
+    \item \$-200
+    \item \$500
+  \end{enumerate}
+
+  \item A firm has a profit margin of 8\%, a total asset turnover of 1.5, and an equity
+        multiplier of 2.0. Using the Du Pont identity, its return on equity (ROE) is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 12\%
+    \item 16\%
+    \item 24\%
+    \item 30\%
+  \end{enumerate}
+
+  \item Other things being equal, a bond's price is \emph{most} sensitive to a given change in
+        interest rates if the bond has:
+  \begin{enumerate}[label=(\alph*)]
+    \item a long maturity and a low coupon rate
+    \item a long maturity and a high coupon rate
+    \item a short maturity and a low coupon rate
+    \item a short maturity and a high coupon rate
+  \end{enumerate}
+
+  \item A stock is expected to pay a dividend of \$2.00 next year. Dividends are expected to
+        grow at 5\% per year forever, and the required return is 12\%. The dividend growth
+        (Gordon) model gives a share value of:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$16.67
+    \item \$40.00
+    \item \$28.57
+    \item \$25.00
+  \end{enumerate}
+
+  \item You deposit \$10,000 today in an account paying 10\% compounded annually and make no
+        further deposits. After exactly 3 years the account balance is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$13,000
+    \item \$12,000
+    \item \$14,641
+    \item \$13,310
+  \end{enumerate}
+
+  \item A firm has cash of \$20,000, accounts receivable of \$40,000, inventory of \$60,000,
+        and current liabilities of \$60,000. Its quick (acid-test) ratio is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 0.5
+    \item 1.0
+    \item 1.5
+    \item 2.0
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item During the past year, a firm reported operating cash flow of \$700, net capital
+        spending of \$260, and an increase in net working capital of \$40. It paid interest of
+        \$120 and issued \$30 of net new long-term debt. It paid dividends of \$350 and raised
+        \$40 of net new equity. All figures are in dollars.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute cash flow from assets (CFFA).
+    \item Compute cash flow to creditors and cash flow to stockholders.
+    \item Verify that the cash flow identity holds.
+  \end{enumerate}
+
+  \item Answer each of the following, showing your work:
+  \begin{enumerate}[label=(\alph*)]
+    \item You invest \$10,000 for 5 years at 10\% compounded annually. What is the future value?
+    \item You borrow \$31,700 at 10\% and will repay the loan with 5 equal annual payments,
+          with the first payment one year from now. What is the annual payment?
+    \item For the first payment in part (b), how much is interest and how much is repayment of
+          principal? What is the loan balance after the first payment?
+  \end{enumerate}
+
+  \item You can deposit your savings at one of three banks:
+  \begin{itemize}
+    \item Bank A pays 7\% compounded quarterly.
+    \item Bank B pays 6.9\% compounded monthly.
+    \item Bank C pays 7.15\% compounded annually.
+  \end{itemize}
+  (a) Compute the effective annual rate (EAR) offered by each bank.
+  (b) Which bank should you choose if you want the highest effective annual return?
+
+  \item A bond has a face value of \$1,000, an annual coupon rate of 7\%, and 10 years to
+        maturity. The coupon is paid once per year.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the price of the bond if the yield to maturity is 8\%. Is the bond a premium
+          or a discount bond?
+    \item Compute the price if the yield to maturity falls to 6\%. Premium or discount?
+    \item Explain in one or two sentences what your answers imply about the relationship
+          between bond prices, yields, and the coupon rate.
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b) \$200.} The cash flow identity requires cash flow from assets = cash flow to
+creditors + cash flow to stockholders, so \$500 = \$300 + CF to stockholders, which gives
+\$200.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c) 24\%.} The Du Pont identity is ROE = profit margin $\times$ total asset
+turnover $\times$ equity multiplier = 0.08 $\times$ 1.5 $\times$ 2.0 = 0.24. (Check: ROA
+$=$ 12\%, and with an equity multiplier of 2.0, ROE $=$ 2 $\times$ ROA $=$ 24\%.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} Price sensitivity to interest rate changes (interest rate risk) rises with
+maturity and falls with the coupon rate, because a long-maturity, low-coupon bond delivers
+most of its cash flows far in the future. A short-term, high-coupon bond returns cash quickly
+and is the least sensitive.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c) \$28.57.} The Gordon model gives $P_0 = D_1/(R-g) =
+\$2.00/(0.12-0.05) = \$28.57$. Dividing by 0.12 alone (\$16.67) ignores growth, and dividing
+by the growth rate instead of $R-g$ gives \$40.00.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d) \$13,310.} Compound interest gives \$10,000 $\times (1.10)^3 = \$13,310$.
+\$13,000 corresponds to simple interest (10\% of \$10,000 each year on the original principal
+only), and \$14,641 is the balance after four years.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b) 1.0.} The quick ratio excludes inventory: (cash + receivables)/current
+liabilities $=$ (20,000 + 40,000)/60,000 $=$ 1.0. (The current ratio would be
+120,000/60,000 $=$ 2.0.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) CFFA $=$ OCF $-$ net capital spending $-$ change in NWC $=$ 700 $-$ 260 $-$ 40
+$=$ \textbf{\$400}. (b) Cash flow to creditors $=$ interest $-$ net new borrowing $=$ 120 $-$ 30
+$=$ \textbf{\$90}; cash flow to stockholders $=$ dividends $-$ net new equity $=$ 350 $-$ 40 $=$
+\textbf{\$310}. (c) Identity check: \$90 + \$310 $=$ \textbf{\$400} $=$ CFFA, so the cash flow
+identity holds.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $FV = \$10{,}000 \times (1.10)^5 = \$10{,}000 \times 1.61051 =$
+\textbf{\$16,105.10}. (b) The 5-year annuity factor at 10\% is 3.1699, so the payment is
+$31{,}700/3.1699 \approx$ \textbf{\$10,000 per year}. (c) First-year interest $=$ 0.10
+$\times$ 31,700 $=$ \textbf{\$3,170}, so principal repaid is about 10,000 $-$ 3,170 $=$
+\textbf{\$6,830}, leaving a balance of about \textbf{\$24,870}.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Bank A: $(1+0.07/4)^4 - 1 = (1.0175)^4 - 1 = $ \textbf{7.19\%};
+Bank B: $(1+0.069/12)^{12} - 1 = (1.00575)^{12} - 1 = $ \textbf{7.12\%};
+Bank C: \textbf{7.15\%}. (b) Choose \textbf{Bank A}: despite the lower quoted rate than C's 7.15\%
+APR and the identical 7\% headline rate, its more frequent compounding produces the highest EAR.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) At 8\%: price $=$ \$70 $\times$ 6.7101 + \$1{,}000/2.1589 $=$ 469.71 + 463.19
+$=$ \textbf{\$932.90}; it is a \textbf{discount} bond because the coupon rate (7\%) is below the
+yield (8\%). (b) At 6\%: price $=$ \$70 $\times$ 7.3601 + \$1{,}000/1.7908 $=$ 515.21 + 558.39
+$=$ \textbf{\$1,073.60}; a \textbf{premium} bond. (c) Bond prices and yields move in opposite
+directions: the price is below par when the coupon rate is below the yield and above par when
+the coupon rate exceeds the yield.
+\end{ansbox}
+
+\end{document}

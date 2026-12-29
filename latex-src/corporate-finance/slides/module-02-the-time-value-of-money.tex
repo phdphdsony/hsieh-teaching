@@ -1,0 +1,317 @@
+% =========================================================
+% Corporate Finance -- Module 02
+% The Time Value of Money (Ch. 4)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: The Time Value of Money}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Future Value and Compounding}
+
+\begin{frame}{Future Value of a Single Cash Flow}
+  \begin{block}{Definition}
+    \textbf{Future value (FV)}: the amount an investment is worth after one or more periods of earning interest.
+    \[
+      \text{FV} = \text{PV} \times (1+r)^t
+    \]
+    where $(1+r)^t$ is the \textbf{future value factor}.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Compounding}: earning interest on interest --- growth builds on prior interest.
+    \item The term $(1+r)^t$ grows exponentially in $t$: small rate differences become huge over long horizons.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    \$1{,}000 invested at $7\%$ for 8 years:
+    $\text{FV} = 1{,}000 \times (1.07)^8 = 1{,}000 \times 1.7182 = \mathbf{\$1{,}718.19}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{The Power of Compounding}
+  \begin{center}
+    \small
+    \begin{tabular}{cccc}
+      \toprule
+      Years $t$ & $5\%$ & $10\%$ & $15\%$ \\
+      \midrule
+      1  & 1.0500 & 1.1000 & 1.1500 \\
+      5  & 1.2763 & 1.6105 & 2.0114 \\
+      10 & 1.6289 & 2.5937 & 4.0456 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Table: future value of \$1 after $t$ years.
+    \item \textbf{Rule of 72}: money doubles in roughly $72/r$ years.
+    \item At $9\%$, doubling takes about $72/9 = 8$ years.
+  \end{itemize}
+  \begin{alertblock}{Implication}
+    Time and rate both work multiplicatively: start investing early.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Present Value and Discounting}
+
+\begin{frame}{Present Value of a Single Cash Flow}
+  \begin{block}{Definition}
+    \textbf{Present value (PV)}: the current value of a future cash flow, discounted at the opportunity cost $r$.
+    \[
+      \text{PV} = \frac{\text{FV}_t}{(1+r)^t}
+    \]
+    where $1/(1+r)^t$ is the \textbf{present value (discount) factor}.
+  \end{block}
+  \begin{itemize}
+    \item Discounting is just compounding run backwards.
+    \item Higher $r$ or longer $t$ $\Rightarrow$ smaller PV.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    You need \$1{,}000 in 6 years and can earn $5\%$:
+    $\text{PV} = 1{,}000/(1.05)^6 = 1{,}000/1.3401 = \mathbf{\$746.22}$.
+    Invest \$746.22 today at $5\%$ and it grows to exactly \$1{,}000.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Discount Factors and Valuation Logic}
+  \begin{itemize}
+    \item PV factors fall quickly with horizon:
+      $1/(1.10)^1 = 0.9091$, $1/(1.10)^5 = 0.6209$, $1/(1.10)^{10} = 0.3855$.
+    \item A dollar \emph{promised} far in the future is worth far less than a dollar \emph{received} today.
+    \item Fundamental valuation principle:
+      \[
+        \text{Value} = \sum_{t} \frac{C_t}{(1+r)^t}
+      \]
+    \item Every asset --- a bond, a stock, a factory --- is valued this way in later modules.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    The discount rate $r$ is the \emph{opportunity cost} of funds: what comparable investments earn.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Multiple Cash Flows}
+
+\begin{frame}{Future Value of Multiple Cash Flows}
+  \begin{itemize}
+    \item Simply compound each cash flow to the common end date, then add.
+    \item Formula for cash flows $C_1, C_2, \ldots, C_t$:
+      \[
+        \text{FV} = C_1 (1+r)^{t-1} + C_2 (1+r)^{t-2} + \cdots + C_t
+      \]
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    Deposit \$100 at the end of year 1 and \$200 at the end of year 2; interest is $7\%$.
+    \[
+      \text{FV at end of year 2} = 100(1.07) + 200 = 107 + 200 = \mathbf{\$307}
+    \]
+  \end{exampleblock}
+  \begin{itemize}
+    \item A time line makes the placement of each cash flow unambiguous.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Present Value of Multiple Cash Flows}
+  \begin{itemize}
+    \item Discount each cash flow to today, then add:
+      \[
+        \text{PV} = \frac{C_1}{(1+r)^1} + \frac{C_2}{(1+r)^2} + \cdots + \frac{C_t}{(1+r)^t}
+      \]
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    Same cash flows (\$100 in year 1, \$200 in year 2) at $7\%$:
+    \[
+      \text{PV} = \frac{100}{1.07} + \frac{200}{(1.07)^2} = 93.46 + 174.69 = \mathbf{\$268.15}
+    \]
+    Check: $268.15 \times (1.07)^2 = 307.00$.
+  \end{exampleblock}
+  \begin{itemize}
+    \item PV and FV views are perfectly consistent: one is the inverse of the other.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Annuities and Perpetuities}
+
+\begin{frame}{Level Annuities}
+  \begin{block}{Annuity Formulas}
+    An \textbf{annuity} pays $C$ per period for $t$ periods.
+    \[
+      \text{PV} = C \times \frac{1 - (1+r)^{-t}}{r},
+      \qquad
+      \text{FV} = C \times \frac{(1+r)^{t} - 1}{r}
+    \]
+    The bracketed terms are the annuity PV and FV \emph{factors}.
+  \end{block}
+  \begin{itemize}
+    \item Ordinary annuity: payments at \emph{end} of each period.
+    \item Annuity due: payments at \emph{beginning}; multiply the result by $(1+r)$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Annuity Example}
+  \begin{exampleblock}{Example: \$500 per year for 3 years at $8\%$}
+    \[
+      \text{PV} = 500 \times \frac{1 - (1.08)^{-3}}{0.08}
+              = 500 \times \frac{1 - 0.7938}{0.08}
+              = 500 \times 2.5771 = \mathbf{\$1{,}288.55}
+    \]
+    \[
+      \text{FV} = 500 \times \frac{(1.08)^{3} - 1}{0.08}
+              = 500 \times 3.2464 = \mathbf{\$1{,}623.20}
+    \]
+    Check by hand: $\text{PV} = 500/1.08 + 500/1.08^2 + 500/1.08^3
+    = 462.96 + 428.67 + 396.92 = 1{,}288.55$.
+  \end{exampleblock}
+  \begin{itemize}
+    \item The annuity factor saves enormous arithmetic for long-lived contracts.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Perpetuities and Growing Perpetuities}
+  \begin{block}{Perpetuity}
+    Pays $C$ forever:
+    \[
+      \text{PV} = \frac{C}{r}
+    \]
+  \end{block}
+  \begin{block}{Growing Perpetuity}
+    First payment $C_1$ next period, growing at rate $g$ ($g < r$):
+    \[
+      \text{PV} = \frac{C_1}{r - g}
+    \]
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    An endowment pays \$2 forever, growing $4\%$ per year; $r = 10\%$:
+    $\text{PV} = 2/(0.10-0.04) = \mathbf{\$33.33}$.
+  \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Effective Rates and Loans}
+
+\begin{frame}{Effective Annual Rate versus APR}
+  \begin{block}{Definitions}
+    \[
+      \text{EAR} = \left(1 + \frac{\text{APR}}{m}\right)^{m} - 1
+    \]
+    where $m$ is the number of compounding periods per year.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{APR (quoted rate)} ignores intra-year compounding.
+    \item \textbf{EAR} is the true rate you actually earn or pay per year.
+    \item More frequent compounding $\Rightarrow$ EAR rises above APR; in the limit (continuous compounding) $\text{EAR} = e^{\text{APR}} - 1$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked EAR Example}
+  \begin{exampleblock}{Which loan is cheaper?}
+    \begin{itemize}
+      \item Bank A: $12\%$ APR, compounded monthly:
+        $\text{EAR} = (1 + 0.12/12)^{12} - 1 = (1.01)^{12} - 1 = \mathbf{12.68\%}$.
+      \item Bank B: $12.4\%$ APR, compounded quarterly:
+        $\text{EAR} = (1 + 0.124/4)^{4} - 1 = (1.031)^{4} - 1 = \mathbf{12.95\%}$.
+    \end{itemize}
+    Bank A is cheaper: always compare \emph{effective} rates, never quoted APRs.
+  \end{exampleblock}
+  \begin{alertblock}{Consumer Warning}
+    Credit cards quoting $18\%$ APR compounded monthly actually charge $\text{EAR} = (1.015)^{12}-1 = 19.56\%$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Loan Types and Amortization}
+  \begin{itemize}
+    \item \textbf{Interest-only loans:} pay interest each period; repay principal at maturity (typical for bonds).
+    \item \textbf{Principal-plus-interest loans:} repay principal gradually (mortgage-style).
+    \item \textbf{Amortized loans:} constant total payment each period; early payments are mostly interest, later payments mostly principal.
+  \end{itemize}
+  \begin{block}{Finding the Payment}
+    The payment solves the annuity equation:
+    \[
+      \text{PV} = C \times \frac{1-(1+r)^{-t}}{r}
+      \quad\Longrightarrow\quad
+      C = \frac{\text{PV}}{\text{annuity factor}}
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{An Amortization Schedule}
+  \begin{exampleblock}{\$5{,}000 loan, $9\%$ annual rate, 5 equal annual payments}
+    \small
+    Payment: $C = 5{,}000/3.8897 = \$1{,}285.46$.
+    \begin{center}
+      \begin{tabular}{rrrrr}
+        \toprule
+        Year & Payment & Interest & Principal & Balance \\
+        \midrule
+        1 & 1{,}285.46 & 450.00 & 835.46 & 4{,}164.54 \\
+        2 & 1{,}285.46 & 374.81 & 910.65 & 3{,}253.89 \\
+        3 & 1{,}285.46 & 292.85 & 992.61 & 2{,}261.28 \\
+        4 & 1{,}285.46 & 203.52 & 1{,}081.94 & 1{,}179.34 \\
+        5 & 1{,}285.46 & 106.14 & 1{,}179.32 & 0.00 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    \footnotesize (Tiny differences are rounding.)
+  \end{exampleblock}
+  \begin{itemize}
+    \item Interest each year $=$ $9\%$ $\times$ beginning balance; the rest of the payment reduces principal.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item $\text{FV}=\text{PV}(1+r)^t$ and $\text{PV}=\text{FV}_t/(1+r)^t$: compounding and discounting are the same operation in reverse.
+    \item Multiple cash flows: move each one along the time line and add.
+    \item Annuities ($C$ for $t$ periods), perpetuities ($C/r$), growing perpetuities ($C_1/(r-g)$) have closed-form values.
+    \item Quoted APRs must be converted to EAR before comparing: $\text{EAR}=(1+\text{APR}/m)^m-1$.
+    \item Amortized loans keep payments constant while the interest/principal mix shifts over time.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3 applies these tools to realistic valuation problems: multiple cash flows, loans, and a first look at bonds and stocks.
+  \end{block}
+\end{frame}
+
+\end{document}

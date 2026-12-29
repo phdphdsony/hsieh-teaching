@@ -1,0 +1,187 @@
+% =========================================================
+% Problem Set 1 (Investments) - Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Investments --- Investment Environment, Trading, Risk, and Diversification}\\[6pt]
+  {\large Investments}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Bodie, Z., Kane, A., Marcus, A. J., \textit{Investments}, 10th edition, McGraw-Hill, Chapters 1--6}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item Over the long run, the standard of living in an economy can be raised only by increasing the economy's stock of:
+  \begin{enumerate}[label=(\alph*)]
+    \item financial assets
+    \item real assets
+    \item money
+    \item derivative securities
+  \end{enumerate}
+
+  \item Which of the following is a money market instrument?
+  \begin{enumerate}[label=(\alph*)]
+    \item common stock
+    \item a 30-year Treasury bond
+    \item a Treasury bill
+    \item a municipal bond
+  \end{enumerate}
+
+  \item A closed-end fund holds securities with a market value of \$420 million and has liabilities of \$20 million. It has 20 million shares outstanding, and its shares trade on an exchange at \$18.00. The net asset value (NAV) per share is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$18.00
+    \item \$20.00
+    \item \$21.00
+    \item \$22.00
+  \end{enumerate}
+
+  \item A bank quotes a savings rate of 6\% APR with quarterly compounding. The effective annual rate (EAR) is closest to:
+  \begin{enumerate}[label=(\alph*)]
+    \item 6.00\%
+    \item 6.09\%
+    \item 6.14\%
+    \item 6.25\%
+  \end{enumerate}
+
+  \item Adding a new asset to an existing portfolio reduces total portfolio risk the most when the new asset's returns are:
+  \begin{enumerate}[label=(\alph*)]
+    \item perfectly positively correlated with the portfolio's returns
+    \item positively, but imperfectly, correlated with the portfolio's returns
+    \item uncorrelated with the portfolio's returns
+    \item perfectly negatively correlated with the portfolio's returns
+  \end{enumerate}
+
+  \item You buy a stock for \$50, collect a dividend of \$1, and sell it for \$52 one year later. Your holding-period return (HPR) is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 4\%
+    \item 5\%
+    \item 6\%
+    \item 8\%
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item The annual returns on a stock over the past three years were $+15\%$, $-5\%$, and $+5\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the arithmetic mean return.
+    \item Using the sample formula (divide by $n-1$), compute the variance and standard deviation of returns.
+    \item Briefly explain why the geometric mean return is lower than the arithmetic mean return for this stock.
+  \end{enumerate}
+
+  \item Consider two risky assets:
+  \[
+    E(r_A) = 10\%, \quad \sigma_A = 12\%, \qquad E(r_B) = 8\%, \quad \sigma_B = 9\%,
+  \]
+  with correlation $\rho_{AB} = 0$. A portfolio invests 50\% in each asset.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the portfolio's expected return.
+    \item Compute the portfolio's standard deviation.
+    \item Compare your answer in (b) with the average of the two individual standard deviations and comment on the diversification effect.
+  \end{enumerate}
+
+  \item A risky portfolio $P$ has $E(r_P) = 12\%$ and $\sigma_P = 20\%$. The risk-free rate is $r_f = 4\%$. A client forms a complete portfolio $C$ by investing 75\% of her wealth in $P$ and 25\% in Treasury bills.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected return of $C$.
+    \item Compute the standard deviation of $C$.
+    \item Compute the Sharpe ratio of $C$ and of $P$, and comment.
+  \end{enumerate}
+
+  \item Two risky assets have
+  \[
+    E(r_1) = 6\%, \quad \sigma_1 = 10\%, \qquad E(r_2) = 14\%, \quad \sigma_2 = 20\%,
+  \]
+  with correlation $\rho_{12} = 0$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Find the weights in the minimum-variance portfolio.
+    \item Compute the minimum-variance portfolio's expected return.
+    \item Compute the minimum-variance portfolio's standard deviation.
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Wealth and living standards ultimately depend on the economy's productive capacity, i.e., real assets such as buildings, machines, and know-how. Financial assets are only claims on the income generated by real assets.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c).} Money market instruments are short-term debt securities with maturities of one year or less, such as Treasury bills. Common stock, long-term Treasuries, and municipal bonds are capital market instruments.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} $\text{NAV} = (420 - 20)/20 = \$20.00$ per share. Since the shares trade at \$18.00, the closed-end fund sells at a discount of $(20-18)/20 = 10\%$ to NAV.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} $\text{EAR} = (1 + 0.06/4)^4 - 1 = (1.015)^4 - 1 \approx 6.14\%$. Quarterly compounding makes the effective rate exceed the quoted 6\% APR (with semiannual compounding it would be about 6.09\%).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d).} With perfect negative correlation the asset's losses are exactly offset by gains on the rest of the portfolio, so risk can in principle be eliminated. In general, the lower (more negative) the correlation, the greater the diversification benefit.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} $\text{HPR} = \frac{P_1 - P_0 + D}{P_0} = \frac{52 - 50 + 1}{50} = \frac{3}{50} = 6\%$, made up of a 4\% capital gain plus a 2\% dividend yield.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Mean $= (15 - 5 + 5)/3 = 5\%$. (b) Squared deviations: $(10)^2 + (-10)^2 + (0)^2 = 200$; sample variance $= 200/2 = 100$, so the standard deviation is $10\%$. (c) The geometric mean $\approx 4.7\%$ is lower because volatility drags on compounded growth: a $-5\%$ loss requires a larger gain to restore the capital base.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $E(r_p) = 0.5(10\%) + 0.5(8\%) = 9\%$. (b) With $\rho = 0$: $\sigma_p^2 = (0.5 \times 12)^2 + (0.5 \times 9)^2 = 6^2 + 4.5^2 = 56.25$, so $\sigma_p = 7.5\%$. (c) The average of the individual risks is $(12 + 9)/2 = 10.5\%$, well above $7.5\%$: combining imperfectly correlated assets cancels part of each asset's risk.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) $E(r_C) = 0.25(4\%) + 0.75(12\%) = 10\%$. (b) $\sigma_C = 0.75 \times 20\% = 15\%$. (c) Sharpe ratio $= (E(r) - r_f)/\sigma$: for $C$, $(10-4)/15 = 0.40$; for $P$, $(12-4)/20 = 0.40$. Mixing T-bills with $P$ moves the client along the capital allocation line and scales risk and excess return proportionally, so the reward-to-risk ratio is unchanged.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) With $\rho = 0$, the minimum-variance weights are $w_1 = \sigma_2^2/(\sigma_1^2 + \sigma_2^2) = 400/500 = 0.8$ and $w_2 = 0.2$. (b) $E(r_p) = 0.8(6\%) + 0.2(14\%) = 7.6\%$. (c) $\sigma_p = 0.8 \times 10\% = 8\%$, which is below $\sigma_1 = 10\%$: holding some of the riskier asset actually reduces total risk.
+\end{ansbox}
+
+\end{document}

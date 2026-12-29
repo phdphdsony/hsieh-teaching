@@ -1,0 +1,261 @@
+% =========================================================
+% Financial Risk Management — Module 05
+% Volatility, Correlation, and Copulas (Ch. 10--11)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Volatility, Correlation, and Copulas}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~10--11}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Volatility}
+
+\begin{frame}{Defining and Measuring Volatility}
+  \begin{block}{Volatility as a Standard Deviation}
+    Volatility of an asset is the standard deviation of its (continuously compounded) \emph{returns} over one year:
+    \begin{equation*}
+      u_i = \ln \frac{S_i}{S_{i-1}}, \qquad
+      \hat{\sigma}^2 = \frac{1}{n-1}\sum_{i=1}^{n} (u_i - \bar{u})^2
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Daily returns: estimate $\sigma_{\text{day}}$ from $n \approx 50$--$100$ recent observations.
+    \item \textbf{Annualize:} $\sigma_{\text{annual}} = \sigma_{\text{day}}\sqrt{252}$ (there are about 252 trading days per year).
+    \item Example: a stock with $\sigma_{\text{day}} = 2\%$ has $\sigma_{\text{annual}} \approx 2\% \times 15.87 \approx 31.7\%$.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Volatility scales with the square root of time --- the same rule that underlies VaR scaling in Module 6.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Historical versus Implied Volatility}
+  \begin{itemize}
+    \item \textbf{Historical volatility:} computed from past price data --- looks \emph{backward}.
+    \item \textbf{Implied volatility:} the volatility that, plugged into the Black--Scholes--Merton formula, reproduces the observed option price --- a \emph{forward-looking} market consensus.
+    \item The \textbf{VIX} index is the implied volatility of short-term S\&P 500 options: the market's ``fear gauge.''
+    \item Implied volatility typically spikes in crises (VIX exceeded 60 in late 2008 and again in March 2020) precisely when risk is highest.
+    \item Implieds vary by strike: the \emph{volatility smile/skew} shows markets do not believe returns are exactly normally distributed.
+  \end{itemize}
+  \begin{block}{Practice}
+    Risk managers use both: historical (or EWMA/GARCH) volatility for internal VaR; implieds to price and to sense market expectations.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The EWMA Model}
+  \begin{block}{Exponentially Weighted Moving Average}
+    \begin{equation*}
+      \sigma_n^2 = \lambda\,\sigma_{n-1}^2 + (1-\lambda)\,u_{n-1}^2
+    \end{equation*}
+    where $u_{n-1}$ is the most recent daily return and $\lambda$ is the persistence parameter ($0 < \lambda < 1$).
+  \end{block}
+  \begin{itemize}
+    \item Weights on older squared returns decline geometrically: the estimate reacts quickly to new information.
+    \item Basel's market-risk rules used $\lambda = 0.94$ (RiskMetrics standard).
+    \item Low $\lambda$: responsive but jumpy. High $\lambda$: smooth but slow.
+    \item Only one input needed: yesterday's variance estimate and yesterday's return.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: EWMA Updates}
+  \begin{block}{Setup}
+    $\lambda = 0.94$, current daily volatility $\sigma_0 = 2.00\%$ ($\sigma_0^2 = 0.0004$).
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Day 1 return:} $u_1 = +1.5\%$.
+      \begin{equation*}
+        \sigma_1^2 = 0.94(0.0004) + 0.06(0.015)^2 = 0.000376 + 0.0000135 = 0.0003895
+      \end{equation*}
+      so $\sigma_1 = 1.974\%$.
+    \item \textbf{Day 2 return:} $u_2 = -2.5\%$ (squared: $0.000625$).
+      \begin{equation*}
+        \sigma_2^2 = 0.94(0.0003895) + 0.06(0.000625) = 0.0004036
+      \end{equation*}
+      so $\sigma_2 = 2.009\%$.
+  \end{itemize}
+  \begin{itemize}
+    \item The mild $+1.5\%$ return \emph{lowered} volatility (return below the old volatility level); the big $-2.5\%$ return \emph{raised} it. Sign does not matter --- only the size.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The GARCH(1,1) Model}
+  \begin{block}{Generalized ARCH}
+    \begin{equation*}
+      \sigma_n^2 = \omega + \alpha\, u_{n-1}^2 + \beta\, \sigma_{n-1}^2
+    \end{equation*}
+    with weights $\alpha + \beta < 1$ for a stationary variance.
+  \end{block}
+  \begin{itemize}
+    \item EWMA is the special case $\omega = 0$, $\alpha + \beta = 1$: no \emph{mean reversion}.
+    \item \textbf{Long-run variance:} $V_L = \dfrac{\omega}{1-\alpha-\beta}$.
+    \item \textbf{Persistence:} $\alpha + \beta$ measures how fast shocks decay; high persistence means vol stays elevated for a long time.
+    \item Typical stock index estimates: $\alpha \approx 0.08$--$0.15$, $\beta \approx 0.8$--$0.9$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mean Reversion and Long-Run Volatility}
+  \begin{itemize}
+    \item GARCH(1,1) says volatility is pulled back toward $V_L$: after a spike, it declines gradually.
+    \item Example: $\omega = 0.000002$, $\alpha = 0.13$, $\beta = 0.86$.
+    \item Long-run daily variance: $V_L = 0.000002 / (1 - 0.99) = 0.0002$, so long-run daily volatility $\sigma_L = \sqrt{0.0002} \approx 1.41\%$ (about $22.4\%$ annualized).
+    \item Forecasts decay toward $V_L$ geometrically: $E[V_{t+\tau}] = V_L + (\alpha+\beta)^{\tau}(V_t - V_L)$.
+    \item Mean reversion matters for multi-day VaR: using $\sqrt{\text{time}}$ on today's vol \emph{ignores} the pullback toward $V_L$.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    For a 1-day horizon, EWMA and GARCH are similar; for longer horizons, mean reversion in GARCH(1,1) usually lowers the forecast.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Maximum Likelihood Estimation}
+  \begin{itemize}
+    \item Parameters $(\omega, \alpha, \beta)$ are chosen to maximize the likelihood of the observed returns.
+    \item With normal innovations, maximize
+      $\displaystyle \sum_{i} \Bigl[-\ln(v_i) - \frac{u_i^2}{v_i}\Bigr]$
+      where $v_i = \sigma_i^2$ is the model's variance for day $i$.
+    \item Observations with large $u_i^2$ relative to predicted $v_i$ push the optimizer toward larger $\alpha$ (more reaction to news).
+    \item MLE weights the \emph{relative} plausibility of each day; unlike OLS-type estimators it handles time-varying variance naturally.
+    \item Iterative numerical search (e.g., Excel Solver or standard packages) finds the maximizer.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Using Volatility Forecasts in Risk Management}
+  \begin{itemize}
+    \item EWMA/GARCH variances feed directly into VaR: a $99\%$ one-day VaR uses $z = 2.326$ times \emph{current} volatility (Module 6).
+    \item \textbf{Volatility updating} in historical simulation scales each past scenario by today's volatility (Module 7).
+    \item Option traders quote vols; risk managers track \emph{changes} in vol as a risk factor of its own (vega).
+    \item Volatility is autocorrelated and clusters: calm and turbulent periods come in runs --- models above capture that; a constant $\sigma$ does not.
+  \end{itemize}
+  \begin{block}{Model Choice Summary}
+    EWMA: simple, responsive, no mean reversion. GARCH(1,1): one extra parameter, mean-reverting, standard in academia and industry. Both dominate equal-weighted moving averages.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Correlation and Copulas}
+
+\begin{frame}{Correlation and Covariance Matrices}
+  \begin{block}{Definitions}
+    \begin{equation*}
+      \mathrm{cov}(X,Y) = E\bigl[(X-\bar{X})(Y-\bar{Y})\bigr], \qquad
+      \rho = \frac{\mathrm{cov}(X,Y)}{\sigma_X \sigma_Y}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item VaR for a portfolio needs the full \textbf{covariance matrix} of all risk factors (Module 7).
+    \item Covariance can also be updated with EWMA:
+      $\mathrm{cov}_n = \lambda\,\mathrm{cov}_{n-1} + (1-\lambda)\, x_{n-1} y_{n-1}$.
+    \item Correlations are notoriously unstable: they drift in calm markets and \emph{spike} in crises --- when diversification is needed most.
+    \item A valid covariance matrix must be positive definite; small samples often violate this (hence factor models and shrinkage).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limits of the Multivariate Normal}
+  \begin{itemize}
+    \item The standard model: returns are jointly \textbf{multivariate normal} with constant correlations.
+    \item Problem 1: real returns have \textbf{fat tails} --- extreme moves are far more common than the normal predicts.
+    \item Problem 2: the multivariate normal has \textbf{no tail dependence}: the probability that $Y$ is extreme \emph{given} $X$ is extreme does not rise.
+    \item In reality, markets crash \emph{together}: correlations approach 1 in crises (October 1987, 2008, March 2020).
+    \item Using normal-day correlations in VaR therefore understates joint tail risk exactly when it matters.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Diversification measured on average correlations can evaporate in a crash --- the empirical lesson of 2007--2009.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Gaussian Copula}
+  \begin{block}{Copula Idea}
+    A copula describes the \emph{dependence structure} separately from the marginals. With the Gaussian copula, transforms $x_i$ to uniforms through normal quantiles and then imposes correlation on the normals:
+    \begin{equation*}
+      u_i = \Phi\!\left(\frac{x_i - a_i F}{\sqrt{1-a_i^2}}\right)
+    \end{equation*}
+    where $F$ is a common factor and $a_i$ the factor loading.
+  \end{block}
+  \begin{itemize}
+    \item Marginals can be any distribution (including fat-tailed); the copula ties them together.
+    \item The standard tool for pricing and risk-managing \emph{default correlation} in CDOs.
+    \item Post-2007 criticism: Gaussian copulas lack tail dependence; Student $t$ copulas fit joint extremes better.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Default-Time (Binomial Loss) Model}
+  \begin{block}{Hazard Rate Framework}
+    With a constant hazard rate $h$, the time to default $\tau$ is exponentially distributed and
+    \begin{equation*}
+      P(\tau \le T) = 1 - e^{-h T}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Example: $h = 2\%$ per year. Probability of default within 5 years: $1 - e^{-0.02 \times 5} = 1 - e^{-0.1} = 9.5\%$.
+    \item To correlate default times, draw uniforms $U_i$ from the Gaussian copula and set $\tau_i = -\ln(U_i)/h_i$.
+    \item For a portfolio of loans, simulate many years of default times to obtain the \emph{loss distribution} --- the basis of credit VaR (Module 9).
+    \item Higher factor loading $a_i$ $=$ more systematic risk $=$ fatter joint loss distribution.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lessons for Correlation Dependence}
+  \begin{itemize}
+    \item Correlation is not a single number: it depends on the \emph{region} of the distributions (tail dependence differs from average correlation).
+    \item Correlation models drive results: CDO tranche values were extremely sensitive to the copula and factor loadings chosen.
+    \item Factor models (a few systematic drivers) are more robust than estimating hundreds of pairwise correlations.
+    \item Always ask: what happens to the portfolio if correlations move to 1? (Stress testing, Module 10.)
+  \end{itemize}
+  \begin{block}{Good Practice}
+    Use EWMA/GARCH for short-horizon market correlation; use copulas or factor models with fat-tailed marginals for credit and tail risk; supplement everything with stress tests.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Volatility is a standard deviation of returns; daily estimates annualize via $\sqrt{252}$ (2\% daily $\approx$ 31.7\% yearly).
+    \item EWMA ($\lambda = 0.94$) updates variance with one line: $0.94\sigma_{\text{old}}^2 + 0.06 u^2$; GARCH(1,1) adds mean reversion to $V_L = \omega/(1-\alpha-\beta)$.
+    \item Parameters come from maximum likelihood; correlations drift and spike in crises, so normal-day correlations understate tail risk.
+    \item Copulas separate marginals from dependence; default times follow $P(\tau \le T) = 1-e^{-hT}$ (9.5\% over 5 years at $h=2\%$), correlated via the Gaussian copula.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 6: Value at Risk and Expected Shortfall --- the standard risk measures built on this machinery (Ch.~9 and 12).
+  \end{block}
+\end{frame}
+
+\end{document}

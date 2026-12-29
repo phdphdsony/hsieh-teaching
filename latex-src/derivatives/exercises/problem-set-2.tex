@@ -1,0 +1,230 @@
+% =========================================================
+% Problem Set 2 -- Options, Futures, and Other Derivatives
+% Modules 7--9 (Hull Ch. 10--13, 15)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Options, Futures, and Other Derivatives --- Option Payoffs, Put--Call Parity, Binomial Trees, and Black--Scholes--Merton}\\[6pt]
+  {\large Options, Futures, and Other Derivatives (Modules 7--9)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Hull, \textit{Options, Futures, and Other Derivatives}, 11th edition (Global Edition), Chapters 10--13, 15}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item An investor buys a call option with strike price \$50 for a premium of \$3. At
+        expiration the stock price is \$60. The option's \emph{payoff} and the investor's
+        \emph{net profit} are, respectively:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$10 and \$7
+    \item \$7 and \$10
+    \item \$10 and \$10
+    \item \$3 and \$0
+  \end{enumerate}
+
+  \item An investor buys a share of stock for \$50 and simultaneously buys a European put
+        option on the stock with strike \$50 for a premium of \$4. The minimum value of the
+        combined position (stock plus put payoff) at expiration is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$46
+    \item \$50
+    \item \$54
+    \item \$0
+  \end{enumerate}
+
+  \item A stock is priced at \$40 and pays no dividends. A European call with strike \$40
+        and one year to maturity sells for \$4.50. The risk-free rate is 5\% per annum
+        (continuously compounded). Put--call parity implies that the price of the European
+        put with the same strike and maturity is closest to:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$1.95
+    \item \$2.55
+    \item \$4.50
+    \item \$6.45
+  \end{enumerate}
+
+  \item In the standard binomial option-pricing model, the risk-neutral probability $p$ of
+        an up move is chosen so that:
+  \begin{enumerate}[label=(\alph*)]
+    \item the true (real-world) probability of an up move is used.
+    \item the stock is expected to earn the risk-free rate.
+    \item the stock is expected to earn its true expected return.
+    \item the option's delta equals one.
+  \end{enumerate}
+
+  \item Which of the following is \emph{not} an input to the Black--Scholes--Merton formula
+        for a European option on a non-dividend-paying stock?
+  \begin{enumerate}[label=(\alph*)]
+    \item The current stock price
+    \item The stock price volatility
+    \item The expected return on the stock
+    \item The time to maturity
+  \end{enumerate}
+
+  \item For an American call option on a stock that will pay no dividends before maturity,
+        early exercise is:
+  \begin{enumerate}[label=(\alph*)]
+    \item optimal whenever the option is in the money.
+    \item never optimal.
+    \item optimal only if the stock price exceeds the strike price.
+    \item optimal only when volatility is high.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Straddle payoff table.} An investor buys a European call with strike \$100
+        for \$5 and a European put with strike \$100 for \$4, both on the same stock and
+        with the same maturity (a long straddle; total cost \$9). Complete the following
+        payoff/profit table and find the two break-even stock prices at expiration:
+  \begin{center}
+  \begin{tabular}{ccccc}
+    \toprule
+    $S_T$ (\$) & Call payoff (\$) & Put payoff (\$) & Total payoff (\$) & Net profit (\$) \\
+    \midrule
+    80  & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} \\
+    90  & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} \\
+    100 & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} \\
+    110 & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} \\
+    120 & \phantom{00} & \phantom{00} & \phantom{00} & \phantom{00} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \item \textbf{Put--call parity and arbitrage.} A stock is priced at \$31 and pays no
+        dividends. A European call with strike \$30 and one year to maturity costs \$3.00.
+        The risk-free rate is 6\% per annum (continuously compounded), so
+        $30\,e^{-0.06} = \$28.25$.
+        (a) Use put--call parity to compute the theoretical price of the European put with
+        strike \$30 and one year to maturity.
+        (b) Suppose the put actually trades at \$0.50. Describe a strategy that gives an
+        arbitrage profit today, and state the profit per share.
+
+  \item \textbf{Two-step binomial tree.} A stock price is currently \$50. In each of the
+        next two six-month periods it may rise by 20\% or fall by 20\% ($u = 1.2$,
+        $d = 0.8$). The risk-free rate is 5\% per annum (continuously compounded), so
+        $e^{r\Delta t} = e^{0.025} = 1.0253$ and $e^{-r\Delta t} = e^{-0.025} = 0.9753$
+        per step.
+        Consider a European call option with strike \$52 expiring in one year.
+        (a) Compute the risk-neutral probability $p$ of an up move.
+        (b) Value the option using the tree.
+        (c) What is the delta of the option over the first step,
+        $(f_u - f_d)/(S_u - S_d)$?
+
+  \item \textbf{Black--Scholes--Merton.} A stock is priced at \$42 with volatility 20\% per
+        annum. The risk-free rate is 10\% per annum (continuously compounded). Consider a
+        European call with strike \$40 and six months to maturity, for which
+        $d_1 = 0.7693$, $d_2 = 0.6272$, $N(d_1) = 0.7791$, $N(d_2) = 0.7347$, and
+        $e^{-rT} = e^{-0.05} = 0.9512$.
+        (a) Use the Black--Scholes--Merton formula to compute the call price.
+        (b) Use put--call parity to compute the price of the European put with the same
+        strike and maturity.
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (a).} Payoff $= \max(60-50,0) = \$10$; net profit $= 10 - 3 = \$7$ (premium
+already paid).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} If $S_T \ge 50$ the stock is worth $S_T$; if $S_T < 50$ the put pays
+$50 - S_T$, so the position is always worth exactly \$50. The protective put provides a
+floor.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} Parity: $p = c + K e^{-rT} - S_0 = 4.50 + 40(0.951229) - 40
+= 4.50 + 38.05 - 40 = \$2.55$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} In a risk-neutral world all assets are expected to earn the risk-free
+rate; $p = (e^{r\Delta t}-d)/(u-d)$ makes the stock's expected growth rate equal to $r$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} The BSM inputs are $S_0$, $K$, $r$, $\sigma$, and $T$. The stock's
+expected return does not appear: option prices are independent of risk preferences.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} With no dividends, exercising a call early sacrifices the time value and
+the interest on the strike is better earned by holding the option; selling the option
+always dominates exercise.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} Payoffs: call $= \max(S_T-100,0)$, put $= \max(100-S_T,0)$, profit $=$ total
+payoff $-9$. The completed rows are: $S_T=80$: $0, 20, 20, 11$; $S_T=90$: $0, 10, 10, 1$;
+$S_T=100$: $0, 0, 0, -9$; $S_T=110$: $10, 0, 10, 1$; $S_T=120$: $20, 0, 20, 11$.
+Break-even prices: $100-9 = \textbf{91}$ and $100+9 = \textbf{109}$. The straddle profits
+from a large move in either direction.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $p = c + K e^{-rT} - S_0 = 3.00 + 28.25 - 31 = \$0.25$.
+\textbf{(b)} The put is overpriced by about \$0.25. Sell the put for \$0.50, short the
+stock for \$31, buy the call for \$3.00, and lend $K e^{-rT} = \$28.25$. Net cash today
+$= 0.50 + 31 - 3.00 - 28.25 = \textbf{+\$0.25}$ per share, and all positions cancel at
+maturity, locking in a riskless profit.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} $p = \dfrac{e^{0.025}-0.8}{1.2-0.8}
+= \dfrac{1.0253-0.8}{0.4} = 0.5633$ (about 0.563).
+\textbf{(b)} Terminal stock prices: 72, 48, 32; terminal call payoffs: 20, 0, 0.
+Backwards induction: $f_u = e^{-0.025}(0.5633\times 20) = \$10.99$,
+$f_d = 0$, and $f = e^{-0.025}(0.5633\times 10.99) = \textbf{\$6.04}$.
+\textbf{(c)} Delta $= (10.99 - 0)/(60-40) = \textbf{0.55}$, so a delta-neutral hedge holds
+0.55 shares short per option sold.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} $c = S_0 N(d_1) - K e^{-rT} N(d_2) = 42(0.7791) - 40(0.9512)(0.7347)
+= 32.72 - 27.96 = \textbf{\$4.76}$.
+\textbf{(b)} Parity: $p = c + K e^{-rT} - S_0 = 4.76 + 40(0.9512) - 42 = 4.76 + 38.05 - 42
+= \textbf{\$0.81}$.
+\end{ansbox}
+
+\end{document}

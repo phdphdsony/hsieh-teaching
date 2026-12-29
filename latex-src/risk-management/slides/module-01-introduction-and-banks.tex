@@ -1,0 +1,265 @@
+% =========================================================
+% Financial Risk Management — Module 01
+% Introduction and Banks (Ch. 1--2)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Introduction and Banks}
+\subtitle{Financial Risk Management \\ Hull, Risk Management and Financial Institutions, 5th ed., Ch.~1--2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Risk and Financial Institutions}
+
+\begin{frame}{Why Study Financial Risk?}
+  \begin{block}{Central Question}
+    How much risk should a financial institution take, and how much capital should it hold against that risk?
+  \end{block}
+  \begin{itemize}
+    \item Financial institutions (banks, insurers, pension funds, mutual and hedge funds) are in the business of taking and managing risk on behalf of others.
+    \item Well-managed risk supports stable profits; badly managed risk can destroy an institution and destabilize the whole economy (the 2007--2009 crisis).
+    \item This course studies the risks, their measurement (VaR, ES, duration, copulas), their limits, and the regulation that shapes all of this.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Risk versus Return}
+  \begin{itemize}
+    \item Investors are \textbf{risk averse}: a higher expected return is required to compensate for higher risk.
+    \item Risk is typically measured by the standard deviation of returns; expected return by the mean.
+    \item Diversification removes company-specific risk, but \emph{systematic} risk remains.
+    \item A financial institution must trade off the profit it seeks against the risk it is willing --- and permitted --- to bear.
+  \end{itemize}
+  \begin{block}{Simple Illustration}
+    A fund earning $7\%$ per year with $15\%$ volatility is riskier than one earning $5\%$ with $8\%$ volatility, even though its expected return is higher. Neither is ``wrong'' --- they are different risk--return choices.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Main Types of Risk}
+  \begin{itemize}
+    \item \textbf{Market risk:} losses from adverse movements in market prices, interest rates, exchange rates, and volatilities.
+    \item \textbf{Credit risk:} losses when a counterparty defaults or its credit quality deteriorates.
+    \item \textbf{Operational risk:} losses from failed internal processes, people and systems, or external events (fraud, cyber attacks).
+    \item \textbf{Liquidity risk:} inability to sell assets at fair value (\emph{trading liquidity}) or to meet cash outflows (\emph{funding liquidity}).
+    \item \textbf{Business risk:} risk from the business model itself (competition, product choices); usually accepted deliberately by shareholders rather than hedged.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Some risks (market, credit) can be traded and hedged; others (operational, business) must be managed through controls, insurance, and capital.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Risk Types: Examples and Tools}
+  \begin{center}
+    \small
+    \begin{tabular}{p{2.9cm}p{6.3cm}p{5.2cm}}
+      \toprule
+      \textbf{Risk type} & \textbf{Example of loss event} & \textbf{Typical management tool} \\
+      \midrule
+      Market & Trading book loses value when equity prices fall & VaR limits, stress tests, hedging \\
+      Credit & Corporate borrower defaults on a loan & Credit limits, collateral, credit derivatives \\
+      Operational & Rogue trader; system failure; fraud & Internal controls, scenario analysis, capital \\
+      Liquidity & Deposit run on the bank & Liquidity buffers, contingency funding plans \\
+      Business & A product line becomes unprofitable & Diversification of business lines \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Hull emphasizes: which risks an institution should take is a board-level strategic choice.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Regulatory Capital versus Economic Capital}
+  \begin{block}{Two Concepts of Capital}
+    \begin{itemize}
+      \item \textbf{Regulatory capital:} the minimum capital supervisors impose (Basel rules). It protects depositors and the financial system.
+      \item \textbf{Economic capital:} the bank's own estimate of the capital needed to support its risk appetite (typically one year, $99.9\%$ confidence).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Capital absorbs \emph{unexpected} losses; \emph{expected} losses should be covered by pricing and loan-loss provisions.
+    \item In practice a bank holds at least the larger of the two.
+    \item We study economic capital and RAROC in Module 10 and the regulatory rules in Module 8.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Systemic Risk and ``Too Big to Fail''}
+  \begin{itemize}
+    \item \textbf{Systemic risk:} the risk that the failure of one institution triggers cascading failures through the financial system.
+    \item Channels: interbank exposures, fire sales of assets, loss of confidence and funding.
+    \item \textbf{Too big to fail (TBTF):} governments rescue large institutions (e.g., 2008), creating \emph{moral hazard}: the institution can take risks hoping to be rescued.
+    \item Post-2008 reforms: higher capital for systemically important banks (G-SIB surcharges), resolution regimes, ``living wills,'' stress testing.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Deposit insurance and bailouts stop runs --- but they transfer the risk to taxpayers unless regulation and capital requirements constrain risk-taking.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Banking Industry}
+
+\begin{frame}{Commercial versus Investment Banking}
+  \begin{itemize}
+    \item \textbf{Commercial banking:} takes deposits, makes loans, provides payment services. Heavily regulated; deposits insured.
+    \item \textbf{Investment banking:} underwrites securities, trades, provides brokerage and mergers-and-acquisitions advice, merchant banking.
+    \item The U.S. \textbf{Glass--Steagall Act (1933)} separated the two after banking crises; repealed in 1999 (Gramm--Leach--Bliley).
+    \item Today most large banks are \emph{universal banks} combining both activities; many small banks remain purely commercial.
+    \item The 2007--2009 crisis renewed the debate on separating deposit-taking from trading.
+  \end{itemize}
+  \begin{block}{Key Intuition}
+    Commercial banking earns mostly \emph{spread income}; investment banking earns mostly \emph{fee income} --- with very different risk profiles.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Bank Balance Sheet}
+  \begin{center}
+    \small
+    \begin{tabular}{lrlr}
+      \toprule
+      \textbf{Assets} & \$(millions) & \textbf{Liabilities and equity} & \$(millions) \\
+      \midrule
+      Cash and reserves & $5$   & Customer deposits & $95$ \\
+      Loans to customers & $80$ & Equity capital & $10$ \\
+      Investment securities & $20$ & & \\
+      \midrule
+      Total assets & $105$ & Total liabilities + equity & $105$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Assets are mostly illiquid, longer-term loans; liabilities are mostly short-term, withdrawable deposits.
+    \item This \textbf{maturity and liquidity mismatch} is the essence of banking --- and the source of liquidity and interest rate risk.
+    \item Equity is small relative to assets: high leverage amplifies both returns and risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Net Interest Income}
+  \begin{block}{Definitions}
+    \begin{align*}
+      \text{Net interest income} &= \text{interest income} - \text{interest expense} \\
+      \text{Net interest margin (NIM)} &= \frac{\text{net interest income}}{\text{total assets}}
+    \end{align*}
+  \end{block}
+  \begin{itemize}
+    \item Banks also earn \textbf{non-interest (fee) income}: service charges, underwriting and advisory fees, trading gains, credit card fees.
+    \item Interest rates earned on assets are usually higher than rates paid on liabilities: the bank earns the \textbf{spread}.
+    \item How much NII changes when rates move is the classic \emph{interest rate risk} question of Module 4.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Net Interest Income}
+  \begin{center}
+    \small
+    \begin{tabular}{lrrr}
+      \toprule
+      \textbf{Item} & \textbf{Amount (\$M)} & \textbf{Rate} & \textbf{Interest (\$M)} \\
+      \midrule
+      Loans (floating rate) & $80$ & $5.5\%$ & $4.400$ \\
+      Securities (5-year, fixed) & $20$ & $3.0\%$ & $0.600$ \\
+      Cash reserves & $5$ & $0.5\%$ & $0.025$ \\
+      Interest income & & & $5.025$ \\
+      Deposits (short-term) & $95$ & $2.0\%$ & $1.900$ \\
+      \textbf{Net interest income} & & & $\mathbf{3.125}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item $\text{NIM} = 3.125 / 105 \approx 2.98\%$.
+    \item Fee income \$0.5M minus non-interest expense \$2.2M gives pre-tax profit $\$1.425$M: ROA $\approx 1.36\%$.
+  \end{itemize}
+  \begin{alertblock}{Interest Rate Exposure}
+    Gap $-15$M: a $+1\%$ rise in all rates cuts NII by roughly \$0.15M per year.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Deposit Insurance}
+  \begin{itemize}
+    \item The FDIC was created in 1933 after waves of bank failures; deposits are insured up to \textbf{\$250,000 per depositor per bank}.
+    \item \textbf{Benefit:} insured depositors have no reason to run, so the self-fulfilling bank-run mechanism is broken.
+    \item \textbf{Cost --- moral hazard:} insured depositors do not monitor the bank's risk-taking; the bank can gamble with cheap insured funding.
+    \item Mitigants: risk-based insurance premiums, capital requirements, supervision, limits on risky activities.
+    \item TBTF extends the moral hazard to uninsured creditors of large banks.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Deposit insurance is why banks --- unlike most firms --- are regulated and why capital requirements exist at all.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Capital Requirements for Banks}
+  \begin{itemize}
+    \item Capital is the buffer between losses and the depositors the insurer and the system must protect.
+    \item \textbf{Basel I (1988):} capital must be at least $8\%$ of risk-weighted assets (RWA); details in Module 8.
+    \item Rules distinguish capital \emph{quality}: common equity (CET1) absorbs losses best; other instruments absorb less.
+    \item Trade-off: more capital means more protection but lower return on equity (less leverage).
+  \end{itemize}
+  \begin{block}{Leverage Amplifies ROE}
+    With RWA $=100$ and capital $=8$, leverage is $12.5$. A pre-tax ROA of $1.36\%$ supports ROE of roughly $1.36\% \times 12.5 \approx 17\%$ --- but losses are magnified by the same factor.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Key Risks Facing Banks}
+  \begin{itemize}
+    \item \textbf{Credit risk:} usually the largest risk of a commercial bank (the loan book); measured with default probabilities and ratings (Module 9).
+    \item \textbf{Liquidity risk:} deposits can be withdrawn quickly; assets cannot. Runs are self-fulfilling (Northern Rock 2007; recent bank failures echo this).
+    \item \textbf{Market risk:} the trading book, plus interest rate risk in the banking book (Module 4).
+    \item \textbf{Operational risk:} fraud, rogue trading, systems failures, cyber attacks, litigation.
+    \item \textbf{Interest rate risk:} a negative repricing gap makes NII fall when rates rise.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    A bank run is a coordination failure: if depositors believe others will withdraw, withdrawing is individually rational --- even for a solvent bank.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Financial institutions face five broad risk types: market, credit, operational, liquidity, and business risk.
+    \item Risk and return are two sides of one decision; capital (regulatory and economic) is held to absorb unexpected losses.
+    \item Banks run a maturity mismatch: liquid, short-term deposits fund illiquid, long-term assets --- earning a net interest margin at the cost of liquidity, credit, and interest rate risk.
+    \item Deposit insurance prevents runs but creates moral hazard, which is the reason for bank regulation and capital requirements.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 2: Insurance Companies, Pension Funds, and Funds --- the other major institutional holders and creators of risk (Ch.~3--4).
+  \end{block}
+\end{frame}
+
+\end{document}

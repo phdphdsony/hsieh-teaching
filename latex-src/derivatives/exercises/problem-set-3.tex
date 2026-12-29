@@ -1,0 +1,214 @@
+% =========================================================
+% Problem Set 3 -- Options, Futures, and Other Derivatives
+% Module 10 + comprehensive review (Hull Ch. 19 and review)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Options, Futures, and Other Derivatives --- The Greeks, Delta Hedging, and Cumulative Review}\\[6pt]
+  {\large Options, Futures, and Other Derivatives (Module 10 and Comprehensive Review)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Hull, \textit{Options, Futures, and Other Derivatives}, 11th edition (Global Edition), Chapter 19 and review of Chapters 1--15}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item A bank's option position has a delta of 0.6 per share. If the stock price rises by
+        \$1 and the bank does not rebalance its position, the value of the option position
+        (per share of the underlying stock) changes by approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$0.40
+    \item \$0.60
+    \item \$1.00
+    \item \$1.60
+  \end{enumerate}
+
+  \item For which of the following positions on a stock is the gamma of the position
+        largest (in absolute value)?
+  \begin{enumerate}[label=(\alph*)]
+    \item A deep in-the-money call with one year to maturity
+    \item An at-the-money call with two months to maturity
+    \item A deep out-of-the-money put with two years to maturity
+    \item A long position in the stock itself
+  \end{enumerate}
+
+  \item For a long European call option on a non-dividend-paying stock, the theta of the
+        position is typically:
+  \begin{enumerate}[label=(\alph*)]
+    \item always positive.
+    \item always exactly zero.
+    \item negative: the option loses value as time passes, all else equal.
+    \item equal to the risk-free rate.
+  \end{enumerate}
+
+  \item Which of the following portfolios has a \emph{positive} vega?
+  \begin{enumerate}[label=(\alph*)]
+    \item A short call option
+    \item A short put option
+    \item A long call option
+    \item A long position in the stock
+  \end{enumerate}
+
+  \item A bank maintains a delta-neutral portfolio whose gamma is $-5{,}000$. To make the
+        portfolio gamma neutral, the bank should:
+  \begin{enumerate}[label=(\alph*)]
+    \item sell options that have positive gamma.
+    \item buy options that have positive gamma.
+    \item short additional shares of the underlying stock.
+    \item do nothing, since gamma cannot be changed once a portfolio is delta neutral.
+  \end{enumerate}
+
+  \item A stock price is currently \$40 and in each of the next periods it may rise by 10\%
+        or fall by 10\% ($u = 1.1$, $d = 0.9$). The risk-free rate is 5\% per annum
+        (continuously compounded). The risk-neutral probability of an up move is closest to:
+  \begin{enumerate}[label=(\alph*)]
+    \item 0.45
+    \item 0.55
+    \item 0.76
+    \item 1.25
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Delta hedging a written option position.} A financial institution has just
+        sold 1,000 European call option contracts, where each contract is written on 100
+        shares of a non-dividend-paying stock. The delta of one option is 0.60.
+        (a) Compute the delta of the institution's total option position and state how many
+        shares it should trade to make the position delta neutral (give the direction).
+        (b) Suppose the institution prefers to hedge using traded call options on the same
+        stock that have a delta of 0.30 each. How many of these options (and how many
+        contracts of 100 options) are needed to make the position delta neutral?
+
+  \item \textbf{Gamma and theta.} A portfolio of options is delta neutral and has gamma
+        equal to $-4{,}000$. For a short interval of time, the change in portfolio value
+        from a stock-price move of $\Delta S$ is approximately $\tfrac{1}{2}\Gamma(\Delta S)^2$.
+        (a) Estimate the change in the value of the portfolio if the stock price jumps by
+        +\$2 in an instant; what would it be for a jump of $-\$2$?
+        (b) Explain, in one or two sentences, why such a portfolio typically has a
+        \emph{positive} theta, and what trade-off this reflects.
+
+  \item \textbf{Cumulative review: forward price and arbitrage.} A stock that pays no
+        dividends is priced at \$80. The risk-free rate for all maturities is 5\% per annum
+        (continuously compounded).
+        (a) Compute the no-arbitrage price of a one-year forward contract on the stock.
+        (b) Suppose a dealer quotes a one-year forward price of \$85. Describe a complete
+        arbitrage strategy (cash flows today and in one year) and compute the profit.
+
+  \item \textbf{Making a portfolio delta and gamma neutral.} A bank's option portfolio is
+        delta neutral and has gamma equal to $-3{,}000$. A traded call option on the same
+        underlying stock has a delta of 0.5 and a gamma of 1.5 per option.
+        (a) How many of these calls must the bank buy to make the portfolio gamma neutral?
+        (b) After buying these options, is the portfolio still delta neutral? If not, what
+        position in the underlying stock restores delta neutrality (give the direction and
+        the number of shares)?
+        (c) Why must the bank expect to rebalance this hedge over time rather than set it
+        once and forget it?
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Delta is the sensitivity of the option price to the stock price:
+$\Delta V \approx \Delta \times \Delta S = 0.6 \times 1 = \$0.60$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} Gamma measures the curvature of $V(S)$; it is highest when an option is
+at the money and close to expiration, where the payoff kink matters most. A stock itself
+has zero gamma.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} Theta measures the rate of change of the option value with the passage
+of time, holding everything else fixed; a long call on a non-dividend stock almost always
+loses value from time decay (theta $< 0$).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} Vega is the sensitivity to volatility. Long options gain when volatility
+rises, so a long call has positive vega; short options and the stock itself have zero or
+negative vega.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Traded options bought long have positive gamma, so buying enough of them
+raises the portfolio gamma toward zero; shorting stock changes delta but adds no gamma.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} $p = \dfrac{e^{r\Delta t}-d}{u-d} = \dfrac{e^{0.05}-0.9}{1.1-0.9}
+= \dfrac{1.0513-0.9}{0.2} = 0.756 \approx 0.76$. A probability cannot exceed 1, ruling out
+(d).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Position delta $= -1{,}000\times 100\times 0.60 = -60{,}000$. Buying
+\textbf{60,000 shares} makes the total delta zero.
+\textbf{(b)} Each new call adds $+0.30$ of delta, so the bank needs
+$60{,}000/0.30 = 200{,}000$ options, i.e., \textbf{2,000 contracts} (each on 100 shares).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} Change $\approx \tfrac{1}{2}(-4{,}000)(2)^2 = -\$8{,}000$ for $+2$, and
+the same $-\$8{,}000$ for $-2$: with negative gamma, any large move loses money.
+\textbf{(b)} Gamma and theta tend to have opposite signs for an option position. A
+delta-neutral portfolio with negative gamma loses from big moves, so it must gain on
+average from time decay: theta is positive. The trade-off is exactly the one priced by the
+Black--Scholes differential equation: curvature gains are paid for by time decay.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} $F_0 = S_0 e^{rT} = 80\,e^{0.05} = \$84.10$.
+\textbf{(b)} Short the forward at \$85, borrow \$80 and buy the stock. Today's net cash
+flow is zero. In one year: deliver the stock, receive \$85, repay
+$80\,e^{0.05} = \$84.10$; the riskless profit is $85 - 84.10 = \textbf{\$0.90}$ per share.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Needed gamma $= 3{,}000 / 1.5 = \textbf{2{,}000 calls}$.
+\textbf{(b)} No: the 2,000 calls add $2{,}000\times 0.5 = +1{,}000$ of delta, so the bank
+must \textbf{short 1,000 shares} to restore delta neutrality.
+\textbf{(c)} The portfolio still has gamma, so its delta drifts whenever the stock price
+moves; the hedge must be rebalanced as $S$ and $t$ change.
+\end{ansbox}
+
+\end{document}

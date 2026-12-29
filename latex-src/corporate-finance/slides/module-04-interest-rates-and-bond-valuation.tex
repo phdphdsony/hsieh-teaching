@@ -1,0 +1,297 @@
+% =========================================================
+% Corporate Finance -- Module 04
+% Interest Rates and Bond Valuation (Ch. 6)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Interest Rates and Bond Valuation}
+\subtitle{Corporate Finance \\ Ross, Westerfield, and Jaffe, 11th ed., Ch.~6}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Bond Features and Terminology}
+
+\begin{frame}{Basic Bond Terminology}
+  \begin{block}{A Bond Is a Loan}
+    \begin{itemize}
+      \item \textbf{Face value (par value):} principal repaid at maturity, typically \$1{,}000.
+      \item \textbf{Coupon:} stated interest payment, usually paid semiannually.
+      \item \textbf{Coupon rate:} annual coupon $/$ face value.
+      \item \textbf{Maturity:} time until the principal is repaid.
+      \item \textbf{Yield to maturity (YTM):} the market-required rate of return implied by the bond's price.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Example: ``8\% semiannual coupon bond'' pays \$40 every six months on \$1{,}000 face value.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Other Bond Features}
+  \begin{itemize}
+    \item \textbf{Call provision:} issuer may repurchase the bond before maturity at a call price.
+    \item \textbf{Put provision:} holder may sell the bond back to the issuer early.
+    \item \textbf{Protective covenants:} restrictions on the firm (dividends, debt levels) protecting bondholders.
+    \item \textbf{Collateral and seniority:} pledged assets and priority in bankruptcy.
+    \item \textbf{Sinking fund:} the issuer retires principal gradually over the life of the issue.
+  \end{itemize}
+  \begin{alertblock}{Why Features Matter}
+    Each feature shifts risk between bondholders and shareholders, and therefore shifts the required yield.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Bond Valuation and Yield to Maturity}
+
+\begin{frame}{Bond Valuation}
+  \begin{block}{Bond Price Formula (semiannual coupons)}
+    \[
+      P_0 = C \times \frac{1-(1+r/2)^{-2T}}{r/2} + \frac{F}{(1+r/2)^{2T}}
+    \]
+    where $C$ is the \emph{semiannual} coupon, $F$ face value, $r$ the annual YTM, $T$ years to maturity.
+  \end{block}
+  \begin{itemize}
+    \item A bond is just an annuity (coupons) plus a single payment (face value).
+    \item Price and yield move in \textbf{opposite} directions.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    10-year bond, 8\% coupon (\$40 semiannual), face \$1{,}000, required return $6\%$ (3\% per period):
+    \[
+      P_0 = 40 \times 14.8775 + \frac{1{,}000}{(1.03)^{20}}
+          = 595.10 + 553.68 = \mathbf{\$1{,}148.77}
+    \]
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Par, Premium, and Discount Bonds}
+  \begin{itemize}
+    \item \textbf{Par bond:} coupon rate $=$ YTM $\Rightarrow$ price $=$ face value.
+    \item \textbf{Premium bond:} coupon rate $>$ YTM $\Rightarrow$ price $>$ face value.
+    \item \textbf{Discount bond:} coupon rate $<$ YTM $\Rightarrow$ price $<$ face value.
+  \end{itemize}
+  \begin{exampleblock}{Same 10-Year, 8\% Coupon Bond at Different Yields}
+    \begin{center}
+      \begin{tabular}{ccc}
+        \toprule
+        YTM & Bond price & Type \\
+        \midrule
+        $6\%$  & \$1{,}148.77 & Premium \\
+        $8\%$  & \$1{,}000.00 & Par \\
+        $10\%$ & \$875.38 & Discount \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+  \begin{itemize}
+    \item As maturity approaches, all bond prices converge to face value.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interest Rate Risk}
+  \begin{itemize}
+    \item \textbf{Interest rate risk:} the risk that price falls when market rates rise.
+    \item Longer maturity $\Rightarrow$ greater interest rate risk.
+    \item Lower coupon $\Rightarrow$ greater interest rate risk.
+  \end{itemize}
+  \begin{exampleblock}{10\% Coupon Bonds When Rates Change}
+    \begin{center}
+      \begin{tabular}{ccc}
+        \toprule
+        Market rate & 1-year bond & 30-year bond \\
+        \midrule
+        $5\%$  & \$1{,}047.62 & \$1{,}772.72 \\
+        $10\%$ & \$1{,}000.00 & \$1{,}000.00 \\
+        $15\%$ & \$956.52 & \$671.02 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    From $10\%$ to $15\%$: the 1-year bond loses $4.3\%$; the 30-year bond loses $32.9\%$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Finding the Yield to Maturity}
+  \begin{itemize}
+    \item Given the price, the YTM is the rate that equates PV of promised payments to price --- found by trial and error or a financial calculator.
+  \end{itemize}
+  \begin{exampleblock}{Worked Example}
+    8\% coupon bond, 10 years to maturity, price \$934.96. Find the YTM.
+    \begin{itemize}
+      \item Try $r = 9\%$ ($4.5\%$ per period):
+        $P = 40 \times 13.0079 + 1{,}000/(1.045)^{20}
+           = 520.32 + 414.64 = \$934.96$.
+      \item The price matches, so \textbf{YTM $= 9\%$}.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{itemize}
+    \item Discount bonds: coupon $<$ current yield $<$ YTM.
+    \item Premium bonds: YTM $<$ current yield $<$ coupon.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Current Yield versus YTM}
+  \begin{block}{Two Different Yield Measures}
+    \begin{itemize}
+      \item \textbf{Current yield} $=$ annual coupon $/$ price. It ignores capital gains and losses.
+      \item \textbf{YTM} includes both coupons \emph{and} the difference between price and face value.
+    \end{itemize}
+  \end{block}
+  \begin{exampleblock}{Example}
+    For the \$934.96 discount bond: current yield $= 80/934.96 = 8.56\%$, while YTM $= 9\%$.
+    The extra $0.44\%$ is the expected capital gain as the price climbs to \$1{,}000 at maturity.
+  \end{exampleblock}
+  \begin{alertblock}{Caution}
+    Financial press tables often quote current yield --- it is \emph{not} the rate of return an investor earns to maturity.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Bond Types and Ratings}
+
+\begin{frame}{Types of Bonds}
+  \begin{itemize}
+    \item \textbf{Government (Treasury) bonds:} no default risk in domestic currency; benchmark yields.
+    \item \textbf{Municipal bonds:} issued by states and localities; interest exempt from some taxes; lower taxable-equivalent yields.
+    \item \textbf{Zero-coupon bonds:} no interim coupons; sold at deep discount; price $= F/(1+r)^T$.
+    \item \textbf{Floating-rate bonds:} coupon resets periodically to a reference rate (e.g., LIBOR-type index).
+    \item \textbf{Convertible bonds:} can be exchanged for common stock at the holder's option.
+  \end{itemize}
+  \begin{exampleblock}{Zero-Coupon Example}
+    10-year zero, \$1{,}000 face, YTM $6\%$:
+    $P = 1{,}000/(1.03)^{20} = \mathbf{\$553.68}$.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Bond Ratings and Default Risk}
+  \begin{itemize}
+    \item Rating agencies (Moody's, S\&P) grade default probability.
+    \item \textbf{Investment grade:} AAA/Aaa, AA/Aa, A, BBB/Baa.
+    \item \textbf{Speculative grade (``junk''):} BB/Ba and below --- higher promised yields to compensate for default risk.
+    \item Ratings depend on leverage, coverage ratios, profitability, and industry stability.
+  \end{itemize}
+  \begin{block}{Taxable versus Municipal}
+    A taxable corporate yields $6\%$; an otherwise similar municipal yields $4\%$. Indifference tax rate:
+    \[
+      4\% = 6\% \times (1 - T) \;\Rightarrow\; T = 33.3\%
+    \]
+    Investors with marginal rates above $33.3\%$ prefer the municipal.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Inflation and the Determinants of Yields}
+
+\begin{frame}{Real versus Nominal Rates: The Fisher Effect}
+  \begin{block}{Fisher Effect}
+    \[
+      1 + R = (1 + r) \times (1 + h)
+      \qquad\Longleftrightarrow\qquad
+      R = r + h + r \cdot h
+    \]
+    $R$ = nominal rate, $r$ = real rate, $h$ = expected inflation.
+  \end{block}
+  \begin{exampleblock}{Worked Example}
+    Nominal rate $R = 12\%$, real rate $r = 4\%$:
+    \[
+      h = \frac{1.12}{1.04} - 1 = \mathbf{7.69\%}
+    \]
+    The approximation $R \approx r + h$ gives $8\%$ --- close, but not exact.
+  \end{exampleblock}
+  \begin{itemize}
+    \item Investors care about \emph{real} purchasing power; nominal rates embed expected inflation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Determinants of Bond Yields}
+  \begin{block}{Yield Components}
+    \[
+      \text{YTM} = \underbrace{\text{real rate}}_{\text{compensation for waiting}}
+      + \underbrace{\text{inflation premium}}_{\text{expected inflation}}
+      + \underbrace{\text{default risk premium}}_{\text{credit risk}}
+    \]
+    \[
+      \phantom{\text{YTM}} \; + \underbrace{\text{liquidity premium}}_{\text{trading difficulty}}
+      + \underbrace{\text{interest rate risk premium}}_{\text{maturity risk}}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Longer maturities carry larger interest rate risk premiums --- the usual reason the yield curve slopes upward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Term Structure of Interest Rates}
+  \begin{itemize}
+    \item \textbf{Term structure:} relationship between yields on default-free, pure-discount bonds and their maturities.
+    \item \textbf{Yield curve:} a plot of yield against maturity for coupon bonds.
+  \end{itemize}
+  \begin{exampleblock}{Hypothetical Treasury Term Structure}
+    \begin{center}
+      \begin{tabular}{lccccc}
+        \toprule
+        Maturity & 1 yr & 2 yr & 5 yr & 10 yr & 30 yr \\
+        \midrule
+        Yield & $2.0\%$ & $2.5\%$ & $3.2\%$ & $4.0\%$ & $4.7\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{exampleblock}
+  \begin{itemize}
+    \item \textbf{Upward-sloping} (normal), \textbf{downward-sloping} (inverted --- often signals expected rate cuts), or flat.
+    \item Long-term rates respond \emph{less} to daily news than short-term rates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item A bond is an annuity of coupons plus repayment of face value; its price and yield move inversely.
+    \item Coupon rate $>$ YTM: premium bond; coupon rate $<$ YTM: discount bond; equal: par.
+    \item Interest rate risk rises with maturity and falls with coupon size.
+    \item YTM is the true promised return; current yield ignores capital gains.
+    \item Zero-coupon, floating-rate, municipal, and convertible bonds alter the risk and tax profile of lending.
+    \item The Fisher effect links nominal and real rates through expected inflation; yields embed real rate, inflation, default, liquidity, and maturity premiums.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5 applies valuation to the other major security class: common stock.
+  \end{block}
+\end{frame}
+
+\end{document}

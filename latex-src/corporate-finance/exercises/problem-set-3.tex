@@ -1,0 +1,243 @@
+% =========================================================
+% Problem Set 3 -- Corporate Finance: Module 10 + Cumulative Review
+% (Ross Ch. 13-14 and earlier chapters)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Corporate Finance --- Capital Structure, Dividend Policy, and Comprehensive Review}\\[6pt]
+  {\large Module 10 plus Cumulative Review (Ross, Chapters 13--14)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Ross, Westerfield, and Jaffe, \textit{Corporate Finance}, 11th edition, McGraw-Hill, Chapters 13--14 (and review of Chapters 1--12)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which statement best describes the effect of financial leverage on shareholders?
+  \begin{enumerate}[label=(\alph*)]
+    \item Financial leverage always increases net income.
+    \item Financial leverage reduces the variability of return on equity (ROE).
+    \item Financial leverage magnifies the effect of changes in EBIT on EPS and ROE,
+          increasing the financial risk borne by shareholders.
+    \item Financial leverage lowers the break-even level of EBIT relative to an all-equity
+          structure.
+  \end{enumerate}
+
+  \item A firm has EBIT of \$50,000, pays interest of \$10,000, and has a tax rate of 25\%.
+        With 10,000 shares outstanding, its earnings per share (EPS) is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$3.00
+    \item \$3.75
+    \item \$4.00
+    \item \$2.00
+  \end{enumerate}
+
+  \item An unlevered firm is worth \$500,000. Under M\&M Proposition I with corporate taxes,
+        if the firm borrows \$200,000 of permanent debt and the corporate tax rate is 25\%,
+        the value of the levered firm is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$500,000
+    \item \$550,000
+    \item \$450,000
+    \item \$700,000
+  \end{enumerate}
+
+  \item Under the M\&M dividend policy irrelevance argument (perfect capital markets), which
+        statement is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item Investors always prefer high dividends because a dollar today is worth more than a
+          dollar tomorrow.
+    \item Increasing the dividend always raises the share price proportionally.
+    \item Dividend policy strongly affects firm value even in perfect markets.
+    \item Investors can construct ``homemade dividends'' by buying or selling shares, so
+          payout policy does not affect firm value in perfect markets.
+  \end{enumerate}
+
+  \item (Review) You will receive \$100 in exactly 2 years. At a discount rate of 10\%, the
+        present value is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$90.91
+    \item \$82.64
+    \item \$100.00
+    \item \$121.00
+  \end{enumerate}
+
+  \item (Review) A riskless project costs \$90,000 today and pays \$99,000 in one year. The
+        risk-free rate is 5\%. The correct decision is:
+  \begin{enumerate}[label=(\alph*)]
+    \item accept: NPV $=$ \$99,000/1.05 $-$ \$90,000 $\approx$ +\$4,286 (equivalently, the
+          10\% return exceeds the 5\% required return)
+    \item accept: NPV $\approx$ +\$9,000
+    \item reject: NPV $\approx$ \$-4,286
+    \item be indifferent: NPV $=$ 0
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item XYZ Corporation is entirely financed by equity: 20,000 shares at \$20 each, so total
+        assets are \$400,000. The firm is considering borrowing \$200,000 at 10\% and using the
+        proceeds to repurchase 10,000 shares, leaving 10,000 shares outstanding. Ignore taxes.
+        EBIT will be \$30,000 in a recession, \$60,000 normally, and \$90,000 in an expansion,
+        with each state equally likely.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute EPS and ROE for each state under the current all-equity structure.
+    \item Compute EPS and ROE for each state under the proposed levered structure.
+    \item Compute the break-even EBIT at which EPS is the same under both structures, and the
+          EPS at that point.
+    \item In one sentence, what does your answer to part (c) tell you about when leverage is
+          beneficial?
+  \end{enumerate}
+
+  \item A firm expects EBIT of \$60,000 every year forever. It is currently all-equity, the
+        corporate tax rate is 25\%, and its unlevered cost of capital is 12\%. The firm is
+        considering issuing \$125,000 of permanent debt at an interest rate of 8\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the value of the unlevered firm ($V_U$) and the value of the levered firm
+          ($V_L$) under M\&M Proposition I with taxes.
+    \item What is the value of the levered firm's equity?
+    \item Compute the required return on the levered equity both directly from the cash flows
+          and using M\&M Proposition II with taxes, and confirm they agree.
+  \end{enumerate}
+
+  \item A firm reports net income of \$490,000, has 100,000 shares outstanding, and trades at
+        a price--earnings ratio of 10 (so the share price is \$49). The firm decides to pay out
+        \$98,000 to shareholders.
+  \begin{enumerate}[label=(\alph*)]
+    \item If the payout is a cash dividend, what is the dividend per share?
+    \item Alternatively, the firm can repurchase its own shares at \$49. How many shares are
+          repurchased, and what is the new EPS after the repurchase?
+    \item Consider a shareholder who owns 100 shares before either payout. Show that the
+          shareholder's total wealth is the same under the dividend and under the repurchase
+          (assume the price falls by the dividend per share when the stock goes ex-dividend,
+          and that the repurchase is made at the pre-payout price).
+  \end{enumerate}
+
+  \item (Cumulative review) Answer each of the following, showing your work:
+  \begin{enumerate}[label=(\alph*)]
+    \item What is the effective annual rate of 12\% compounded monthly?
+    \item What is the value today of a perpetuity that pays \$6 per year forever, starting in
+          one year, if the discount rate is 8\%?
+    \item A stock will pay a dividend of \$2.50 next year; dividends grow at 5\% forever and
+          the required return is 15\%. What is its price?
+    \item A project costs \$1,000 today and pays \$1,200 in two years. At a discount rate of
+          8\%, what is its NPV and should it be accepted?
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Leverage fixes the interest expense, so any change in EBIT translates into a
+larger percentage change in EPS and ROE --- gains are amplified in good states and losses in bad
+states. This increased variability of shareholder returns is financial risk; leverage does not
+always raise net income and it raises, not lowers, the EBIT needed to cover financing costs.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a) \$3.00.} Taxable income is \$50,000 $-$ \$10,000 $=$ \$40,000; taxes are \$10,000;
+net income is \$30,000; EPS $=$ 30,000/10,000 $=$ \$3.00. (Without debt, EPS would be
+37,500/10,000 $=$ \$3.75.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b) \$550,000.} M\&M Proposition I with taxes: $V_L = V_U + T_C \times D =
+500{,}000 + 0.25 \times 200{,}000 = \$550{,}000$. The interest tax shield is a permanent annual
+saving of \$50{,}000 of taxable income, worth \$12,500 per year.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} In perfect capital markets an investor who wants cash can simply sell enough
+shares to ``make'' a dividend, or reinvest dividends by buying shares, so any payout policy can
+be replicated by investors and firm value is unaffected by it. Real-world frictions (taxes,
+floatation costs) are what make policy relevant in practice.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b) \$82.64.} $PV = 100/(1.10)^2 = 100/1.21 = \$82.64$. The \$90.91 figure
+discounts for only one year, and \$121.00 is the \emph{future} value, not the present value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} NPV $=$ $-90{,}000 + 99{,}000/1.05 = -90{,}000 + 94{,}285.71 = +\$4{,}286 > 0$.
+Because the cash flow is riskless, 5\% is the right discount rate, and the project's return of
+(\$99{,}000 $-$ \$90{,}000)/\$90{,}000 $=$ 10\% exceeds it, so the project adds value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) All-equity: EPS $=$ EBIT/20,000 $=$ \textbf{\$1.50, \$3.00, \$4.50}; ROE $=$
+EBIT/400,000 $=$ \textbf{7.5\%, 15\%, 22.5\%}. (b) Levered: interest $=$ \$20,000; EPS $=$
+(EBIT $-$ 20,000)/10,000 $=$ \textbf{\$1.00, \$4.00, \$7.00}; ROE $=$ (EBIT $-$ 20,000)/200,000
+$=$ \textbf{5\%, 20\%, 35\%}. (c) Set EBIT/20,000 $=$ (EBIT $-$ 20,000)/10,000, which gives
+EBIT $=$ \textbf{\$40,000} and EPS $=$ \textbf{\$2.00} under both structures. (d) Leverage helps
+shareholders only when EBIT is above the break-even level; below it, interest costs depress
+EPS and ROE relative to the all-equity firm.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $V_U = $ EBIT$\,(1-T_C)/R_U = 45{,}000/0.12 = $ \textbf{\$375,000};
+$V_L = V_U + T_C \times D = 375{,}000 + 0.25 \times 125{,}000 = $ \textbf{\$406,250}.
+(b) Equity $=$ $V_L - D = $ 406,250 $-$ 125,000 $=$ \textbf{\$281,250}. (c) Levered equity cash
+flow $=$ (60,000 $-$ 0.08 $\times$ 125,000) $\times$ 0.75 $=$ 50,000 $\times$ 0.75 $=$ \$37,500,
+so $R_E = 37{,}500/281{,}250 = $ \textbf{13.33\%}. M\&M II: $R_E = 12\% + (12\% - 8\%)
+\times (125{,}000/281{,}250) \times (1 - 0.25) = 12\% + 1.33\% = $ \textbf{13.33\%} --- they agree.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Dividend per share $=$ 98,000/100,000 $=$ \textbf{\$0.98}.
+(b) Repurchase: 98,000/\$49 $=$ \textbf{2,000 shares}, leaving 98,000 shares; new EPS $=$
+490,000/98,000 $=$ \textbf{\$5.00} (up from \$4.90). (c) Dividend case: the shareholder receives
+100 $\times$ 0.98 $=$ \$98 cash and holds 100 shares worth 100 $\times$ (49 $-$ 0.98) $=$ \$4,802
+--- total \textbf{\$4,900}. Repurchase case: selling 2 shares yields \$98, and the remaining 98
+shares are worth 98 $\times$ 49 $=$ \$4,802 --- total also \textbf{\$4,900}. Wealth is identical;
+only EPS and the share count differ, which is why a repurchase is not automatically better.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) EAR $=$ $(1 + 0.12/12)^{12} - 1 = (1.01)^{12} - 1 = $ \textbf{12.68\%}.
+(b) Perpetuity: $PV = 6/0.08 = $ \textbf{\$75}.
+(c) Gordon model: $P_0 = 2.50/(0.15 - 0.05) = $ \textbf{\$25.00}.
+(d) NPV $=$ $-1{,}000 + 1{,}200/(1.08)^2 = -1{,}000 + 1{,}028.81 = $ \textbf{\$+28.81}, so the
+project should be accepted.
+\end{ansbox}
+
+\end{document}

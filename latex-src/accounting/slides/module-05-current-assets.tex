@@ -1,0 +1,320 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 5
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Current Assets---Cash, Receivables, and Inventory}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Cash and Marketable Securities}
+
+\begin{frame}{Cash and Its Management}
+  \begin{itemize}
+    \item Cash includes coin, currency, demand deposits, and checks awaiting deposit.
+    \item Cash is the most liquid asset and the most vulnerable to theft---hence \textbf{internal control}:
+      \begin{itemize}
+        \item separate custody of cash from record keeping,
+        \item deposit receipts daily and pay by check,
+        \item use petty cash funds for small payments,
+        \item reconcile bank accounts every month.
+      \end{itemize}
+    \item The balance sheet usually presents cash and cash equivalents as a single line.
+  \end{itemize}
+  \begin{block}{Key Point}
+    Good internal control does not eliminate fraud risk; it structures duties so that one person alone cannot both commit and conceal it.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Bank Reconciliation: A Worked Example}
+  \begin{itemize}
+    \item The bank statement balance and the book balance rarely agree on the same day.
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{p{7.6cm}rr}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Amount (\$)}} \\
+    \midrule
+    Bank statement balance & 4{,}080 & \\
+    Add: Deposits in transit & 620 & \\
+    Less: Outstanding checks & (940) & \\
+    \midrule
+    Adjusted bank balance & & 3{,}760 \\
+    \midrule
+    Book balance & 3{,}930 & \\
+    Less: Bank service charge & (20) & \\
+    Less: NSF customer check & (150) & \\
+    \midrule
+    Adjusted book balance & & 3{,}760 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Both sides meet at \textbf{\$3{,}760}; service charges and NSF items require journal entries.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Marketable Securities}
+  \begin{itemize}
+    \item Firms invest temporarily idle cash in short-term instruments: Treasury bills, commercial paper, money market funds.
+    \item Classified as \textbf{current assets} if they will be converted to cash within a year.
+    \item Valuation generally at fair value, with unrealized gains and losses reported according to the security's classification.
+    \item Interest and dividends earned are investment income on the income statement.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    The composition of ``cash and investments'' tells you how much of that liquidity is truly immediately available.
+  \end{alertblock}
+\end{frame}
+
+\section{Accounts and Notes Receivable}
+
+\begin{frame}{Accounts Receivable and the Allowance Method}
+  \begin{itemize}
+    \item Selling on credit means some accounts will never be collected: \textbf{bad debts expense}.
+    \item The \textbf{allowance method} estimates the loss in advance, honoring the matching principle:
+      \begin{itemize}
+        \item Bad Debts Expense is recorded in the period of the sale,
+        \item Accounts Receivable is reported \emph{net of} an allowance for doubtful accounts.
+      \end{itemize}
+    \item Net realizable value $=$ Accounts receivable $-$ Allowance for bad debts.
+    \item Writing off a specific account later removes it from receivables and the allowance---with \emph{no} effect on net income.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimating Bad Debts: Percentage of Sales}
+  \begin{block}{Income Statement Approach}
+    Credit sales for the year are \$500{,}000; experience suggests 1.5\% will prove uncollectible.
+    \[
+      \text{Bad debts expense} = 500{,}000 \times 1.5\% = 7{,}500
+    \]
+  \end{block}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.6cm}rr}
+    \toprule
+    \textbf{Accounts} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Bad Debts Expense & 7{,}500 & \\
+    \quad Allowance for Bad Debts & & 7{,}500 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Simple and matching-oriented; the allowance absorbs whatever the year brings.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimating Bad Debts: Aging of Receivables}
+  \begin{block}{Balance Sheet Approach: Estimate the Required Allowance}
+  \begin{center}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Age Category} & \textbf{Amount (\$)} & \textbf{Estimated Loss} \\
+    \midrule
+    Current (not yet due) & 100{,}000 & 1{,}000 \\
+    1--90 days past due & 60{,}000 & 3{,}000 \\
+    91--180 days past due & 30{,}000 & 4{,}500 \\
+    Over 180 days past due & 10{,}000 & 3{,}000 \\
+    \midrule
+    Required allowance & 200{,}000 & 11{,}500 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \end{block}
+  \begin{itemize}
+    \item If the allowance already has a credit balance of 1{,}500, the adjustment is $11{,}500 - 1{,}500 = 10{,}000$.
+    \item Aging is more precise because older receivables are less likely to be collected.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Notes Receivable and Interest}
+  \begin{itemize}
+    \item A note receivable is a formal written promise to pay a stated amount plus interest by a date.
+    \item Interest accrues over time:
+      \[
+        \text{Interest} = \text{Principal} \times \text{Rate} \times \frac{\text{Time}}{\text{Year}}
+      \]
+  \end{itemize}
+  \begin{block}{Worked Example}
+    A 90-day, 10\% note for \$12{,}000 matures: interest $= 12{,}000 \times 10\% \times 90/360 = 300$.
+  \end{block}
+  \begin{center}
+  \small
+  \begin{tabular}{p{8.6cm}rr}
+    \toprule
+    \textbf{Accounts at maturity} & \textbf{Dr (\$)} & \textbf{Cr (\$)} \\
+    \midrule
+    Cash & 12{,}300 & \\
+    \quad Notes Receivable & & 12{,}000 \\
+    \quad Interest Revenue & & 300 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\section{Inventory Accounting}
+
+\begin{frame}{Inventory: Perpetual vs.\ Periodic Systems}
+  \begin{center}
+  \small
+  \begin{tabular}{p{4.4cm}p{5.8cm}p{5.0cm}}
+    \toprule
+    \textbf{Feature} & \textbf{Perpetual System} & \textbf{Periodic System} \\
+    \midrule
+    Inventory records & Updated at each purchase and sale & Updated only at physical count \\
+    Cost of goods sold & Recorded at each sale & Determined at period end \\
+    Technology & Bar codes, scanners, software & Simpler, manual \\
+    Control & Shrinkage can be spotted quickly & Losses hide inside COGS \\
+    Best suited to & High-volume merchandisers & Low-volume or low-value items \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Even under a perpetual system, a \textbf{physical count} is taken to verify records.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cost Flow Assumptions}
+  \begin{itemize}
+    \item Identical units bought at different prices force a \textbf{cost flow assumption}:
+      \begin{itemize}
+        \item \textbf{FIFO}: oldest costs flow to COGS; newest costs remain in ending inventory.
+        \item \textbf{LIFO}: newest costs flow to COGS; oldest costs remain in ending inventory.
+        \item \textbf{Weighted average}: costs are averaged over all units available for sale.
+      \end{itemize}
+    \item The assumption is about \emph{cost flow}, not physical flow of goods.
+    \item IFRS does not permit LIFO; U.S.\ GAAP does.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    In a period of \emph{rising prices}, LIFO shows the lowest income and FIFO the highest.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Inventory Data}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Event} & \textbf{Units} & \textbf{Unit Cost (\$)} & \textbf{Total (\$)} \\
+    \midrule
+    Beginning inventory, January 1 & 200 & 10 & 2{,}000 \\
+    Purchase, March 15 & 300 & 12 & 3{,}600 \\
+    Purchase, October 30 & 100 & 14 & 1{,}400 \\
+    \midrule
+    Goods available for sale & 600 & & 7{,}000 \\
+    Sold during year (at \$20 per unit) & 400 & & Sales 8{,}000 \\
+    \midrule
+    Ending inventory (units on hand) & 200 & & \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Average cost per unit $= 7{,}000 / 600 = \$11.67$ (rounded).
+    \item Question: which 400 units ``went out'' and which 200 ``remain''?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Results Under Each Cost Flow Assumption}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    & \textbf{FIFO} & \textbf{LIFO} & \textbf{Weighted Avg.} \\
+    \midrule
+    Sales revenue & 8{,}000 & 8{,}000 & 8{,}000 \\
+    Cost of goods sold & 4{,}400 & 5{,}000 & 4{,}667 \\
+    \midrule
+    Gross margin & 3{,}600 & 3{,}000 & 3{,}333 \\
+    \midrule
+    Ending inventory & 2{,}600 & 2{,}000 & 2{,}333 \\
+    Total (COGS $+$ EI) & 7{,}000 & 7{,}000 & 7{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item FIFO COGS $= 200 \times 10 + 200 \times 12$; LIFO COGS $= 100 \times 14 + 300 \times 12$.
+    \item All three methods report the same \emph{goods available}; they split it differently between COGS and ending inventory.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Income, Taxes, and the LIFO Reserve}
+  \begin{itemize}
+    \item Rising prices: FIFO income $>$ weighted average $>$ LIFO income.
+    \item LIFO matches current costs against current revenues---a better measure of ``real'' profit---and lowers taxes in the United States.
+    \item Firms using LIFO disclose the difference between FIFO and LIFO inventories (the \textbf{LIFO reserve}), letting analysts restate income comparably.
+    \item Falling prices reverse the ranking: FIFO then shows the lowest income.
+  \end{itemize}
+  \begin{block}{Analyst Note}
+    When comparing firms, check the inventory method note before trusting gross margin differences.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Prepaid Expenses}
+  \begin{itemize}
+    \item Prepaid expenses are costs paid in advance that benefit future periods: insurance, rent, supplies, advertising.
+    \item Initially recorded as assets; expensed as the benefit is consumed.
+    \item Example: \$1{,}200 one-year insurance policy paid November 1.
+      \begin{itemize}
+        \item At December 31: asset \$1{,}000, expense \$200 ($2/12$ of the year).
+      \end{itemize}
+    \item Classification depends on timing: prepaid expenses used within a year are current assets.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Cash control: segregation of duties, daily deposits, monthly \textbf{bank reconciliations}.
+    \item Bad debts: allowance method with percentage-of-sales (income statement) or aging (balance sheet) estimates.
+    \item Notes receivable accrue interest: principal $\times$ rate $\times$ time.
+    \item Inventory: perpetual vs.\ periodic systems; FIFO, LIFO, and weighted average split \$7{,}000 of available cost differently, producing gross margins of \$3{,}600, \$3{,}000, and \$3{,}333.
+    \item Cost flow assumptions change reported income but not the underlying cash economics.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 6 turns to noncurrent assets: acquisition cost, depreciation, and depletion.
+  \end{block}
+\end{frame}
+
+\end{document}

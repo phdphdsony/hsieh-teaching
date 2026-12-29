@@ -1,0 +1,249 @@
+% =========================================================
+% Teaching slides (beamer) - Accounting course, Module 1
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Accounting---Present and Past}
+\subtitle{Accounting: What the Numbers Mean \\ Marshall, McManus, and Viele, 12th ed., Ch.~1}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{What Accounting Is}
+
+\begin{frame}{What Is Accounting?}
+  \begin{itemize}
+    \item Accounting is the process of \textbf{identifying}, \textbf{measuring}, and \textbf{communicating} economic information about an organization.
+    \item Its purpose is to permit \textbf{informed judgments and decisions} by users of that information.
+    \item Accounting is a \emph{service activity}: it supplies quantitative, primarily financial, information about economic entities.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Accounting translates the everyday activities of a firm into a common language of \textbf{numbers} so that decision makers can evaluate the firm.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Accounting: The Language of Business}
+  \begin{itemize}
+    \item Every business event---a sale, a loan, a purchase of machinery---is ultimately described in \textbf{accounting terms}.
+    \item Managers, investors, and regulators ``speak'' this language when they discuss performance and plans.
+    \item A firm's \textbf{annual report} communicates through:
+      \begin{itemize}
+        \item the four core financial statements,
+        \item explanatory notes to the statements,
+        \item the auditor's report, and
+        \item management's discussion and analysis.
+      \end{itemize}
+    \item Fluency in this language is essential for any user of financial data---not only for accountants.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Who Uses Accounting Information?}
+  \begin{itemize}
+    \item \textbf{Internal users} (managerial accounting):
+      \begin{itemize}
+        \item managers at all levels: planning, organizing, and controlling operations,
+        \item decisions such as pricing, budgeting, and product mix.
+      \end{itemize}
+    \item \textbf{External users} (financial accounting):
+      \begin{itemize}
+        \item investors and creditors (owners, banks, bondholders),
+        \item regulators and tax authorities (SEC, IRS),
+        \item customers, suppliers, employees, and the general public.
+      \end{itemize}
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    External users are \emph{not} inside the firm: they need information that is reliable, comparable, and prepared under common rules.
+  \end{alertblock}
+\end{frame}
+
+\section{The Branches of Accounting}
+
+\begin{frame}{Financial vs.\ Managerial Accounting}
+  \begin{center}
+  \small
+  \begin{tabular}{p{3.4cm}p{5.6cm}p{5.6cm}}
+    \toprule
+    \textbf{Attribute} & \textbf{Financial Accounting} & \textbf{Managerial Accounting} \\
+    \midrule
+    Primary users & External: investors, creditors, regulators & Internal: managers at all levels \\
+    Focus & The firm as a whole & Parts of the firm: products, divisions, departments \\
+    Time orientation & Historical, past results & Current and future oriented \\
+    Restrictions & GAAP; subject to external audit & No GAAP requirement; user-specific reports \\
+    Time span & Annual and quarterly reports & Any period, from hours to many years \\
+    Nature of data & Monetary and verifiable & Monetary and nonmonetary \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Comparing the Two Branches}
+  \begin{itemize}
+    \item \textbf{Financial accounting} answers: ``How did the firm perform, and what resources does it control?''
+    \item \textbf{Managerial accounting} answers: ``What should we do next week, next quarter, next year?''
+    \item The two branches share the same underlying bookkeeping data but organize it differently.
+    \item Precision matters in financial accounting; \emph{timeliness and relevance} dominate in managerial accounting.
+    \item Both branches ultimately support one goal: \textbf{better decisions}.
+  \end{itemize}
+  \begin{block}{Remember}
+    Financial accounting reports to outsiders \emph{about} the firm; managerial accounting reports to insiders \emph{for} the firm.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Forms of Business Organization}
+  \begin{center}
+  \small
+  \begin{tabular}{p{3.2cm}p{3.6cm}p{3.6cm}p{4.0cm}}
+    \toprule
+    \textbf{Characteristic} & \textbf{Proprietorship} & \textbf{Partnership} & \textbf{Corporation} \\
+    \midrule
+    Owners & One owner & Two or more partners & Shareholders, possibly many \\
+    Owner liability & Unlimited & Unlimited, joint and several & Limited to investment \\
+    Life of entity & Ends with owner & Limited; agreements change & Unlimited, perpetual \\
+    Taxation & On owner's return & On partners' returns & Corporate tax; dividends taxed again \\
+    Access to capital & Limited & Moderate & Extensive via stock markets \\
+    Ease of formation & Simplest & Simple, by agreement & Formal charter required \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The Accounting Profession}
+  \begin{itemize}
+    \item \textbf{Public accounting}: CPA firms offer audit (attestation), tax, and management advisory services.
+      \begin{itemize}
+        \item The independent audit adds credibility to management's financial statements.
+      \end{itemize}
+    \item \textbf{Managerial (industry) accounting}: controllership, internal auditing, cost accounting, treasury, and tax planning inside firms.
+    \item \textbf{Government and not-for-profit accounting}: federal, state, and local entities; oversight and budgeting offices.
+    \item \textbf{Accounting education}: teaching and research in universities.
+    \item Related certifications: CPA (public accounting), CMA (management accounting), CIA (internal auditing).
+  \end{itemize}
+\end{frame}
+
+\section{The Accounting Environment}
+
+\begin{frame}{GAAP and Standard Setting}
+  \begin{itemize}
+    \item \textbf{GAAP} (Generally Accepted Accounting Principles) are the accounting rules and conventions used in U.S.\ financial reporting.
+    \item \textbf{SEC}: has legal authority over reporting by publicly owned corporations under the Securities Acts of 1933 and 1934.
+    \item \textbf{FASB}: the independent private-sector body that currently establishes U.S.\ GAAP through Accounting Standards Updates.
+    \item \textbf{GASB}: sets standards for state and local governments.
+    \item \textbf{PCAOB}: created by the Sarbanes--Oxley Act to oversee auditors of public companies.
+  \end{itemize}
+  \begin{block}{Why Standards?}
+    Common rules make financial statements comparable across firms and credible to outside users.
+  \end{block}
+\end{frame}
+
+\begin{frame}{International Standards: IASB and IFRS}
+  \begin{itemize}
+    \item \textbf{IASB} (International Accounting Standards Board) issues \textbf{IFRS}, used by firms in many countries.
+    \item IFRS tends to be more \emph{principles-based}; U.S.\ GAAP is often described as more \emph{rules-based}.
+    \item The SEC allows foreign private issuers to report under IFRS without reconciliation to U.S.\ GAAP.
+    \item Standard setters have worked for years toward \textbf{convergence}, but differences remain in areas such as inventory costing and impairments.
+    \item Users of financial statements must always ask: \emph{which set of standards was applied?}
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Comparability stops at the border unless we understand the standards behind the numbers.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Ethics and the Accounting Environment}
+  \begin{itemize}
+    \item Accounting information shapes decisions---so \textbf{ethical behavior} by preparers and auditors is essential.
+    \item Ethical lapses (misstated earnings, hidden liabilities) destroy investor confidence and can destroy firms.
+    \item Codes of conduct guide practitioners:
+      \begin{itemize}
+        \item AICPA Code of Professional Conduct for CPAs,
+        \item IMA Statement of Ethical Professional Practice for management accountants.
+      \end{itemize}
+    \item The \textbf{Sarbanes--Oxley Act of 2002} strengthened oversight after major reporting scandals:
+      \begin{itemize}
+        \item audit committee independence,
+        \item management assessment of internal control,
+        \item criminal penalties for fraudulent reporting.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Careers and the Value of Accounting}
+
+\begin{frame}{Career Paths in Accounting}
+  \begin{itemize}
+    \item \textbf{Public accounting}: progress from staff auditor to manager to partner; audit, tax, or consulting specialization.
+    \item \textbf{Corporate accounting}: cost analyst, internal auditor, controller, chief financial officer (CFO).
+    \item \textbf{Government and not-for-profit}: budget offices, oversight agencies, universities, hospitals.
+    \item \textbf{Consulting and advisory}: valuation, forensic accounting, systems and data analytics.
+    \item Accounting knowledge is also a foundation for careers in \textbf{finance, banking, and management}.
+  \end{itemize}
+  \begin{block}{Career Note}
+    Certification (CPA, CMA, CIA) signals competence and is strongly valued by employers.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Why Study Accounting?}
+  \begin{itemize}
+    \item You will be a \textbf{user} of accounting information even if you never prepare it: as an investor, manager, analyst, or citizen.
+    \item Understanding the numbers lets you see through presentation choices and ask better questions.
+    \item This course emphasizes \emph{what the numbers mean}, not memorizing rulebooks.
+    \item Our roadmap for the semester:
+      \begin{itemize}
+        \item Modules 1--5: concepts, statements, bookkeeping, and current assets,
+        \item Modules 6--8: noncurrent assets, capital structure, income, and cash flows,
+        \item Modules 9--10: analysis techniques and managerial accounting.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Accounting identifies, measures, and communicates economic information for decision making.
+    \item Two branches: \textbf{financial accounting} for external users under GAAP; \textbf{managerial accounting} for internal decision making.
+    \item Standard setting: SEC authority, FASB rules (U.S.\ GAAP), IASB standards (IFRS), with ongoing convergence.
+    \item The profession spans public, corporate, government, and academic practice; ethics and integrity are fundamental.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 2 introduces the four financial statements and the accounting concepts that underlie them.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,238 @@
+% =========================================================
+% Module 8: Bond Prices and Yields
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 14
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Bond Prices and Yields}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Bond Basics}
+
+\begin{frame}{Bond Characteristics and Terminology}
+  \begin{itemize}
+    \item A bond is a security issued in connection with borrowing: the issuer promises periodic coupons and repayment of \textbf{face (par) value} at \textbf{maturity}.
+    \item \textbf{Coupon rate}: annual coupon as a fraction of par, paid semiannually in the U.S.
+    \item \textbf{Zero-coupon bonds}: no coupons; issued at a deep discount; return comes entirely from price appreciation.
+    \item \textbf{Floating-rate bonds}: coupons reset to a reference rate; \textbf{convertible bonds}: exchangeable into shares.
+    \item \textbf{Call provision}: issuer may repurchase before maturity; \textbf{put provision}: holder may sell back early.
+  \end{itemize}
+  \begin{block}{Tradability}
+    Bonds trade in large denominations (typically \$1{,}000 par at retail); Treasury notes and bonds are quoted in points plus 32nds historically.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Bonds in Practice: Treasuries and Corporates}
+  \begin{itemize}
+    \item \textbf{Treasury notes} (2--10 years) and \textbf{bonds} (20--30 years): semiannual coupons, no default risk, most liquid.
+    \item \textbf{STRIPS}: Treasury cash flows stripped into separate zero-coupon securities.
+    \item \textbf{Corporate bonds}: registered, semiannual coupons, sold at par with an agreed coupon; issued via underwriting syndicates.
+    \item Corporate features: subordination, collateral, sinking funds, convertibility, call schedules.
+    \item \textbf{Eurobonds}: bonds issued outside the currency's home market; \textbf{sovereign bonds}: foreign-government debt with exchange-rate risk.
+  \end{itemize}
+\end{frame}
+
+\section{Bond Pricing}
+
+\begin{frame}{Pricing a Coupon Bond}
+  \begin{block}{Price = PV of Cash Flows}
+    With semiannual coupons (coupon/2 per period, $T$ semiannual periods, periodic yield $i = \text{YTM}/2$):
+    \[
+      P = \sum_{t=1}^{T} \frac{C/2}{(1+i)^{t}} + \frac{F}{(1+i)^{T}}
+        = \frac{C}{2}\,\frac{1 - (1+i)^{-T}}{i} + F(1+i)^{-T}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Price and yield are inversely related: a higher $i$ discounts each cash flow more heavily.
+    \item At par ($P = F$): coupon rate $=$ yield. Above par (premium): coupon $>$ yield; below (discount): coupon $<$ yield.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pricing a Coupon Bond}
+  \begin{block}{Setup}
+    2-year bond, $10\%$ annual coupon paid semiannually, face \$1{,}000; market yield $12\%$ (so $i = 6\%$, $T = 4$).
+  \end{block}
+  \begin{itemize}
+    \item Cash flows: \$50 each half-year for four periods plus \$1{,}000 at maturity.
+    \item Annuity factor: $\dfrac{1 - 1.06^{-4}}{0.06} = 3.4651$; discount factor: $1.06^{-4} = 0.7921$.
+    \item Price:
+      \[
+        P = 50 \times 3.4651 + 1{,}000 \times 0.7921 = 173.26 + 792.09 = \$965.35.
+      \]
+    \item The bond sells at a \textbf{discount} because the coupon (10\%) is below the required yield (12\%).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Prices, Quotes, and Accrued Interest}
+  \begin{itemize}
+    \item Corporate bonds are quoted as a percentage of par (e.g., $96.53 = \$965.30$ on \$1{,}000 par).
+    \item \textbf{Flat price} (quoted) excludes accrued interest; the \textbf{invoice price} the buyer pays adds it:
+      \[
+        \text{Accrued interest} = \frac{\text{days since last coupon}}{\text{days in period}} \times \text{semiannual coupon}.
+      \]
+    \item Example: 8\% coupon (\$40 per half-year), 61 days elapsed of 182: accrued $= 40 \times 61/182 \approx \$13.41$.
+    \item The buyer receives the full next coupon, so paying accrued interest compensates the previous holder.
+  \end{itemize}
+\end{frame}
+
+\section{Yield Measures}
+
+\begin{frame}{Yield to Maturity and Current Yield}
+  \begin{itemize}
+    \item \textbf{Yield to maturity (YTM)}: the single discount rate equating price to PV of all cash flows --- the bond's internal rate of return, assuming coupons are reinvested at the YTM.
+    \item \textbf{Current yield (CY)}: annual coupon / price --- ignores capital gains/losses.
+    \item Ordering rule: for a discount bond, coupon rate $<$ CY $<$ YTM; for a premium bond, coupon rate $>$ CY $>$ YTM; at par all three coincide.
+    \item Example: 8\% coupon priced at \$810.71: CY $= 80/810.71 = 9.87\%$, YTM $= 10\%$ (discount ordering holds).
+  \end{itemize}
+  \begin{block}{Other Yields}
+    \textbf{Realized compound yield} allows reinvestment at rates other than the YTM; \textbf{YTC} replaces maturity with the call date and call price.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Prices Over Time: Pull to Par}
+  \begin{itemize}
+    \item Holding the yield constant, a discount bond's price \textbf{rises toward par} as maturity nears; a premium bond's price falls toward par.
+    \item Returns to the holder come from coupons \emph{plus/minus} this price convergence.
+    \item Zero-coupon bonds show pure appreciation: price $= F/(1+i)^T$ rises smoothly to $F$.
+  \end{itemize}
+  \begin{block}{Illustration}
+    The 10\% coupon bond at YTM 12\%: price \$965.35 today $\rightarrow$ \$973.27 one half-year later (if yield unchanged) $\rightarrow$ \$1{,}000 at maturity. The \$7.92 half-year gain plus \$50 coupon gives $57.92/965.35 \approx 6\%$ per half-year $=$ 12\% annualized.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Holding-Period Return: Worked Example}
+  \begin{block}{Setup}
+    Buy the 30-year, 8\% coupon bond today for \$810.71 (YTM 10\%). One year later the market yield has fallen to 9\%; sell after receiving one coupon.
+  \end{block}
+  \begin{itemize}
+    \item New price at 9\% yield, 29 years left:
+      \[
+        P_1 = 40 \times \frac{1 - (1.045)^{-58}}{0.045} + 1{,}000(1.045)^{-58} \approx \$897.54.
+      \]
+    \item Holding-period return:
+      \[
+        \text{HPR} = \frac{897.54 - 810.71 + 80}{810.71} = \frac{166.83}{810.71} \approx 20.6\%.
+      \]
+    \item Falling rates turn a steady 10\% bond into a one-year 20.6\% return --- duration risk works both ways (Module 9).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Callable Bonds and Yield to Call}
+  \begin{itemize}
+    \item A \textbf{call provision} lets the issuer redeem early --- usually at a small premium over par, after a call-protection period.
+    \item When rates fall, issuers call high-coupon bonds and refinance: investors lose the high coupons and reinvest at low rates.
+    \item \textbf{Yield to call (YTC)}: discount rate equating price to coupons until the call date plus the call price.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    12\% coupon, 10-year bond priced at \$1{,}124.62 (YTM 10\%), callable in 5 years at \$1{,}050. Solve
+    $1124.62 = \sum_{t=1}^{10} 60/(1+i)^t + 1050/(1+i)^{10}$
+    to get $i \approx 4.65\%$ semiannual, i.e., YTC $\approx 9.3\% < $ YTM $10\%$.
+  \end{block}
+  \begin{itemize}
+    \item For premium bonds, YTC is the more conservative number --- compare both.
+  \end{itemize}
+\end{frame}
+
+\section{Default Risk}
+
+\begin{frame}{Bond Indentures and Protective Covenants}
+  \begin{itemize}
+    \item The \textbf{indenture} is the legal contract between issuer and bondholders; a trustee enforces it.
+    \item \textbf{Sinking fund}: periodic repayment of principal reduces default exposure at maturity.
+    \item \textbf{Subordination}: some bondholders are explicitly junior in bankruptcy.
+    \item \textbf{Dividend restrictions}: covenants limit payouts to shareholders while the firm is levered.
+    \item \textbf{Collateral}: specific assets pledged; debentures are unsecured promises.
+    \item Covenants trade off protection (lower yield) against corporate flexibility.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Default Risk and Bond Ratings}
+  \begin{block}{Rating Scale (Moody's / S\&P)}
+    \begin{center}
+      \small
+      \begin{tabular}{lll}
+        \toprule
+        Moody's & S\&P & Class \\
+        \midrule
+        Aaa--Aa3 & AAA--AA & High credit quality \\
+        A1--A3, Baa1--Baa3 & A, BBB & Investment grade \\
+        Ba and below & BB and below & Speculative (``junk'') \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{itemize}
+    \item Rating agencies evaluate coverage ratios, leverage, liquidity, profitability, and cash-flow variability.
+    \item \textbf{Fallen angels}: downgraded investment-grade bonds into junk; upgrades and downgrades move spreads sharply.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Spreads in Practice}
+  \begin{itemize}
+    \item \textbf{Yield spread} over Treasuries compensates for default and liquidity risk; spreads widen sharply in recessions.
+    \item Historically, Baa corporates yield roughly 1\%--2\% more than Aaa bonds; junk spreads can exceed 5\% in crises.
+    \item Expected return on a corporate bond $=$ promised yield $-$ expected default loss (as a yield haircut).
+    \item Junk bonds: high promised yields, high default rates, but diversification can make the realized risk premium positive.
+    \item Credit default swaps quote insurance premia that track the same spreads.
+  \end{itemize}
+  \begin{alertblock}{Rule}
+    A high yield is a warning, not a gift: it prices expected losses and illiquidity.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Bond price = PV of coupons plus PV of face value at the market yield; price falls as yield rises.
+    \item YTM is the IRR of the bond; current yield ignores price convergence; ordering rules identify premium/discount bonds.
+    \item Prices pull to par over time; holding-period returns add yield movements to coupons.
+    \item Call provisions cap upside --- YTC on premium bonds is below YTM.
+    \item Covenants and ratings measure default risk; credit spreads compensate for expected loss and illiquidity.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9: the term structure, duration, and bond portfolio management --- Bodie, Kane, and Marcus, Ch.\ 15--16.
+  \end{block}
+\end{frame}
+
+\end{document}

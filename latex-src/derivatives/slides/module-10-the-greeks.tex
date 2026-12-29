@@ -1,0 +1,318 @@
+% =========================================================
+% Module 10: The Greeks
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 19
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: The Greeks}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~19}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Delta and Delta Hedging}
+
+\begin{frame}{Delta}
+  \begin{block}{Definition}
+    \textbf{Delta} is the sensitivity of the option price to the underlying
+    price:
+    \[
+      \Delta \;=\; \frac{\partial f}{\partial S} .
+    \]
+    BSM formulas:
+    $\Delta_{\text{call}} = N(d_1)$ (long call),
+    $\Delta_{\text{put}} = N(d_1) - 1$ (long put);
+    with dividend yield $q$: multiply both by $e^{-qT}$.
+  \end{block}
+  \begin{itemize}
+    \item Ranges: call delta in $(0,1)$, put delta in $(-1,0)$.
+    \item Delta $= 0.6$: a \$1 rise in the stock raises the call price by
+          about \$0.60.
+    \item Delta is also the hedge ratio: short $\Delta$ shares per option to
+          neutralize (locally) first-order price risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dynamic Delta Hedging}
+  \begin{itemize}
+    \item Delta changes as $S$ moves and as time passes: the hedge must be
+          \textbf{rebalanced} (``dynamic hedging'').
+    \item Rebalancing frequency trades off \textbf{hedge error} (gamma risk)
+          against \textbf{transaction costs}.
+    \item In the limit of continuous rebalancing the Black--Scholes hedge
+          replicates the option exactly; frequent discrete rebalancing leaves
+          small residual losses/gains (the origin of option pricing from
+          ``hedging costs'').
+    \item Trader's rule of thumb: rebalance when delta drifts beyond a band,
+          or on a fixed clock (daily, weekly).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Delta-Hedge Example}
+  \begin{itemize}
+    \item Bank has \textbf{sold} 100{,}000 call options (one option per share)
+          on a stock; $S_0 = 49$, delta of one call $= 0.540$.
+    \item Short position delta: $-100{,}000 \times 0.540 = -54{,}000$ shares
+          of exposure.
+    \item Hedge: \textbf{buy 54{,}000 shares}. Now the total delta
+          $= -54{,}000 + 54{,}000 = 0$ (\textbf{delta neutral}).
+    \item Next day: stock rises to \$50, call delta rises to $0.580$.
+    \item Total delta now: $-58{,}000 + 54{,}000 = -4{,}000$
+          $\Rightarrow$ buy \textbf{4{,}000 more shares} to restore neutrality.
+  \end{itemize}
+  \begin{block}{Economics}
+    The hedge converts a short-option position into (locally) a riskless one;
+    the cost of rebalancing over the option's life is what makes the BSM
+    price the fair price.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Delta of a Portfolio and Other Underlyings}
+  \begin{itemize}
+    \item Portfolio delta $=\sum_i w_i \Delta_i$; neutralize with stock:
+          hold $-\Delta_{\text{port}}$ shares; or with futures:
+          \[
+            N \;=\; \frac{\Delta_{\text{port}}}{e^{rT}\,\Delta_{F}}\times
+            \frac{\text{portfolio exposure}}{\text{notional per contract}},
+          \]
+          where $\Delta_F$ for a futures position differs slightly from the
+          spot delta.
+    \item Example: portfolio delta $+9{,}000$ (dollars per dollar move);
+          futures on the same stock, $T = 4/12$, $r = 8\%$:
+          $N = 9{,}000 / (e^{0.08 \times 4/12}) \approx 8{,}766$ equivalent
+          shares via futures $\Rightarrow$ short futures worth
+          $8{,}766 / (\text{multiplier})$ contracts.
+    \item Currency and futures-options deltas follow the same logic with
+          adjusted drifts.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Theta, Gamma, Vega, Rho}
+
+\begin{frame}{Theta}
+  \begin{block}{Definition}
+    \textbf{Theta} $= \partial f/\partial t$: the rate of change of the
+    option value with the passage of time (\emph{time decay}), holding
+    everything else fixed.
+  \end{block}
+  \begin{itemize}
+    \item For a European call:
+          $\Theta_c = -\frac{S_0 \phi(d_1)\sigma}{2\sqrt T}
+          - r K e^{-rT} N(d_2)$; for a put the signs differ.
+    \item Theta is usually \textbf{negative} for long options: the option
+          loses value each day all else equal.
+    \item Example: $\Theta = -18.3$ per year $\approx -0.05$ per calendar
+          day (using 365 days).
+    \item Theta measures risk that \emph{cannot} be hedged: time only moves
+          forward; it is the price of gamma.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gamma}
+  \begin{block}{Definition}
+    \textbf{Gamma} $= \partial^2 f/\partial S^2$: the rate of change of delta
+    with the underlying price.
+    \[
+      \Gamma \;=\; \frac{\phi(d_1)\,\sigma}{S_0\,\sigma\sqrt T}
+      \;=\; \frac{\phi(d_1)}{S_0\,\sigma\sqrt T} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Long options have \textbf{positive} gamma: delta rises as the stock
+          rises, falls as it falls --- ``right way'' exposure.
+    \item Hedging error over a rebalancing interval
+          $\approx \tfrac{1}{2}\Gamma\,(\Delta S)^2$.
+    \item Gamma is largest for \textbf{at-the-money} options close to
+          expiry; smallest deep in/out of the money.
+    \item Example: $S_0 = 49$, $\sigma = 20\%$, $T = 20/52$,
+          $\Gamma = 0.066$ per \$/share.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gamma--Delta Neutral Portfolios}
+  \begin{itemize}
+    \item Stock or futures hedges have \textbf{zero gamma}: they cannot fix
+          gamma exposure.
+    \item To make a portfolio both delta- and gamma-neutral, hedge with
+          \textbf{other options}.
+    \item Procedure:
+      \begin{enumerate}
+        \item Choose the hedge option $i$ so that
+              $n = -\Gamma_{\text{port}}/\Gamma_i$ eliminates gamma.
+        \item Then neutralize the residual delta with the underlying.
+      \end{enumerate}
+    \item Example: portfolio $\Gamma = -3{,}000$, hedge option
+          $\Gamma = 0.8$ $\Rightarrow$ long
+          $3{,}000/0.8 = 3{,}750$ hedge options; then sell stock (or futures)
+          equal to the new delta.
+    \item Theta-gamma trade-off: a position that is both delta- and
+          gamma-neutral still has theta exposure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Vega and Rho}
+  \begin{block}{Vega}
+    \textbf{Vega} $= \partial f/\partial\sigma$: sensitivity to volatility.
+    BSM: $V = S_0 \sqrt{T}\,\phi(d_1)$ for a European call or put; always
+    positive for long options. Example: $V = 12.1$ means a 1 percentage-point
+    (0.01) rise in vol adds about \$0.12 to the option price.
+  \end{block}
+  \begin{block}{Rho}
+    \textbf{Rho} $= \partial f/\partial r$: sensitivity to the interest rate.
+    For a European call $R = K T e^{-rT} N(d_2) > 0$; smaller in magnitude
+    than the other Greeks for short-dated options, but large for long-dated
+    (LEAPS) and bond options.
+  \end{block}
+  \begin{itemize}
+    \item Volatility is unobservable: vega risk is real and often the largest
+          unhedged risk in an options book.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Relationships Among the Greeks}
+  \begin{block}{Black--Scholes Differential}
+    For a delta-neutral portfolio:
+    \[
+      \Theta \;+\; \tfrac{1}{2}\,\sigma^{2} S^{2}\, \Gamma \;=\; r f ,
+    \]
+      and the portfolio P\&L decomposition over a short interval:
+    \[
+      \Delta \Pi \;=\; \Theta\, \Delta t
+      \;+\; \tfrac{1}{2}\Gamma\,(\Delta S)^2
+      \;+\; V\,\Delta\sigma \;+\; R\,\Delta r .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item ``Long gamma'' costs theta: positive gamma portfolios bleed time
+          value; negative gamma portfolios collect it (and carry crash risk).
+    \item Market makers are typically gamma-short and theta-long when they
+          sell options.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Applications}
+
+\begin{frame}{Portfolio Insurance}
+  \begin{itemize}
+    \item Goal: guarantee that a portfolio's value never falls below a floor
+          while keeping upside --- synthetically a \textbf{protective put}.
+    \item Two implementations:
+      \begin{itemize}
+        \item Buy actual index puts.
+        \item \textbf{Synthetic}: dynamically sell futures (or stock) as the
+              market falls to replicate the put's delta (1980s U.S. practice).
+    \end{itemize}
+    \item The synthetic route is pro-cyclical: falling markets $\Rightarrow$
+          more selling $\Rightarrow$ further falls. Contributes to crash
+          dynamics (October 19, 1987).
+    \item Modern risk management uses stop-loss discipline, volatility
+          targeting, and scenario analysis instead of naive replication.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Scenario Analysis}
+  \begin{block}{Practical Risk Report}
+    Revalue the whole portfolio under a grid of scenarios:
+    $(S \pm 10\%,\ \sigma \pm 5\%,\ r \pm 1\%,\ t + 1\ \text{day})$, using
+    the Greeks for quick local estimates and full revaluation for large
+    moves.
+  \end{block}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    Scenario & $\Delta S$ (\%) & $\Delta \sigma$ & Portfolio P\&L (\$000) \\
+    \midrule
+    Bull move & $+10$ & 0 & $+412$ \\
+    Bear move & $-10$ & $+3$ & $-366$ \\
+    Vol spike & 0 & $+5$ & $+188$ \\
+    Quiet day & $-1$ & $-1$ & $-23$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Bear scenarios combine negative delta and higher vol: stress tests
+          must move both simultaneously.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Creating Option-Neutral Positions in Practice}
+  \begin{itemize}
+    \item Define which Greeks to neutralize first: usually delta (direction),
+          then vega and gamma (volatility and rebalancing risk).
+    \item Choose hedging instruments: underlying/futures for delta;
+          options for gamma/vega; swaps or bond futures for rho.
+    \item Manage \textbf{liquidity and cost}: hedges are discrete; rounding,
+          spreads, and slippage matter; rebalance on bands, not continuously.
+    \item Stop-loss discipline vs.\ option replication: stop-loss gives no
+          exact guarantee and can cost more than the option premium.
+    \item Monitor exposure dashboards: delta, gamma, vega, theta per desk,
+          plus limits and early-warning triggers.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item \textbf{Delta}: first-order exposure to $S$; neutralized by stock
+          or futures, but it drifts --- dynamic hedging is required.
+    \item \textbf{Gamma}: how fast delta changes; hedged only with options;
+          largest ATM near expiry; long gamma pays off in big moves but
+          costs theta.
+    \item \textbf{Theta}: time decay; negative for long options; linked to
+          gamma by $\Theta + \tfrac12 \sigma^2 S^2 \Gamma = rf$.
+    \item \textbf{Vega}: volatility sensitivity; \textbf{rho}: rate
+          sensitivity.
+    \item Portfolio insurance by synthetic puts (delta replication) is
+          pro-cyclical; scenario analysis and Greek limits are the practical
+          tools of risk management.
+  \end{itemize}
+  \begin{block}{End of the Derivatives Sequence}
+    Next steps: volatility smiles and term structure in depth (Hull Ch.~20),
+    credit risk and CVA (Ch.~24), and exotic options (Ch.~26).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,232 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Financial Risk Management --- Volatility, Correlation, Copulas, VaR, and Expected Shortfall}\\[6pt]
+  {\large Financial Risk Management}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: John C.\ Hull, \textit{Risk Management and Financial Institutions}, 5th edition, Wiley (Chapters 9--14)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+Where needed, use $z_{0.99} = 2.326$, $\sqrt{10} \approx 3.162$, $\sqrt{252} \approx 15.87$.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item In the EWMA model with $\lambda = 0.94$, the weight assigned to yesterday's
+  squared return $u_{n-1}^2$ in the variance update is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 0.94
+    \item 0.06
+    \item 0.50
+    \item 0.0025
+  \end{enumerate}
+
+  \item In the GARCH(1,1) model, $\sigma_n^2 = \omega + \alpha u_{n-1}^2 + \beta \sigma_{n-1}^2$,
+  the long-run average variance is:
+  \begin{enumerate}[label=(\alph*)]
+    \item $\omega / (\alpha + \beta)$
+    \item $\omega / (1 - \alpha - \beta)$
+    \item $(1 - \alpha - \beta)/\omega$
+    \item $\alpha + \beta$
+  \end{enumerate}
+
+  \item The main purpose of a copula in portfolio credit risk modeling is to:
+  \begin{enumerate}[label=(\alph*)]
+    \item estimate the volatility of a single market variable
+    \item define the dependence (correlation) structure between variables while
+    allowing any choice of marginal distributions
+    \item force all marginal distributions to be normal
+    \item eliminate correlation risk from a portfolio
+  \end{enumerate}
+
+  \item The statement ``the one-day 99\% VaR of a portfolio is \$2 million'' means that:
+  \begin{enumerate}[label=(\alph*)]
+    \item the portfolio loses exactly \$2 million with 99\% probability
+    \item the expected one-day loss is \$2 million
+    \item one-day losses can never exceed \$2 million
+    \item there is a 1\% probability that the one-day loss will exceed \$2 million
+  \end{enumerate}
+
+  \item Daily return volatility is 1.5\%. Assuming daily returns are independent
+  and identically distributed, the 4-day volatility is closest to:
+  \begin{enumerate}[label=(\alph*)]
+    \item 1.5\%
+    \item 3.0\%
+    \item 6.0\%
+    \item 2.25\%
+  \end{enumerate}
+
+  \item Which of the following is an advantage of the historical simulation
+  approach to VaR over the model-building approach?
+  \begin{enumerate}[label=(\alph*)]
+    \item It requires far fewer market data.
+    \item It makes no assumption that returns are normally distributed.
+    \item It always produces a lower VaR estimate.
+    \item It gives closed-form analytic solutions for positions in options.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item An analyst uses the EWMA model with $\lambda = 0.94$. Yesterday's estimate
+  of daily variance was $0.0004$ (equivalently, daily volatility of 2\%), and the
+  most recent daily return was $u = +3\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Using $\sigma_n^2 = \lambda \sigma_{n-1}^2 + (1-\lambda) u_{n-1}^2$,
+    compute today's daily variance estimate and the new daily volatility.
+    \item In one sentence, explain the role of $\lambda$ in the EWMA model.
+  \end{enumerate}
+
+  \item A portfolio is worth \$10 million and its daily return volatility is 2\%.
+  Daily returns are iid and normally distributed.
+  \begin{enumerate}[label=(\alph*)]
+    \item Convert the daily volatility to an annual volatility using 252 trading days.
+    \item Compute the 10-day 99\% VaR in dollars ($z_{0.99} = 2.326$).
+    \item Briefly state why VaR scales with the square root of time under the iid assumption.
+  \end{enumerate}
+
+  \item Using the model-building approach, a portfolio contains \$10 million in
+  asset X with daily volatility 1\% and \$10 million in asset Y with daily
+  volatility 2\%. The correlation between the daily returns of X and Y is 0.3.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the standard deviation of the one-day change in the value of the
+    portfolio, in dollars.
+    \item Compute the 10-day 99\% VaR of the portfolio.
+    \item Compute the (undiversified) 10-day 99\% VaR obtained by simply adding the
+    standalone 10-day 99\% VaRs of the two positions, and state the size of the
+    diversification benefit.
+  \end{enumerate}
+
+  \item A historical simulation with 100 scenarios produces the following five worst
+  one-day losses (in \$ millions): Portfolio A: 5, 5, 5, 5, 5; Portfolio B: 12, 8,
+  7, 6, 5. With 100 scenarios, take the 95\% VaR to be the fifth-worst loss and
+  the 95\% expected shortfall (ES) to be the average of the five worst losses.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the 95\% VaR of each portfolio.
+    \item Compute the 95\% expected shortfall of each portfolio.
+    \item Which portfolio is riskier according to ES, and why does ES reveal a
+    difference that VaR misses?
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} In EWMA the update is $\sigma_n^2 = \lambda\sigma_{n-1}^2 + (1-\lambda)u_{n-1}^2$,
+so the weight on the latest squared return is $1-\lambda = 0.06$. A high $\lambda$
+puts more weight on older data, making the volatility estimate slower to react.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} If $\alpha + \beta < 1$, the variance is mean-reverting toward the
+long-run level $\omega/(1-\alpha-\beta)$. The rate of convergence is governed by
+how far $\alpha+\beta$ is below one.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} A copula separates the marginal distributions from the dependence
+structure: it converts individual (possibly any-shaped) distributions into a joint
+distribution. This is central to pricing collateralized debt obligations, where the
+Gaussian copula's failure in 2007--2008 showed how dangerous misspecified default
+correlation can be.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} A 99\% VaR of \$2 million is the loss level that is exceeded on
+only 1\% of days. VaR says nothing about how bad losses are once that level is
+breached, and it is not the expected loss.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Under independence, volatility grows with the square root of time:
+$1.5\% \times \sqrt{4} = 1.5\% \times 2 = 3.0\%$. Note that it does not double,
+because variances (not volatilities) add across independent periods.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Historical simulation simply replays actual past changes, so it
+needs no normality assumption and can reflect fat tails and asymmetry present in
+the data. Its weaknesses are the large data requirement and the assumption that the
+chosen historical window is representative of the future.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) Variance 0.00043, volatility about 2.07\% per day.}
+$\sigma_n^2 = 0.94 \times 0.0004 + 0.06 \times (0.03)^2 = 0.000376 + 0.000054 = 0.00043$,
+so $\sigma_n = \sqrt{0.00043} \approx 0.0207$, i.e., 2.07\% per day. The large
+positive return raises the volatility estimate from 2\% to 2.07\%.
+\textbf{(b)} $\lambda$ controls the decay rate: it weights older variance estimates
+relative to new data, trading off responsiveness against stability.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) About 31.7\%.} $\sigma_{\text{annual}} = 2\% \times \sqrt{252} \approx 2\% \times 15.87 = 31.7\%$.
+\textbf{(b) About \$1.47 million.}
+$\text{VaR} = 10\,\text{m} \times 0.02 \times \sqrt{10} \times 2.326
+= 10\,\text{m} \times 0.06325 \times 2.326 \approx 1.47\,\text{m}$.
+\textbf{(c)} With independent identically distributed returns, variances add across
+days, so the standard deviation (and hence VaR at a fixed confidence level) grows
+in proportion to $\sqrt{T}$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) About \$249{,}000 per day.} In \$ millions, the standalone daily
+standard deviations are $0.1$ and $0.2$, so
+$\sigma_P = \sqrt{0.1^2 + 0.2^2 + 2(0.3)(0.1)(0.2)} = \sqrt{0.01+0.04+0.012} = \sqrt{0.062} \approx 0.2490\,\text{m}$.
+\textbf{(b) About \$1.83 million.}
+$\text{VaR} = 0.2490 \times \sqrt{10} \times 2.326 \approx 0.2490 \times 7.356 \approx 1.83\,\text{m}$.
+\textbf{(c) Undiversified \$2.21 million; benefit about \$0.38 million.}
+Standalone sum $= (0.1+0.2) \times 7.356 \approx 2.21\,\text{m}$; the difference
+$2.21 - 1.83 \approx 0.38\,\text{m}$ is the diversification benefit from imperfect correlation.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) Both 95\% VaRs equal \$5 million} (the fifth-worst loss in each case).
+\textbf{(b) ES(A) = \$5 million; ES(B) = \$7.6 million.}
+$\text{ES}(A) = (5{+}5{+}5{+}5{+}5)/5 = 5$; $\text{ES}(B) = (12{+}8{+}7{+}6{+}5)/5 = 38/5 = 7.6$.
+\textbf{(c) Portfolio B is riskier.} VaR is identical because it only looks at one
+point (the 95th percentile), while ES averages all losses in the tail and thus
+captures that B's losses beyond VaR are much more severe. This is the main reason
+regulators moved from VaR to ES for market risk under FRTB.
+\end{ansbox}
+
+\end{document}

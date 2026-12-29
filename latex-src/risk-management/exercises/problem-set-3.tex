@@ -1,0 +1,239 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Financial Risk Management --- Regulation, Credit Risk, Operational Risk, and Liquidity}\\[6pt]
+  {\large Financial Risk Management}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: John C.\ Hull, \textit{Risk Management and Financial Institutions}, 5th edition, Wiley (Chapters 15--28)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Under Basel III, the minimum CET1 (common equity tier 1) ratio once the
+  capital conservation buffer is included is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 2.0\%
+    \item 4.5\%
+    \item 7.0\%
+    \item 10.5\%
+  \end{enumerate}
+
+  \item Under Solvency II, the Solvency Capital Requirement (SCR) of an insurance
+  company is calibrated so that capital is sufficient to absorb losses over a
+  one-year horizon with a confidence level of:
+  \begin{enumerate}[label=(\alph*)]
+    \item 90\%
+    \item 99\%
+    \item 99.5\%
+    \item 99.9\%
+  \end{enumerate}
+
+  \item The credit value adjustment (CVA) that a bank records on its derivatives book is
+  best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item the expected cost of losses caused by counterparties defaulting on their
+    obligations over the life of the transactions
+    \item the interest a bank earns on posted collateral
+    \item a hedging fee charged by a central counterparty
+    \item the premium paid to purchase a bond from another dealer
+  \end{enumerate}
+
+  \item Under the Basic Indicator Approach, a bank's operational risk capital equals
+  15\% of its average annual gross income over the last three years. If gross income
+  was \$400 million, \$500 million, and \$600 million over the last three years, the
+  operational risk capital charge is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$60 million
+    \item \$75 million
+    \item \$90 million
+    \item \$225 million
+  \end{enumerate}
+
+  \item Which statement correctly distinguishes the Liquidity Coverage Ratio (LCR)
+  from the Net Stable Funding Ratio (NSFR)?
+  \begin{enumerate}[label=(\alph*)]
+    \item The LCR addresses survival over a 30-day stressed-outflow scenario, while
+    the NSFR addresses the sustainability of funding over a one-year horizon.
+    \item The NSFR applies only to insurance companies, not to banks.
+    \item The LCR must be at least 200\%, while the NSFR must be at least 100\%.
+    \item The NSFR replaces the capital adequacy requirements of Basel III.
+  \end{enumerate}
+
+  \item Stress testing is required \emph{in addition to} VaR models primarily because:
+  \begin{enumerate}[label=(\alph*)]
+    \item VaR models already contain more extreme scenarios than stress tests
+    \item stress tests explore severe scenarios, such as past crises or hypothetical
+    shocks, that may not be represented in the historical data window used for VaR
+    \item regulators prohibit banks from using VaR models internally
+    \item stress tests require no assumptions or judgment in designing scenarios
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Oakline Bank has made a single loan with exposure at default (EAD) of
+  \$10 million. The one-year probability of default (PD) is 2\% and the loss given
+  default (LGD) is 40\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected loss on the loan.
+    \item If the borrower defaults, what dollar amount is expected to be recovered?
+    \item In one or two sentences, explain why the bank must hold capital \emph{above}
+    the expected loss it has already provided for.
+  \end{enumerate}
+
+  \item Regional Bank holds the following assets: corporate loans of \$130 million
+  (risk weight 100\%), residential mortgages of \$200 million (risk weight 35\%),
+  and government bonds of \$100 million (risk weight 0\%). Its CET1 capital is
+  \$12 million and its total capital is \$20 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute total risk-weighted assets (RWA).
+    \item Compute the CET1 ratio. The Basel III minimum is 4.5\% plus a 2.5\%
+    capital conservation buffer; how much \emph{additional} CET1 capital does the
+    bank need (holding RWA constant) to reach the 7.0\% requirement?
+    \item Compute the total capital ratio and state whether it passes the 8\% minimum.
+  \end{enumerate}
+
+  \item A bank's trading business generated revenue of \$20 million (net of funding
+  costs) and operating costs of \$8 million last year, with expected credit losses
+  of \$4 million. The business is allocated \$50 million of economic capital, and
+  the bank's hurdle rate (cost of capital) is 12\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the RAROC of the business unit.
+    \item Should the bank expand this business? Why?
+    \item In one sentence, explain why expected losses are subtracted in the
+    numerator while economic capital (which covers unexpected losses) appears in
+    the denominator.
+  \end{enumerate}
+
+  \item Meridian Bank reports high-quality liquid assets (HQLA) of \$150 million and
+  expected net cash outflows over a 30-day stress period of \$120 million. Over a
+  one-year horizon, its available stable funding (ASF) is \$180 million and its
+  required stable funding (RSF) is \$150 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the LCR and determine whether the bank complies with the Basel III
+    minimum.
+    \item Compute the NSFR and determine compliance.
+    \item In one sentence, explain the different time horizons the two ratios address.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} The Basel III minimum CET1 ratio is 4.5\% of risk-weighted assets,
+plus a capital conservation buffer of 2.5\%, giving an effective requirement of 7.0\%.
+Banks that fall below 7\% face restrictions on paying dividends and bonuses, and
+systemically important banks face an additional surcharge.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c).} The SCR is set so the insurer can survive a 1-in-200-year loss
+over one year, i.e., a 99.5\% confidence level (equivalent to 99.5\% VaR). The
+minimum capital requirement (MCR) is a lower floor beneath the SCR.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} CVA is an adjustment to the value of derivatives for the expected
+cost of counterparty default, reflecting expected losses from counterparty credit
+risk. Banks run CVA desks that hedge this exposure in the credit derivatives market.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Average gross income $= (400+500+600)/3 = 500$; operational risk
+capital $= 0.15 \times 500 = 75$ million. This simple proxy is the Basic Indicator
+Approach; banks may instead use the standardized approach or an internal model.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (a).} The LCR requires HQLA to cover net cash outflows in a 30-day
+stressed scenario; the NSFR targets funding stability over a full year by requiring
+available stable funding to cover required stable funding. Both must exceed 100\%.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} VaR summarizes the distribution of losses over a chosen window of
+recent history, which may contain no crisis. Stress tests deliberately subject the
+balance sheet to severe scenarios (e.g., 1987, 2008, or hypothetical shocks) to
+reveal vulnerabilities that VaR's historical window can miss, and they help banks
+plan responses.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) \$80{,}000.} Expected loss $= \text{PD} \times \text{LGD} \times \text{EAD}
+= 0.02 \times 0.40 \times 10{,}000{,}000 = 80{,}000$.
+\textbf{(b) \$6 million.} The expected recovery is $(1-\text{LGD}) \times \text{EAD}
+= 0.60 \times 10\,\text{m} = 6$ million.
+\textbf{(c)} Expected losses are (on average) priced into interest margins and
+provisions; capital is needed to absorb the \emph{unexpected} losses that exceed
+this average at a high confidence level, protecting depositors.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) RWA = \$200 million.} RWA $= 130(1.00) + 200(0.35) + 100(0) = 130+70+0 = 200$.
+\textbf{(b) CET1 ratio 6.0\%; needs \$2 million more.} $12/200 = 6.0\% < 7.0\%$;
+required CET1 $= 0.07 \times 200 = 14$, so the shortfall is $14-12 = 2$ million.
+\textbf{(c) Total capital ratio 10\%, passes.} $20/200 = 10\% \ge 8\%$, though the
+bank still fails the CET1-with-buffer test in (b).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) RAROC = 16\%.} $\text{RAROC} = (\text{revenue} - \text{costs} - \text{expected losses})/\text{economic capital}
+= (20-8-4)/50 = 8/50 = 0.16$.
+\textbf{(b) Yes, expand.} RAROC of 16\% exceeds the 12\% hurdle, so the business
+creates value for shareholders.
+\textbf{(c)} Expected losses are routine costs already charged against revenue,
+whereas economic capital in the denominator is held to absorb the unexpected losses
+beyond that average; subtracting both would double count.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) LCR = 125\%, compliant.} $\text{LCR} = \text{HQLA}/\text{net outflows}
+= 150/120 = 1.25 \ge 100\%$, so the bank can survive 30 days of stress.
+\textbf{(b) NSFR = 120\%, compliant.} $\text{NSFR} = \text{ASF}/\text{RSF}
+= 180/150 = 1.20 \ge 100\%$.
+\textbf{(c)} The LCR is a short-term buffer against a 30-day stressed outflow, while
+the NSFR limits over-reliance on unstable short-term funding over a one-year horizon.
+\end{ansbox}
+
+\end{document}

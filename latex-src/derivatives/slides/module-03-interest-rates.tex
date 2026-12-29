@@ -1,0 +1,344 @@
+% =========================================================
+% Module 3: Interest Rates
+% Hull, Options, Futures, and Other Derivatives, 11th ed., Ch. 4
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Interest Rates}
+\subtitle{Options, Futures, and Other Derivatives \\ Hull, 11th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Day Counts and Quotation Conventions}
+
+\begin{frame}{Day Count Conventions}
+  \begin{block}{The Three Conventions}
+    Interest accrual per dollar of principal between dates depends on
+    \emph{how days are counted} and \emph{the reference year length}:
+    \begin{itemize}
+      \item \textbf{Actual/Actual (Treasury bonds)}: coupon earned
+            $= \$d / D$ per period, with actual days $d$ in the period and
+            actual days $D$ in the coupon period.
+      \item \textbf{30/360 (corporate and municipal bonds)}: months counted as
+            30 days, year as 360.
+      \item \textbf{Actual/360 (money market: T-bills, LIBOR/SOFR, repos)}:
+            interest rate quoted for 360-day year is multiplied up by
+            actual days: $d/360$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Example: 90 days at 4\% actual/360 earns $0.04 \times 90/360 = 1.0\%$;
+          actual/actual would earn about $0.04 \times 90/365 \approx 0.986\%$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quotation Conventions}
+  \begin{itemize}
+    \item \textbf{Treasury bonds}: quoted as price per \$100 face with
+          \emph{quarters} in 32nds (e.g., ``95--5'' means $95 + 5/32 = 95.15625$).
+    \item Quoted (clean) price excludes accrued interest; the
+          \textbf{cash (dirty) price} paid $=$ quoted price $+$ accrued interest.
+    \item \textbf{Treasury bills}: quoted on a \textbf{discount basis}:
+    \[
+      \frac{Y}{360}\,(\text{price}) \;=\; 100 - \text{quote}
+      \quad\Longrightarrow\quad
+      \text{price} = \bigl(100 - Q\bigr)\Bigl(1 - \tfrac{d}{360}\Bigr)\text{-adjusted}.
+    \]
+    \item Discount quotes are \emph{not} rates of return on the purchase price;
+          convert to bond-equivalent yield for comparability.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Zero Rates and Bond Pricing}
+
+\begin{frame}{Zero Rates}
+  \begin{block}{Definition}
+    A \textbf{zero rate} (spot rate) $z(T)$ is the (annualized, continuously
+    compounded) rate earned on an investment that starts today and lasts $T$
+    years, with \textbf{all interest paid only at the end}.
+  \end{block}
+  \begin{itemize}
+    \item Present value of cash $V$ received at $T$:
+          $V\,e^{-z(T)\,T}$.
+    \item The function $T \mapsto z(T)$ is the \textbf{zero curve} (term
+          structure of interest rates).
+    \item A bond's price is the sum of its cash flows discounted at zero rates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bond Pricing with a Zero Curve}
+  \begin{block}{Formula}
+    A bond with cash flows $c_i$ at times $t_i$ has price
+    \[
+      B \;=\; \sum_{i=1}^{n} c_i\, e^{-z(t_i)\, t_i} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Example: a 2-year bond, face \$100, 6\% annual coupon; zero rates
+          5\% (1y) and 5.5\% (2y), continuous compounding:
+    \[
+      B = 6\,e^{-0.05 \times 1} + 106\,e^{-0.055 \times 2}
+        = 5.707 + 94.817 \approx \$100.52 .
+    \]
+    \item The \textbf{bond yield} (yield to maturity) $y$ is the single rate
+          that prices the same bond:
+          $B = \sum_i c_i e^{-y t_i}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Par Yield}
+  \begin{block}{Definition}
+    The \textbf{par yield} for maturity $T$ is the coupon rate that makes a
+    bond price equal to its \textbf{par value} (face value) of \$100.
+  \end{block}
+  \begin{itemize}
+    \item For maturity 2 years with zero rates $z_1, z_2$ (semiannual coupons,
+          continuous compounding zero rates):
+    \[
+      100 = \frac{c/2}{e^{0.5 z_1}} + \frac{c/2}{e^{1.0 z_1}} + \frac{100 + c/2}{e^{2 z_2}} .
+    \]
+    \item Par yields are the ``coupon curve'' quoted in many markets;
+          par $\approx$ zero curves coincide at the short end and diverge
+          modestly at long maturities.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bootstrapping Treasury Zero Rates}
+  \begin{block}{Idea}
+    Use \textbf{Treasury strip prices} or \textbf{coupon bonds one by one}:
+    the 6-month zero rate comes from the 6-month bond, then the 1-year rate
+    from the 1-year bond given the 6-month rate, and so on --- \emph{bootstrap}.
+  \end{block}
+  \begin{center}
+  \begin{tabular}{cccc}
+    \toprule
+    Principal (\$) & Coupon (\$ per yr) & Maturity (yr) & Price (\$) \\
+    \midrule
+    100 & 0 & 0.50 & 98.00 \\
+    100 & 0 & 1.00 & 95.50 \\
+    100 & 4 & 1.50 & 99.00 \\
+    100 & 4 & 2.00 & 99.50 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Zero rates: $z_{0.5}$ from the strip; then $z_{1}$; the coupon bonds
+          then pin down $z_{1.5}$ and $z_{2}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Bootstrap: Worked Computation}
+  \begin{block}{Step by step (continuous compounding)}
+    \begin{itemize}
+      \item 6 months: $98 = 100 e^{-0.5 z_1} \Rightarrow z_1 = 2 \ln(100/98)
+            = 4.040\%$.
+      \item 1 year: $95.5 = 100 e^{-z_2} \Rightarrow z_2 = \ln(100/95.5)
+            = 4.585\%$.
+      \item 18 months (coupon \$2 at 0.5y, 1.0y, 1.5y):
+            $99 = 2e^{-0.04040 \times 0.5} + 2 e^{-0.04585 \times 1.0}
+            + 102 e^{-1.5 z_3}
+            \Rightarrow z_3 = 4.680\%$.
+      \item 2 years:
+            $99.5 = 2 e^{-0.04040 \times 0.5} + 2 e^{-0.04585 \times 1.0}
+            + 2 e^{-0.04680 \times 1.5} + 102 e^{-2 z_4}
+            \Rightarrow z_4 = 4.712\%$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Result: an upward-sloping zero curve
+          4.04\% $\to$ 4.59\% $\to$ 4.68\% $\to$ 4.71\%.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Forward Rates}
+
+\begin{frame}{Forward Rates Defined}
+  \begin{block}{Definition}
+    The \textbf{forward rate} $F$ for the period $T_1$ to $T_2$ is the rate
+    implied today for borrowing/lending between $T_1$ and $T_2$.
+  \end{block}
+  \begin{itemize}
+    \item No-arbitrage relation with zero rates (continuous compounding):
+    \[
+      e^{z_1 T_1}\, e^{F (T_2 - T_1)} \;=\; e^{z_2 T_2}
+      \quad\Longleftrightarrow\quad
+      F \;=\; \frac{z_2 T_2 - z_1 T_1}{T_2 - T_1} .
+    \]
+    \item The forward rate equals the slope of the zero curve.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forward Rate: Worked Example}
+  \begin{itemize}
+    \item Zero rates: $z_1 = 5\%$ for 1 year, $z_2 = 5.5\%$ for 2 years
+          (continuous compounding).
+    \item Forward rate for year 2:
+    \[
+      F = \frac{0.055 \times 2 - 0.05 \times 1}{2 - 1} = 6\% .
+    \]
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    Strategy & 1y rate & 2y rate & Terminal value per \$1 \\
+    \midrule
+    Invest 2 years at $z_2$ & --- & $5.5\%$ & $e^{0.11} = 1.1163$ \\
+    Invest 1 year, roll at $F$ & $5\%$ & $6\%$ & $e^{0.05} e^{0.06} = 1.1163$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{alertblock}{Key Intuition}
+    If the roll-over strategy earned differently, arbitrageurs would borrow one
+    way and lend the other until the rates adjusted. Forward rates are enforced
+    by no-arbitrage.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Term Structure Theories}
+  \begin{itemize}
+    \item \textbf{Expectations theory}: the (long) forward rates equal expected
+          future short rates; upward-sloping curve $\Rightarrow$ rates expected
+          to rise. Evidence: overstates the extent of future rate changes.
+    \item \textbf{Market segmentation}: each maturity is a separate market with
+          its own supply and demand; banks dominate the short end, insurers and
+          pension funds the long end.
+    \item \textbf{Liquidity preference}: investors prefer liquidity
+          (short maturities), so lenders must be compensated with higher long
+          rates; combined with expectations it explains why curves are usually
+          upward sloping and why forward rates exceed expected future rates.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Duration and Convexity}
+
+\begin{frame}{Duration}
+  \begin{block}{Definition}
+    The \textbf{duration} of a bond is the weighted average time until its cash
+    flows are received, weights proportional to cash-flow present values:
+    \[
+      D \;=\; \sum_{i=1}^{n} t_i \,
+      \frac{c_i\, e^{-y t_i}}{B} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Duration measures the \textbf{sensitivity} of the bond price to
+          (small parallel) yield changes:
+    \[
+      \Delta B \;\approx\; -D\, B\, \Delta y .
+    \]
+    \item A zero-coupon bond has duration equal to its maturity; coupon bonds
+          have shorter duration than maturity.
+    \item Higher coupon $\Rightarrow$ lower duration; higher yield
+          $\Rightarrow$ lower duration.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Duration: Worked Example}
+  \begin{itemize}
+    \item 3-year bond, 5\% annual coupon, yield 5\%: price \$100.
+  \end{itemize}
+  \begin{center}
+  \begin{tabular}{ccccc}
+    \toprule
+    $t$ (yr) & Cash flow (\$) & PV (\$) & Weight & $t \times$ weight \\
+    \midrule
+    1 & 5 & 4.762 & 0.0476 & 0.0476 \\
+    2 & 5 & 4.535 & 0.0454 & 0.0907 \\
+    3 & 105 & 90.703 & 0.9070 & 2.7211 \\
+    \midrule
+    \multicolumn{3}{r}{Total} & 1.0000 & $D = 2.859$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{block}{Use of Duration}
+    If the yield rises by 10 basis points ($\Delta y = 0.001$):
+    $\Delta B \approx -2.859 \times 100 \times 0.001 = -\$0.286$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Convexity Adjustment}
+  \begin{itemize}
+    \item The duration relationship is \textbf{linear} in $\Delta y$, but the
+          true price--yield curve is convex.
+    \item Second-order correction (\emph{convexity}):
+    \[
+      \Delta B \;=\; -D\,B\,\Delta y \;+\; \tfrac{1}{2}\,C\,B\,(\Delta y)^2 ,
+    \]
+      with convexity $C = \frac{1}{B}\frac{\partial^2 B}{\partial y^2}
+      = \sum_i t_i^2 \times \text{PV weight}$ for continuous compounding.
+    \item Convexity is always positive for plain bonds: price gains more when
+          yields fall than it loses when yields rise $\Rightarrow$ good news
+          for bond holders.
+    \item Example above: $C \approx 8.53$; at $\Delta y = 0.002$ the convexity
+          term adds $0.5 \times 8.53 \times 100 \times (0.002)^2
+          \approx \$0.0017$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Summary}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Day counts (actual/actual, 30/360, actual/360) and quotation
+          conventions determine how quoted rates translate into cash.
+    \item \textbf{Zero rates} price any bond: $B = \sum_i c_i e^{-z(t_i) t_i}$;
+          the par yield makes price equal face value.
+    \item \textbf{Bootstrapping} extracts the zero curve sequentially from
+          strips and coupon Treasuries.
+    \item \textbf{Forward rates} are the slope of the zero curve,
+          $F = (z_2 T_2 - z_1 T_1)/(T_2-T_1)$, enforced by no-arbitrage;
+          term structure theories: expectations, segmentation, liquidity preference.
+    \item \textbf{Duration} measures price sensitivity, $\Delta B \approx -DB\,\Delta y$;
+          \textbf{convexity} corrects the linear approximation.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4: determination of forward and futures prices --- no-arbitrage
+    arguments, cost of carry, index and currency futures (Hull Ch.~5).
+  \end{block}
+\end{frame}
+
+\end{document}

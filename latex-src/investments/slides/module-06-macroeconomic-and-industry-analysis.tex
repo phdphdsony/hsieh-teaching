@@ -1,0 +1,243 @@
+% =========================================================
+% Module 6: Macroeconomic and Industry Analysis
+% Investments -- Bodie, Kane, and Marcus, 10th ed., Ch. 17
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Macroeconomic and Industry Analysis}
+\subtitle{Investments \\ Bodie, Kane, and Marcus, 10th ed., Ch.~17}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Top-Down Framework}
+
+\begin{frame}{Framework: From the Economy to the Firm}
+  \begin{itemize}
+    \item Fundamental valuation (Module 7) needs forecasts of earnings, dividends, and discount rates.
+    \item These are driven first by the \textbf{economy}, then by the \textbf{industry}, and only last by the \textbf{firm}.
+    \item Step 1 --- global and domestic macro: output, interest rates, inflation, exchange rates.
+    \item Step 2 --- industry: which industries thrive in the forecast environment?
+    \item Step 3 --- firm: pick the best companies within promising industries.
+  \end{itemize}
+  \begin{block}{Why Top-Down?}
+    Even a superb company cannot escape a collapsing industry or economy: the macro environment sets the tide.
+  \end{block}
+\end{frame}
+
+\section{Key Macroeconomic Variables}
+
+\begin{frame}{Key Macroeconomic Variables}
+  \begin{itemize}
+    \item \textbf{GDP}: fastest sustainable growth raises corporate profits; overheating raises inflation risk.
+    \item \textbf{Interest rates}: high rates (i) raise discount rates, (ii) raise financing costs, (iii) reduce demand for big-ticket goods.
+    \item \textbf{Inflation}: distorts depreciation and inventory accounting; unexpected inflation hurts stock and bond values.
+    \item \textbf{Sentiment/consumer confidence}: drives spending on durables and housing.
+    \item \textbf{Exchange rates}: affect exporters, importers, and foreign-cash-flow multinationals.
+  \end{itemize}
+  \begin{alertblock}{Budget and Trade Policy}
+    Fiscal deficits can crowd out borrowing and raise rates; tariffs and trade policy shift profits across industries.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Fiscal and Monetary Policy}
+  \begin{itemize}
+    \item \textbf{Fiscal policy} (Congress): spending, taxes, deficits --- direct but slow to implement.
+    \item \textbf{Monetary policy} (central bank): open market operations, reserve requirements, discount rate, quantitative easing.
+    \item Monetary policy is faster and more flexible, but blunter than fiscal policy in targeting specific sectors.
+    \item Expansionary policy typically lifts near-term earnings and lowers discount rates --- a double boost for equities.
+    \item Policy anticipation matters most: markets move on \emph{unexpected} changes in rates or growth.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interest Rates, Inflation, and Equity Values}
+  \begin{block}{Valuation Link}
+    In the constant-growth model $V_0 = D_1/(k - g)$, the discount rate $k$ embeds the real rate and expected inflation:
+    \[
+      k = r_f + \text{risk premium}, \qquad r_f \approx \text{real rate} + \text{inflation expectation}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Rising nominal rates raise $k$ directly; they also raise firms' borrowing costs, cutting $g$ or margins.
+    \item Compare the equity earnings yield (E/P) with bond yields when judging relative value.
+    \item Fully anticipated inflation may be neutral-ish; \emph{unexpected} inflation is what damages asset values.
+  \end{itemize}
+\end{frame}
+
+\section{Business Cycles and Indicators}
+
+\begin{frame}{The Business Cycle}
+  \begin{itemize}
+    \item Economies alternate between expansion and contraction (peaks and troughs).
+    \item Firms' earnings and stock returns are procyclical: equity is a claim on cyclical cash flows.
+    \item ``Stock prices are leading indicators'' --- markets discount expected earnings, peaking before the economy does.
+    \item Changing the cycle forecast changes industry profit forecasts and hence valuation inputs.
+  \end{itemize}
+  \begin{block}{Timing Implication}
+    Investors rotate portfolios toward cyclical industries as expansion strengthens, and toward defensive industries as contraction approaches.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Industry Sensitivity to the Cycle}
+  \begin{itemize}
+    \item \textbf{Cyclical industries}: autos, capital goods, airlines, luxury goods --- demand swings amplify the cycle.
+    \item \textbf{Defensive industries}: food, pharmaceuticals, utilities --- demand is stable across the cycle.
+    \item Sensitivity drivers (BKM):
+      \begin{itemize}
+        \item sales sensitivity to the business cycle;
+        \item operating (fixed-cost) leverage --- high fixed costs magnify earnings swings;
+        \item financial leverage --- debt interest amplifies operating variability.
+      \end{itemize}
+    \item Use industry sensitivity to translate a macro forecast into an earnings forecast.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Cyclical versus Defensive Firms}
+  \begin{block}{EPS Across the Cycle}
+    \begin{center}
+      \small
+      \begin{tabular}{lccc}
+        \toprule
+        Firm & Recession EPS & Normal EPS & Boom EPS \\
+        \midrule
+        Nifty Foods (defensive) & \$1.00 & \$1.05 & \$1.10 \\
+        Apex Cycles (cyclical)  & \$0.50 & \$2.00 & \$3.50 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{itemize}
+    \item Nifty Foods' EPS barely moves (7:1 range); Apex swings 7-fold.
+    \item At the same normal-EPS price, Apex is the higher-beta stock: more upside in booms, more downside in recessions.
+    \item This is exactly the industry-level risk structure that beta-based models (Module 5) try to capture.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tracking the Cycle: Economic Indicators}
+  \begin{itemize}
+    \item \textbf{Leading indicators}: stock prices, average weekly hours in manufacturing, initial jobless claims (inverse), building permits, yield spread, consumer expectations.
+    \item \textbf{Coincident indicators}: nonfarm payrolls, industrial production, personal income, manufacturing and trade sales.
+    \item \textbf{Lagging indicators}: average duration of unemployment, prime lending rate, inventories-to-sales ratio.
+    \item Composite indexes (e.g., the Conference Board leading index) summarize signal quality.
+    \item Watch turning points, not monthly noise: revisions and false signals are common.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Top-Down EPS Forecast}
+  \begin{block}{Setup}
+    Last year: sales \$500 million, 20 million shares, net margin 8\%. GDP forecast: $+3\%$. Industry sensitivity: firm sales grow at $1.5\times$ GDP growth. Target P/E: 12.
+  \end{block}
+  \begin{itemize}
+    \item Sales growth: $1.5 \times 3\% = 4.5\%$; sales forecast $= 500 \times 1.045 = \$522.5$ million.
+    \item Net income forecast: $522.5 \times 0.08 = \$41.8$ million.
+    \item EPS forecast: $41.8/20 = \$2.09$.
+    \item Value estimate: $P_0 = 12 \times 2.09 \approx \$25$.
+    \item Every step is replaceable: change the GDP view, sensitivity, margin, or P/E and re-run the chain.
+  \end{itemize}
+\end{frame}
+
+\section{Industry Analysis}
+
+\begin{frame}{Defining an Industry}
+  \begin{itemize}
+    \item Industry definitions matter: the broader the line drawn, the less sensitive the measured performance.
+    \item Classification systems: \textbf{NAICS} codes (government), \textbf{GICS}/sector--industry hierarchies (Standard \& Poor's, MSCI).
+    \item Practical rule: group firms by economic similarity (end market, input, regulation), not by statistical convenience.
+    \item Analysts track \textbf{industry earnings estimates} and revisions as aggregate anchors for firm forecasts.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    Industry averages hide dispersion: the best firm in a weak industry can beat the worst firm in a strong one.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Industry Life Cycle}
+  \begin{itemize}
+    \item \textbf{Start-up stage}: fast sales growth, unproven products, heavy losses --- venture capital territory; dividends none.
+    \item \textbf{Consolidation (rapid growth) stage}: leaders emerge, margins improve, revenue still grows fast; growth-stock P/Es.
+    \item \textbf{Maturity stage}: growth slows to the economy's pace; products standardized; dividends begin; value-stock profiles.
+    \item \textbf{Relative decline stage}: demand falls below economy growth; consolidation, cost cutting, high dividend payout.
+    \item Portfolio implication: match the stage to your objective --- capital gains (early) versus income (late).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Porter's Five Forces}
+  \begin{itemize}
+    \item \textbf{Threat of entrants}: barriers (capital, brands, patents, regulation) protect incumbents' margins.
+    \item \textbf{Threat of substitutes}: technology can redirect demand (e.g., streaming vs.\ video rental).
+    \item \textbf{Bargaining power of buyers}: concentrated buyers squeeze margins.
+    \item \textbf{Bargaining power of suppliers}: unique inputs or unions capture the industry's profits.
+    \item \textbf{Rivalry among existing competitors}: price wars, excess capacity, commodity products intensify rivalry.
+  \end{itemize}
+  \begin{block}{Use}
+    Score each force high/medium/low; the stronger the forces, the lower and less durable the industry's ROE.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Industry Structure, Competition, and ROE}
+  \begin{block}{DuPont Link}
+    \[
+      \text{ROE} = \underbrace{\frac{\text{Net income}}{\text{Sales}}}_{\text{margin}}
+      \times \underbrace{\frac{\text{Sales}}{\text{Assets}}}_{\text{turnover}}
+      \times \underbrace{\frac{\text{Assets}}{\text{Equity}}}_{\text{leverage}}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Porter's forces act through these ratios: weak rivalry and entry barriers support high margins; capital intensity lowers turnover; industry norms set leverage.
+    \item Compare an industry's ROE drivers against the economy-wide norm to judge structural profitability.
+    \item The best long-run investments pair favorable structure with a durable competitive advantage.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Valuation is a top-down chain: macro forecast $\rightarrow$ industry earnings $\rightarrow$ firm cash flows.
+    \item GDP, interest rates, and inflation drive profits and discount rates; fiscal and monetary policy set the environment.
+    \item Industry sensitivity (sales, operating, and financial leverage) determines cyclical versus defensive behavior.
+    \item Leading, coincident, and lagging indicators help time and calibrate forecasts.
+    \item Industry structure --- life cycle stage and the five forces --- shapes margins, turnover, leverage, and sustainable ROE.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7: equity valuation models (DDM, PVGO, P/E, free cash flow) --- Bodie, Kane, and Marcus, Ch.\ 18.
+  \end{block}
+\end{frame}
+
+\end{document}
