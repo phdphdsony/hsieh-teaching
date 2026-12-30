@@ -2,6 +2,9 @@
 
 **財務金融遠距教學示範網站｜國立清華大學經濟學系**
 
+> **🌐 線上網址：https://phdphdsony.github.io/hsieh-teaching/**
+> 部署於 GitHub Pages（倉庫：`phdphdsony/hsieh-teaching`，main 分支）。更新流程：本地修改 → `git add -A && git commit -m "說明" && git push` → 約 1–2 分鐘後網站自動更新。
+
 本資料夾為完整之靜態網站（純 HTML / CSS / JavaScript），不需任何資料庫或後端程式，可直接部署至學校伺服器、GitHub Pages 或任何虛擬主機。
 
 ---
