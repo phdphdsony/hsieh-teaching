@@ -1,0 +1,247 @@
+% =========================================================
+% Problem Set 2 -- Microeconomics: Production, Cost, Perfect
+% Competition, and Monopoly (Modules 5--7, Pindyck Ch. 6--11)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Microeconomics --- Production, Cost, Perfect Competition, and Monopoly}\\[6pt]
+  {\large Microeconomics (Modules 5--7)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Pindyck and Rubinfeld, \textit{Microeconomics}, 9th edition, Chapters 6--11}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item In the region where the marginal product of an input is falling, the firm's
+        marginal cost curve is:
+  \begin{enumerate}[label=(\alph*)]
+    \item falling
+    \item rising
+    \item constant
+    \item horizontal at zero
+  \end{enumerate}
+
+  \item A firm experiences economies of scale over some range of output when, over that
+        range:
+  \begin{enumerate}[label=(\alph*)]
+    \item average total cost rises as output expands
+    \item average total cost falls as output expands
+    \item total cost is constant
+    \item marginal cost exceeds average total cost
+  \end{enumerate}
+
+  \item In the short run, a profit-maximizing competitive firm will shut down (produce
+        nothing) whenever:
+  \begin{enumerate}[label=(\alph*)]
+    \item price is below the minimum of average variable cost
+    \item price is below average total cost
+    \item economic profit is zero
+    \item price is below average fixed cost
+  \end{enumerate}
+
+  \item The short-run supply curve of a competitive firm is:
+  \begin{enumerate}[label=(\alph*)]
+    \item its entire marginal cost curve
+    \item its average total cost curve
+    \item the portion of its marginal cost curve lying above its average variable cost curve
+    \item the portion of its average variable cost curve lying below marginal cost
+  \end{enumerate}
+
+  \item A profit-maximizing monopolist with a downward-sloping demand curve chooses the
+        output at which marginal revenue equals marginal cost. The price it charges is:
+  \begin{enumerate}[label=(\alph*)]
+    \item equal to marginal cost
+    \item equal to marginal revenue
+    \item read off the demand curve at that output, and therefore above marginal cost
+    \item read off the demand curve at that output, and therefore below marginal cost
+  \end{enumerate}
+
+  \item In long-run equilibrium in a perfectly competitive industry, each firm:
+  \begin{enumerate}[label=(\alph*)]
+    \item earns positive economic profit because price exceeds average total cost
+    \item produces at the minimum of long-run average cost and earns zero economic profit
+    \item produces where price is above marginal cost
+    \item produces more than the cost-minimizing scale of output
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item A firm has fixed cost of \$12 and its total cost schedule is:
+
+  \begin{center}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Quantity $Q$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    Total cost $TC$ (\$) & 12 & 20 & 26 & 30 & 36 & 44 & 57 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute marginal cost, average variable cost, and average total cost at each
+          positive output level, and fill in a complete table.
+    \item What is the minimum level of average variable cost, and at what output is it
+          attained?
+    \item What is the minimum level of average total cost, and at what output is it
+          attained?
+  \end{enumerate}
+
+  \item A competitive firm faces market price $P = \$30$ and has total cost
+        $TC = 50 + 10q + q^2$, so marginal cost is $MC = 10 + 2q$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Find the profit-maximizing output.
+          \item Calculate the firm's profit at that output.
+          \item What is the firm's shutdown price (the price below which it produces
+                nothing in the short run)?
+          \item If the price falls to \$8, what does the firm do, and what is its loss?
+        \end{enumerate}
+
+  \item An industry consists of many firms, of which two representative types are:
+        Firm A with $MC_A = 10 + 2q_A$ (minimum $AVC = \$10$) and Firm B with
+        $MC_B = 5 + q_B$ (minimum $AVC = \$5$). Both are price takers, and market demand
+        is $Q_D = 60 - P$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Derive each firm's short-run supply curve.
+          \item Derive the short-run industry supply curve for prices of \$10 and above.
+          \item Find the short-run equilibrium price and industry quantity, and how much
+                each type of firm produces.
+        \end{enumerate}
+
+  \item A monopolist faces the demand curve $P = 120 - 2Q$ and has total cost
+        $TC = 20Q$ (so marginal cost is constant at \$20).
+        \begin{enumerate}[label=(\alph*)]
+          \item Find the monopolist's profit-maximizing output and price.
+          \item Calculate the monopolist's profit and its Lerner index of market power,
+                $(P - MC)/P$.
+          \item Find the price and quantity that would prevail if the market were
+                perfectly competitive, and compute the deadweight loss from monopoly.
+        \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Diminishing marginal returns mean each extra worker adds less output than
+the last, so each extra unit of output costs more to produce: marginal product and marginal
+cost are mirror images of each other.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} Economies of scale mean average cost falls as the scale of output
+increases (e.g.\ spreading fixed costs or specialization). They are a property of the
+\emph{long-run} average cost curve, not of marginal cost.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} Fixed costs must be paid whether or not the firm produces, so they are
+irrelevant to the shutdown decision. The firm produces as long as price covers average
+variable cost; if $P < \min AVC$, every unit sold fails to cover its variable cost and
+producing only enlarges the loss.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} A competitive firm produces where $P = MC$, so its supply behavior is
+traced out by the marginal cost curve --- but only the part at or above minimum AVC, since
+below that point it shuts down and supplies zero.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} Because the demand curve slopes down, marginal revenue lies below price.
+Choosing $Q$ where $MR = MC$ and then charging the maximum demand allows ($P > MC$) is what
+generates the monopoly markup and its deadweight loss.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Free entry and exit drive economic profit to zero, which requires
+$P = ATC$; combined with $P = MC$, this occurs at minimum long-run average cost. Firms
+neither earn profits nor make losses, and output is produced at least cost.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a)
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+  \toprule
+  $Q$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+  \midrule
+  $MC$ (\$)   & --- & 8    & 6  & 4  & 6  & 8    & 13   \\
+  $AVC$ (\$)  & --- & 8    & 7  & 6  & 6  & 6.4  & 7.5  \\
+  $ATC$ (\$)  & --- & 20   & 13 & 10 & 9  & 8.8  & 9.5  \\
+  \bottomrule
+\end{tabular}
+\end{center}
+For example, at $Q = 5$: $MC = 44 - 36 = 8$, $AVC = 32/5 = 6.4$, $ATC = 44/5 = 8.8$.
+(b) Minimum $AVC = \$6$, attained at $Q = 3$ and $Q = 4$ (the shutdown point).
+(c) Minimum $ATC = \$8.80$, attained at $Q = 5$ (the break-even point).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Set $P = MC$: $30 = 10 + 2q$ gives $q^* = 10$.
+(b) $\pi = TR - TC = 300 - (50 + 100 + 100) = \$50$.
+(c) $AVC = 10 + q$ is minimized as $q \to 0$ at \$10, so the shutdown price is \$10.
+(d) At $P = 8 < 10 = \min AVC$ the firm shuts down and produces nothing; it loses only its
+fixed cost of \textbf{\$50}, whereas producing any positive quantity would lose more.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) A price taker supplies where $P = MC$:
+$q_A = (P - 10)/2$ for $P \ge 10$; $q_B = P - 5$ for $P \ge 5$.
+(b) For $P \ge 10$,
+$Q_S = (P - 10)/2 + (P - 5) = 1.5P - 10$.
+(c) $1.5P - 10 = 60 - P$ gives $2.5P = 70$, so $P^* = \$28$, $Q^* = 32$; Firm A produces
+$(28 - 10)/2 = 9$ units and Firm B produces $28 - 5 = 23$ units ($9 + 23 = 32$).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $MR = 120 - 4Q$; setting $MR = MC = 20$ gives $Q_M = 25$ and
+$P_M = 120 - 50 = \$70$.
+(b) $\pi = (70 - 20) \times 25 = \$1{,}250$; Lerner index $= (70 - 20)/70 = 5/7 \approx 0.71$.
+(c) Competition: $P = MC = 20$ gives $120 - 2Q = 20$, so $Q_C = 50$, $P_C = \$20$.
+Deadweight loss is the triangle between demand and marginal cost over the units
+$25$ to $50$:
+$DWL = \tfrac{1}{2} \times (70 - 20) \times (50 - 25) = \tfrac{1}{2} \times 50 \times 25 = \$625$.
+\end{ansbox}
+
+\end{document}

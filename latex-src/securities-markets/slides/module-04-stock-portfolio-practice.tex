@@ -1,0 +1,216 @@
+% =========================================================
+% Module 4: Stock Portfolio Practice
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Stock Portfolio Practice}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Portfolio Construction}
+
+\begin{frame}{Building a Portfolio: The Practical Steps}
+  \begin{enumerate}
+    \item Define objectives and constraints: target return, risk tolerance, horizon, liquidity needs.
+    \item Set the \textbf{asset allocation} across stocks, bonds, cash, and funds.
+    \item Choose the \textbf{equity style and benchmarks} (for example, large-cap stocks benchmarked to the TAIEX).
+    \item Select securities or index products; decide weights.
+    \item Trade with attention to costs (Module 3).
+    \item Monitor, rebalance, and evaluate performance against the benchmark.
+  \end{enumerate}
+  \begin{block}{Key Insight}
+    Asset allocation explains most of the variation in portfolio returns over time --- security selection is second-order for most investors.
+  \end{block}
+\end{frame}
+
+\section{Diversification}
+
+\begin{frame}{Systematic and Idiosyncratic Risk}
+  \begin{itemize}
+    \item \textbf{Systematic (market) risk}: affects all firms --- macro shocks, rate changes, recessions. Cannot be diversified away.
+    \item \textbf{Idiosyncratic risk}: firm-specific events --- a product recall, a lawsuit, a factory fire. Diversifiable.
+    \item Portfolio variance declines as the number of stocks $N$ grows, approaching the average covariance --- the market-related floor:
+    \[
+      \sigma_P^2 \;\longrightarrow\; \sigma^2_{\text{systematic}} \quad \text{as } N \text{ increases.}
+    \]
+    \item Diversification is essentially \emph{free risk reduction}: it costs only the effort of holding many names.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Diversification: A Worked Two-Stock Example}
+  \begin{itemize}
+    \item Stock A: weight 50\%, standard deviation $\sigma_A = 30\%$.
+    \item Stock B: weight 50\%, standard deviation $\sigma_B = 20\%$.
+    \item Case 1, correlation $\rho = 1$:
+    \[
+      \sigma_P = 0.5(30) + 0.5(20) = 25\%.
+    \]
+    \item Case 2, correlation $\rho = 0.3$:
+    \[
+      \sigma_P = \sqrt{(0.5 \times 30)^2 + (0.5 \times 20)^2 + 2(0.5)(0.5)(0.3)(30)(20)} \approx 18.0\%.
+    \]
+    \item Case 3, $\rho = -1$: risk can be driven to zero with the right weights.
+  \end{itemize}
+  \begin{alertblock}{Key Point}
+    Lower correlation means more diversification benefit; it is the \emph{correlation}, not the number of names alone, that does the work.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{How Many Stocks Is Enough?}
+  \begin{itemize}
+    \item With equally weighted, uncorrelated stocks, portfolio variance falls roughly as $1/N$; most of the idiosyncratic reduction occurs by \textbf{20--30 stocks}.
+    \item Practical limits: transaction costs, monitoring time, and overlapping exposures (many ``different'' stocks move with the same semiconductor cycle).
+    \item Home bias: investors overweight domestic stocks, sacrificing diversification for familiarity.
+    \item For most retail investors, an \textbf{index fund or ETF plus a few active positions} captures most of the benefit (funds covered in Module 6).
+  \end{itemize}
+\end{frame}
+
+\section{Market Indexes}
+
+\begin{frame}{Why Market Indexes Matter}
+  \begin{itemize}
+    \item Indexes define the \textbf{market portfolio} used for benchmarks, CAPM betas, index funds, and index derivatives.
+    \item Construction rules determine what an index ``is'': which stocks, what weights, how dividends and splits are handled.
+    \item Knowing the weighting scheme tells you what you actually buy when you ``buy the index'' through an ETF.
+    \item Taiwan: the \textbf{TAIEX} is a capitalization-weighted index of all listed TWSE common stocks; the \textbf{Taiwan 50} covers the 50 largest and most liquid names and is tracked by the popular 0050 ETF.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Price-Weighted Indexes: A Worked Divisor Example}
+  \begin{itemize}
+    \item A price-weighted index sums share prices and divides by a \textbf{divisor}: $I = \frac{P_A + P_B + P_C}{d}$.
+    \item Start: prices 60, 40, 20; divisor $d = 3$. Index $= 120/3 = 40$.
+    \item Stock A does a 2-for-1 split: price falls 60 $\to$ 30 with no economic change.
+    \item Reset the divisor so the index is unchanged:
+    \[
+      \frac{30 + 40 + 20}{d} = 40 \;\Rightarrow\; d = \frac{90}{40} = 2.25.
+    \]
+    \item The divisor shrinks after splits; the index jumps only with price movements.
+  \end{itemize}
+  \begin{block}{Consequence}
+    The \emph{highest-priced} stock dominates moves of a price-weighted index (as the Dow Jones Industrial Average, price-weighted, is dominated by its priciest components).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Value-Weighted Indexes: A Worked Example}
+  \begin{itemize}
+    \item Weight each stock by its market capitalization: $w_i = \frac{P_i Q_i}{\sum_j P_j Q_j}$.
+    \item Stocks: A (price 60, shares 100) cap 6{,}000; B (price 40, shares 200) cap 8{,}000; C (price 20, shares 300) cap 6{,}000. Total cap 20{,}000.
+    \item Next period prices: A rises 10\% to 66; B falls 5\% to 38; C unchanged.
+    \item New cap: $6{,}600 + 7{,}600 + 6{,}000 = 20{,}200$.
+    \item Index return $= 20{,}200/20{,}000 - 1 = 1.0\%$: large-cap B's fall drags on A's rise in proportion to size.
+    \item Splits and share issues need no divisor adjustment when shares outstanding update mechanically (unlike price weighting).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Index Weighting Schemes Compared}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.4cm}p{5.6cm}p{5.6cm}}
+      \toprule
+      Scheme & Weights depend on & Behavior \\
+      \midrule
+      Price-weighted & Share price alone & High-priced stocks dominate; economically arbitrary \\
+      Value-weighted & Market capitalization & Reflects the investable market; free-float variants adjust for cross-holdings \\
+      Equally weighted & Nothing (rebalanced) & Small-cap tilt; requires ongoing rebalancing trades \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The TAIEX and Taiwan 50 are value-weighted; the Dow is price-weighted; the S\&P 500 is float-adjusted value-weighted.
+    \item Equal-weight index products systematically buy winners and sell losers at rebalancing --- a ``sell-high, buy-low'' mechanic.
+  \end{itemize}
+\end{frame}
+
+\section{Beta and Portfolio Risk}
+
+\begin{frame}{Beta: Definition}
+  \begin{block}{Definition}
+    $\beta_i = \dfrac{\mathrm{Cov}(R_i, R_M)}{\sigma_M^2}$ measures the sensitivity of a stock's return to market returns.
+  \end{block}
+  \begin{itemize}
+    \item $\beta = 1$: moves with the market; $\beta = 1.5$: amplifies market moves by half; $\beta = 0.5$: half the market's swings.
+    \item Estimated by regressing stock returns on index returns (for example, 2--5 years of monthly data).
+    \item Betas are noisy: practitioners shrink them toward 1 (``adjusted beta'').
+    \item In Taiwan, beta against the TAIEX or Taiwan 50 is the practical choice; TAIEX betas are dominated by the semiconductor heavyweights.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Portfolio Beta: A Worked Example}
+  \begin{center}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      Stock & Weight & Beta & Contribution \\
+      \midrule
+      A (chipmaker) & 40\% & 1.30 & $0.40 \times 1.30 = 0.52$ \\
+      B (bank) & 30\% & 0.80 & $0.30 \times 0.80 = 0.24$ \\
+      C (food company) & 30\% & 0.60 & $0.30 \times 0.60 = 0.18$ \\
+      \midrule
+      Portfolio & 100\% & \multicolumn{2}{c}{$\beta_P = 0.94$} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Portfolio beta is the weighted average of component betas --- no diversification magic applies to beta itself.
+    \item If the market rises 8\%, the expected portfolio move is $\approx 0.94 \times 8\% = 7.5\%$ (before idiosyncratic noise).
+    \item To raise portfolio beta to 1.2, either add high-beta names or use futures (Module 7 shows the hedge-ratio arithmetic).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Using Beta with Expected Returns}
+  \begin{itemize}
+    \item CAPM-style check: $E(R_i) = R_f + \beta_i \bigl(E(R_M) - R_f\bigr)$.
+    \item Worked example: $R_f = 1.5\%$, market risk premium $= 6\%$, stock beta $= 1.3$:
+    \[
+      E(R_i) = 1.5\% + 1.3 \times 6\% = 9.3\%.
+    \]
+    \item If your valuation (Module 8) implies 12\% expected return for the same stock, it looks cheap relative to its risk.
+    \item Beta is a \emph{risk adjustment}, not a forecast: it tells you the return you should \emph{require}, given market risk.
+  \end{itemize}
+\end{frame}
+
+\section{Sector Allocation}

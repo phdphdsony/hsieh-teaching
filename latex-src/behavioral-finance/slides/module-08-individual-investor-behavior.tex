@@ -1,0 +1,206 @@
+% =========================================================
+% Module 8: Individual Investor Behavior
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 8]{Module 8: Individual Investor Behavior}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Performance Evidence}
+
+\begin{frame}{How Do Individual Investors Perform?}
+  \begin{itemize}
+    \item Barber and Odean (2000): 66,465 household accounts, 1991--1996.
+    \item Most active quintile of traders earned 11.4\% annually versus 17.9\% for the market -- a 6.5 point gap.
+    \item Underperformance sources:
+      \begin{itemize}
+        \item \textbf{Fees}: spreads, commissions, bid-ask costs.
+        \item \textbf{Poor security selection}: stocks bought subsequently underperform stocks sold.
+        \item \textbf{Bad timing}: buying after rallies, selling after declines.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Cost of Overtrading}
+  \begin{itemize}
+    \item Portfolio \$100,000; turnover doubles from 20\% to 100\% per year.
+    \item Round-trip cost per trade: 1.5\% (commission + spread + market impact).
+    \item Extra annual cost: $80\% \times 1.5\% = 1.2\%$ of portfolio value $= \$1{,}200$ per year.
+    \item Over 25 years at 8\% gross return:
+      \[
+        100{,}000 \times (1.08 - 0.012)^{25} \approx \$460{,}000
+      \]
+      versus $100{,}000 \times 1.08^{25} \approx \$685{,}000$.
+  \end{itemize}
+  \begin{alertblock}{Interpretation}
+    Modest overtrading costs about one-third of terminal wealth over a working lifetime.
+  \end{alertblock}
+\end{frame}
+
+\section{Trading Anomalies}
+
+\begin{frame}{The Disposition Effect}
+  \begin{itemize}
+    \item Shefrin and Statman (1985): investors sell winners too early and hold losers too long.
+    \item Odean (1998): winners sold outperformed losers held by significant margins afterward.
+    \item Explanation: prospect theory -- in the loss domain the convex value function favors gambling to break even.
+    \item Evidence in Taiwan futures markets: disposition behavior is pronounced even among professional day traders.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Disposition Logic}
+  \begin{itemize}
+    \item Investor holds stock at cost \$100; current price \$80 (a loss).
+    \item Choice: sell at \$80 (sure loss) or hold one more month: \$90 with $p=0.5$, \$70 with $p=0.5$.
+    \item Prospect-theory evaluation with $\lambda=2.25$, $\alpha=\beta=0.88$:
+      \[
+        V(\text{hold}) = 0.5\bigl(-2.25 \times 10^{0.88}\bigr) + 0.5\bigl(-2.25 \times 30^{0.88}\bigr) \approx -9.6 - 24.5 = -34.1,
+      \]
+      \[
+        V(\text{sell}) = -2.25 \times 20^{0.88} \approx -33.4.
+      \]
+    \item Values are close -- the gamble feels nearly as good, so the investor keeps hoping instead of rebalancing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Overtrading and Overconfidence}
+  \begin{itemize}
+    \item Overconfident investors overestimate signal quality, so they trade on noise.
+    \item Barber and Odean: men trade 45\% more than women; both reduce net returns, men by more.
+    \item Online trading intensified overconfidence: households moving online traded more and earned less.
+    \item Calibrated, low-turnover investors systematically outperform high-turnover ones after costs.
+  \end{itemize}
+\end{frame}
+
+\section{Asset Allocation and Diversification}
+
+\begin{frame}{Asset Allocation Behavior}
+  \begin{itemize}
+    \item \textbf{1/n heuristic}: contributions split evenly across the menu of funds in retirement plans -- the default architecture drives allocation.
+    \item \textbf{Home bias}: domestic and even local stocks overweighted relative to world market caps.
+    \item \textbf{Employer stock}: employees hold large positions in their own company -- human capital plus financial capital doubly exposed.
+    \item \textbf{Diversification}{ \rm increase}: more funds $\neq$ better diversification if funds are similar (equity fund stacked on equity fund).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Naive Diversification}
+  \begin{itemize}
+    \item Classic result: portfolios held by retail investors are often 2--4 stocks; volatility of a 1-stock portfolio is about 40--50\% annually.
+    \item Market portfolio volatility: roughly 15--20\%.
+    \item Underdiversification is concentrated among young, low-income, and overconfident investors -- and those who hold lottery-type stocks.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Naive diversification: spreading money by simple rules (equal weights, one per category) instead of optimizing risk and return.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Timing Behavior: Buying High, Selling Low}
+  \begin{itemize}
+    \item Aggregate flows: equity-fund inflows peak near market highs; outflows near lows -- the opposite of buy-low.
+    \item After the 2000 and 2008 crashes, many investors exited near the bottom and missed the recovery.
+    \item Performance-chasing: investors buy the fund that won last year, just as the edge disappears.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Gap between time-weighted (fund) returns and dollar-weighted (investor) returns measures the cost of mistimed flows.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Time-Weighted versus Money-Weighted Returns}
+  \begin{itemize}
+    \item Fund: $+100\%$ in year 1, $-50\%$ in year 2.
+    \item Time-weighted return: $\sqrt{(2.0)(0.5)} - 1 = 0\%$ per year.
+    \item Investor puts \$10,000 in at start, then \$110,000 more at the peak (drawn by the great track record).
+    \item Year 2 loss of 50\% hits \$120,000: terminal wealth \$60,000 versus \$120,000 contributed -- a large negative money-weighted return.
+    \item The fund ``earned'' 0\% per year; the investor lost heavily through timing alone.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Concentration Risk: A Numerical Illustration}
+  \begin{itemize}
+    \item Two-stock portfolio with each stock volatility 40\%, correlation 0.3.
+    \item Portfolio variance (equal weights):
+      \[
+        \sigma_p^2 = \tfrac{1}{4}(0.40^2) + \tfrac{1}{4}(0.40^2) + 2 \times \tfrac{1}{4}(0.3)(0.40)(0.40) = 0.08 + 0.024 = 0.104.
+      \]
+      \[
+        \sigma_p = \sqrt{0.104} \approx 32.2\%.
+      \]
+    \item Versus a 50-stock diversified portfolio at roughly 15--18\% -- double the risk for comparable expected return.
+    \item Employee-stock plans add correlated human capital on top: true concentration is worse than it looks.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Experience, Age, and Learning}
+  \begin{itemize}
+    \item Seru, Shumway, and Stoffman: most individual day traders quit quickly; those who persist lose on average.
+    \item Learning is slow because feedback is noisy -- a rising market rewards bad habits.
+    \item Older investors hold better-diversified, lower-turnover portfolios -- some de-biasing with experience.
+    \item Implication: institutional rules (committees, limits) substitute for unreliable personal learning.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lessons for Practitioners}
+  \begin{itemize}
+    \item Minimize turnover: costs are certain, alpha is not.
+    \item Frame decisions around the whole portfolio, not single positions -- defeats mental accounting.
+    \item Use rules to bypass biases: automatic rebalancing, pre-commitment devices, checklists for selling.
+    \item Watch the disposition impulse: judge holdings on forward prospects, not purchase price.
+    \item Diversify deliberately: count effective bets, not line items.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Active retail traders trail the market by several points annually -- fees, selection, and timing.
+    \item Overtrading cost example: doubling turnover shaved roughly one-third off 25-year terminal wealth.
+    \item Disposition effect: selling winners, holding losers -- prospect-theory logic with a worked value computation.
+    \item Allocation: 1/n defaults, home bias, employer-stock concentration, naive diversification.
+    \item Rules and pre-commitment beat willpower in investment practice.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9: behavioral corporate finance -- managers exhibit biases too.
+  \end{block}
+\end{frame}
+
+\end{document}

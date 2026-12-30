@@ -1,0 +1,311 @@
+% =========================================================
+% Module 5: Using Consumer Credit
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 6-7
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Using Consumer Credit}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~6--7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Foundations of Consumer Credit}
+
+\begin{frame}[shrink=10]{Uses and Abuses of Credit}
+  \begin{block}{Credit}
+    Credit is the use of someone else's money today, repaid with interest tomorrow.
+  \end{block}
+  \textbf{Sound uses}:
+  \begin{itemize}
+    \item Bridging a known, short gap (buy now, paycheck in two weeks).
+    \item Financing durables that outlast the loan (car, education).
+    \item Emergency liquidity \emph{while the reserve is rebuilt}.
+    \item Convenience, purchase protection, and building a repayment record.
+  \end{itemize}
+  \textbf{Abuses}:
+  \begin{itemize}
+    \item Financing everyday consumption at double-digit rates.
+    \item Minimum-payment drifting --- revolving balances for years.
+    \item Borrowing against income not yet earned.
+  \end{itemize}
+  \begin{alertblock}{Test Before Borrowing}
+    Will the purchase outlive the debt --- and does the payment fit the Module 2 budget?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Open versus Closed-End Credit}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Open-end (revolving) credit}
+      \begin{itemize}
+        \item Credit cards, store cards, home equity lines.
+        \item A preset limit; you borrow, repay, and borrow again.
+        \item Balance and interest vary month to month.
+        \item Unsecured: no collateral.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Closed-end (installment) credit}
+      \begin{itemize}
+        \item Car loans, student loans, personal loans.
+        \item One fixed amount for a stated purpose.
+        \item Equal payments over a fixed schedule.
+        \item Often secured by the asset purchased.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item Revolving credit is the \textbf{most expensive and most flexible}; installment credit is \textbf{cheaper per dollar} but rigid.
+    \item Golden rule: large purchases on installment plans, groceries and gas on cards \emph{paid in full each month}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Cards: Features and Costs}
+  \begin{itemize}
+    \item \textbf{Grace period}: interest-free days between purchase and statement due date --- but usually lost once a balance revolves.
+    \item \textbf{Annual percentage rate (APR)}: $15\%$--$25\%$ typical; many cards charge different APRs for purchases, cash advances, and penalties.
+    \item \textbf{Cash advances}: often start interest \emph{immediately} with a transaction fee --- the most expensive money on the card.
+    \item \textbf{Fees}: annual fee, late fee, over-limit fee, foreign transaction fee.
+    \item \textbf{Rewards} are marketing: a $2\%$ rebate cannot offset a $20\%$ APR on a revolving balance.
+  \end{itemize}
+  \begin{block}{Cardholder's Golden Rule}
+    Pay the statement balance in full every month. Used this way, a credit card is a short-term, interest-free, convenience loan.
+  \end{block}
+\end{frame}
+
+\section{The Cost of Credit}
+
+\begin{frame}{Computing Credit Card Interest: ADB}
+  Most issuers use the \textbf{average daily balance (ADB)} method:
+  \begin{equation}
+    \text{Interest} = \frac{APR}{12} \times \frac{\sum (\text{daily balance} \times \text{days at that balance})}{\text{days in cycle}}
+  \end{equation}
+  \textbf{Worked example}: $18\%$ APR, a 30-day cycle; balance \$1{,}000 for 10 days, then \$1{,}500 for 20 days.
+  \begin{align*}
+    ADB &= \frac{1{,}000 \times 10 + 1{,}500 \times 20}{30} = \frac{40{,}000}{30} \approx \$1{,}333.33 \\[1mm]
+    \text{Interest} &= \$1{,}333.33 \times \frac{0.18}{12} = \$1{,}333.33 \times 0.015 = \$20.00
+  \end{align*}
+  \begin{itemize}
+    \item Paying \emph{earlier in the cycle} lowers the average balance --- timing of payments matters.
+    \item At $18\%$, a revolving balance doubles in about 4 years: $72/18 = 4$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The APR and Disclosed Cost}
+  \begin{itemize}
+    \item Standard disclosure laws require lenders to state the \textbf{APR} and key terms before you sign --- read them.
+    \item \textbf{APR} standardizes the periodic interest rate so offers are comparable.
+    \item \textbf{Effective cost can exceed the stated APR} once fees are counted:
+      \begin{equation*}
+        \text{Effective rate} \approx \frac{\text{interest} + \text{fees}}{\text{actual funds used}}
+      \end{equation*}
+    \item A ``no-interest'' installment plan with a \$100 fee on \$2{,}000 used for one year costs $100/2{,}000 = 5\%$ --- cheap, but not zero.
+    \item Deferred-interest promotions flip to full retroactive interest if any balance remains at the deadline.
+  \end{itemize}
+  \begin{alertblock}{Shopping Rule}
+    Compare offers on APR \emph{plus all fees}, on the same balance and the same repayment schedule --- not on teaser rates or reward headlines.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: The Minimum-Payment Trap}
+  \textbf{Setup}: \$3{,}000 balance, $18\%$ APR ($1.5\%$ per month), you pay a fixed \$60 each month.
+  \begin{itemize}
+    \item Months to clear the debt:
+      \begin{equation*}
+        n = \frac{-\ln\!\bigl(1 - \frac{PV \cdot r}{PMT}\bigr)}{\ln(1+r)} = \frac{-\ln(0.25)}{\ln(1.015)} \approx 93 \text{ months} \approx 7.8 \text{ years}
+      \end{equation*}
+    \item Total paid $\approx 93 \times \$60 = \$5{,}580$, of which about \textbf{\$2{,}580 is interest} on a \$3{,}000 purchase.
+  \end{itemize}
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{If you instead pay \$150/month}
+      \begin{itemize}
+        \item $1 - \frac{3000 \times 0.015}{150} = 0.70$
+        \item $n \approx 24$ months; interest $\approx \$550$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Lesson}
+      \begin{itemize}
+        \item 2.5$\times$ the payment clears the debt 3.9 years sooner and saves about \$2{,}000.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Credit Scores and Reports}
+
+\begin{frame}{Credit Scores: What Drives Them}
+  \begin{itemize}
+    \item A \textbf{credit score} is a statistical summary of your repayment risk, built from your credit file. Typical factor weights:
+  \end{itemize}
+  \begin{table}
+    \footnotesize
+    \begin{tabular}{ll}
+          \toprule
+          Factor & Weight \\
+          \midrule
+          Payment history (on-time record) & $\sim 35\%$ \\
+          Amounts owed / utilization       & $\sim 30\%$ \\
+          Length of credit history         & $\sim 15\%$ \\
+          New credit (recent inquiries)    & $\sim 10\%$ \\
+          Credit mix                       & $\sim 10\%$ \\
+          \bottomrule
+  \end{tabular}
+\end{table}
+\begin{itemize}
+    \item \textbf{Utilization}: the share of your revolving limit in use; keeping it below roughly $30\%$ helps.
+\end{itemize}
+  \begin{block}{Why It Pays}
+    Scores gate access to credit and set loan pricing: strong scores earn the lowest APRs --- worth tens of thousands of dollars over a lifetime.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Building and Protecting Your Credit}
+  \begin{itemize}
+    \item \textbf{Pay every bill on time} --- payment history dominates the score; automate at least the minimum.
+    \item \textbf{Keep utilization low}: pay before the statement closes, or request a higher limit without raising spending.
+    \item \textbf{Keep old accounts open}: history length is a scored factor.
+    \item \textbf{Limit applications}: a burst of new inquiries signals risk.
+    \item \textbf{Check your reports annually} for free; dispute errors --- mistakes are common and fixable.
+    \item \textbf{Guard against fraud}: monitor statements, use alerts, and act immediately on unfamiliar accounts.
+  \end{itemize}
+  \begin{alertblock}{Do Not Do This}
+    Credit-repair schemes that promise to erase accurate records are frauds; only time and correct reporting fix a genuine history.
+  \end{alertblock}
+\end{frame}
+
+\section{Consumer Loans}
+
+\begin{frame}{Consumer Installment Loans}
+  \begin{itemize}
+    \item \textbf{Common types}: car loans, student loans, personal loans, appliance financing.
+    \item \textbf{Secured} loans use collateral (the car); \textbf{unsecured} loans price in the extra risk.
+    \item \textbf{Fixed rate, equal payments}: each payment splits into interest on the outstanding balance and principal repayment --- the \emph{amortization} pattern.
+    \item \textbf{Term length trade-off}: longer terms cut the payment but raise total interest.
+    \item Rule for durable goods: match the term to the asset's life --- never finance a 3-year phone over 5 years.
+  \end{itemize}
+  \begin{block}{Payment Formula}
+    \begin{equation}
+      PMT = PV \times \frac{r}{1 - (1+r)^{-n}}
+    \end{equation}
+    with $r$ the periodic rate and $n$ the number of payments.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Loan Payment and Finance Charge}
+  \textbf{Setup}: \$20{,}000 car loan, 5 years, $6\%$ APR, monthly payments ($r = 0.005$, $n = 60$).
+  \begin{align*}
+    PMT &= 20{,}000 \times \frac{0.005}{1 - (1.005)^{-60}} = 20{,}000 \times \frac{0.005}{0.258628} \approx \$386.66
+  \end{align*}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Total cost}
+      \begin{itemize}
+        \item Total paid: $60 \times \$386.66 = \$23{,}200$
+        \item \textbf{Finance charge}: $\$3{,}200$ ($\approx 16\%$ of the price)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Compare a 3-year loan at the same rate}
+      \begin{itemize}
+        \item $PMT \approx \$608.29$
+        \item Finance charge $\approx \$1{,}898$ --- about \$1{,}300 less
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Trade-Off Made Explicit}
+    Stretching the term buys affordability at the price of interest. Borrow the shortest term your budget supports.
+  \end{alertblock}
+\end{frame}
+
+\section{Managing Debt}
+
+\begin{frame}{Debt Ratios and Warning Signs}
+  \begin{block}{Monitor Two Ratios}
+    \begin{equation*}
+      \text{Consumer-debt ratio} = \frac{\text{non-housing debt payments}}{\text{gross income}} < 20\%
+    \end{equation*}
+    \begin{equation*}
+      \text{Debt-to-income (with housing)} < 36\%
+    \end{equation*}
+  \end{block}
+  \textbf{Early warning signs of over-indebtedness}:
+  \begin{itemize}
+    \item Using one card's cash advance to pay another card's bill.
+    \item Making only minimum payments month after month.
+    \item Hiding purchases or debt from family members.
+    \item Nearing credit limits; declining payment-for-value trades.
+    \item No idea, without looking it up, of total balances owed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Getting Out of Over-Indebtedness}
+  \begin{enumerate}
+    \item \textbf{Stop the inflow}: no new revolving borrowing while paying down.
+    \item \textbf{List all debts}: balance, APR, minimum payment --- know the enemy precisely.
+    \item \textbf{Choose a payoff strategy}:
+      \begin{itemize}
+        \item \emph{Highest-APR first} (``avalanche''): minimizes interest paid.
+        \item \emph{Smallest balance first} (``snowball''): fastest psychological wins.
+      \end{itemize}
+    \item \textbf{Negotiate}: lenders may reduce rates on request; hardship plans exist.
+    \item \textbf{Consolidate carefully}: transfer revolving debt into a \emph{lower-rate fixed installment} loan --- consolidation only works if spending stops.
+    \item \textbf{Formal help last}: credit counseling agencies; formal insolvency proceedings carry long consequences.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Credit is a tool: buy durables with installment loans; run plastic as \textbf{interest-free convenience} paid in full monthly.
+    \item \textbf{Open-end} credit is flexible but expensive; \textbf{closed-end} credit is cheaper but rigid.
+    \item Interest on cards accrues on the \textbf{average daily balance}; the \$60-minimum example turned \$3{,}000 into about \$5{,}580 of payments.
+    \item Scores reward on-time payment and \textbf{low utilization} --- and are the price setter for every future loan.
+    \item Manage debt with the two ratios ($<20\%$ consumer, $<36\%$ total) and an explicit payoff plan (avalanche or snowball).
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 6 begins the protection agenda: life insurance needs analysis, term versus permanent coverage, annuities, and health and disability insurance.
+  \end{block}
+\end{frame}
+
+\end{document}

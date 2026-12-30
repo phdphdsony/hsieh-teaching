@@ -1,0 +1,256 @@
+% =========================================================
+% Money and Banking - Module 8: The Central Bank and the Money Supply Process
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: The Central Bank and the Money Supply Process}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~13--14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Central Bank}
+
+\begin{frame}{Functions of a Modern Central Bank}
+  \begin{itemize}
+    \item Conduct \textbf{monetary policy}: set short-term interest rates and control the money supply.
+    \item Act as \textbf{lender of last resort} during liquidity crises.
+    \item Operate and safeguard the \textbf{payments system} (interbank settlement).
+    \item \textbf{Supervise and regulate} banks; hold and manage official reserves; issue currency.
+  \end{itemize}
+  \begin{block}{Who Shapes the Money Supply?}
+    Four actors: the central bank (tools and regulations), banks (loans and reserve choices), depositors (cash-holding choices), and borrowers (loan demand).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Structure and Independence}
+  \begin{itemize}
+    \item Central banks typically combine a governing board, regional or branch structure, and a policy committee (e.g., the FOMC in the U.S.).
+    \item \textbf{Independence} from day-to-day political control is argued to improve policy credibility and inflation outcomes.
+    \item Independence involves a trade-off with democratic accountability: goals are set publicly, instruments are delegated to technocrats.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    Independent central banks have, on average, delivered lower and more stable inflation across countries -- evidence linking institutional design to macroeconomic performance.
+  \end{alertblock}
+\end{frame}
+
+\section{The Monetary Base}
+
+\begin{frame}{The Monetary Base and the Central Bank's Balance Sheet}
+  \begin{block}{Monetary Base}
+    \[
+      MB = \text{Currency in circulation } (C) + \text{Reserves } (R)
+    \]
+    Reserves are bank deposits at the central bank plus vault cash.
+  \end{block}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Central Bank Assets}
+      \begin{itemize}
+        \item Government securities
+        \item Discount loans (to banks)
+        \item Foreign reserves
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Central Bank Liabilities}
+      \begin{itemize}
+        \item Currency in circulation
+        \item Bank reserves
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \begin{itemize}
+    \item $MB = MB_n + DL$: non-borrowed base (open market operations) plus discount loans.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Open Market Purchase: From the Nonbank Public}
+  The central bank buys \$100M of government bonds from a dealer, who deposits the check at First National Bank.
+  \begin{center}
+    \small
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+      \toprule
+      \textbf{Central Bank} & \textbf{Banking System} \\
+      \midrule
+      Securities $+\$100M$ & Reserves $+\$100M$ \\
+      Reserves $+\$100M$ & Deposits $+\$100M$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Result}
+    \[
+      MB \uparrow \$100M \quad (\text{reserves component})
+    \]
+    If the dealer instead holds the check as currency, currency in circulation rises and reserves do not -- but the monetary base rises \emph{either way}. This is why open market operations are the central bank's most reliable tool.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Discount Loans}
+  \begin{block}{Central Bank T-Account}
+    When the central bank lends \$100M to First National Bank:
+    \[
+      \text{Discount loans } +\$100M, \qquad \text{Reserves } +\$100M
+    \]
+    \[
+      MB \uparrow \$100M \quad (\text{borrowed component } DL)
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Unlike open market operations, discount lending is \emph{initiated by banks} -- the central bank controls the price (discount rate), not the quantity directly.
+    \item The lender-of-last-resort function relies on this channel during crises.
+  \end{itemize}
+\end{frame}
+
+\section{Multiple Deposit Creation}
+
+\begin{frame}{Multiple Deposit Creation: Round by Round}
+  Open market purchase of \$100M; required reserve ratio $r = 10\%$; banks lend all excess reserves, which return as deposits.
+  \begin{center}
+    \begin{tabular}{crr}
+      \toprule
+      Round & Increase in Deposits & Increase in Loans \\
+      \midrule
+      1 & \$100.0M & \$90.0M \\
+      2 & \$90.0M  & \$81.0M \\
+      3 & \$81.0M  & \$72.9M \\
+      4 & \$72.9M  & \$65.6M \\
+      5 & \$65.6M  & \$59.0M \\
+      \vdots & \vdots & \vdots \\
+      Total & \$1{,}000M & \$900M \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Simple Deposit Multiplier}
+    \[
+      \Delta D = \frac{1}{r} \times \Delta MB = \frac{1}{0.10} \times \$100M = \$1{,}000M
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Caveats to the Simple Model}
+  \begin{itemize}
+    \item Assumes banks lend \emph{all} excess reserves -- in reality banks hold excess reserves as a buffer.
+    \item Assumes the public holds \emph{no} currency -- in reality every loan partly drains into cash (a leakage).
+    \item Assumes borrowers \emph{want} loans and banks \emph{want} to make them -- in deep recessions, both may fail.
+  \end{itemize}
+  \begin{alertblock}{Conclusion}
+    The simple multiplier $1/r$ \textbf{overstates} deposit creation. A fuller model adds currency and excess-reserve behavior.
+  \end{alertblock}
+\end{frame}
+
+\section{The Money Multiplier}
+
+\begin{frame}{The Money Multiplier}
+  \begin{block}{Money Supply Relation}
+    \[
+      M = m \times MB
+      \qquad
+      m = \frac{1 + c}{r + e + c}
+    \]
+    where $c = C/D$ (currency--deposit ratio), $r$ = required reserve ratio, $e = ER/D$ (excess reserve--deposit ratio).
+  \end{block}
+  \begin{itemize}
+    \item The currency drain ($c$) and excess reserves ($e$) shrink the multiplier below the simple $1/r$.
+    \item Money supply is jointly determined: central bank ($r$, $MB$, $DL$), banks ($e$), depositors ($c$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing the Multiplier}
+  Let $r = 0.10$, $c = 0.50$, $e = 0.001$, and $MB = \$300$ billion.
+  \begin{block}{Calculation}
+    \[
+      m = \frac{1 + 0.5}{0.10 + 0.001 + 0.5} = \frac{1.5}{0.601} \approx 2.5
+    \]
+    \[
+      M = m \times MB = 2.5 \times \$300\text{B} \approx \$750\text{B}
+    \]
+  \end{block}
+  \begin{alertblock}{Compare}
+    The simple multiplier $1/r = 10$ would predict \$3{,}000B. A large currency--deposit ratio cuts predicted money supply to roughly \textbf{one quarter} of the simple-model figure.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Comparative Statics: Who Moves What?}
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule
+      Change & Effect on $m$ & Controlled By \\
+      \midrule
+      $MB \uparrow$ & $M \uparrow$ proportionally & Central bank \\
+      $r \uparrow$ & $m \downarrow$ & Central bank \\
+      $c \uparrow$ & $m \downarrow$ & Depositors \\
+      $e \uparrow$ & $m \downarrow$ & Banks \\
+      $DL \uparrow$ & $MB \uparrow \Rightarrow M \uparrow$ & Banks + central bank rate \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Reading the Table}
+    The central bank moves the base precisely, but the multiplier depends on \emph{private} choices -- depositors' cash habits and banks' precautionary reserve holdings.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Case Study: Money Supply in the Great Depression}
+  \begin{itemize}
+    \item 1930--1933: waves of bank failures shook depositors' confidence.
+    \item Deposit holders fled to cash: $c$ surged. Banks hoarded reserves: $e$ surged.
+    \item Result: the money multiplier collapsed by more than half.
+    \item The monetary base \emph{rose} about 20\%, yet the money supply \textbf{fell} about 25\% -- the worst contraction in U.S.\ history.
+  \end{itemize}
+  \begin{alertblock}{Policy Lesson}
+    Controlling $MB$ is not enough: panic-driven changes in $c$ and $e$ can overwhelm central-bank expansion. During crises, central banks must lend freely and stabilize banks to hold the multiplier up.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The monetary base $MB = C + R$ is the central bank's control variable; open market purchases raise it reliably, discount loans less predictably.
+    \item Multiple deposit creation turns a base injection into a many-times-larger deposit expansion ($1/r$ in the simplest model).
+    \item The full multiplier $m = (1+c)/(r+e+c)$ is below $1/r$ because of currency drains and excess reserves; the money supply $M = m \times MB$ is jointly determined.
+    \item The Great Depression shows multiplier collapse can defeat base expansion -- central banks must stabilize the banking system, not just the base.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9: the central bank's toolkit in action -- reserve requirements, the discount window, interest on reserves, open market operations, and the Taylor rule (Mishkin Ch.~15--16).
+  \end{block}
+\end{frame}
+
+\end{document}

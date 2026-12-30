@@ -1,0 +1,257 @@
+% =========================================================
+% Money and Banking - Module 4: The Risk and Term Structure of Interest Rates
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: The Risk and Term Structure of Interest Rates}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~6}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Risk Structure of Interest Rates}
+
+\begin{frame}{Default Risk and Credit Spreads}
+  \begin{block}{Key Definitions}
+    \textbf{Default risk}: the chance that the issuer fails to pay interest or principal. \textbf{Risk structure of interest rates}: bonds with the same maturity but different default risk, liquidity, and tax treatment carry different yields.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Default-free benchmark}: government (Treasury) bonds are treated as default-free.
+    \item \textbf{Credit spread (risk premium)}: the yield on a risky bond minus the yield on a default-free bond of the same maturity.
+    \item \textbf{Junk bonds}: bonds rated below investment grade; promise high yields precisely because of high default risk.
+  \end{itemize}
+  \begin{itemize}
+    \item Higher default risk shifts bond demand \emph{left}, lowering price and raising the yield spread.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Expected Return with Default Risk}
+  \begin{itemize}
+    \item Corporate bond: face \$1{,}000, coupon 10\%, so promised payoff \$1{,}100 in one year, price \$1{,}000.
+    \item Default probability 10\%; if default, holders recover only \$600.
+  \end{itemize}
+  \begin{block}{Expected Payoff and Expected Return}
+    \[
+      E(\text{payoff}) = 0.9 \times 1{,}100 + 0.1 \times 600 = 990 + 60 = \$1{,}050
+    \]
+    \[
+      E(R) = \frac{1{,}050 - 1{,}000}{1{,}000} = 5.0\%
+    \]
+  \end{block}
+  \begin{alertblock}{Interpretation}
+    The promised yield is 10\%, but the \emph{expected} return is only 5\%. If risk-free Treasuries pay 4\%, the extra 1\% expected return must compensate for risk -- and the corporate bond must promise even more if investors are risk-averse. That extra promise is the credit spread.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Bond Ratings}
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule
+      Quality & Moody's & S\&P \\
+      \midrule
+      Prime          & Aaa & AAA \\
+      Excellent      & Aa  & AA  \\
+      Upper medium   & A   & A   \\
+      Lower medium   & Baa & BBB \\
+      Speculative (junk) & Ba \& below & BB \& below \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Bonds rated Baa/BBB and above are \textbf{investment grade}; below that, \textbf{junk}.
+    \item Baa bonds yield consistently more than Aaa bonds -- the spread widens dramatically in recessions.
+    \item Ratings agencies are paid by issuers: conflicts of interest became evident with subprime-rated securities before 2008.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Liquidity and Income-Tax Effects}
+  \begin{itemize}
+    \item \textbf{Liquidity premium}: less liquid bonds (fewer buyers, wider bid--ask spreads) must offer higher yields.
+    \item \textbf{Tax consideration}: in the U.S., interest on municipal bonds is exempt from federal income tax.
+  \end{itemize}
+  \begin{block}{Worked Example: Municipal versus Corporate Bonds}
+    Corporate yield 8\%, municipal yield 5\%, tax rate on interest $\tau = 40\%$:
+    \[
+      \text{After-tax corporate return} = 8\% \times (1 - 0.40) = 4.8\% < 5\%
+    \]
+    The tax-exempt municipal bond wins. But if $\tau = 35\%$:
+    $8\% \times 0.65 = 5.2\% > 5\%$ -- the taxable corporate bond wins.
+  \end{block}
+  \begin{itemize}
+    \item This is why municipal bonds typically yield \emph{less} than Treasuries despite default risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What Moves Credit Spreads?}
+  \begin{itemize}
+    \item \textbf{Recessions}: default risk rises economy-wide; spreads between junk and safe bonds widen sharply.
+    \item \textbf{Flight to quality}: in crises, investors dump risky bonds for Treasuries, widening spreads further.
+    \item \textbf{2008 crisis}: the Baa--Treasury spread and junk spreads spiked to record levels as credit markets seized up.
+  \end{itemize}
+  \begin{alertblock}{Forecasting Use}
+    Widening credit spreads are a leading indicator of financial stress -- economists watch them weekly.
+  \end{alertblock}
+\end{frame}
+
+\section{The Term Structure of Interest Rates}
+
+\begin{frame}{Facts That Term-Structure Theories Must Explain}
+  \begin{enumerate}
+    \item Interest rates on bonds of different maturities \textbf{move together} over time.
+    \item \textbf{Short-term rates are more volatile} than long-term rates.
+    \item Long-term rates are usually \textbf{above} short-term rates (yield curves slope upward), though the curve is sometimes flat or inverted.
+  \end{enumerate}
+  \begin{block}{Three Competing Theories}
+    Expectations theory explains facts 1 and 2; segmented markets theory explains fact 3; the \textbf{liquidity premium theory} combines both and explains all three.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Expectations Theory}
+  \begin{block}{Core Idea}
+    Investors view bonds of different maturities as perfect substitutes; the long-term rate is the \emph{average of expected future short-term rates}:
+    \[
+      i_{nt} = \frac{i_t + i^e_{t+1} + i^e_{t+2} + \dots + i^e_{t+n-1}}{n}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Intuition: buying one 2-year bond should yield the same as buying a 1-year bond and rolling it over next year -- otherwise arbitrage equalizes them.
+    \item Explains fact 1 (rates move together because short-rate expectations move together) and fact 2 (long rates average out short-rate fluctuations).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Expectations Theory}
+  \begin{itemize}
+    \item 1-year rate today: $i_t = 4\%$; expected next year: $i^e_{t+1} = 5\%$; expected in two years: $i^e_{t+2} = 6\%$.
+  \end{itemize}
+  \begin{block}{Predicted Long Rates}
+    \[
+      i_{2t} = \frac{4\% + 5\%}{2} = 4.5\%
+    \]
+    \[
+      i_{3t} = \frac{4\% + 5\% + 6\%}{3} = 5\%
+    \]
+    The yield curve slopes upward because markets \emph{expect} short rates to rise.
+  \end{block}
+  \begin{alertblock}{Reading the Curve under Expectations Theory}
+    Upward slope $\Rightarrow$ rising expected short rates; downward slope $\Rightarrow$ falling expected short rates.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Segmented Markets Theory}
+  \begin{block}{Core Idea}
+    Bonds of different maturities are \emph{not} substitutes: each maturity market is determined by its own supply and demand, driven by investor preferences.
+  \end{block}
+  \begin{itemize}
+    \item Investors have strong maturity preferences -- often tied to the duration of their liabilities (pension funds: long; households and banks: short).
+    \item Demand for short-term bonds is typically greater, so short yields are lower and long yields higher -- explains fact 3.
+    \item Fails fact 1: nothing in the theory explains why rates at different maturities move together.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Liquidity Premium Theory}
+  \begin{block}{Combining Both Views}
+    Long-term bonds carry a \textbf{liquidity (term) premium} $\lambda_{nt}$, rising with maturity:
+    \[
+      i_{nt} = \frac{i_t + i^e_{t+1} + \dots + i^e_{t+n-1}}{n} + \lambda_{nt}
+    \]
+  \end{block}
+  \begin{center}
+    \begin{tabular}{ll}
+      \toprule
+      Yield-Curve Shape & Market's Implied Forecast \\
+      \midrule
+      Steeply upward & Short rates expected to rise \\
+      Slightly upward & Short rates expected to stay the same \\
+      Flat & Mild decline in short rates expected \\
+      Inverted & Sharp fall in short rates expected \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Explains all three facts: rates move together, short rates more volatile, curves usually (slightly) upward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Implied Forward Rates}
+  \begin{itemize}
+    \item Spot rates: 1-year $i_t = 5\%$; 2-year $i_{2t} = 5.5\%$. What 1-year rate does the market expect next year?
+  \end{itemize}
+  \begin{block}{Forward-Rate Calculation}
+    Investing two years at 5.5\% must equal rolling over two 1-year investments:
+    \[
+      (1.055)^2 = (1.05)\,(1 + f)
+      \quad\Rightarrow\quad
+      f = \frac{(1.055)^2}{1.05} - 1
+    \]
+    \[
+      f = \frac{1.113025}{1.05} - 1 \approx 6.0\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The market expects 1-year rates to rise from 5\% to about 6\%. You can \textbf{lock in} $f$ by choosing the 2-year bond if you believe the forecast.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Using the Yield Curve to Forecast}
+  \begin{itemize}
+    \item The slope of the yield curve is a classic \textbf{leading indicator}: inverted curves have preceded most U.S.\ recessions since the 1960s.
+    \item A steep curve often signals expected future short-rate \emph{hikes} -- from central-bank tightening or expected inflation.
+    \item Corporations use curve forecasts to choose debt maturity; banks use them to manage maturity mismatch.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    The curve embeds term premiums, not only expectations: interpret it with the liquidity premium theory, not raw expectations theory alone.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Credit spreads compensate for default risk; they widen in recessions and crises, making them useful stress indicators.
+    \item Liquidity premiums raise yields on illiquid bonds; tax exemptions lower municipal yields.
+    \item Expectations theory: long rates average expected short rates; segmented markets: each maturity has its own market; liquidity premium theory combines both and fits all stylized facts.
+    \item The yield curve encodes market forecasts -- implied forward rates can be extracted algebraically.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5 asks whether market prices are predictable at all: rational expectations and the efficient market hypothesis (Mishkin Ch.~7).
+  \end{block}
+\end{frame}
+
+\end{document}

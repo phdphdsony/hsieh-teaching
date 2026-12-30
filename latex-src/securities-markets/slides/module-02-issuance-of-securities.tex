@@ -1,0 +1,242 @@
+% =========================================================
+% Module 2: Issuance of Securities
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Issuance of Securities}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Public Offerings versus Private Placements}
+
+\begin{frame}{Two Ways to Raise Funds}
+  \begin{itemize}
+    \item \textbf{Public offering}: securities are registered and sold to the general public through underwriters; disclosure is extensive.
+    \item \textbf{Private placement}: securities are sold directly to a small number of sophisticated investors --- institutions, pension funds, insurers, or qualified individuals.
+  \end{itemize}
+  \begin{block}{The Trade-off}
+    A public offering raises more capital and creates a liquid, quoted security, but costs more in fees, disclosure, and ongoing compliance. A private placement is faster and confidential, but the securities are less liquid and the investor base is narrow.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Private Placements in Detail}
+  \begin{itemize}
+    \item In the United States, placements under Rule 144A are sold to \textbf{qualified institutional buyers} without full public registration.
+    \item Taiwan caps each private placement at \textbf{35 offerees}, restricted to qualified investors such as legal persons and wealthy individuals.
+    \item Advantages: speed, lower issue costs, customized contract terms, confidentiality of business plans.
+    \item Drawbacks: limited liquidity, restricted transfer, smaller capital raised.
+    \item Many firms use private placements as a stepping stone toward a later public listing.
+  \end{itemize}
+\end{frame}
+
+\section{The IPO Process}
+
+\begin{frame}{IPO Timeline at a Glance}
+  \begin{center}
+    \small
+    \begin{tabular}{p{2.6cm}p{6.2cm}p{5.4cm}}
+      \toprule
+      Stage & Activity & Participants \\
+      \midrule
+      Preparation & Audits, reorganization, listing application & Issuer, CPA, lawyer \\
+      Registration & Filing prospectus; regulator reviews disclosure & Regulator (SEC / FSC) \\
+      Marketing & Roadshow, analyst presentations & Management, underwriter \\
+      Bookbuilding & Collect investor orders and price sensitivity & Institutional investors \\
+      Pricing and allocation & Set offer price; allocate shares & Underwriter syndicate \\
+      First trading day & Trading begins; underwriters may stabilize & Public market \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The whole process typically takes several months from filing to first trade.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Registration and Disclosure}
+  \begin{itemize}
+    \item The registration statement (U.S. Form S-1) discloses the business, risk factors, financial statements, and use of proceeds.
+    \item The philosophy is \textbf{disclosure rather than merit review}: regulators verify that investors receive accurate information, not that the price is ``fair.''
+    \item In Taiwan, an issuer applying to list undergoes a review by the exchange (TWSE or TPEx) plus filings with the Financial Supervisory Commission (FSC).
+    \item The \textbf{prospectus} becomes the key legal document; misstatements expose issuers and underwriters to liability.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Roadshow and Bookbuilding}
+  \begin{itemize}
+    \item Management tours major financial centers, presenting strategy and taking questions from institutions.
+    \item The underwriter builds an \textbf{order book}: each investor submits quantity indications at price limits (or ``market'' interest).
+    \item Bookbuilding aggregates \textbf{demand information} from the investors best able to value the firm.
+    \item Demand determines both the offer price and the allocation: institutions showing strong early demand receive larger allocations.
+    \item In Taiwan, some IPOs add a \textbf{competitive auction phase} (\emph{jing-jia pai-mai}) in which investors bid, with the auction result feeding into the final offer price.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pricing Methods}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.4cm}p{6.6cm}p{4.2cm}}
+      \toprule
+      Method & Mechanism & Where used \\
+      \midrule
+      Fixed price & Price set in advance; investors apply for shares & Small offers, Hong Kong dual-track \\
+      Bookbuilding & Price discovered from investor demand & Standard in the U.S. and Europe \\
+      Auction & Investors bid directly; highest accepted bids win & Taiwan (for some IPOs), France (formerly) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Bookbuilding gives the underwriter \textbf{discretion} in pricing and allocation.
+    \item Auctions are more transparent but can leave underwriters unable to reward loyal demand.
+  \end{itemize}
+\end{frame}
+
+\section{Underwriting Arrangements}
+
+\begin{frame}{Underwriting Syndicates}
+  \begin{itemize}
+    \item The \textbf{lead (book-running) underwriter} manages the deal: research coverage, roadshow logistics, and the order book.
+    \item Co-managers and syndicate members distribute shares to their own client networks.
+    \item Roles determine \textbf{fee shares} and future business relationships; issuers choose lead banks on research quality and placement power.
+    \item A \textbf{selling group} may be added for institutions that distribute but take no underwriting risk.
+    \item Syndicate contracts specify allocation, stabilization permissions, and lock-up terms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Firm Commitment versus Best Efforts}
+  \begin{block}{Firm Commitment}
+    The syndicate \textbf{buys the entire issue} from the issuer at a discount and resells to investors. The underwriters bear the risk that demand is weak: if the market turns, they may resell below cost.
+  \end{block}
+  \begin{block}{Best Efforts}
+    The underwriter \textbf{promises only to use its best efforts} to sell the issue; unsold shares are returned. The issuer bears the risk of a shortfall. Common for smaller, riskier offerings.
+  \end{block}
+  \begin{itemize}
+    \item Most IPOs by substantial firms are firm commitments; the fee spread is higher, reflecting the risk transfer.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Underwriting Compensation: A Worked Example}
+  \begin{itemize}
+    \item Suppose a firm commitment IPO sells 8{,}000{,}000 shares at a public offer price of \textbf{NT\$40}.
+    \item The underwriter pays the issuer a net price of NT\$37.60 per share.
+    \item \textbf{Gross spread} per share: $40.00 - 37.60 = \text{NT}\$2.40$, i.e., $2.40/40.00 = 6\%$ of the offer price.
+    \item Total gross spread: $8{,}000{,}000 \times 2.40 = \text{NT}\$19{,}200{,}000$.
+    \item Proceeds to the issuer: $8{,}000{,}000 \times 37.60 = \text{NT}\$300{,}800{,}000$.
+    \item The spread covers management fee, underwriting allowance, and selling concession across the syndicate.
+  \end{itemize}
+\end{frame}
+
+\section{IPO Costs and Underpricing}
+
+\begin{frame}{The Full Cost of an IPO}
+  \begin{itemize}
+    \item \textbf{Direct costs}: underwriting spread, legal fees, audit fees, printing, listing fees.
+    \item \textbf{Indirect costs}: management time, disclosure of strategic information, and \textbf{underpricing}.
+    \item Empirically, in the U.S. the gross spread on moderate-sized IPOs clusters near \textbf{7 percent}, while total direct costs fall as issue size rises.
+    \item Underpricing is a cost to \emph{existing owners}, who sell shares below the value the market assigns on the first day.
+  \end{itemize}
+  \begin{alertblock}{Key Point}
+    The underwriter's fee is visible, but underpricing is often the larger cost --- it is money \emph{left on the table}.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Underpricing: A Worked Example}
+  \begin{itemize}
+    \item Offer price: NT\$40. First-day closing price: NT\$46.
+    \item First-day return for allocated investors: $(46-40)/40 = 15\%$.
+    \item If 8{,}000{,}000 shares were sold, the value transferred to first-day buyers is $8{,}000{,}000 \times (46-40) = \text{NT}\$48{,}000{,}000$.
+    \item Compare with the gross spread of NT\$19.2 million --- underpricing cost pre-IPO owners more than double the underwriting fee.
+  \end{itemize}
+  \begin{block}{Interpretation}
+    Underpricing is systematic: average first-day IPO returns are positive in nearly every market studied, including Taiwan, where first-day pops have historically been large.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Why Does Underpricing Persist?}
+  \begin{itemize}
+    \item \textbf{Winner's curse}: informed investors buy only the good issues; to keep uninformed investors participating, the average issue must be priced with a discount.
+    \item \textbf{Information asymmetry}: the underwriter prices conservatively when uncertainty about value is high (younger firms, few comparables).
+    \item \textbf{Signaling and goodwill}: a ``pop'' rewards allocated investors, who will demand future issues --- an implicit repeated-game incentive.
+    \item \textbf{Litigation and stabilization}: a modest discount reduces the chance the issue falls below the offer price.
+  \end{itemize}
+\end{frame}
+
+\section{Seasoned Equity Offerings}
+
+\begin{frame}{Seasoned Equity Offerings}
+  \begin{itemize}
+    \item A \textbf{seasoned equity offering (SEO)} is a new share issue by an already-listed firm.
+    \item Methods: \textbf{cash offerings} (open to all investors) and \textbf{rights issues} (existing shareholders receive tradable rights to subscribe, protecting them from dilution).
+    \item Taiwan practice: listed firms raise equity through \textbf{cash capital increases} (\emph{xian-jin zeng-zi}), often with employee and shareholder subscription quotas; underwritten by securities firms.
+    \item Process is faster and cheaper than an IPO because the firm already files periodic reports and has market price information.
+    \item Shelf registration (Rule 415 in the U.S.) lets frequent issuers register once and sell in tranches over two years.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Market Reaction to an SEO}
+  \begin{itemize}
+    \item Announcement of an SEO is typically associated with a \textbf{negative stock-price reaction} (a few percent on average).
+    \item \textbf{Information effect}: managers issue when they believe the stock is overvalued; investors read the announcement as a signal.
+    \item \textbf{Dilution}: more shares split the same future cash flows, pressuring earnings per share unless proceeds earn high returns.
+  \end{itemize}
+  \begin{block}{Worked Dilution Example}
+    A firm with 100 million shares and earnings of NT\$500 million has EPS of NT\$5.00. It issues 10 million shares at NT\$60 (raising NT\$600 million). If the new funds earn 6\% (NT\$36 million per year), EPS becomes $536/110 \approx$ NT\$4.87 --- dilution unless the return exceeds the earnings yield ($5/60 \approx 8.3\%$).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Issuers choose between public offerings (costly disclosure, wide distribution) and private placements (fast, confidential, illiquid).
+    \item IPOs proceed through registration, roadshow, bookbuilding, pricing, and first trading; bookbuilding aggregates institutional demand.
+    \item Underwriting contracts allocate risk: firm commitment shifts price risk to the syndicate; best efforts leaves it with the issuer.
+    \item IPO costs include the gross spread and underpricing; first-day discounts compensate uninformed investors and reward future demand.
+    \item Seasoned offerings are cheaper but are read as negative signals; rights issues protect existing shareholders.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3 turns to the secondary market: order types, matching engines, and the microstructure of trading on TWSE and TPEx.
+  \end{block}
+\end{frame}
+
+\end{document}

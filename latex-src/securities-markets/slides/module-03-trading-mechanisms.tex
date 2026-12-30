@@ -1,0 +1,263 @@
+% =========================================================
+% Module 3: Trading Mechanisms
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Trading Mechanisms}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Order Types}
+
+\begin{frame}{Why Trading Mechanisms Matter}
+  \begin{itemize}
+    \item Microstructure rules determine how order flow becomes prices: the \textbf{price formation process}.
+    \item For the same stock, trading costs differ across venues and order strategies.
+    \item An investor who understands mechanics can choose the right order type and avoid costly mistakes (for example, unwanted execution at a spiked price).
+    \item Taiwan's rules --- price limits, tick sizes, auction windows, odd-lot sessions --- are a complete, self-contained example of market design.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Market Orders}
+  \begin{block}{Definition}
+    A \textbf{market order} instructs the broker to buy or sell \emph{immediately} at the best available price.
+  \end{block}
+  \begin{itemize}
+    \item Advantage: certainty of execution.
+    \item Risk: uncertain price --- a thin book means the order ``walks up'' multiple price levels.
+    \item Best used when the stock is liquid and the trade is small relative to displayed depth.
+    \item On TWSE and TPEx, unexecuted market orders at the close are handled under the closing-auction rules and may be cancelled if unfilled.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limit Orders}
+  \begin{block}{Definition}
+    A \textbf{limit order} specifies the worst acceptable price: a buy at or below the limit, a sell at or above the limit.
+  \end{block}
+  \begin{itemize}
+    \item Advantage: price control --- execution is guaranteed only at the limit or better.
+    \item Risk: \textbf{non-execution} --- the price may never reach the limit, and the investor misses the trade.
+    \item Unexecuted limit orders rest in the \textbf{limit order book}; TWSE orders are valid only for the current session day.
+    \item Choosing between market and limit orders is a trade-off between \emph{execution risk} and \emph{price risk}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stop Orders and Stop-Limit Orders}
+  \begin{itemize}
+    \item A \textbf{stop order} (stop-loss) becomes a market order once the price trades through the stop level.
+    \item Used to cap losses: sell-stop below the current price; buy-stop above it (to enter on breakout).
+    \item Danger: in fast markets the triggered market order may fill far from the stop --- a \textbf{gap} through the level.
+    \item A \textbf{stop-limit order} converts into a \emph{limit} order at the limit price: it controls the price but may never execute.
+    \item TWSE and TPEx retail platforms do not support native stop orders; traders emulate them with conditional orders provided by brokers --- a practical difference from U.S. venues.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Order Types: Comparison}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.2cm}p{4.6cm}p{4.0cm}p{3.4cm}}
+      \toprule
+      Order type & Instruction & Main risk & Execution certainty \\
+      \midrule
+      Market & Trade now at best price & Poor fill price in thin market & Very high \\
+      Limit & Trade at limit or better & No execution & Price certain, timing not \\
+      Stop & Become market order at trigger & Gap through the stop & Trigger yes, price no \\
+      Stop-limit & Become limit order at trigger & No execution after trigger & Lowest \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Rule of thumb: use market orders for liquidity and speed; limit orders when price matters more than immediacy.
+  \end{itemize}
+\end{frame}
+
+\section{Trading Venues and Matching}
+
+\begin{frame}{Continuous Auction versus Dealer Markets}
+  \begin{itemize}
+    \item \textbf{Continuous auction}: orders arrive continuously and are matched by an automated engine against the central order book (TWSE, TPEx, Nasdaq).
+    \item \textbf{Dealer (quote-driven) market}: dealers post quotes and commit to trade at them; customers trade with the dealer, not with each other (bond markets, many FX desks).
+    \item Auction markets suit liquid stocks with many competing orders; dealer markets suit institutional-size or infrequently traded instruments.
+    \item Most real venues are \textbf{hybrids}: the NYSE has both an order book and designated market makers; Taiwan's bond market combines quote requests with negotiated trading on TPEx.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Call Auctions}
+  \begin{itemize}
+    \item In a \textbf{call auction}, orders accumulate for a window, then execute all at a \emph{single} price that maximizes volume.
+    \item TWSE and TPEx run call auctions for the \textbf{opening} (09:00--09:05 accumulation) and the \textbf{closing} (13:25--13:30) of the regular session.
+    \item Benefits: dampens opening volatility, reduces the advantage of fast traders at the open, gives a robust reference price at the close (used by index funds).
+    \item During the continuous session, matching is \textbf{price-time priority}: best price first; at equal price, earliest order first.
+  \end{itemize}
+  \begin{alertblock}{Practical Note}
+    Placing orders during the closing-auction window means accepting the single auction price --- useful for index-tracking trades.
+  \end{alertblock}
+\end{frame}
+
+\section{The Limit Order Book}
+
+\begin{frame}{Inside the Limit Order Book: A Worked Example}
+  \begin{columns}
+    \column{0.52\textwidth}
+    \small
+    \begin{tabular}{rrr}
+      \multicolumn{3}{c}{\textbf{Asks (sellers)}} \\
+      \toprule
+      Price & Size & Cumulative \\
+      \midrule
+      50.20 & 150 & 250 \\
+      50.10 & 100 & 100 \\
+      \midrule
+      \multicolumn{3}{c}{Spread $=0.10$} \\
+      \midrule
+      49.90 & 200 & 200 \\
+      49.80 & 300 & 500 \\
+      \bottomrule
+      \multicolumn{3}{c}{\textbf{Bids (buyers)}} \\
+    \end{tabular}
+    \column{0.44\textwidth}
+    \begin{itemize}
+      \item Best bid 49.90, best ask 50.10.
+      \item A \textbf{market buy of 250 shares} sweeps: 100 at 50.10, then 150 at 50.20.
+      \item Fill price is volume-weighted: $(100 \times 50.10 + 150 \times 50.20)/250 = 50.16$.
+    \end{itemize}
+  \end{columns}
+  \begin{block}{Lesson}
+    Average fill worsens with size: the \textbf{market impact} of a trade reflects the book's depth, not just the top-of-book quote.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Market Depth and Liquidity}
+  \begin{itemize}
+    \item Liquidity has three dimensions:
+    \begin{itemize}
+      \item \textbf{Tightness}: small spread between bid and ask.
+      \item \textbf{Depth}: large quantities available near the touch.
+      \item \textbf{Resiliency}: the book refills quickly after a large trade.
+    \end{itemize}
+    \item Depth can be read from cumulative quantity columns in the order book.
+    \item Thin stocks may look cheap to trade at the top of book but cost far more in impact for institutional size.
+    \item Taiwan disclosure: full five-level bid/ask depth is broadcast to all investors, a fairly transparent design.
+  \end{itemize}
+\end{frame}
+
+\section{Transaction Costs}
+
+\begin{frame}{The Bid-Ask Spread}
+  \begin{itemize}
+    \item The spread is the round-trip cost of immediate dealing: buy at the ask, sell at the bid.
+    \item Spread components:
+    \begin{itemize}
+      \item \textbf{Order-processing costs}: fixed costs of handling trades.
+      \item \textbf{Inventory risk}: dealers demand compensation for holding unhedged positions.
+      \item \textbf{Adverse selection}: quotes protect dealers against trading with better-informed counterparties.
+    \end{itemize}
+    \item Spreads widen with volatility, with information asymmetry, and when prices are low (fixed costs per share matter more).
+    \item Example: bid 49.90 / ask 50.10 gives a spread of $0.20$, or $0.20/50.10 \approx 0.40\%$ of price.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Round-Trip Transaction Cost: A Worked Example}
+  \begin{itemize}
+    \item Buy 1{,}000 shares at the ask of NT\$50.10 and later sell at a bid of NT\$50.30 (price moved in your favor).
+    \item Price gain: $1{,}000 \times (50.30-50.10) = $ NT\$200.
+    \item But the trade was executed against the spread both ways:
+    \begin{itemize}
+      \item Buy at 50.10 while the mid was 50.00: paid NT\$100 in half-spread.
+      \item Sell at 50.30 while the new mid was 50.40: paid NT\$100 in half-spread.
+    \end{itemize}
+    \item Add commissions (say 0.14\% each way, minimum fee applies) and the 0.3\% securities transaction tax on the sale in Taiwan: $1{,}000 \times 50.30 \times 0.3\% \approx$ NT\$151.
+    \item Net result: $200 - 200 - (\text{commissions}) - 151 < 0$ --- the position lost money despite ``winning'' NT\$0.20 per share.
+  \end{itemize}
+\end{frame}
+
+\section{Trading Rules in Practice}
+
+\begin{frame}{TWSE and TPEx Trading Rules}
+  \begin{itemize}
+    \item \textbf{Price limit}: $\pm 10\%$ around the previous close (no daily limit is fatal to stop-loss strategies near the band).
+    \item \textbf{Tick sizes}: graduated, for example NT\$0.01 for prices below NT\$10, NT\$0.05 for NT\$10--50, NT\$0.10 for NT\$50--100, NT\$0.50 for NT\$100--500, NT\$1.00 for NT\$500--1{,}000, and NT\$5.00 above NT\$1{,}000.
+    \item Regular session 09:00--13:30; opening and closing call auctions; odd-lot and after-hours sessions with separate matching.
+    \item Order size: regular board trades in board lots of \textbf{100 shares}; Taiwan quotes prices per share while orders are placed in multiples of one lot.
+    \item \textbf{Day trading} (buy-and-sell-same-day on borrowed shares) is allowed on eligible securities with broker credit approval.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Odd-Lot Trading in Taiwan}
+  \begin{itemize}
+    \item Trades smaller than one board lot (fewer than 100 shares) go to the \textbf{odd-lot market}.
+    \item Since 2021, odd lots match \textbf{intraday in near-real time} (previously only at fixed intervals), making small investing much more flexible.
+    \item Odd-lot prices are derived from the regular-market bid/ask; there is a separate price limit and a late session (13:40--14:30).
+    \item Popular with young investors buying high-priced chipmakers (for example, shares trading above NT\$1{,}000) in bite-size amounts.
+  \end{itemize}
+  \begin{block}{Practice Point}
+    Odd-lot liquidity is thinner than the board lot market; place limit orders and allow time for matching.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Choosing an Order Strategy}
+  \begin{itemize}
+    \item \textbf{Small trade, liquid stock}: market order or aggressive limit at the ask --- speed dominates.
+    \item \textbf{Large trade}: work the order --- slice it, use limit orders, and watch the depth columns; consider the closing auction.
+    \item \textbf{Limit-averse investor}: remember the two risks: a market order risks bad prices; a limit order risks missing a re-rating.
+    \item Always check the spread relative to your expected holding-period return: paying a 0.5\% round trip for a 2\% target gain is expensive.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Market orders buy execution certainty at the cost of price uncertainty; limit orders do the reverse; stop orders convert price levels into market exposure.
+    \item Continuous auction markets match orders by price-time priority in a central book; dealer markets rely on posted quotes.
+    \item Call auctions at the open and close (TWSE: 09:00--09:05 and 13:25--13:30) set single reference prices.
+    \item The limit order book reveals depth; realized cost includes spread, impact, commissions, and taxes.
+    \item Taiwan specifics: $\pm 10\%$ price bands, graduated ticks, 100-share board lots, intraday odd-lot matching, and a 0.3\% securities transaction tax on sales.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4 moves from mechanics to strategy: building and measuring a stock portfolio, with worked index and beta calculations.
+  \end{block}
+\end{frame}
+
+\end{document}

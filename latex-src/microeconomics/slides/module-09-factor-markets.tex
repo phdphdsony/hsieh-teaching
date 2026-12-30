@@ -1,0 +1,363 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 9]{Module 9: Factor Markets}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Competitive Factor Markets}
+
+\begin{frame}{Factor Demand: The MRP Condition}
+  \begin{block}{Marginal Revenue Product}
+    \[
+      MRP_L = MP_L \times MR
+    \]
+    the extra revenue from hiring one more unit of labor. A competitive
+    firm hires until
+    \[
+      MRP_L = w \quad (\text{and } MRP_K = r \text{ for capital}).
+    \]
+  \end{block}
+  \begin{itemize}
+    \item In a \emph{competitive product market}, $MR = P$, so
+          $MRP_L = P \times MP_L$: the value of the marginal product.
+    \item In a \emph{monopoly}, $MR < P$, so the monopolist hires less at
+          any wage: less labor, higher product price, lower output.
+    \item Logic: hiring is profitable while the marginal worker brings in
+          more revenue than she costs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: How Many Workers to Hire?}
+  A competitive firm sells output at $P = \$5$ and pays wage $w = \$30$.
+  \begin{center}
+    \begin{tabular}{cccc}
+      \toprule
+      Labor $L$ & $MP_L$ & $MRP_L = 5\,MP_L$ & Compare to $w = 30$ \\
+      \midrule
+      1 & 10 & 50 & hire \\
+      2 & 8  & 40 & hire \\
+      3 & 6  & 30 & indifferent: stop here \\
+      4 & 4  & 20 & do not hire \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Optimal employment: $L^* = 3$ workers, where $MRP_L = w$ exactly.
+    \item Diminishing marginal product makes the MRP curve fall---it is the
+          firm's \textbf{factor demand curve}.
+    \item If the wage fell to \$20, employment would rise to 4 workers;
+          if the product price rose to \$8, MRP would rise and so would
+          hiring.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Derived Demand for Factors}
+  \begin{itemize}
+    \item Factor demand is \textbf{derived} from the demand for the products
+          the factors produce: nurses are demanded because health care is.
+    \item Shifts in product demand shift factor demand in the same
+          direction: a construction boom raises demand for welders and
+          cement.
+    \item Elasticity of factor demand depends on:
+      \begin{itemize}
+        \item the elasticity of product demand,
+        \item the substitutability between factors (capital for labor),
+        \item the factor's share of total cost,
+        \item the supply elasticity of other factors.
+      \end{itemize}
+    \item Market factor demand: summing firm demands requires care---as all
+          firms expand, product prices fall, so the market curve is steeper
+          than a naive horizontal sum.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Supply of Labor: Work--Leisure Choice}
+  \begin{itemize}
+    \item A worker chooses between leisure (a normal good) and consumption
+          bought with wage income; the wage is the \emph{price of leisure}.
+    \item A wage increase has two opposing effects:
+      \begin{itemize}
+        \item \textbf{Substitution effect}: leisure is dearer---work more.
+        \item \textbf{Income effect}: richer---consume more leisure, work
+              less.
+      \end{itemize}
+    \item \textbf{Backward-bending labor supply}: at low wages the
+          substitution effect dominates (supply rises with wage); at high
+          wages the income effect dominates (supply falls as wage rises).
+    \item Empirical evidence: male labor supply bends backward at moderate
+          wages; female labor supply more responsive overall.
+  \end{itemize}
+  \begin{center}
+    \begin{tikzpicture}[scale=0.5]
+      \draw[->] (0,0) -- (5.6,0) node[below] {hours worked};
+      \draw[->] (0,0) -- (0,4.0) node[left] {wage};
+      \draw[very thick,NTHUPurple] plot[smooth] coordinates
+        {(0.5,0.6) (1.5,1.8) (2.4,2.7) (3.0,2.9) (3.6,2.8) (4.2,2.4) (4.7,1.9)};
+      \node[right] at (4.6,1.7) {backward bend};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Equilibrium in a Competitive Labor Market}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.52]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$L$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$w$};
+        \draw[very thick,NTHUPurple] (0.5,3.8) -- (5.0,0.6) node[below] {$D$ (MRP)};
+        \draw[very thick,NTHUGold] (0.5,0.6) -- (5.0,3.8) node[above] {$S$};
+        \draw[dashed] (0,2.2) -- (2.75,2.2) -- (2.75,0);
+        \node[left] at (0,2.2) {$w^*$};
+        \node[below] at (2.75,0) {$L^*$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Market demand is the (careful) sum of MRP curves; market supply
+            is the sum of individual labor supplies.
+      \item Equilibrium wage $w^*$ equates demand and supply: $w^*$ equals
+            the marginal product's value in the \emph{last} employment.
+      \item \textbf{Pay equals productivity} is an equilibrium statement,
+            not an assumption: firms with MRP $> w$ expand hiring, pushing
+            the wage up.
+      \item Minimum wage above $w^*$ causes unemployment among less-skilled
+            workers in this model; below $w^*$ it has no effect.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\section{Factor Markets with Market Power}
+
+\begin{frame}{Monopsony: A Single Buyer of Labor}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.5]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$L$};
+        \draw[->] (0,0) -- (0,4.6) node[left] {$w$};
+        \draw[very thick,NTHUPurple] (0.5,4.4) -- (4.6,2.4) node[right] {MRP};
+        \draw[very thick,NTHUGold] (0.5,1.0) -- (4.8,2.2) node[right] {$S$};
+        \draw[very thick,NTHUPurple!60] (0.5,1.0) -- (4.8,3.3) node[right] {MFC};
+        \draw[dashed] (3.0,3.3) -- (3.0,0);
+        \draw[dashed] (3.0,1.75) -- (0,1.75);
+        \node[left] at (0,1.75) {$w_m$};
+        \node[left] at (0,3.3) {};
+        \node[below] at (3.0,0) {$L_m$};
+        \node[fill,circle,inner sep=1.1pt,NTHUPurple!60] at (3.0,3.3) {};
+        \node[fill,circle,inner sep=1.1pt,NTHUGold] at (3.0,1.75) {};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item A \textbf{monopsonist} faces the upward labor supply curve:
+            hiring more workers requires raising the wage for \emph{all}
+            workers.
+      \item Marginal factor cost exceeds the wage: $MFC > w$ (MFC has twice
+            the slope of a linear supply curve).
+      \item Hiring rule: $MFC = MRP$ (at a smaller $L$ than competitive);
+            the wage paid is read off the \emph{supply} curve, below MRP.
+      \item Result: fewer workers and lower wages than in a competitive
+            market---the mirror image of monopoly.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Monopsony Hiring}
+  \textbf{Problem.} Labor supply: $w = 10 + 2L$. MRP:
+  $MRP = 46 - 2L$.
+  \begin{enumerate}
+    \item Marginal factor cost: $MFC = 10 + 4L$ (twice the slope of
+          supply).
+    \item Monopsony hiring: $MFC = MRP$:
+          $10 + 4L = 46 - 2L \Rightarrow L_m = 6$.
+    \item Monopsony wage (from supply):
+          $w_m = 10 + 2(6) = \$22$.
+    \item Competitive benchmark: $MRP = S$:
+          $46 - 2L = 10 + 2L \Rightarrow L_c = 9$, $w_c = \$28$.
+  \end{enumerate}
+  \begin{alertblock}{The Monopsony Wedge}
+    Six workers are hired at \$22 instead of nine at \$28: both employment
+    and wages are depressed, producing a deadweight loss. This logic
+    underpins modern debates on employer concentration in local labor
+    markets.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Bargaining Power and Bilateral Monopoly}
+  \begin{itemize}
+    \item \textbf{Bilateral monopoly}: a monopsonist faces a monopoly
+          seller (e.g., a union representing all workers).
+    \item Outcomes are indeterminate within a range: the union wants a high
+          wage (monopoly behavior), the firm a low wage; the result depends
+          on \textbf{bargaining power}.
+    \item Plausible outcomes lie between the two unilateral solutions, and
+          combined power can even raise employment relative to monopsony (a
+          union minimum wage can offset monopsony under-hiring).
+    \item Real-world institutions---unions, minimum wages, public-sector
+          pay scales---shape where within the bargaining range wages land.
+    \item This is a rare case where a legal wage floor can raise both wages
+          and employment, if monopsony power is real.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Economic Rent}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.5]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$L$};
+        \draw[->] (0,0) -- (0,4.4) node[left] {$w$};
+        \draw[very thick,NTHUGold] (0.5,0.6) -- (5.0,3.6) node[above] {$S$};
+        \draw[very thick,NTHUPurple] (0.5,3.6) -- (5.0,0.9) node[below] {$D$};
+        \fill[NTHUPurple!30] (0,2.3) -- (2.9,2.3) -- (0.7,1.0) -- cycle;
+        \draw[dashed] (0,2.3) -- (2.9,2.3) -- (2.9,0);
+        \node[left] at (0,2.3) {$w^*$};
+        \node[below] at (2.9,0) {$L^*$};
+        \node at (1.4,2.0) {rent};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{block}{Definition}
+      \textbf{Economic rent} is the payment to a factor above the minimum
+      needed to keep it in its current use: the area above the supply curve
+      and below the factor price.
+    \end{block}
+    \begin{itemize}
+      \item Highly inelastic supply $\Rightarrow$ most earnings are rent
+            (top athletes, prime real estate, scarce executive talent).
+      \item A tax on pure rent does not change the quantity supplied---the
+            classic ``land tax'' argument of Henry George.
+      \item Rent-seeking (competing to obtain rents created by policy) is a
+            social waste.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\section{Capital Markets}
+
+\begin{frame}{Capital: Rental Markets and the User Cost}
+  \begin{itemize}
+    \item Firms can rent capital services or buy capital goods; both reduce
+          to a common price per period.
+    \item \textbf{User cost of capital}:
+          \[
+            \text{user cost} = \text{depreciation}
+            + \text{interest on funds tied up},
+          \]
+          e.g., a machine costing \$10{,}000, depreciating 10 percent per
+          year, with interest 5 percent: user cost
+          $= 1{,}000 + 500 = \$1{,}500$ per year.
+    \item Capital demand: same MRP logic---rent capital until
+          $MRP_K = $ user cost.
+    \item In equilibrium, the rental rate equals the user cost; higher
+          interest rates raise user cost and lower the desired capital
+          stock.
+    \item This links monetary policy (interest rates) to business
+          investment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Present Discounted Value}
+  \begin{block}{PDV Formula}
+    \[
+      PDV = \frac{FV_1}{(1+R)} + \frac{FV_2}{(1+R)^2}
+            + \frac{FV_3}{(1+R)^3} + \cdots
+      \qquad
+      \text{Perpetuity: } PDV = \frac{FV}{R}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Money in the future is worth less than money today; the interest
+          rate is the exchange rate between them.
+    \item Example: \$100 next year at $R = 5\%$ is worth
+          $100/1.05 = \$95.24$ today.
+    \item A perpetuity paying \$100 per year at 5 percent is worth
+          $100/0.05 = \$2{,}000$.
+    \item NPV rule: undertake an investment if PDV of returns exceeds its
+          cost---the same condition as $MRP_K >$ user cost, viewed through
+          time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Equilibrium in the Capital Market}
+  \begin{itemize}
+    \item The interest rate equates the supply of funds (household saving)
+          with demand for funds (firms investing in capital).
+    \item \textbf{Supply side}: saving responds to interest rates, income,
+          and preferences for present vs.\ future consumption.
+    \item \textbf{Demand side}: derived from capital's MRP---more capital
+          lowers its marginal product, so the demand curve slopes down.
+    \item Why rates differ across assets: \textbf{risk} (Module 4's risk
+          premia), \textbf{liquidity}, and tax treatment.
+    \item In a risky world, risky assets must offer higher expected returns;
+          the safe rate is the floor of the structure of interest rates.
+  \end{itemize}
+  \begin{block}{Link Forward}
+    This equilibrium framework is the entry point to the investments course:
+    portfolio choice, the CAPM, and bond pricing all build on it.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Firms hire factors until marginal revenue product equals factor
+          price: $MRP_L = w$; the MRP curve \emph{is} the factor demand
+          curve (example: 3 workers at wage \$30 with $P = \$5$).
+    \item Factor demand is derived from product demand and shifts with it.
+    \item Labor supply reflects a work--leisure choice; income and
+          substitution effects conflict, producing a backward-bending supply
+          curve at high wages.
+    \item Monopsony hires where $MFC = MRP$, paying a wage below MRP:
+          example gave $L_m = 6$, $w_m = \$22$ versus $L_c = 9$,
+          $w_c = \$28$; bilateral monopoly outcomes depend on bargaining.
+    \item Economic rent is payment above the factor's reservation value;
+          it is largest where supply is inelastic.
+    \item Capital markets equate saving and investment; user cost and
+          present discounted value are the practical tools.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10 studies why markets fail: externalities, public goods, and
+    asymmetric information.
+  \end{block}
+\end{frame}
+
+\end{document}

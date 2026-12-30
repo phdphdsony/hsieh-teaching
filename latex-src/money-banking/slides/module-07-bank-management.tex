@@ -1,0 +1,287 @@
+% =========================================================
+% Money and Banking - Module 7: Bank Management
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Banking and the Management of Financial Institutions}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Bank Balance Sheet}
+
+\begin{frame}{The Bank Balance Sheet}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Liabilities (Sources of Funds)}
+      \begin{itemize}
+        \item Checkable deposits
+        \item Nontransaction deposits (savings, time deposits)
+        \item Borrowings (fed funds, discount loans, repos)
+        \item Bank capital
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Assets (Uses of Funds)}
+      \begin{itemize}
+        \item Reserves (required + excess)
+        \item Cash items in collection
+        \item Securities (government, agency)
+        \item Loans (the biggest asset)
+        \item Other assets
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \begin{block}{Accounting Identity}
+    \[
+      \text{Assets} = \text{Liabilities} + \text{Capital}
+    \]
+    Loans plus securities generate interest income; deposits plus borrowings generate interest expense; capital absorbs losses.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Basic Banking: Three T-Accounts}
+  \begin{itemize}
+    \item \textbf{Open a deposit}: depositor brings \$100 cash:
+      \[
+        +\$100 \text{ reserves}, \quad +\$100 \text{ checkable deposits}
+      \]
+    \item \textbf{Make a loan}: bank lends \$100:
+      \[
+        -\$100 \text{ reserves}, \quad +\$100 \text{ loans}
+      \]
+    \item \textbf{Check clears}: borrower spends the loan, check drawn on another bank:
+      \[
+        -\$100 \text{ deposits}, \quad -\$100 \text{ reserves}
+      \]
+  \end{itemize}
+  \begin{block}{Essential Insight}
+    A bank is profitable when the return on its assets (loans, securities) exceeds the cost of its liabilities (deposits, borrowings). ``Borrow short and lend long.''
+  \end{block}
+\end{frame}
+
+\section{Liquidity and Asset Management}
+
+\begin{frame}{Liquidity Management: Deposit Outflows}
+  Required reserve ratio $r = 10\%$. A depositor withdraws \$10 million.
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Bank Has \$10M Excess Reserves}
+      Before: reserves \$20M, deposits \$100M (required \$10M, excess \$10M).
+      After outflow: reserves \$10M, deposits \$90M, required \$9M.
+      \[
+        10 > 9 \quad \Rightarrow \quad \text{compliant, no action needed}
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Bank Has No Excess Reserves}
+      Before: reserves \$10M, deposits \$100M.
+      After outflow: reserves \$0, deposits \$90M, required \$9M.
+      \[
+        0 < 9 \quad \Rightarrow \quad \text{shortfall of } \$9M \text{!}
+      \]
+    \end{block}
+  \end{columns}
+  \begin{alertblock}{Liquidity Management}
+    The shortfall bank must act fast: borrow fed funds or discount loans, sell securities, call in loans, or raise capital -- each has a cost, so prudent banks hold reserves and secondary reserves in advance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing the Cheapest Liquidity Source}
+  The bank needs \$9 million overnight. Compare annualized costs:
+  \begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      Option & Rate & Cost of \$9M \\
+      \midrule
+      Borrow federal funds & 1.00\% & \$90{,}000 \\
+      Discount window loan & 1.25\% & \$112{,}500 \\
+      Sell securities (yield forgone 0.75\%) & 0.75\% & \$67{,}500 \\
+      Call in loans & $>$ several \% & largest (lost customers) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Decision Logic}
+    Selling secondary reserves is cheapest \emph{if} the bank holds a stock of them; borrowing is next; calling in loans is the last resort because it destroys customer relationships.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Asset Management and Liability Management}
+  \begin{block}{Asset Management Goals}
+    \begin{enumerate}
+      \item Find loans with low default risk and high return (screening and specialization).
+      \item Purchase securities with high return and low risk.
+      \item Diversify assets -- across borrowers, regions, and types.
+      \item Manage liquidity so the bank can meet reserve requirements without heavy cost.
+    \end{enumerate}
+  \end{block}
+  \begin{block}{Liability Management}
+    Borrow actively when lending opportunities appear: fed funds, negotiable CDs, repos, Eurodollars. Since the 1960s, banks \emph{target assets and chase liabilities} rather than the reverse.
+  \end{block}
+\end{frame}
+
+\section{Capital Adequacy}
+
+\begin{frame}{Worked Example: Bank Capital and Returns}
+  Assets \$100M, capital \$10M, net profit \$1M.
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Return on Assets (ROA)}
+      \[
+        ROA = \frac{1}{100} = 1\%
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Return on Equity (ROE)}
+      Equity multiplier $= 100/10 = 10$:
+      \[
+        ROE = 1\% \times 10 = 10\%
+      \]
+    \end{block}
+  \end{columns}
+  \begin{alertblock}{The Capital Trade-Off}
+    If capital rises to \$20M, $ROE$ falls to $1\% \times 5 = 5\%$: more capital is \emph{safer} (larger loss-absorbing buffer) but \emph{lower-return} per dollar of equity. Managers may sell assets or raise capital to hit ROE targets -- regulators require enough capital to protect depositors and taxpayers.
+  \end{alertblock}
+\end{frame}
+
+\section{Credit Risk Management}
+
+\begin{frame}{Screening, Monitoring, and Covenants}
+  \begin{itemize}
+    \item \textbf{Screening}: verify credit history, income, and collateral before lending; specialize in local firms and industries.
+    \item \textbf{Monitoring}: after lending, enforce \textbf{restrictive covenants} (limits on dividends, new borrowing, asset sales) to curb moral hazard.
+    \item \textbf{Long-term relationships}: accumulated information lowers screening costs over time and discourages borrower misbehavior.
+    \item \textbf{Loan commitments}: pre-agreed credit lines lock in relationships and give the bank first look at the borrower's finances.
+  \end{itemize}
+  \begin{block}{Collateral and Compensating Balances}
+    Pledged assets and required minimum deposits reduce the bank's loss in default and act as a screen against weak borrowers.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Credit Rationing}
+  \begin{itemize}
+    \item Adverse selection: raising the loan rate attracts \emph{riskier} borrowers -- exactly those most likely to default.
+  \end{itemize}
+  \begin{block}{Worked Logic}
+    At 10\%, safe borrowers (expected return 12\%) still borrow; at 25\%, safe borrowers leave, and the applicant pool tilts toward gamblers. Expected losses can \emph{rise} with the rate:
+    \[
+      E(\text{repayment}) = p \times \text{repayment} - \text{expected default cost}
+    \]
+    so the bank may maximize profit by lending the \emph{same amount} to fewer customers.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Credit rationing}: banks refuse to lend to anyone at any rate (quantity rationing) or lend less than the amount requested -- a rational response to asymmetric information, not market failure.
+  \end{itemize}
+\end{frame}
+
+\section{Interest-Rate Risk}
+
+\begin{frame}{Income Gap Analysis}
+  \begin{block}{Gap Formula}
+    \[
+      GAP = RSA - RSL
+      \qquad
+      \Delta \text{Profit} = GAP \times \Delta i
+    \]
+    where RSA and RSL are rate-sensitive assets and liabilities.
+  \end{block}
+  \begin{block}{Worked Example}
+    Bank with RSA \$20M and RSL \$50M:
+    \[
+      GAP = 20 - 50 = -\$30M
+    \]
+    If rates rise by 5 percentage points:
+    \[
+      \Delta \text{Profit} = (-30M) \times 0.05 = -\$1.5M
+    \]
+    Liabilities reprice faster than assets, so rising rates squeeze profit.
+  \end{block}
+  \begin{itemize}
+    \item Remedies: shorten asset maturities, lengthen liability maturities, or hedge with swaps.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Duration Gap Analysis}
+  \begin{block}{Duration Approach}
+    Average duration of assets $DUR_A = 3$ years; liabilities $DUR_L = 2$ years; liabilities 90\% of assets ($L/A = 0.9$). Duration gap:
+    \[
+      DUR_{gap} = DUR_A - \frac{L}{A} \times DUR_L = 3 - 0.9 \times 2 = 1.2
+    \]
+    With assets \$100M, capital \$10M, $i = 10\%$, and $\Delta i = +5$ percentage points:
+    \[
+      \%\Delta NW \approx -1.2 \times \frac{0.05}{1.10} \approx -5.5\%
+      \quad\Rightarrow\quad
+      \Delta NW \approx -\$0.55M
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Duration analysis measures the hit to \emph{net worth}, not just annual profit -- a broader view of rate risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Off-Balance-Sheet Activities}
+  \begin{itemize}
+    \item \textbf{Fee income}: loan guarantees, letters of credit, servicing fees -- no balance-sheet asset, real risk.
+    \item \textbf{Loan sales}: originate-to-distribute; transfers risk but can weaken screening incentives.
+    \item \textbf{Securitization}: packaging loans into tradable securities (see the 2008 crisis in Module 6).
+    \item \textbf{Trading}: futures, options, swaps used to hedge -- or to speculate; trading losses have felled major banks.
+  \end{itemize}
+  \begin{alertblock}{Management Lesson}
+    Off-balance-sheet activities generate much of modern banks' profit, but they carry hidden credit, liquidity, and trading risk that must be measured and controlled.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The balance sheet links deposits and borrowings to reserves, securities, and loans; profit is the spread between asset and liability yields.
+    \item Liquidity management: deposit outflows must be met by reserves, borrowing, or asset sales -- each at a measurable cost.
+    \item Capital is a two-edged sword: safer banks (more capital) show lower ROE; regulators impose capital requirements.
+    \item Credit risk tools: screening, covenants, relationships, collateral -- and credit rationing when adverse selection bites.
+    \item Interest-rate risk: gap and duration analyses quantify profit and net-worth exposure; off-balance-sheet activities add fee income and hidden risk.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8: the central bank and how open market operations multiply into the money supply (Mishkin Ch.~13--14).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,229 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 4]{Module 4: Profitability Analysis --- ROA and ROE}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~4--5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Return on Assets}
+
+\begin{frame}{ROA: The Core Profitability Ratio}
+  \begin{block}{Definition}
+    $\text{ROA} = \dfrac{\text{Net income} + \text{Interest expense after tax} \; (1-t)}{\text{Average total assets}}$
+  \end{block}
+  \begin{itemize}
+    \item We add back after-tax interest so ROA measures the return on assets \textbf{regardless of financing}.
+    \item Numerator: income available to all capital providers (operating income measure).
+    \item Denominator: average assets, since assets change during the year.
+    \item ROA answers: how productive is the resource base the firm has assembled?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{ROA Disaggregation: Margin times Turnover}
+  \begin{block}{Key Identity}
+    $\text{ROA} = \underbrace{\frac{\text{NOPAT}}{\text{Sales}}}_{\text{Profit margin}} \times \underbrace{\frac{\text{Sales}}{\text{Average assets}}}_{\text{Asset turnover}}$
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Profit margin}: pricing power and cost control --- how much profit per dollar of sales.
+    \item \textbf{Asset turnover}: efficiency --- how many sales per dollar of assets.
+    \item Strategy shows up here: supermarkets (low margin, high turnover) vs.\ jewelers (high margin, low turnover).
+    \item Two roads to the same ROA --- identify which road the firm takes before judging it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Two Roads to 10 Percent}
+  Firm A (grocery): sales \$1{,}000; NOPAT \$20; assets \$200. Firm B (machinery): sales \$400; NOPAT \$40; assets \$400.
+  \begin{tabular}{lccc}
+    \toprule
+    & Margin & Turnover & ROA \\
+    \midrule
+    Firm A & $20/1000 = 2\%$ & $1000/200 = 5.0\times$ & $10\%$ \\
+    Firm B & $40/400 = 10\%$ & $400/400 = 1.0\times$ & $10\%$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{alertblock}{Interpretation}
+    Identical ROA, opposite business models. A margin drop from $2\%$ to $1\%$ halves A's ROA but only dent B slightly --- risk profiles differ too.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Drivers inside the Margin and the Turnover}
+  \begin{itemize}
+    \item Margin drivers: gross profit percentage, SG\&A control, tax rate, nonrecurring items.
+    \item Turnover drivers by asset class:
+      \begin{itemize}
+        \item Receivables turnover $=$ Sales / Average receivables (collection speed).
+        \item Inventory turnover $=$ COGS / Average inventory (stock efficiency).
+        \item Fixed asset turnover $=$ Sales / Average net PP\&E (capacity utilization).
+      \end{itemize}
+    \item Multiply the component turnovers' inverse (days) to build a \textbf{cash cycle} picture (Module 10).
+    \item Diagnose \emph{which} component moved when ROA changes over time.
+  \end{itemize}
+\end{frame}
+
+\section{Return on Equity and DuPont Analysis}
+
+\begin{frame}{ROE: Return to Shareholders}
+  \begin{block}{Definition}
+    $\text{ROE} = \dfrac{\text{Net income}}{\text{Average stockholders' equity}}$
+  \end{block}
+  \begin{itemize}
+    \item Measures the return earned on owners' invested capital.
+    \item Affected by operating performance \emph{and} by financing choices --- unlike ROA.
+    \item Benchmark: compare with the shareholders' required return (cost of equity). ROE above cost of equity creates value; below destroys it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three-Way DuPont Decomposition}
+  \begin{block}{The Identity}
+    $\text{ROE} = \underbrace{\frac{\text{NI}}{\text{Sales}}}_{\text{margin}} \times \underbrace{\frac{\text{Sales}}{\text{Assets}}}_{\text{turnover}} \times \underbrace{\frac{\text{Assets}}{\text{Equity}}}_{\text{leverage}}$
+  \end{block}
+  \begin{itemize}
+    \item The third term, assets/equity, is the \textbf{financial leverage} (equity) multiplier.
+    \item ROE $=$ ROA-style operating performance $\times$ a leverage amplifier.
+    \item Leverage raises ROE when asset returns exceed the cost of debt; it magnifies losses when they do not.
+    \item A rising ROE caused only by rising leverage is \textbf{not} improved performance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Five-Way DuPont Decomposition}
+  \begin{block}{The Identity}
+    $\text{ROE} = \frac{\text{NI}}{\text{EBIT}} \times \frac{\text{EBIT}}{\text{Sales}} \times \frac{\text{Sales}}{\text{Assets}} \times \frac{\text{Assets}}{\text{Equity}}$
+  \end{block}
+  \begin{itemize}
+    \item $\text{NI}/\text{EBIT}$: burden of interest and taxes (financing/tax cost).
+    \item $\text{EBIT}/\text{Sales}$: operating margin before financing effects.
+    \item Together they reveal \emph{why} margin changed: operations, financing, or tax.
+    \item Useful for comparing firms with different capital structures or tax situations.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Multi-Year Decomposition}
+  \begin{tabular}{lccc}
+    \toprule
+    & Year 1 & Year 2 & Year 3 \\
+    \midrule
+    Profit margin (NI/Sales) & $6\%$ & $6\%$ & $7\%$ \\
+    Asset turnover & $1.5\times$ & $1.6\times$ & $1.6\times$ \\
+    Leverage (Assets/Equity) & $2.0$ & $2.4$ & $2.4$ \\
+    \midrule
+    \textbf{ROE} & \textbf{$18.0\%$} & \textbf{$23.0\%$} & \textbf{$26.9\%$} \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Reading the Table}
+    Year 2's jump came from \textbf{leverage} ($2.0 \rightarrow 2.4$), not operations --- credit risk rose. Year 3's gain came from \textbf{margin} --- genuine improvement.
+  \end{block}
+\end{frame}
+
+\section{Leverage and Its Effects}
+
+\begin{frame}{Operating versus Financial Leverage}
+  \begin{itemize}
+    \item \textbf{Operating leverage}: proportion of fixed costs in the cost structure. High fixed costs $\Rightarrow$ small sales changes swing margins widely.
+    \item \textbf{Financial leverage}: use of debt. Interest is a \emph{fixed} financing cost --- amplifies returns to equity.
+    \item Degree of total leverage $=$ operating leverage $\times$ financial leverage.
+    \item Both leverage types raise \textbf{expected} ROE but also raise the \textbf{volatility} and the chance of distress.
+  \end{itemize}
+  \begin{alertblock}{Analyst Question}
+    Is the ROE driven by business excellence or by balance-sheet risk? Decompose before you praise.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Leverage Amplifies}
+  Assets \$100; EBIT \$12. Plan I: all equity. Plan II: \$60 debt at $8\%$, \$40 equity.
+  \begin{tabular}{lcc}
+    \toprule
+    & All Equity & With Debt \\
+    \midrule
+    EBIT & \$12.0 & \$12.0 \\
+    Interest & 0 & (4.8) \\
+    Pre-tax income & 12.0 & 7.2 \\
+    Income (tax $25\%$) & 9.0 & 5.4 \\
+    Equity & 100.0 & 40.0 \\
+    \midrule
+    \textbf{ROE} & \textbf{$9.0\%$} & \textbf{$13.5\%$} \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Return on assets ($12/100=12\%$) exceeds the after-tax cost of debt ($8\% \times 0.75 = 6\%$), so leverage lifts ROE.
+    \item If EBIT fell to \$4: all-equity ROE $3\%$; debt ROE only $1.5\%$ --- amplification cuts both ways.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Common Pitfalls in Profitability Analysis}
+  \begin{itemize}
+    \item Using year-end rather than average balances when the firm is growing.
+    \item Mixing operating and financing items: subtract interest from ROA's numerator but not ROE's.
+    \item Ignoring one-off items --- normalize income first (Module 2).
+    \item Comparing ROE across firms without checking leverage: the high-ROE firm may simply be the risky one.
+    \item Forgetting that segment analysis (divisions, regions) locates where margin or turnover actually moved.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    ROA & Return on assets, before financing effects \\
+    NOPAT & Net operating profit after tax \\
+    Asset turnover & Sales per dollar of assets \\
+    DuPont analysis & Decomposing ROE into margin, turnover, leverage \\
+    Equity multiplier & Assets / equity --- the leverage term \\
+    Operating leverage & Sensitivity from fixed operating costs \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item ROA measures asset productivity; decompose it into margin and turnover to find the source.
+    \item ROE adds financing effects; the DuPont identities separate operating, turnover, and leverage drivers.
+    \item Leverage (operating and financial) amplifies both returns and risk.
+    \item Multi-year decomposition reveals whether improvement is real or just more debt.
+    \item Always benchmark ROE against the cost of equity.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5 digs into working-capital accounting: revenue, receivables, and inventory.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,236 @@
+% =========================================================
+% Money and Banking - Module 3: The Behavior of Interest Rates
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: The Behavior of Interest Rates}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Determinants of Asset Demand}
+
+\begin{frame}{Determinants of Asset Demand}
+  \begin{block}{Theory of Portfolio Choice}
+    Holding everything else constant, the quantity demanded of an asset depends positively on wealth, on its expected return relative to alternatives, and on its liquidity relative to alternatives -- and negatively on its risk relative to alternatives.
+  \end{block}
+  \begin{center}
+    \begin{tabular}{lc}
+      \toprule
+      Variable & Change in Quantity Demanded \\
+      \midrule
+      Wealth & Rise \\
+      Expected return (relative to alternatives) & Rise \\
+      Risk (relative to alternatives) & Fall \\
+      Liquidity (relative to alternatives) & Rise \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing Between Two Assets}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Asset A}
+      Pays 10\% with probability $1/2$, 8\% with probability $1/2$:
+      \[
+        E(R_A) = \tfrac{1}{2}(10) + \tfrac{1}{2}(8) = 9\%
+      \]
+      Always close to 9\% -- low dispersion, low risk.
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Asset B}
+      Pays 12\% with probability $1/2$, 2\% with probability $1/2$:
+      \[
+        E(R_B) = \tfrac{1}{2}(12) + \tfrac{1}{2}(2) = 7\%
+      \]
+      High dispersion -- risky.
+    \end{block}
+  \end{columns}
+  \begin{block}{Conclusion}
+    A \textbf{risk-averse} investor chooses A: it has both the higher expected return \emph{and} the lower risk. Only if B's expected return compensated for its extra risk would a risk lover -- or an investor with better risk tolerance -- pick B.
+  \end{block}
+\end{frame}
+
+\section{Supply and Demand in the Bond Market}
+
+\begin{frame}{Equilibrium in the Bond Market}
+  \begin{itemize}
+    \item \textbf{Demand curve for bonds} slopes \emph{downward in price}: a lower bond price $P$ means a higher yield $i$ ($i \approx (F-P)/P$ for discount bonds), so more investors buy.
+    \item \textbf{Supply curve for bonds} slopes \emph{upward in price}: higher prices mean cheaper financing, so more firms issue bonds.
+    \item \textbf{Market equilibrium} occurs where quantity demanded equals quantity supplied.
+  \end{itemize}
+  \begin{block}{Remember the Inverse Mapping}
+    Every statement about ``price falling'' translates into ``interest rates rising,'' and vice versa. Both descriptions of the same event are valid.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Shifts in the Demand for Bonds}
+  \begin{itemize}
+    \item \textbf{Wealth} rises (e.g., economic growth) $\Rightarrow$ demand for bonds shifts right.
+    \item \textbf{Expected inflation} rises $\Rightarrow$ real return on bonds falls $\Rightarrow$ demand shifts left.
+    \item \textbf{Expected returns on alternative assets} rise (e.g., stock boom) $\Rightarrow$ bond demand shifts left.
+    \item \textbf{Relative risk} of bonds rises $\Rightarrow$ demand shifts left; \textbf{relative liquidity} of bonds rises $\Rightarrow$ demand shifts right.
+  \end{itemize}
+  \begin{alertblock}{Worked Mini-Example}
+    News that inflation will jump from 2\% to 4\%: bonds pay fixed dollars, so their real return falls by roughly 2 percentage points $\Rightarrow$ demand curve shifts \emph{left} $\Rightarrow$ bond price falls and interest rates rise.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Shifts in the Supply of Bonds}
+  \begin{itemize}
+    \item \textbf{Expected profitability of investment opportunities} rises (booms, new technology) $\Rightarrow$ firms borrow more $\Rightarrow$ supply shifts right.
+    \item \textbf{Expected inflation} rises $\Rightarrow$ real cost of borrowing falls $\Rightarrow$ supply shifts right.
+    \item \textbf{Government budget deficits} grow $\Rightarrow$ Treasury issues more bonds $\Rightarrow$ supply shifts right.
+  \end{itemize}
+  \begin{block}{Combine Both Effects of Expected Inflation}
+    Higher $\pi^e$ shifts demand \emph{left} and supply \emph{right} at the same time: bond prices unambiguously fall -- i.e., nominal interest rates rise.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: The Fisher Effect}
+  \begin{itemize}
+    \item Start: expected inflation $\pi^e = 2\%$, real rate $r = 2\%$, so $i = 4\%$.
+    \item News: $\pi^e$ rises permanently to $4\%$.
+  \end{itemize}
+  \begin{block}{Bond-Market Mechanics}
+    Demand shifts left (bondholders' real returns fall); supply shifts right (borrowing gets cheaper in real terms). Equilibrium price falls, and the nominal rate rises.
+  \end{block}
+  \begin{block}{Fisher Prediction}
+    \[
+      i_{\text{new}} \approx r + \pi^e_{\text{new}} = 2\% + 4\% = 6\%
+    \]
+    Nominal rates rise roughly one-for-one with expected inflation. Data across countries and decades strongly confirm this \textbf{Fisher effect}.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Business-Cycle Changes in Interest Rates}
+  \begin{itemize}
+    \item In an \textbf{expansion}: wealth and profits rise.
+      \begin{itemize}
+        \item Demand for bonds shifts right (wealth up).
+        \item Supply of bonds shifts right (investment opportunities up).
+        \item Bond price typically falls $\Rightarrow$ interest rates rise.
+      \end{itemize}
+    \item In a \textbf{recession}: both curves shift left; interest rates typically fall.
+  \end{itemize}
+  \begin{alertblock}{Worked Interpretation}
+    If quantity of bonds outstanding rises \emph{and} interest rates rise, the supply shift must have dominated the demand shift -- the standard business-cycle pattern.
+  \end{alertblock}
+\end{frame}
+
+\section{The Liquidity Preference Framework}
+
+\begin{frame}{Keynes's Liquidity Preference Framework}
+  \begin{itemize}
+    \item Instead of the bond market, analyze the \textbf{market for money}: equilibrium determines the interest rate.
+    \item \textbf{Demand for money}: households want money for transactions; holding money earns little or no interest, so when the interest rate $i$ rises, the quantity of money demanded falls -- money demand slopes \emph{downward in $i$}.
+    \item \textbf{Supply of money}: fixed by the central bank in the short run -- a vertical line at $M^S = \bar{M}$.
+    \item Equilibrium: money demand equals money supply at $i^*$.
+  \end{itemize}
+  \begin{alertblock}{Equivalence}
+    Because bonds and money are the only two assets, excess demand for money is the same event as excess supply of bonds. Both frameworks give identical predictions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Changes in Equilibrium: Liquidity Preference}
+  \begin{itemize}
+    \item \textbf{Income rises} $\Rightarrow$ money demand shifts right $\Rightarrow$ $i$ rises.
+    \item \textbf{Price level rises} $\Rightarrow$ people need more money for transactions $\Rightarrow$ $i$ rises.
+    \item \textbf{Money supply increases} $\Rightarrow$ vertical supply shifts right $\Rightarrow$ $i$ falls: the \textbf{liquidity effect}.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Money stock \$1{,}000 billion, equilibrium $i = 10\%$. The central bank expands $M^S$ by 10\%. Immediately, $i$ falls (say to $5\%$). Over time, however, three forces push $i$ back up: higher \emph{income}, a higher \emph{price level}, and higher \emph{expected inflation}.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Short-Run and Long-Run Effects of Money Growth}
+  \begin{itemize}
+    \item \textbf{Liquidity effect} (immediate): money growth lowers $i$.
+    \item \textbf{Income effect}: faster money growth raises nominal income, lifting money demand and $i$.
+    \item \textbf{Price-level effect}: prices eventually rise, raising money demand and $i$.
+    \item \textbf{Expected-inflation effect} (Fisher effect): persistent money growth raises $\pi^e$ and $i$.
+  \end{itemize}
+  \begin{block}{Net Outcome}
+    The final level of interest rates after sustained money growth depends on the race between the liquidity effect and the inflation effects. Data usually show rates \emph{higher} within a few years of persistent monetary expansion.
+  \end{block}
+\end{frame}
+
+\section{Applications and Synthesis}
+
+\begin{frame}{Applications: Reading the News}
+  \begin{itemize}
+    \item \emph{``Deficit widens sharply.''} Supply of government bonds shifts right $\Rightarrow$ bond prices fall, interest rates rise.
+    \item \emph{``Central bank announces lower inflation target.''} Expected inflation falls $\Rightarrow$ demand shifts right, supply shifts left $\Rightarrow$ rates fall.
+    \item \emph{``Recession deepens.''} Demand and supply of bonds both shift left; wealth and investment fall $\Rightarrow$ rates typically fall.
+    \item \emph{``Central bank injects liquidity into the banking system.''} Liquidity preference: money supply shifts right $\Rightarrow$ short-term rates fall initially.
+  \end{itemize}
+  \begin{alertblock}{Method}
+    Ask: which curve shifts, which way, and which shift is bigger? That is the whole art of interest-rate forecasting.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Evidence and Caveats}
+  \begin{itemize}
+    \item \textbf{Fisher effect confirmed}: nominal rates track expected inflation closely over long samples and across countries.
+    \item \textbf{Business cycles confirmed}: interest rates rise in expansions and fall in recessions -- supply shifts dominate.
+    \item \textbf{Liquidity effect visible} mainly when inflation expectations are stable (early 1980s disinflation, 2008--2015 stimulus).
+  \end{itemize}
+  \begin{block}{Friedman's Critique of Liquidity Preference}
+    Milton Friedman argued money demand may be unstable and that risk matters for asset choice; the bond-market (portfolio-balance) view handles these better. Use both frameworks together.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Asset demand rises with wealth, relative expected return, and liquidity; it falls with relative risk.
+    \item In the bond market, demand slopes down and supply up in price; lower bond prices mean higher interest rates.
+    \item Higher expected inflation shifts bond demand left and supply right -- the Fisher effect raises nominal rates roughly one-for-one.
+    \item The liquidity preference framework reaches the same conclusions through the money market: money growth first lowers rates (liquidity effect) but income, price-level, and expected-inflation effects later push them up.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4 examines why rates differ \emph{across bonds}: default risk, liquidity, and maturity -- the risk and term structure of interest rates (Mishkin Ch.~6).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,256 @@
+% =========================================================
+% Module 1: Overview of Securities Markets and Securities Firms
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Overview of Securities Markets and Securities Firms}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Functions of Securities Markets}
+
+\begin{frame}{What Securities Markets Do}
+  \begin{itemize}
+    \item \textbf{Capital allocation}: channel savings from households into productive investment by firms and governments.
+    \item \textbf{Price discovery}: continuous trading aggregates dispersed information into market prices.
+    \item \textbf{Liquidity}: investors can convert holdings into cash quickly and at low cost.
+    \item \textbf{Risk sharing}: risky claims are distributed to the investors most willing and able to bear them.
+  \end{itemize}
+  \begin{block}{Core Economic Function}
+    Well-functioning securities markets lower the cost of capital: issuers can raise funds more cheaply when investors expect to trade their claims easily and at fair prices.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Why Market Structure Matters}
+  \begin{itemize}
+    \item Market \emph{microstructure} --- the rules, venues, and intermediaries of trading --- determines transaction costs.
+    \item Higher transaction costs and illiquidity are priced into required returns: investors demand compensation.
+    \item Small differences in trading frictions compound over time for active portfolios.
+    \item In Taiwan, retail investors account for a substantial share of TWSE turnover, so market design (order limits, price bands, odd-lot sessions) directly shapes the trading experience of ordinary households.
+  \end{itemize}
+\end{frame}
+
+\section{Primary and Secondary Markets}
+
+\begin{frame}{Primary Markets: New Issues}
+  \begin{block}{Definition}
+    The \textbf{primary market} is where securities are sold for the \emph{first time}; the issuer receives the proceeds.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Initial public offerings (IPOs)}: a private firm sells stock to the public for the first time.
+    \item \textbf{Seasoned equity offerings (SEOs)}: listed firms issue additional shares.
+    \item \textbf{Corporate and government bonds}: new debt issues.
+    \item The price in the primary market is set \emph{before} trading begins --- through negotiation with underwriters, bookbuilding, or auctions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Secondary Markets: Trading Outstanding Claims}
+  \begin{block}{Definition}
+    The \textbf{secondary market} is where previously issued securities are traded \emph{among investors}; the issuer receives no new funds.
+  \end{block}
+  \begin{itemize}
+    \item Provides \textbf{liquidity}: investors are willing to buy new issues only if they can later sell them.
+    \item Provides \textbf{continuous price discovery}: market prices update as news arrives.
+    \item Produces \textbf{information} that managers and investors use: the stock price is a report card on the firm.
+    \item Liquidity in the secondary market lowers the yield firms must offer in the primary market.
+  \end{itemize}
+\end{frame}
+
+\section{Exchanges versus OTC Markets}
+
+\begin{frame}{Organized Exchanges}
+  \begin{itemize}
+    \item A centralized venue with a \textbf{central limit order book (CLOB)}: all buy and sell orders meet at one point.
+    \item Traditionally an \textbf{auction market} with floor brokers and specialists; today almost fully electronic.
+    \item Imposes \textbf{listing requirements}: minimum capital, shareholder base, disclosure, and governance standards.
+    \item Examples: NYSE, Nasdaq (now organized as an exchange), Tokyo Stock Exchange, and the Taiwan Stock Exchange (TWSE).
+    \item Orders are matched by price-time priority in most modern exchanges, including TWSE.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Over-the-Counter (OTC) Markets}
+  \begin{itemize}
+    \item A \textbf{dealer market}: multiple dealers quote bid and ask prices; trades are negotiated bilaterally.
+    \item No central location --- historically a telephone network, today electronic quotation systems.
+    \item Lower listing standards; hosts small, new, or thinly traded firms.
+    \item Examples: the U.S. OTC market tiers (OTCQX, OTCQB, Pink), and in Taiwan the \textbf{TPEx} (Taipei Exchange) for emerging and creative-economy stocks.
+    \item Bonds and many derivatives trade predominantly OTC even in developed markets.
+  \end{itemize}
+  \begin{alertblock}{Key Point}
+    ``Exchange versus OTC'' is about \emph{how prices form} (order matching versus dealer quotes), not about prestige alone.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Exchange versus OTC: Comparison}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.2cm}p{5.4cm}p{5.4cm}}
+      \toprule
+      Feature & Exchange (e.g., TWSE) & OTC (e.g., TPEx) \\
+      \midrule
+      Price formation & Continuous auction in a central order book & Dealer quotes, negotiated trades \\
+      Transparency & Full depth displayed publicly & Quotes visible; trade detail can be limited \\
+      Entry standards & Strict listing and disclosure rules & Lighter requirements \\
+      Typical issuers & Established firms & Smaller, younger firms \\
+      Liquidity & Deeper, tighter spreads & Thinner, wider spreads \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item A firm may \textbf{migrate}: start on TPEx, then move to the TWSE main board once it meets stricter standards.
+  \end{itemize}
+\end{frame}
+
+\section{Functions of Securities Firms}
+
+\begin{frame}{Four Functions of Securities Firms}
+  \begin{itemize}
+    \item \textbf{Brokerage}: executes orders for clients and charges commissions.
+    \item \textbf{Dealing (market making)}: trades for its own account, quoting bid and ask prices and earning the spread.
+    \item \textbf{Underwriting (investment banking)}: helps issuers design and sell new securities in the primary market.
+    \item \textbf{Advisory}: provides investment advice, wealth management, and mergers-and-acquisitions counsel.
+  \end{itemize}
+  \begin{block}{Diversified Business Model}
+    Large firms combine all four functions; revenue diversification cushions them when any single business (for example, IPO activity) slows down.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Underwriting}
+  \begin{itemize}
+    \item The underwriter advises on \textbf{security design} (type, size, timing) and \textbf{pricing}.
+    \item \textbf{Syndicates}: a lead underwriter assembles a group of firms to share distribution work and risk.
+    \item In a \textbf{firm commitment}, the syndicate buys the entire issue and resells it --- bearing price risk.
+    \item In a \textbf{best efforts} arrangement, the firm only promises to sell as much as it can --- risk stays with the issuer.
+    \item Compensation is the \textbf{gross spread}: the difference between the price paid to the issuer and the public offering price (Module 2 gives worked numbers).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Brokerage Services}
+  \begin{itemize}
+    \item Brokers act as the investor's \textbf{agent}: they route orders to the best market and execute at the best available price.
+    \item Full-service brokers add research, advice, and relationships; discount brokers offer execution only.
+    \item Commission schedules are increasingly flat or negotiable; electronic channels dominate.
+    \item In Taiwan, retail investors place orders overwhelmingly through brokers' apps and web platforms; commission rates are competitive and many households use margin accounts (\emph{ding-ju} financing) provided through their brokers.
+    \item Brokers must verify customer identity, enforce margin rules, and forward settlement funds on schedule (Module 10).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dealing and Market Making}
+  \begin{itemize}
+    \item Dealers \textbf{stand ready to trade} from their own inventory: they buy at the bid and sell at the ask.
+    \item The \textbf{bid-ask spread} compensates for order-processing costs, inventory risk, and adverse selection (trading against better-informed counterparties).
+    \item Example: a dealer quotes \$100.05 bid / \$100.15 ask on a stock; buying and immediately selling 1{,}000 shares costs the customer the spread plus commissions.
+    \item Dealers manage inventory risk by hedging with related securities (index futures, options).
+    \item Exchange market makers and designated specialists have affirmative obligations to display quotes and maintain fair and orderly markets.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Advisory and Wealth Management}
+  \begin{itemize}
+    \item \textbf{Investment advisory}: recommendations on portfolios, asset allocation, and security selection.
+    \item \textbf{Discretionary mandates} (Taiwan's \emph{quan-quan wei-tuo}): clients delegate trading authority to a professional manager under an investment trust and advisory agreement.
+    \item \textbf{Wealth management}: planning services for high-net-worth clients --- retirement, tax, estate considerations.
+    \item Advisors owe clients \textbf{duties of care and loyalty}; suitability rules require recommendations matched to each client's profile (Module 10).
+  \end{itemize}
+\end{frame}
+
+\section{Industry Structure and Revenue}
+
+\begin{frame}{Revenue Sources of Securities Firms}
+  \begin{center}
+    \small
+    \begin{tabular}{p{5.6cm}p{8.6cm}}
+      \toprule
+      Business line & Revenue source \\
+      \midrule
+      Brokerage & Commissions on stock, bond, and fund trades \\
+      Dealing & Bid-ask spread and gains on the trading book \\
+      Underwriting & Gross spreads on IPOs, SEOs, and bond issues \\
+      Advisory & Asset-based fees, fixed planning fees \\
+      Margin lending & Interest on financing extended to clients \\
+      Proprietary trading & Profits from the firm's own positions \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Brokerage commissions are highly cyclical with trading volume; margin interest rises when markets are active.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Industry Structure and Competition}
+  \begin{itemize}
+    \item \textbf{Full-service houses} (integrated investment banks) versus \textbf{discount and online brokers} competing on price.
+    \item Fee compression: commissions have fallen toward zero in many markets, pushing firms toward advisory fees and margin lending.
+    \item Consolidation: scale lowers the cost of technology, compliance, and market data.
+    \item Financial technology entrants (robo-advisors, app-first brokers) intensify competition in retail distribution.
+    \item Regulation shapes entry: capital adequacy and licensing requirements create barriers but protect customers (Module 10).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Securities Industry in Taiwan: A Snapshot}
+  \begin{itemize}
+    \item Two main boards: the \textbf{TWSE} for main-board stocks and the \textbf{TPEx} for emerging stocks; both operate central order books.
+    \item Trading hours: regular session 09:00--13:30 with a closing auction (13:25--13:30); after-hours odd-lot session.
+    \item \textbf{Retail-heavy market}: individual investors generate a majority of turnover, so broker choice and commission plans matter to households.
+    \item Domestic securities firms dominate brokerage; foreign firms are strong in institutional sales, derivatives, and underwriting.
+    \item Active derivatives market on the TAIFEX (Taiwan Futures Exchange): index futures, index options, and single-stock futures and options.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Securities markets channel savings to investment, discover prices, and supply liquidity; structure affects transaction costs and the cost of capital.
+    \item Primary markets transfer funds to issuers; secondary markets transfer ownership among investors and make the primary market viable.
+    \item Exchanges match orders in a central book; OTC markets rely on dealer quotes.
+    \item Securities firms earn revenue from brokerage, dealing, underwriting, advisory, and margin lending.
+    \item Taiwan's market features two boards (TWSE, TPEx), strong retail participation, and an active futures exchange.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 2 walks through the issuance process: IPOs, bookbuilding, underwriting contracts, and the cost of going public.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,307 @@
+% =========================================================
+% Module 4: Managing Cash and Liquid Assets
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 4
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Managing Cash and Liquid Assets}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Role of Liquid Assets}
+
+\begin{frame}{Why Hold Liquid Assets?}
+  \begin{block}{Liquidity}
+    An asset is \emph{liquid} if it can be converted to full market value quickly, with low transaction cost and little risk of loss.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Emergency buffer}: job loss, illness, urgent repairs --- shocks arrive without warning and do not accept payment in mutual fund shares at a loss.
+    \item \textbf{Planned spending}: monthly bills and seasonal outlays (tuition, travel).
+    \item \textbf{Opportunity fund}: cash lets you act on bargains without selling long-term assets.
+    \item \textbf{Safety of principal}: liquid holdings avoid the price risk that bonds and stocks carry over short horizons.
+  \end{itemize}
+  \begin{alertblock}{The Cost}
+    Liquidity is expensive: cash earns the \emph{lowest} returns in the economy. Hold enough for safety --- but no more than that.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Emergency Funds: How Much Is Enough?}
+  \begin{itemize}
+    \item \textbf{Baseline rule of thumb}: 3 to 6 months of essential expenses (not income) in safe, liquid form.
+    \item \textbf{Six months or more} when:
+      \begin{itemize}
+        \item You are a single earner, self-employed, or in a volatile industry.
+        \item Family obligations or health risks are elevated.
+      \end{itemize}
+    \item \textbf{Two to three months} may suffice for dual-income, stable-salary households with strong safety nets.
+    \item \textbf{Compute the target}: essential expenses \$4{,}000/month $\times$ 4 months $= \$16{,}000$.
+    \item \textbf{Build it gradually}: automatic monthly transfers until the target is reached; then redirect the flow to investing.
+  \end{itemize}
+  \begin{block}{Not Too Much}
+    Reserves far beyond the target are a drag: at $3\%$ deposit rates and $6\%$ long-run investment returns, every extra \$10{,}000 of idle cash forgoes roughly \$300 per year.
+  \end{block}
+\end{frame}
+
+\section{Where to Keep Cash}
+
+\begin{frame}{Depository and Nondepository Institutions}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Depository institutions}
+      \begin{itemize}
+        \item Commercial banks
+        \item Savings institutions
+        \item Credit unions (member-owned)
+      \end{itemize}
+      Take deposits and make loans; balances may be covered by deposit insurance.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Nondepository institutions}
+      \begin{itemize}
+        \item Money market mutual funds
+        \item Brokerage cash programs
+        \item Government bill markets
+      \end{itemize}
+      Pools and instruments that pay market rates; \emph{not} bank deposits and \emph{not} covered by deposit insurance.
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item Compare on four dimensions: \textbf{yield}, \textbf{liquidity}, \textbf{safety}, and \textbf{fees/minimums}.
+    \item Online institutions often pay materially higher deposit rates than branches --- check before parking cash.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Deposit Accounts Compared}
+  \begin{table}
+    \small
+    \begin{tabular}{p{2.6cm}p{2.2cm}p{2.2cm}p{4.4cm}}
+      \toprule
+      Account & Yield & Liquidity & Best Use \\
+      \midrule
+      Checking    & Very low & Immediate & Transaction balance, bill payment \\
+      Savings     & Low      & Immediate & Core emergency reserve \\
+      Money market deposit account & Low--moderate & Immediate to 1 day & Larger idle balances \\
+      Certificate of deposit & Moderate & Fixed term, penalty for early exit & Funds with a known idle date \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Watch \textbf{fees and minimum balances}: a monthly charge can erase the entire yield on a small balance.
+    \item Promotional ``teaser'' rates on new accounts usually revert --- read the schedule.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Money Market Instruments}
+  Short-term wholesale instruments that money market funds buy:
+  \begin{itemize}
+    \item \textbf{Treasury bills}: government IOUs maturing in days to one year; deepest, safest market; often exempt from some taxes.
+    \item \textbf{Commercial paper}: unsecured corporate debt, typically under 270 days; slightly higher yield, slightly higher risk.
+    \item \textbf{Negotiable certificates of deposit}: large bank CDs traded in the market.
+    \item \textbf{Repo and interbank instruments}: overnight collateralized lending that keeps the market liquid.
+  \end{itemize}
+  \begin{block}{Access for Households}
+    Households usually reach these markets \emph{indirectly}, through a money market mutual fund --- a pool holding the instruments above and paying a floating short-term rate, with same-day or next-day access.
+  \end{block}
+\end{frame}
+
+\section{Comparing Yields}
+
+\begin{frame}[shrink=8]{APR versus APY: Worked Example}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \textbf{APR} (nominal annual rate): the stated, simple rate.
+      \item \textbf{APY} (effective annual yield): the rate you actually earn after intra-year compounding.
+    \end{itemize}
+    \begin{equation}
+      APY = \left(1 + \frac{APR}{m}\right)^{m} - 1
+    \end{equation}
+    where $m$ is the number of compounding periods per year.
+  \end{block}
+  \textbf{Example}: deposit pays $3\%$ APR compounded monthly ($m=12$):
+  \begin{equation*}
+    APY = \left(1 + \tfrac{0.03}{12}\right)^{12} - 1 = (1.0025)^{12} - 1 \approx 3.04\%
+  \end{equation*}
+  \begin{itemize}
+    \item Compare accounts by \textbf{APY}: offers quoting the same ``$3\%$'' can differ once compounding differs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Deposit Insurance}
+  \begin{itemize}
+    \item Government deposit insurance (administered by national deposit-insurance agencies) protects bank deposits up to a \textbf{per-depositor, per-institution cap}.
+    \item Coverage typically includes checking, savings, money market \emph{deposit} accounts, and CDs at insured banks.
+    \item \textbf{Not covered}: stocks, bonds, mutual funds, money market \emph{mutual funds}, life insurance, and crypto --- even when sold through a bank.
+    \item \textbf{Practical rules}:
+      \begin{itemize}
+        \item Spread balances across institutions if you exceed the cap.
+        \item Remember the cap applies per institution, not per account.
+        \item Joint accounts often receive separate coverage allocations.
+      \end{itemize}
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    Insurance turns bank failure risk into a non-issue for the emergency fund --- one more reason the core reserve belongs in insured deposits, not in market instruments.
+  \end{alertblock}
+\end{frame}
+
+\section{Certificates of Deposit and Laddering}
+
+\begin{frame}{Certificates of Deposit}
+  \begin{itemize}
+    \item A \textbf{CD} locks a deposit for a fixed term (e.g., 3, 6, 12, 24 months) at a fixed rate.
+    \item In exchange for giving up liquidity, the CD pays \textbf{more} than ordinary savings.
+    \item \textbf{Early withdrawal penalty} typically costs several months of interest --- effectively cutting yield.
+    \item \textbf{CD yield curve}: longer terms generally pay higher rates --- but not always; when short rates exceed long rates, short CDs are the better deal.
+    \item \textbf{Decision rule}: commit to a CD only money you are confident you will \emph{not} need before maturity.
+  \end{itemize}
+  \begin{block}{Term Structure Check}
+    Before buying, compare the CD rate to a money market fund: if the difference is under about half a percentage point, liquidity may be worth more than the extra yield.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: CD Laddering}
+  \textbf{Problem}: \$30{,}000 of reserves that you want to earn more than savings rates, without ever losing access for long.
+  \begin{itemize}
+    \item Split into five equal \$6{,}000 CDs maturing in 1, 2, 3, 4, and 5 years.
+    \item Each year one CD matures: spend it, or roll it into a new \textbf{5-year} CD.
+    \item After five years the whole ladder consists of 5-year-rate CDs, and \textbf{one-fifth of the money matures every year}.
+  \end{itemize}
+  \begin{table}
+    \small
+    \begin{tabular}{cll}
+      \toprule
+      Year & Matures & New purchase \\
+      \midrule
+      1 & 1-year CD & New 5-year CD \\
+      2 & 2-year CD & New 5-year CD \\
+      \dots & \dots & \dots \\
+      5 & 5-year CD & New 5-year CD (ladder complete) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Laddering captures \textbf{long-term yields} while keeping \textbf{short-term access}: it averages your rate across the curve and reduces reinvestment timing risk.
+  \end{itemize}
+\end{frame}
+
+\section{Building the Reserve}
+
+\begin{frame}{Liquidity versus Yield: The Trade-Off}
+  \begin{table}
+    \small
+    \begin{tabular}{llll}
+      \toprule
+      Vehicle & Yield & Liquidity & Risk of loss \\
+      \midrule
+      Checking          & Very low  & Perfect & None (insured) \\
+      Savings account   & Low       & Perfect & None (insured) \\
+      Money market deposit & Low--moderate & Perfect & None (insured) \\
+      Money market fund & Moderate  & Very high & Very small \\
+      Short-term bills  & Moderate  & High     & Small, market price varies \\
+      1-year CD         & Moderate  & Locked   & None unless cashed early \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Rank vehicles by \textbf{time to need}: money needed this month $\rightarrow$ checking/savings; needed within a year $\rightarrow$ money market; needed on a fixed future date $\rightarrow$ CDs or bills.
+    \item Inflation is a hidden tax: at $2\%$ inflation, a $0\%$-yield balance loses purchasing power every year --- total idleness is also a risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Three-Tier Cash Reserve}
+  \textbf{Household}: essential expenses \$4{,}000/month; target 6 months $= \$24{,}000$.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Tier 1 --- Operating}
+      \begin{itemize}
+        \item \$4{,}000 in checking
+        \item One month of bills; zero yield is tolerable because turnover is fast.
+      \end{itemize}
+      \textbf{Tier 2 --- Buffer}
+      \begin{itemize}
+        \item \$12{,}000 in high-yield online savings
+        \item Three months of expenses; same-day access.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{Tier 3 --- Extended}
+      \begin{itemize}
+        \item \$8{,}000 in a money market fund plus a 6-month CD
+        \item For the rarer, larger emergency; modest extra yield.
+      \end{itemize}
+      \textbf{Discipline rules}
+      \begin{itemize}
+        \item Refill lower tiers first after any withdrawal.
+        \item Review targets once a year and after income changes.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Managing the Reserve over Time}
+  \begin{itemize}
+    \item \textbf{Automate the build}: a standing transfer on payday; most households can fill a base reserve in 12--24 months.
+    \item \textbf{Replenish after use}: treat every withdrawal as a loan to yourself with a repayment plan.
+    \item \textbf{Rebalance as life changes}: marriage (dual income $\rightarrow$ lower target), children or business income (raise the target).
+    \item \textbf{Sweep surpluses}: once the reserve is full, route monthly surpluses to investing, not to ever-larger cash.
+    \item \textbf{Rate shopping}: re-check deposit rates annually; loyalty is rarely rewarded in banking.
+  \end{itemize}
+  \begin{alertblock}{The Reserve Is Insurance, Not an Investment}
+    Its job is to keep a shock from forcing you to sell investments at a loss or run up credit card debt. Measure it in \emph{months of expenses}, not in returns.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Liquid assets buy \textbf{sleep and stability}: hold 3--6 months of essential expenses, more for single-earner or volatile incomes.
+    \item Choose vehicles by \textbf{yield, liquidity, safety, and fees}; compare deposits by \textbf{APY}, not the nominal APR.
+    \item \textbf{Deposit insurance} protects bank deposits up to a cap per institution --- mutual funds and money market funds are not covered.
+    \item \textbf{CD laddering} captures longer-term yields while one-fifth of the money matures every year.
+    \item Use a \textbf{tiered reserve}: operating cash, insured buffer, and an extended tier in money market instruments --- then stop and invest the surplus.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5 turns to consumer credit: cards, installment loans, interest computation, credit scoring, and debt management.
+  \end{block}
+\end{frame}
+
+\end{document}

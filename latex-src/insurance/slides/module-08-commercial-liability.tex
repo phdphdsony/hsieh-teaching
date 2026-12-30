@@ -1,0 +1,223 @@
+% =========================================================
+% Insurance — Module 08
+% Commercial Property and Liability Insurance (Ch. 23--24)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Commercial Property and Liability Insurance}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~23--24}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Commercial Property Insurance}
+
+\begin{frame}{Commercial Property Forms}
+  \begin{itemize}
+    \item \textbf{Building and personal property form}: covers the building, business personal property, and property of others in the insured's care.
+    \item \textbf{Causes-of-loss forms}:
+      \begin{itemize}
+        \item Basic: fire, lightning, explosion, smoke, windstorm, vandalism.
+        \item Broad: adds water damage, falling objects, weight of snow.
+        \item Special: open perils --- all causes except those excluded.
+      \end{itemize}
+    \item Coinsurance clauses (e.g., 80\%, 90\%) encourage adequate limits, as in homeowners.
+    \item Businessowners policy (BOP): package form for small firms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Business Income Insurance}
+  \begin{itemize}
+    \item Covers \textbf{loss of income} during a suspension of operations caused by a covered peril --- a consequential, not direct, loss.
+    \item Business income $=$ net income $+$ continuing normal operating expenses (rent, payroll, taxes).
+    \item \textbf{Extra expense coverage}: pays costs of resuming operations quickly (temporary premises, overtime, expedited shipping).
+    \item Rest period: the period reasonably needed to restore operations --- often longer than the physical repair.
+    \item Contingent business income: covers income loss caused by damage to suppliers or customers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Business Income Coinsurance}
+  \begin{block}{Setting}
+    Annual gross earnings at the firm: \$1{,}200{,}000. Policy carries a $50\%$ business income coinsurance clause, so the required limit is $0.50 \times 1{,}200{,}000 = \$600{,}000$. The firm buys only \$300{,}000. A fire suspends operations for 2 months, causing a \$250{,}000 income loss.
+  \end{block}
+  \begin{itemize}
+    \item Recovery ratio: $\dfrac{300{,}000}{600{,}000} = 0.50$.
+    \item Insurer pays: $0.50 \times 250{,}000 = \$125{,}000$; the firm absorbs \$125{,}000.
+    \item At the correct \$600{,}000 limit, the full \$250{,}000 would be paid.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Commercial General Liability}
+
+\begin{frame}{Commercial General Liability (CGL) Coverage}
+  \begin{itemize}
+    \item Covers legal liability for:
+      \begin{itemize}
+        \item \textbf{Bodily injury} and \textbf{property damage} to third parties.
+        \item \textbf{Personal and advertising injury}: libel, slander, false arrest, copyright infringement.
+      \end{itemize}
+    \item Includes \textbf{medical payments} to third parties regardless of fault.
+    \item \textbf{Supplementary payments}: defense costs, bail bonds, appeal bonds --- paid in addition to limits.
+    \item Excluded: workers compensation exposures, professional liability, auto liability, pollution (with narrow exceptions), punitive damages in some states.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Occurrence vs.\ Claims-Made Triggers}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Occurrence form}: covers bodily injury or property damage that \textbf{occurs during the policy period}, whenever the claim is made later.
+      \item \emph{Claims-made form}: covers claims \textbf{first made} (and reported) during the policy period.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Claims-made policies use a \textbf{retroactive date} and optional \textbf{tail (extended reporting period)} coverage.
+    \item Critical for ``long-tail'' lines: products liability, pollution, medical malpractice.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Which Policy Responds?}
+  \begin{block}{Scenario}
+    A defectively manufactured part injures a consumer in 2024; the injury surfaces and the claim is filed in 2026. The firm carried an \emph{occurrence} form during 2024--2025 and a \emph{claims-made} form during 2026.
+  \end{block}
+  \begin{itemize}
+    \item Under the \textbf{occurrence} form: injury occurred during 2024--2025 period $\Rightarrow$ that insurer responds, even though the claim arrived in 2026.
+    \item Under the \textbf{claims-made} form: the 2026 policy responds only if the retroactive date covers the 2024 act; otherwise a tail on the older policy is needed.
+    \item Lesson: gaps between claims-made policies can leave long-tail injuries uninsured.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limits of Insurance}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Limit & Applies To \\
+    \midrule
+    Each occurrence & All BI and PD claims from one occurrence \\
+    General aggregate & All claims in the policy year \\
+    Products-completed operations aggregate & Product and completed-work claims \\
+    Personal and advertising injury & Aggregate for those offenses \\
+    Damage to rented premises & Per premises fire/property damage \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item Example: limits of \$1{,}000{,}000 each occurrence and \$2{,}000{,}000 general aggregate.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Special Liability Lines}
+
+\begin{frame}{Workers Compensation}
+  \begin{itemize}
+    \item Compulsory in essentially all jurisdictions; insurers, state funds, or self-insurance write the coverage.
+    \item \textbf{Exclusive remedy doctrine}: workers comp is the employee's exclusive remedy against the employer for job injuries.
+    \item Benefits defined by statute: medical care, disability income (partial replacement of wages), rehabilitation, death benefits to dependents.
+    \item Employer's liability coverage pays beyond statutory benefits for common-law suits.
+    \item Premiums are \textbf{experience rated}: safer firms pay less --- an incentive for loss control.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Professional Liability}
+  \begin{block}{Medical Malpractice}
+    Negligence by health care providers: deviation from the standard of care causing injury. Long-tail; defense costs are heavy; claims-made triggers dominate.
+  \end{block}
+  \begin{block}{Errors and Omissions (E\&O)}
+    Coverage for professionals (lawyers, accountants, consultants, brokers) for financial losses caused by negligent advice or failure to act. Insures the \emph{economic loss} of the client, not bodily injury.
+  \end{block}
+  \begin{itemize}
+    \item Common features: consent-to-settle clauses, per-claim and aggregate limits, discovery periods.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Directors and Officers (D\&O) Liability}
+  \begin{itemize}
+    \item Protects directors and officers against claims for wrongful acts in managing the firm: misstatements, breach of duty, bad acquisitions.
+    \item Three coverage parts:
+      \begin{itemize}
+        \item Side A: individual officers when the firm cannot indemnify them.
+        \item Side B: reimbursement of the firm's indemnification of its officers.
+        \item Side C: entity (securities claims) coverage.
+      \end{itemize}
+    \item Excluded: fraud, illegal personal profit, criminal acts (found by final judgment).
+    \item Demand for D\&O rises with litigation waves --- premiums cycle sharply.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Umbrella Liability Policy}
+  \begin{itemize}
+    \item Provides excess limits \emph{above} scheduled primary policies (auto, homeowners, CGL) and fills some coverage gaps.
+    \item Requires minimum underlying limits (e.g., \$250{,}000 auto liability; \$1{,}000{,}000 CGL).
+    \item \textbf{Retained limit} (self-insured retention): the part of a loss the insured keeps when the umbrella responds to a gap, not an excess.
+    \item Cheap per dollar: \$5{,}000{,}000 of excess protection costs a fraction of raising all primary limits.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Layering Coverage}
+  \begin{block}{Setting}
+    CGL limits: \$1{,}000{,}000 each occurrence. Umbrella: \$5{,}000{,}000 each occurrence above the CGL. A court judgment against the firm totals \$4{,}500{,}000.
+  \end{block}
+  \begin{itemize}
+    \item CGL layer pays the first \$1{,}000{,}000.
+    \item Umbrella pays the excess: $4{,}500{,}000 - 1{,}000{,}000 = \$3{,}500{,}000$ (within its \$5{,}000{,}000 limit).
+    \item Total recovery: \$4{,}500{,}000; remaining umbrella capacity for this occurrence: \$1{,}500{,}000.
+    \item If the umbrella excluded this claim type (e.g., pollution), the insured keeps the \$3{,}500{,}000 excess --- read the exclusions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Commercial property: building and personal property form + basic/broad/special causes of loss; BOP for small firms.
+    \item Business income pays net income + continuing expenses during restoration; coinsurance applies (worked example: 50\% recovery).
+    \item CGL covers BI, PD, personal injury; aggregate and occurrence limits; defense costs extra.
+    \item Occurrence trigger keys on when injury happens; claims-made keys on when the claim is filed --- tails close the gap.
+    \item Workers comp: compulsory, exclusive remedy, experience rated.
+    \item Professional (malpractice, E\&O) and D\&O lines cover specialized liability; umbrellas layer \$5M+ above primary limits.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9: social insurance, pensions, and group insurance.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,429 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 1]{Module 1: Markets, Supply, and Demand}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~1--2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Themes of Microeconomics}
+
+\begin{frame}{What Is Microeconomics?}
+  \begin{block}{Definition}
+    \textbf{Microeconomics} is the branch of economics that deals with the
+    behavior of individual economic units: consumers, firms, workers, and
+    investors. It studies how these units make choices and how their choices
+    interact in markets.
+  \end{block}
+  \begin{itemize}
+    \item Contrast with \textbf{macroeconomics}, which studies economy-wide
+          aggregates such as GDP, inflation, and unemployment.
+    \item Microeconomics is also called \textbf{price theory}: prices are the
+          central object of analysis.
+    \item It has two purposes:
+      \begin{enumerate}
+        \item \textbf{Positive analysis}: explain and predict observed
+              phenomena (``Why did the price of oil rise?'').
+        \item \textbf{Normative analysis}: evaluate policy alternatives
+              (``Should the government tax gasoline?'').
+      \end{enumerate}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three Major Themes of Microeconomics}
+  \begin{enumerate}
+    \item \textbf{The allocation of scarce resources.}
+      \begin{itemize}
+        \item Consumers have limited income: how much to spend, save, borrow?
+        \item Firms have limited budgets: which products to make, how much to
+              invest?
+        \item Workers have limited time: how much to work, how much to enjoy
+              leisure?
+      \end{itemize}
+    \item \textbf{The importance of prices and markets.}
+      \begin{itemize}
+        \item Every trade involves an exchange at some price.
+        \item In market economies, prices coordinate the decisions of millions
+              of independent buyers and sellers.
+      \end{itemize}
+    \item \textbf{The role of theory and models.}
+      \begin{itemize}
+        \item Models simplify reality so that we can focus on the essential
+              forces.
+        \item We test models against data and use them for policy evaluation.
+      \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{What Is a Market?}
+  \begin{block}{Definition}
+    A \textbf{market} is the collection of buyers and sellers that, through
+    their actual or potential interactions, determine the price of a product
+    or set of products.
+  \end{block}
+  \begin{itemize}
+    \item In a \textbf{perfectly competitive market}, there are many buyers
+          and sellers, so no single participant can significantly affect the
+          price (e.g., the world wheat market).
+    \item In \textbf{noncompetitive markets}, individual producers can
+          influence price (e.g., a branded soft drink, an operating system).
+    \item The \textbf{market price} is the price that prevails when the market
+          is close to perfectly competitive.
+    \item The \textbf{extent of a market} refers to its boundaries, both
+          geographic and in terms of product range: the market for apartments
+          in a city, or the market for gold worldwide.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Market Economies versus Command Economies}
+  \begin{itemize}
+    \item \textbf{Market economy}: decisions about production and consumption
+          are decentralized; prices serve as signals that guide resource
+          allocation.
+    \item \textbf{Command (planned) economy}: a central authority sets prices
+          and production targets.
+    \item Historical experience shows that centrally planned prices rarely
+          clear markets: shortages and surpluses were common features of
+          planned economies.
+    \item Real-world economies are \textbf{mixed}: markets allocate most
+          goods, while governments provide public goods, regulate external
+          effects, and redistribute income.
+    \item Understanding \emph{why} markets usually work well---and when they
+          fail---is the central project of this course.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Prices are information: they summarize scarcity and willingness to pay far
+    more compactly than any planner could.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Real versus Nominal Prices}
+  \begin{itemize}
+    \item \textbf{Nominal price}: the price in ``current dollars'' at the time
+          it is observed (absolute price).
+    \item \textbf{Real price}: the price relative to an aggregate measure of
+          prices, such as the Consumer Price Index (CPI) (relative price).
+  \end{itemize}
+  \begin{block}{Conversion Formula}
+    \[
+      \text{Real price in year } b \text{ dollars}
+        = \frac{\text{CPI}_{b}}{\text{CPI}_{t}}
+          \times \text{nominal price in year } t .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item For comparisons over time, always use \emph{real} prices: nominal
+          prices mix together true scarcity changes and general inflation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Comparing Tuition Across Years}
+  \textbf{Problem.} Annual tuition was \$10{,}000 in 2000 and \$30{,}000 in
+  2024. CPI: 2000 $=172$, 2024 $=314$. How much did tuition really rise?
+  \begin{enumerate}
+    \item Express the 2024 tuition in 2000 dollars:
+      \[
+        30{,}000 \times \frac{172}{314} \approx \$16{,}433 .
+      \]
+    \item Compare with the actual 2000 tuition of \$10{,}000.
+    \item Real increase: $16{,}433/10{,}000 - 1 \approx 64\%$, far less than
+          the $200\%$ nominal increase.
+  \end{enumerate}
+  \begin{alertblock}{Takeaway}
+    Part of the nominal rise simply reflects economy-wide inflation. Roughly
+    two-thirds of the nominal increase ``disappears'' once we correct for
+    it---the true burden rose by about 64\%.
+  \end{alertblock}
+\end{frame}
+
+\section{Supply and Demand}
+
+\begin{frame}{The Demand Curve}
+  \begin{columns}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item The quantity demanded $Q_D$ depends on price, income, tastes, and
+            the prices of other goods.
+      \item \textbf{Law of demand}: holding other factors fixed, quantity
+            demanded falls when price rises ($Q_D$ slopes downward).
+      \item \emph{Movements along} the curve: caused by changes in the
+            product's own price.
+      \item \emph{Shifts} of the curve: caused by income, prices of related
+            goods, tastes, expectations.
+    \end{itemize}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.62]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.8) -- (5.0,0.4) node[below] {$D$};
+        \draw[dashed] (0,2.4) -- (2.0,2.4) -- (2.0,0);
+        \node[left] at (0,2.4) {$P_1$};
+        \node[below] at (2.0,0) {$Q_1$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Supply Curve}
+  \begin{columns}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item The quantity supplied $Q_S$ depends on price, input costs
+            (wages, raw materials), and technology.
+      \item \textbf{Law of supply}: holding other factors fixed, higher
+            prices make production more profitable, so quantity supplied
+            rises ($Q_S$ slopes upward).
+      \item \emph{Movements along} the curve: caused by the product's own
+            price.
+      \item \emph{Shifts} of the curve: caused by changes in costs,
+            technology, or the number of sellers.
+    \end{itemize}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.62]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$P$};
+        \draw[very thick,NTHUGold] (0.5,0.4) -- (5.0,3.8) node[above] {$S$};
+        \draw[dashed] (0,2.4) -- (2.0,2.4) -- (2.0,0);
+        \node[left] at (0,2.4) {$P_1$};
+        \node[below] at (2.0,0) {$Q_1$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Market Mechanism: Equilibrium}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.62]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.8) -- (5.0,0.4) node[below] {$D$};
+        \draw[very thick,NTHUGold] (0.5,0.4) -- (5.0,3.8) node[above] {$S$};
+        \draw[dashed] (0,2.1) -- (2.75,2.1) -- (2.75,0);
+        \node[left] at (0,2.1) {$P_0$};
+        \node[below] at (2.75,0) {$Q_0$};
+        \node at (2.9,2.4) {$E$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item \textbf{Equilibrium (market-clearing)}: $Q_D = Q_S$; both price
+            $P_0$ and quantity $Q_0$ are jointly determined.
+      \item At $P > P_0$: \textbf{surplus}---sellers cut price.
+      \item At $P < P_0$: \textbf{shortage}---buyers bid price up.
+      \item The market \emph{automatically} converges to $E$ when price is
+            free to move.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Finding the Equilibrium}
+  \textbf{Problem.} Demand: $Q_D = 60 - 5P$. Supply: $Q_S = 10 + 5P$.
+  Find the market-clearing price and quantity.
+  \begin{enumerate}
+    \item Set quantity demanded equal to quantity supplied:
+      \[
+        60 - 5P = 10 + 5P .
+      \]
+    \item Solve for $P$: $50 = 10P$, so $P_0 = 5$.
+    \item Substitute back: $Q_0 = 60 - 5(5) = 35$
+          (check: $10 + 5(5) = 35$ too).
+  \end{enumerate}
+  \begin{block}{Interpretation}
+    At any price above \$5, sellers offer more than buyers want (surplus) and
+    price falls; at any price below \$5, buyers want more than sellers offer
+    (shortage) and price rises. Only $P_0=5$, $Q_0=35$ clears the market.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Comparative Statics: A Shift in Demand}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.62]
+        \draw[->] (0,0) -- (5.8,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.2) -- (4.5,0.2) node[below] {$D_1$};
+        \draw[very thick,NTHUPurple!60] (1.5,3.6) -- (5.5,0.6) node[below] {$D_2$};
+        \draw[very thick,NTHUGold] (1.0,0.5) -- (4.5,3.5) node[above] {$S$};
+        \draw[dashed] (0,1.74) -- (2.45,1.74) -- (2.45,0);
+        \draw[dashed] (0,2.35) -- (3.16,2.35) -- (3.16,0);
+        \node[left] at (0,1.74) {$P_1$};
+        \node[left] at (0,2.35) {$P_2$};
+        \node[below] at (2.45,0) {$Q_1$};
+        \node[below] at (3.16,0) {$Q_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item Suppose incomes rise and the good is normal: demand shifts right,
+            $D_1 \to D_2$.
+      \item Algebra: $Q_D' = 80 - 5P$; with $Q_S = 10 + 5P$:
+            $80 - 5P = 10 + 5P \Rightarrow P_2 = 7$, $Q_2 = 45$.
+      \item Equilibrium moves along the \emph{supply} curve: both price and
+            quantity rise.
+    \end{itemize}
+    \begin{alertblock}{Remember}
+      A shift in demand changes $P$ and $Q$ \emph{in the same direction}
+      (along an upward-sloping supply curve).
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Comparative Statics: A Shift in Supply}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.62]
+        \draw[->] (0,0) -- (5.8,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.3) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.5) -- (4.8,0.3) node[below] {$D$};
+        \draw[very thick,NTHUGold] (1.0,0.8) -- (4.5,3.8) node[above] {$S_1$};
+        \draw[very thick,NTHUGold!60] (2.0,0.2) -- (5.5,3.2) node[above] {$S_2$};
+        \draw[dashed] (0,2.05) -- (2.45,2.05) -- (2.45,0);
+        \draw[dashed] (0,1.37) -- (3.36,1.37) -- (3.36,0);
+        \node[left] at (0,2.05) {$P_1$};
+        \node[left] at (0,1.37) {$P_2$};
+        \node[below] at (2.45,0) {$Q_1$};
+        \node[below] at (3.36,0) {$Q_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item Suppose a new technology lowers costs: supply shifts right,
+            $S_1 \to S_2$, e.g., $Q_S' = 30 + 5P$.
+      \item With demand $Q_D = 60 - 5P$:
+            $60 - 5P = 30 + 5P \Rightarrow 30 = 10P \Rightarrow P_2 = 3$
+            and $Q_2 = 45$.
+      \item Equilibrium moves along the \emph{demand} curve: price falls and
+            quantity rises.
+    \end{itemize}
+    \begin{alertblock}{Remember}
+      A shift in supply changes $P$ and $Q$ \emph{in opposite directions}:
+      here price falls from \$5 to \$3 while quantity rises from 35 to 45.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Solving the Supply Shift Numerically}
+  \textbf{Problem.} Demand: $Q_D = 60 - 5P$. Supply shifts left because of a
+  wage increase: $Q_S' = -10 + 5P$ (was $10 + 5P$).
+  \begin{enumerate}
+    \item New equilibrium: $60 - 5P = -10 + 5P$.
+    \item Solve: $70 = 10P \Rightarrow P_2 = 7$.
+    \item Quantity: $Q_2 = 60 - 5(7) = 25$
+          (old equilibrium was $P_0=5$, $Q_0=35$).
+  \end{enumerate}
+  \begin{block}{Comparative Statics Summary}
+    Supply shifted \emph{left} (costlier production):
+    price rose from \$5 to \$7, quantity fell from 35 to 25.
+    \begin{center}
+      \begin{tabular}{lcc}
+        \toprule
+        Shock & Effect on $P^*$ & Effect on $Q^*$ \\
+        \midrule
+        Demand shifts right  & rises & rises \\
+        Demand shifts left   & falls & falls \\
+        Supply shifts right  & falls & rises \\
+        Supply shifts left   & rises & falls \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Price Controls and Market Distortions}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.6]
+        \draw[->] (0,0) -- (5.4,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.1) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.5) -- (4.8,0.4) node[below] {$D$};
+        \draw[very thick,NTHUGold] (0.5,0.5) -- (4.5,3.6) node[above] {$S$};
+        \draw[dashed] (0,2.2) -- (2.5,2.2) -- (2.5,0);
+        \node[left] at (0,2.2) {$P_0$};
+        \draw[very thick,red] (0,1.2) -- (5.2,1.2) node[right] {$P_{\max}$};
+        \draw[dashed] (1.4,1.2) -- (1.4,0);
+        \draw[dashed] (3.7,1.2) -- (3.7,0);
+        \draw[<->,thick] (1.45,0.9) -- (3.65,0.9);
+        \node[below] at (2.55,0.9) {shortage};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item A \textbf{price ceiling} set below $P_0$ (rent control): quantity
+            demanded exceeds quantity supplied---persistent shortage, queues,
+            black markets, reduced quality.
+      \item A \textbf{price floor} set above $P_0$ (minimum wage, agricultural
+            price supports): quantity supplied exceeds quantity
+            demanded---surplus.
+      \item Who gains? Those who manage to transact at the controlled price.
+      \item Who loses? Rationed-out buyers and sellers; society loses the
+            gains from mutually beneficial trades (deadweight loss---Module 3
+            and 6 develop this measure).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Microeconomics studies how individual decision makers allocate
+          scarce resources; prices and markets coordinate their choices.
+    \item Markets are defined by buyers and sellers; competitive markets have
+          a single market price, noncompetitive markets do not.
+    \item For comparisons over time, convert nominal prices to real prices
+          using a price index (e.g., CPI).
+    \item Equilibrium price clears the market: $Q_D = Q_S$. Algebraically,
+          set demand equal to supply and solve.
+    \item Comparative statics: demand shifts move $P$ and $Q$ together;
+          supply shifts move them in opposite directions.
+    \item Price ceilings cause shortages; price floors cause surpluses; both
+          reduce total surplus.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 2 develops the demand curve from first principles: consumer
+    preferences, utility, and budget constraints.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,234 @@
+% =========================================================
+% Problem Set 1 -- Microeconomics: Markets, Consumer Behavior,
+% and Uncertainty (Modules 1--4, Pindyck Ch. 1--5)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Microeconomics --- Markets, Consumer Behavior, and Uncertainty}\\[6pt]
+  {\large Microeconomics (Modules 1--4)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Pindyck and Rubinfeld, \textit{Microeconomics}, 9th edition, Chapters 1--5}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Suppose that apartments are an inferior good. If household incomes in a city rise,
+        what happens in the market for apartments?
+  \begin{enumerate}[label=(\alph*)]
+    \item The demand curve shifts right, and both price and quantity rise.
+    \item The demand curve shifts left, and both price and quantity fall.
+    \item The supply curve shifts left, price rises, and quantity falls.
+    \item There is a movement up along the demand curve, and price rises.
+  \end{enumerate}
+
+  \item In a range of prices where demand is inelastic (elasticity between 0 and $-1$),
+        an increase in price will:
+  \begin{enumerate}[label=(\alph*)]
+    \item reduce total revenue
+    \item increase total revenue
+    \item leave total revenue unchanged
+    \item increase the quantity demanded
+  \end{enumerate}
+
+  \item A consumer's demand curve for a good is $P = 20 - Q$. If the market price is \$12,
+        the consumer surplus the consumer obtains is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$16
+    \item \$32
+    \item \$64
+    \item \$96
+  \end{enumerate}
+
+  \item A consumer buys two goods, $X$ and $Y$, and is maximizing utility subject to her
+        budget line. At her optimal bundle, which condition must hold?
+  \begin{enumerate}[label=(\alph*)]
+    \item The marginal rate of substitution equals the price ratio $P_X/P_Y$.
+    \item The marginal rate of substitution equals the ratio $P_Y/P_X$.
+    \item The marginal utility of $X$ equals the marginal utility of $Y$.
+    \item The marginal rate of substitution equals one.
+  \end{enumerate}
+
+  \item The cross-price elasticity of the demand for good $X$ with respect to the price of
+        good $Y$ is $-1.5$. This tells us that $X$ and $Y$ are:
+  \begin{enumerate}[label=(\alph*)]
+    \item substitutes
+    \item complements
+    \item independent goods
+    \item both inferior goods
+  \end{enumerate}
+
+  \item Maria is risk averse. Which statement correctly describes her attitude toward a
+        risky income?
+  \begin{enumerate}[label=(\alph*)]
+    \item She always chooses the option with the highest expected value.
+    \item Her expected utility from a risky income exceeds the utility of its expected value,
+          because she likes risk.
+    \item Her expected utility from a risky income is less than the utility of its expected
+          value, reflecting diminishing marginal utility of wealth.
+    \item She is indifferent between any gamble and its expected value.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item The weekly market for rental bicycles in a college town has
+        \[ Q_D = 140 - 2P \qquad \text{and} \qquad Q_S = 10 + 3P, \]
+        where $P$ is the weekly rental price in dollars and $Q$ is the number of bicycles.
+        \begin{enumerate}[label=(\alph*)]
+          \item Find the equilibrium price and quantity.
+          \item The university expands enrollment, and demand shifts to
+                $Q_D = 170 - 2P$ (supply is unchanged). Find the new equilibrium price
+                and quantity.
+          \item At the \emph{old} price, does the demand shift create a shortage or a
+                surplus? Of how many units?
+        \end{enumerate}
+
+  \item When the price of a concert ticket rose from \$20 to \$22, the quantity of tickets
+        demanded per month fell from 200 to 150.
+        \begin{enumerate}[label=(\alph*)]
+          \item Using simple percentage changes, calculate the price elasticity of demand.
+                Is demand elastic or inelastic in this range?
+          \item Compute total revenue before and after the price increase, and the change
+                in revenue.
+          \item Explain why the revenue result follows from your elasticity answer.
+        \end{enumerate}
+
+  \item Jane has utility of wealth $U(W) = \sqrt{W}$. She must choose between two jobs.
+        Job A pays a certain salary of \$50. Job B pays \$16 with probability 0.5 and
+        \$100 with probability 0.5.
+        \begin{enumerate}[label=(\alph*)]
+          \item Calculate the expected value of income from Job B.
+          \item Calculate the expected utility from Job B, and compare it with the utility
+                of the certain salary from Job A. Which job does Jane choose?
+          \item Calculate the certainty equivalent of Job B and the risk premium
+                (expected value minus certainty equivalent).
+        \end{enumerate}
+
+  \item A homeowner has wealth of \$400 and utility $U(W) = \sqrt{W}$. With probability 0.5
+        a storm causes a loss of \$144; with probability 0.5 there is no loss.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute expected wealth and expected utility without insurance.
+          \item Compute the certainty equivalent of the risky situation and the risk
+                premium.
+          \item What is the \emph{maximum} premium the homeowner would pay for full
+                insurance (insurance that covers the entire loss)? Compare it with the
+                actuarially fair premium (the expected loss) and explain the difference.
+        \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} An increase in income shifts the demand curve for an inferior good
+\emph{left}: at every price consumers buy less. With supply unchanged, both the equilibrium
+price and the equilibrium quantity fall.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} When demand is inelastic, the percentage fall in quantity demanded is
+smaller than the percentage rise in price, so the price effect dominates and total revenue
+increases. (Revenue falls only when demand is elastic.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b) \$32.} At $P = 12$ the consumer buys $Q = 20 - 12 = 8$ units. Consumer
+surplus is the area of the triangle below demand and above price:
+$\tfrac{1}{2} \times (20 - 12) \times 8 = \tfrac{1}{2} \times 8 \times 8 = \$32$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} At an interior optimum the MRS (the slope of the indifference curve) equals
+the slope of the budget line, $P_X/P_Y$; equivalently $MU_X/P_X = MU_Y/P_Y$. Equal marginal
+utilities alone (c) ignores prices.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b) Complements.} A negative cross-price elasticity means that when the price of
+$Y$ rises, the demand for $X$ falls: the goods are consumed together. Substitutes have
+positive cross-price elasticities.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} A risk-averse person has diminishing marginal utility of wealth, so the
+utility gained from the good outcome is smaller than the utility lost from the bad outcome.
+Hence expected utility of the gamble lies below the utility of its expected value, and she
+would prefer a certain payment equal to the expected value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) $140 - 2P = 10 + 3P$ gives $5P = 130$, so
+$P^* = \$26$ and $Q^* = 140 - 52 = 88$. (b) $170 - 2P = 10 + 3P$ gives $5P = 160$, so
+$P^{*\prime} = \$32$ and $Q^{*\prime} = 170 - 64 = 106$. (c) At $P = 26$, new quantity
+demanded is $170 - 52 = 118$ while quantity supplied is $10 + 78 = 88$: a
+\textbf{shortage of 30} units, which pushes the price up toward \$32.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $\%\Delta P = 2/20 = +10\%$; $\%\Delta Q = -50/200 = -25\%$; so
+$E_P = -25\%/10\% = -2.5$, i.e.\ $|E_P| = 2.5 > 1$: demand is \textbf{elastic}.
+(b) Revenue before: $20 \times 200 = \$4{,}000$; after: $22 \times 150 = \$3{,}300$;
+revenue \textbf{falls by \$700}. (c) With elastic demand, the quantity loss more than
+offsets the price rise, so revenue must fall.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) $E(W_B) = 0.5 \times 16 + 0.5 \times 100 = \$58$.
+(b) $E(U_B) = 0.5\sqrt{16} + 0.5\sqrt{100} = 0.5(4) + 0.5(10) = 7$, while
+$U_A = \sqrt{50} \approx 7.07 > 7$: she chooses \textbf{Job A}.
+(c) The certainty equivalent satisfies $\sqrt{W_{CE}} = 7$, so $W_{CE} = \$49$. Risk
+premium $= E(W_B) - W_{CE} = 58 - 49 = \$9$. Since the certain salary \$50 exceeds the
+certainty equivalent \$49, she prefers A.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $E(W) = 0.5 \times 400 + 0.5 \times 256 = \$328$;
+$E(U) = 0.5\sqrt{400} + 0.5\sqrt{256} = 10 + 8 = 18$.
+(b) Certainty equivalent: $\sqrt{W_{CE}} = 18$ gives $W_{CE} = \$324$; risk premium
+$= 328 - 324 = \$4$.
+(c) Full insurance costs $x$ for sure and must leave $\sqrt{400 - x} = 18$, so
+$400 - x = 324$ and the maximum premium is $x = \$76$. The fair premium is the expected
+loss, $0.5 \times 144 = \$72$; the homeowner will pay up to $\$4$ more than the fair
+premium because eliminating risk itself raises utility.
+\end{ansbox}
+
+\end{document}

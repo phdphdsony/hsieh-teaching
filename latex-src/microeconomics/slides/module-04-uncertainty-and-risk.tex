@@ -1,0 +1,378 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 4]{Module 4: Choice Under Uncertainty}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Describing Risk}
+
+\begin{frame}{Probability and Expected Value}
+  \begin{block}{Expected Value}
+    \[
+      E(X) = \Pr_1 X_1 + \Pr_2 X_2 + \cdots + \Pr_n X_n ,
+    \]
+    the weighted average of all possible payoffs, using their probabilities
+    as weights.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Probability}: the likelihood that an outcome occurs,
+          between 0 and 1; the probabilities of all mutually exclusive
+          outcomes sum to 1.
+    \item Probabilities may be objective (long-run frequencies) or
+          subjective (personal degrees of belief).
+    \item The expected value is the payoff one would earn \emph{on average}
+          if the gamble were repeated many times; it is not a certain payoff.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Comparing Two Jobs}
+  \textbf{Problem.} Job A pays a fixed salary of \$20{,}000. Job B pays
+  \$30{,}000 with probability 0.5 and \$10{,}000 with probability 0.5.
+  \begin{enumerate}
+    \item Expected value of Job B:
+          $E(X) = 0.5 \times 30{,}000 + 0.5 \times 10{,}000
+          = \$20{,}000$.
+    \item Same expected income---but the two jobs are clearly not equally
+          attractive to everyone.
+    \item The difference lies in the \textbf{variability} of the payoffs.
+  \end{enumerate}
+  \begin{alertblock}{Key Point}
+    To describe a risky prospect completely, we need both its central
+    tendency (expected value) and its spread (variability).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Variability: Variance and Standard Deviation}
+  \begin{block}{Definitions}
+    \[
+      \text{Variance: } \sigma^2 = \sum_i \Pr_i \,(X_i - E(X))^2,
+      \qquad
+      \text{Standard deviation: } \sigma = \sqrt{\sigma^2}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Variability measures how widely outcomes scatter around the
+          expected value; larger $\sigma$ means more risk.
+    \item Deviations from the mean for Job B: $30{,}000-20{,}000 = +10{,}000$
+          and $10{,}000-20{,}000 = -10{,}000$.
+    \item Variance: $0.5(10{,}000)^2 + 0.5(10{,}000)^2 = 10^8$.
+    \item Standard deviation: $\sigma_B = \$10{,}000$; for Job A,
+          $\sigma_A = 0$.
+  \end{itemize}
+  \begin{block}{Comparing Prospects}
+    If two prospects have equal expected payoffs, the one with smaller
+    variance is less risky---most people prefer it.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Trade-offs Between Mean and Variance}
+  \begin{center}
+    \begin{tabular}{lccc}
+      \toprule
+      Prospect & Payoffs & Expected value & Std.\ deviation \\
+      \midrule
+      A (salary) & \$20{,}000 certain & \$20{,}000 & \$0 \\
+      B (risky)  & \$30{,}000 or \$10{,}000, 50/50 & \$20{,}000 & \$10{,}000 \\
+      C (risky)  & \$40{,}000 or \$0, 50/50 & \$20{,}000 & \$20{,}000 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item All three have the same expected income but different risk.
+    \item A risk-averse person ranks A $\succ$ B $\succ$ C.
+    \item If the risky job also paid a higher expected income, workers might
+          accept more variance for more average pay: an \textbf{expected
+          value--variance trade-off}.
+    \item This trade-off reappears in finance (Module on investments): risk
+          premia compensate risk-averse investors.
+  \end{itemize}
+\end{frame}
+
+\section{Expected Utility and Risk Aversion}
+
+\begin{frame}{Expected Utility}
+  \begin{block}{von Neumann--Morgenstern Expected Utility}
+    A person evaluates a risky prospect by the utility of each outcome,
+    weighted by probability:
+    \[
+      E[U(X)] = \Pr_1\, U(X_1) + \Pr_2\, U(X_2) + \cdots
+    \]
+    Decisions maximize \emph{expected utility}, not expected income.
+  \end{block}
+  \begin{itemize}
+    \item Diminishing marginal utility of income makes $U(X)$ concave:
+          the first dollar matters more than the millionth.
+    \item Concavity implies: utility of the expected income exceeds the
+          expected utility of the gamble:
+          $U(E[X]) > E[U(X)]$ for any fair risk.
+    \item Consumers would prefer a certain income equal to the expected
+          value of a risky income.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Graphical View: Concavity of the Utility Function}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.55]
+        \draw[->] (0,0) -- (5.2,0) node[right] {Income};
+        \draw[->] (0,0) -- (0,4.2) node[above] {Utility};
+        \draw[very thick,NTHUPurple] plot[smooth] coordinates
+          {(0.4,0.8) (1,1.5) (2,2.4) (3,2.9) (4,3.2) (4.9,3.4)};
+        \draw[dashed] (1,0) node[below] {$\$10$k} -- (1,1.5) -- (0,1.5)
+          node[left] {$U(10k)$};
+        \draw[dashed] (3,0) node[below] {$\$30$k} -- (3,2.9) -- (0,2.9)
+          node[left] {$U(30k)$};
+        \draw[dashed,NTHUGold] (1,1.5) -- (3,2.9);
+        \draw[dashed] (2,0) node[below] {$\$20$k} -- (2,2.4);
+        \node[fill,circle,inner sep=1.2pt,NTHUGold] at (2,2.2) {};
+        \node[fill,circle,inner sep=1.2pt,NTHUPurple] at (2,2.4) {};
+        \node[right,NTHUGold] at (2,2.0) {$E[U(X)]$};
+        \node[right,NTHUPurple] at (2,2.5) {$U(E[X])$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item The gamble between \$10k and \$30k has expected utility
+            $E[U] = 0.5\,U(10k) + 0.5\,U(30k)$: the midpoint of the dashed
+            chord (gold point).
+      \item Utility of expected income, $U(\$20k)$, lies \emph{above} it
+            (purple point).
+      \item The vertical gap is the cost of bearing risk for a risk-averse
+            person.
+    \end{itemize}
+    \begin{alertblock}{Convention}
+      $E[X]$ is a number in dollars; $E[U(X)]$ is utility. Do not confuse
+      $U(E[X])$ with $E[U(X)]$.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Risk Aversion, Neutrality, and Loving}
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule
+      Attitude & Utility function & Behavior toward a fair gamble \\
+      \midrule
+      Risk averse     & concave    & refuses; will pay to avoid risk \\
+      Risk neutral    & linear     & indifferent; cares only about $E[X]$ \\
+      Risk loving     & convex     & willing to pay to take risk \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Most people are risk averse over large stakes: they buy insurance
+          and demand compensation for risk.
+    \item People can be risk loving over small stakes (lotteries) and risk
+          averse over large ones at the same time.
+    \item Firms are often modeled as risk neutral because shareholders can
+          diversify (foreshadowing Module 9 and finance courses).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Risk Premium}
+  \begin{block}{Definition}
+    The \textbf{risk premium} is the amount of income a risk-averse
+    individual would give up to avoid bearing a given risk:
+    \[
+      \text{Risk premium} = E[X] - X_{\text{certain}} ,
+    \]
+    where $X_{\text{certain}}$ leaves the person with the same expected
+    utility as the gamble.
+  \end{block}
+  \begin{itemize}
+    \item Graphically: the horizontal distance between $E[X]$ and the
+          certainty-equivalent income at the level $E[U]$.
+    \item The risk premium grows with the curvature (concavity) of the
+          utility function and with the size of the risk.
+    \item Risk aversion is strongest for risks with large outcomes relative
+          to income---hence people insure houses, not umbrellas.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing a Risk Premium}
+  \textbf{Setup.} Utility $U(X) = \sqrt{X}$. A job pays \$4 with probability
+  0.5 and \$0 with probability 0.5 (in thousands).
+  \begin{enumerate}
+    \item Expected income: $E[X] = 0.5(4) + 0.5(0) = 2$.
+    \item Expected utility:
+          $E[U] = 0.5\sqrt{4} + 0.5\sqrt{0} = 0.5(2) = 1$.
+    \item Certainty equivalent: the certain $X_c$ with
+          $\sqrt{X_c} = 1 \Rightarrow X_c = 1$.
+    \item Risk premium: $E[X] - X_c = 2 - 1 = \$1{,}000$.
+  \end{enumerate}
+  \begin{alertblock}{Interpretation}
+    The worker would accept a safe salary of \$1{,}000 in place of the risky
+    job paying \$2{,}000 on average---giving up \$1{,}000 of expected income
+    to eliminate risk entirely.
+  \end{alertblock}
+\end{frame}
+
+\section{Reducing Risk}
+
+\begin{frame}{Three Ways to Reduce Risk}
+  \begin{enumerate}
+    \item \textbf{Diversification.} Spread resources across many assets or
+          activities whose payoffs are not perfectly correlated: bad luck in
+          one is partly offset by good luck in another.
+    \item \textbf{Insurance.} Pay a premium to transfer risk to a company
+          willing and able to bear it (and diversified across policyholders).
+    \item \textbf{Information.} Acquiring more information about the payoffs
+          and probabilities narrows the range of uncertainty; the
+          \emph{value of complete information} is the difference between the
+          expected value of choices with information and without.
+  \end{enumerate}
+  \begin{alertblock}{Slogan}
+    Diversify what you can, insure what you cannot diversify, and buy
+    information when it is cheap relative to the risk it removes.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Diversification: A Numerical Example}
+  \textbf{Problem.} You have \$100{,}000 to place in one or two firms. Each
+  firm alone earns \$100{,}000 (return 100\%) in good weather or loses \$50{,}000
+  in bad weather; each faces weather risk independently.
+  \begin{center}
+    \begin{tabular}{lccc}
+      \toprule
+      Strategy & One good, one bad & Both good & Both bad \\
+      \midrule
+      All in one firm & \$100{,}000 or $-\$50{,}000$ & --- & --- \\
+      Half in each    & $\$25{,}000$ & $\$100{,}000$ & $-\$50{,}000$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Investing half in each firm cuts the chance of the extreme
+          outcome: it requires \emph{both} firms to do badly.
+    \item Expected profit is the same either way; variance falls---a free
+          lunch when payoffs are not perfectly correlated.
+    \item Limits: diversification fails when risks are correlated (all firms
+          exposed to the same recession).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Insurance: The Fair-Odds Calculation}
+  \begin{block}{Actuarially Fair Premium}
+    A premium equal to the \emph{expected loss}:
+    \[
+      \text{Fair premium} = \Pr(\text{loss}) \times \text{size of loss}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Example: home worth \$120{,}000; a fire destroys \$100{,}000 with
+          probability 0.1\%.
+    \item Fair premium: $0.001 \times 100{,}000 = \$100$ per year.
+    \item With fair insurance, expected wealth is the same with or without
+          insurance---but the insured household's utility is higher because
+          risk is removed.
+    \item A risk-averse person will \emph{fully insure at fair odds}:
+          equalizing wealth in the loss and no-loss states.
+    \item Real premiums exceed fair levels (administrative costs, profit);
+          risk-averse consumers still buy because the risk premium exceeds
+          the loading fee.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Why Buy Insurance at Fair Odds}
+  \textbf{Setup.} Wealth $W = \$40{,}000$. A \$30{,}000 loss occurs with
+  probability 0.1. Utility $U(W) = \sqrt{W}$ (in dollars).
+  \begin{enumerate}
+    \item Without insurance:
+          $E[U] = 0.9\sqrt{40{,}000} + 0.1\sqrt{10{,}000}
+          = 0.9(200) + 0.1(100) = 190$.
+    \item Fair premium: $0.1 \times 30{,}000 = \$3{,}000$.
+    \item With insurance: wealth is certain at
+          $40{,}000 - 3{,}000 = 37{,}000$.
+    \item Insured utility: $\sqrt{37{,}000} \approx 192.4 > 190$.
+  \end{enumerate}
+  \begin{alertblock}{Conclusion}
+    The insured household is better off \emph{even though expected wealth is
+    identical}---the gain is the elimination of risk. The \$3{,}000 premium
+    is worth more than \$3{,}000 in expected-utility terms to a risk-averse
+    person.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Choice Under Uncertainty in Financial Markets}
+  \begin{itemize}
+    \item Financial instruments are bets on future states of the world:
+          expected utility theory is the backbone of finance.
+    \item \textbf{Risk-return trade-off}: higher expected returns come with
+          higher standard deviations of return; investors choose portfolios
+          maximizing expected utility, not raw return.
+    \item \textbf{Risk premia}: the excess return over the safe rate that
+          compensates risk aversion (e.g., equities vs.\ Treasury bills).
+    \item \textbf{Diversification} across many assets removes idiosyncratic
+          risk, leaving market risk---which is what risk premia price.
+    \item Insurance, hedging with derivatives, and portfolio choice are all
+          the same logic applied in different markets.
+  \end{itemize}
+  \begin{block}{Bridge to Later Modules}
+    This framework returns in the investments and corporate finance courses;
+    here it explains consumer behavior toward any risky prospect.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Describe risk with probabilities, expected value, and variance or
+          standard deviation; equal means can hide very different risks.
+    \item Consumers evaluate gambles by expected utility; with diminishing
+          marginal utility, $U(E[X]) > E[U(X)]$, so fair risks are refused.
+    \item Risk aversion generates a positive risk premium: the income one
+          sacrifices to avoid risk; example: $\sqrt{X}$ utility gives a
+          \$1{,}000 premium on a \$2{,}000 gamble.
+    \item Risk can be reduced by diversification (uncorrelated payoffs),
+          actuarially fair insurance (premium = expected loss), and better
+          information.
+    \item At fair odds a risk-averse consumer fully insures---as the worked
+          example showed, insured utility 192.4 beats uninsured 190.
+    \item The same logic underlies risk premia and portfolio choice in
+          financial markets.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5 turns from demand to supply: production functions, isoquants,
+    and the theory of cost.
+  \end{block}
+\end{frame}
+
+\end{document}

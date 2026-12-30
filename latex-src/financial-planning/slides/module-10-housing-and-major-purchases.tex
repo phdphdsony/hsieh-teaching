@@ -1,0 +1,299 @@
+% =========================================================
+% Module 10: Housing and Major Purchases
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 5
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Housing and Major Purchases}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~5}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Rent versus Buy}
+
+\begin{frame}{The Housing Decision}
+  \begin{itemize}
+    \item Housing is the \textbf{largest budget item} for most households --- and the decision is part consumption choice, part investment.
+    \item \textbf{Renting buys flexibility}: mobility for careers, no maintenance responsibility, low transaction costs, capital stays invested.
+    \item \textbf{Buying buys stability}: forced saving through amortization, leverage on a large asset, freedom to modify, hedge against rent inflation --- and large transaction costs (5\%--10\% round trip).
+    \item \textbf{Owning also carries risks}: concentration (one city, one street), price declines, illiquidity, interest-rate exposure, repair costs.
+  \end{itemize}
+  \begin{block}{The Timing Question}
+    Buy only when you expect to stay put long enough (commonly 5+ years) for appreciation and principal repayment to recover the transaction costs.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Rent versus Buy, Year One}
+  \textbf{Facts}: rent \$1{,}600/month. Buy a \$400{,}000 home: $20\%$ down, \$320{,}000 loan at $5\%$ for 30 years; tax \$4{,}000, insurance \$1{,}200, maintenance \$2{,}400 per year; savings earn $4\%$.
+  \begin{columns}
+    \column{0.46\textwidth}
+      \textbf{Buying: monthly cash cost}
+      \begin{itemize}
+        \item Mortgage payment: \$1{,}718
+        \item Tax + insurance + maintenance: \$633
+        \item Total: \textbf{\$2{,}351/month}
+      \end{itemize}
+    \column{0.46\textwidth}
+      \textbf{Adjust for hidden items}
+      \begin{itemize}
+        \item First-month interest: \$1{,}333; \emph{principal} \$385 is saving, not cost.
+        \item Opportunity cost of \$80{,}000 down at $4\%$: \$267/month.
+        \item \textbf{True monthly cost} $\approx 2351 - 385 + 267 = \$2{,}233$
+      \end{itemize}
+  \end{columns}
+  \begin{block}{Reading the Numbers}
+    Buying costs about \$630/month more in year one --- but rent inflates while the fixed payment does not, and appreciation accrues to the owner. The gap narrows every year you stay.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Beyond the Numbers: Qualitative Factors}
+  \begin{itemize}
+    \item \textbf{Job mobility}: if relocation is likely within 3 years, rent.
+    \item \textbf{Income stability}: a mortgage is a 30-year commitment to a payment; unstable income argues for renting.
+    \item \textbf{Local market arithmetic}: compare \textbf{price-to-annual-rent} ratio --- above roughly 20, renting stays financially attractive; below 15, buying looks cheap.
+    \item \textbf{Life stage}: schools and community attachment favor buying; early-career flexibility favors renting.
+    \item \textbf{Discipline value}: for households that do not save, the mortgage's forced amortization is a feature.
+    \item Remember the full ownership cost ladder: utilities, renovations, taxes, and time --- the ``price'' of a house is only the entry ticket.
+  \end{itemize}
+\end{frame}
+
+\section{Mortgage Financing}
+
+\begin{frame}{Mortgage Types}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Fixed-rate mortgage (FRM)}
+      \begin{itemize}
+        \item Rate and payment constant for the whole term.
+        \item Insurance against interest-rate rises; easier budgeting.
+        \item Usually starts at a higher rate.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Adjustable-rate mortgage (ARM)}
+      \begin{itemize}
+        \item Rate resets periodically at a market index plus margin.
+        \item Lower initial rate; payment risk transfers to you.
+        \item Dangerous if rates spike or you cannot refinance.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Government-backed and special programs}: lower down payments for eligible buyers (varies by jurisdiction).
+    \item \textbf{Interest-only and negative-amortization} products reduce early payments but build no equity --- avoid unless you fully understand the mechanics.
+    \item \textbf{Points}: prepaid interest that buys a lower rate --- worthwhile when you keep the loan past the break-even horizon.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=8]{Mortgage Amortization: Mechanics}
+  \begin{block}{Fixed-Rate Payment}
+    \begin{equation}
+      PMT = P \times \frac{r}{1-(1+r)^{-n}}
+    \end{equation}
+    where $r$ is the monthly rate ($APR/12$) and $n$ the number of months.
+  \end{block}
+  \begin{itemize}
+    \item Each payment = \textbf{interest on the outstanding balance} + \textbf{principal}.
+    \item Early in the loan, interest dominates; late in the loan, principal dominates --- equity builds slowly at first, then accelerates.
+    \item \textbf{Extra principal payments} shorten the term dramatically: one extra monthly payment per year cuts roughly 4--6 years off a 30-year loan.
+  \end{itemize}
+  \begin{alertblock}{Rate Sensitivity}
+    On \$320{,}000/30yr: at $5\%$ the payment is \$1{,}718; at $6\%$, \$1{,}919 --- one percentage point adds about \$72{,}000 of interest. Shop the rate hard.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Reading the Amortization Schedule}
+  \textbf{Loan}: \$320{,}000, 30 years, $5\%$ ($r = 0.0041667$, $n = 360$), $PMT = \$1{,}718$.
+  \begin{table}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      Point in time & Interest portion & Principal portion & Remaining balance \\
+      \midrule
+      Month 1  & \$1{,}333 & \$385  & \$319{,}615 \\
+      Month 60 & \$1{,}187 & \$531  & \$293{,}800 \\
+      Month 240& \$663     & \$1{,}055 & \$152{,}100 \\
+      Month 360& \$7       & \$1{,}711 & \$0 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item After 5 years of payments, only about \textbf{8\% of the loan} is repaid --- transaction costs of moving early are brutal.
+    \item Total interest over the full term: $360 \times 1{,}718 - 320{,}000 \approx \$298{,}500$ --- nearly the size of the loan itself.
+    \item Balance at month 60 (\$293{,}800) is what matters for a refinancing or early-sale decision.
+  \end{itemize}
+\end{frame}
+
+\section{Affordability}
+
+\begin{frame}{Affordability Ratios}
+  \begin{block}{Standard Guidelines}
+    \begin{equation*}
+      \text{PITI (principal, interest, taxes, insurance)} \le 28\% \text{ of gross monthly income}
+    \end{equation*}
+    \begin{equation*}
+      \text{Total debt payments (incl.\ PITI)} \le 36\% \text{ of gross monthly income}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item Lenders use these ratios to cap the loan; \emph{your} budget should be no looser --- and ideally tighter, leaving saving capacity intact.
+    \item \textbf{Down payment}: $20\%$ avoids mortgage insurance and signals discipline; smaller down payments are possible but raise cost and risk.
+    \item \textbf{Reserves at closing}: lenders increasingly expect 3--6 months of PITI in savings after the purchase --- and you still need the emergency fund of Module 4.
+    \item Do not let a lender's maximum become your target: the ratio checks \emph{survival}, not comfort.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: How Much House?}
+  \textbf{Facts}: gross income \$90{,}000 (\$7{,}500/month); other debt payments \$500/month; taxes + insurance $\approx \$433$/month on the target home; 30-year rate $5\%$.
+  \begin{columns}
+    \column{0.46\textwidth}
+      \textbf{Step 1: payment caps}
+      \begin{itemize}
+        \item $28\%$ cap: $0.28 \times 7{,}500 = \$2{,}100$ PITI
+        \item $36\%$ cap: $0.36 \times 7{,}500 = \$2{,}700$ total debt $\Rightarrow$ mortgage payment cap $2{,}700 - 500 = \$2{,}200$
+        \item \textbf{Binding cap: \$2{,}100}
+      \end{itemize}
+    \column{0.46\textwidth}
+      \textbf{Step 2: loan size}
+      \begin{itemize}
+        \item Mortgage payment allowed: $2{,}100 - 433 = \$1{,}667$
+        \item $P = 1{,}667 \times \frac{1-(1.0041667)^{-360}}{0.0041667} = 1{,}667 \times 186.28 \approx \$310{,}500$
+        \item With $20\%$ down: \textbf{price} $\approx \$310{,}500 / 0.8 \approx \$388{,}000$
+      \end{itemize}
+  \end{columns}
+  \begin{alertblock}{Sanity Check}
+    \$388{,}000 needs a down payment of about \$77{,}600 plus closing costs --- the affordability calculation must be run \emph{before} falling in love with a listing.
+  \end{alertblock}
+\end{frame}
+
+\section{The Purchase Process}
+
+\begin{frame}[shrink=10]{Steps from Offer to Closing}
+  \begin{enumerate}
+    \item \textbf{Prepare finances}: run the affordability math; clean credit (Module 5); assemble the down payment and reserves.
+    \item \textbf{Get pre-approved} (not merely pre-qualified) --- it strengthens your offer.
+    \item \textbf{Shop with a checklist}: commute, condition, taxes, flood/damage history, comparable recent sales.
+    \item \textbf{Offer and negotiate} on comparables, not asking prices; negotiate repairs after inspection.
+    \item \textbf{Professional inspection} is non-negotiable --- the cheapest insurance in the process.
+    \item \textbf{Closing}: review the itemized settlement statement line by line; transaction costs often run 2\%--5\%.
+  \end{enumerate}
+  \begin{block}{Ownership Follows}
+    Budget $\sim 1\%$ of home value yearly for maintenance; keep insurance current (Module 7); extra principal early saves years.
+  \end{block}
+\end{frame}
+
+\section{Buying an Automobile}
+
+\begin{frame}{Buy versus Lease an Automobile}
+  \begin{columns}
+    \column{0.48\textwidth}
+      \textbf{Buying}
+      \begin{itemize}
+        \item You own the car and its resale value.
+        \item No mileage limits; modify freely.
+        \item Higher monthly payments (full price financed).
+        \item Best for high mileage and long holding periods.
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Leasing}
+      \begin{itemize}
+        \item You pay for the \emph{depreciation} you use plus a financing charge.
+        \item Lower monthly payments; new car every 2--3 years.
+        \item Mileage caps (excess costs real money), wear charges, permanent payment treadmill.
+      \end{itemize}
+  \end{columns}
+  \begin{itemize}
+    \item A lease is simply a loan on the \emph{expected depreciation}: cheaper monthly, but you never stop paying.
+    \item Rule of thumb: lease only if (i) you want a new car regularly, (ii) mileage is predictable and low, and (iii) the business/tax treatment favors it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=8]{Worked Example: Five-Year Cost of a Car}
+  \textbf{Car}: \$30{,}000; resale after 5 years $\approx \$12{,}000$; loan rate $6\%$ for 60 months; lease \$350/month for 60 months.
+  \begin{columns}
+    \column{0.46\textwidth}
+      \textbf{Buying}
+      \begin{itemize}
+        \item $PMT = 30{,}000 \times \frac{0.005}{1-(1.005)^{-60}} \approx \$580$/month
+        \item Total payments: \$34{,}800
+        \item Less resale value: $-\$12{,}000$
+        \item \textbf{5-year cost $\approx \$22{,}800$} (plus maintenance)
+      \end{itemize}
+    \column{0.46\textwidth}
+      \textbf{Leasing}
+      \begin{itemize}
+        \item Total payments: $60 \times \$350 = \$21{,}000$
+        \item You return the car: \textbf{5-year cost $\approx \$21{,}000$}
+        \item ...and you own \textbf{nothing} at the end, and must lease or buy again immediately.
+      \end{itemize}
+  \end{columns}
+  \begin{alertblock}{Compare on Cost per Year \emph{Owning}}
+    Buying averages $\$22{,}800/5 = \$4{,}560$/yr and ends with a \$12{,}000 asset; leasing averages \$4{,}200/yr with no asset. Keep the car past the loan's end and buying wins decisively.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Financing and Negotiation Tips}
+  \begin{itemize}
+    \item \textbf{Arrange financing first}: pre-approved loan from a bank or credit union becomes your bargaining baseline against dealer financing.
+    \item \textbf{Negotiate the price, not the payment}: a ``low monthly payment'' can hide a longer term or higher rate.
+    \item \textbf{Total-cost lens}: compare offers by total outlay (price + interest + fees), not by headline.
+    \item \textbf{Timing and market information}: end-of-period targets, model-changeovers, and online price reports shift negotiating power to you.
+    \item \textbf{Skip expensive add-ons} rolled into the loan (extended warranties, coatings) --- they finance depreciation at loan interest.
+    \item Match the loan term to holding plans: trading in after 3 years while still owing more than resale value (``upside down'') is the trap to avoid.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=10]{Summary}
+  \begin{itemize}
+    \item \textbf{Rent versus buy} is a horizon decision: in the example, buying cost about \$630/month more in year one --- the gap closes only through time, principal, and appreciation.
+    \item Fixed vs.\ adjustable mortgages trade \textbf{certainty for initial rate}; amortization pays mostly interest early (only $\sim$8\% of principal after 5 years).
+    \item Affordability is arithmetic before emotion: \textbf{28/36 ratios} capped our \$7{,}500-income buyer at a $\approx\$388{,}000$ home.
+    \item Run the purchase process defensively: pre-approval, inspection, and line-by-line closing review.
+    \item For cars, compare \textbf{five-year total cost}: buying leaves a \$12{,}000 asset; leasing leaves nothing --- ownership wins for holders.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    Across ten modules: plan (1--2), protect (3--7), grow (8--9), and buy big carefully (10) --- one integrated, reviewed, lifetime financial plan.
+  \end{block}
+\end{frame}
+
+\end{document}

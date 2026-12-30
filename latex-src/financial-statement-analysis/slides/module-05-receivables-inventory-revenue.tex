@@ -1,0 +1,224 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 5]{Module 5: Revenue, Receivables, and Inventory}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~5--7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Revenue Recognition}
+
+\begin{frame}{Principles of Revenue Recognition}
+  \begin{block}{Core Rule}
+    Recognize revenue when performance obligations are satisfied: control of goods or services has transferred to the customer, at the amount the firm expects to receive.
+  \end{block}
+  \begin{itemize}
+    \item Point-in-time recognition: shipped or delivered goods (most products).
+    \item Over-time recognition: long-term construction and services, using percentage of completion.
+    \item Multiple-element sales (hardware plus service) must allocate price to each component.
+    \item Deferred revenue: cash received before performance (subscriptions, gift cards) is a \textbf{liability}, not income.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Revenue Red Flags}
+  \begin{itemize}
+    \item \textbf{Channel stuffing}: pushing excess inventory to distributors with generous return rights --- revenue today, returns tomorrow.
+    \item \textbf{Bill-and-hold}: billing the customer while keeping the goods in your own warehouse.
+    \item Revenue recognized before delivery or at contract signing.
+    \item Sales to related parties or circular transactions between friendly firms.
+    \item Receivables growing much faster than revenue --- sales ``bought'' on easy credit.
+    \item A burst of revenue at quarter-end, reversed by returns next quarter.
+  \end{itemize}
+  \begin{alertblock}{Check}
+    Compare revenue growth with cash collections and with industry growth; gaps need explanation.
+  \end{alertblock}
+\end{frame}
+
+\section{Receivables and Bad Debts}
+
+\begin{frame}{Accounting for Uncollectible Accounts}
+  \begin{itemize}
+    \item Credit sales create receivables; some will never be collected.
+    \item \textbf{Allowance method}: estimate uncollectibles each period and record bad-debt expense, reducing receivables to expected collectible value.
+    \item Balance sheet shows receivables \emph{net} of the allowance.
+    \item Write-off: when a specific account fails, charge it against the allowance --- no new expense.
+    \item Estimation approaches: percentage of sales (income statement view) or aging of receivables (balance sheet view).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Estimating the Allowance}
+  Receivables \$500{,}000, aged as follows:
+  \begin{tabular}{lccc}
+    \toprule
+    Age class & Amount & Est.\ uncollectible & Allowance \\
+    \midrule
+    Not yet due & \$300{,}000 & $1\%$ & \$3{,}000 \\
+    1--60 days past due & 120{,}000 & $5\%$ & 6{,}000 \\
+    Over 60 days past due & 80{,}000 & $20\%$ & 16{,}000 \\
+    \midrule
+    \textbf{Total} & \textbf{\$500{,}000} & & \textbf{\$25{,}000} \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item If the allowance account already holds \$18{,}000, the period's bad-debt expense is \$7{,}000.
+    \item Watch firms that quietly lower the estimated percentages --- income rises instantly (Module 2 example).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Receivables Quality Ratios}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item Receivables turnover $= \dfrac{\text{Sales}}{\text{Average receivables}}$.
+      \item Days sales outstanding (DSO) $= \dfrac{365}{\text{Receivables turnover}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Rising DSO: loosened credit terms, collection problems, or pulled-forward fake sales.
+    \item Compare DSO with the firm's stated credit terms; a 60-day term with 90-day DSO is a warning.
+    \item Compute DSO using only \textbf{trade} receivables, excluding nontrade items.
+  \end{itemize}
+\end{frame}
+
+\section{Inventory Costing}
+
+\begin{frame}{Inventory Cost Flow Assumptions}
+  \begin{itemize}
+    \item \textbf{FIFO} (first-in, first-out): oldest costs go to COGS; newest costs remain in ending inventory.
+    \item \textbf{LIFO} (last-in, first-out): newest costs to COGS; oldest costs stay in inventory. (US GAAP only.)
+    \item \textbf{Weighted average}: blends all costs into one rate.
+    \item In a period of \textbf{rising prices}:
+      \begin{itemize}
+        \item FIFO: lower COGS $\Rightarrow$ higher income, higher taxes; inventory near current cost.
+        \item LIFO: higher COGS $\Rightarrow$ lower income, lower taxes; inventory understated.
+      \end{itemize}
+    \item Falling prices reverse the pattern. Same physical business --- different reported profits.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: FIFO versus LIFO}
+  Purchases: 100 units at \$10, then 100 units at \$14. Sales: 120 units at \$25.
+  \begin{tabular}{lccc}
+    \toprule
+    & FIFO & LIFO & Average \\
+    \midrule
+    Sales revenue & \$3{,}000 & \$3{,}000 & \$3{,}000 \\
+    COGS & (1{,}200) & (1{,}640) & (1{,}440) \\
+    Gross profit & 1{,}800 & 1{,}360 & 1{,}560 \\
+    Ending inventory & (80$\times$\$14$=$) 1{,}120 & (80$\times$\$10$=$) 800 & 960 \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Observations}
+    FIFO income exceeds LIFO by \$440 --- the ``LIFO reserve.'' Tax systems make LIFO attractive in inflationary times; the inventory numbers are \emph{not comparable} without adjustment.
+  \end{block}
+\end{frame}
+
+\begin{frame}{LIFO Reserve: Making Firms Comparable}
+  \begin{block}{Definition}
+    LIFO reserve $=$ FIFO inventory $-$ LIFO inventory (disclosed in the notes by LIFO firms).
+  \end{block}
+  \begin{itemize}
+    \item To compare a LIFO firm with a FIFO firm: add the reserve back to the LIFO firm's inventory and equity.
+    \item Approximate COGS conversion: FIFO COGS $=$ LIFO COGS $-$ change in LIFO reserve.
+    \item A \textbf{declining} LIFO reserve (LIFO liquidation) signals old, cheap costs being sold --- a one-time profit boost, not real growth.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Inventory Analysis and Turnover}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item Inventory turnover $= \dfrac{\text{COGS}}{\text{Average inventory}}$.
+      \item Days inventory on hand $= \dfrac{365}{\text{Inventory turnover}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Falling turnover: obsolescence risk, overbuying, or demand weakening --- write-downs loom.
+    \item Use COGS (not sales) in the numerator so numerator and denominator are both at cost.
+    \item Adjust LIFO inventory to FIFO before computing turnover, or the comparison misleads.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Reading Inventory Signals}
+  \begin{tabular}{lccc}
+    \toprule
+    & Year 1 & Year 2 & Year 3 \\
+    \midrule
+    COGS & \$600 & \$660 & \$700 \\
+    Ending inventory & 120 & 165 & 205 \\
+    Turnover & $5.0\times$ & $4.4\times$ & $3.9\times$ \\
+    Days on hand & 73 & 83 & 94 \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Inventory is growing faster than COGS --- days on hand up 21 days in two years.
+    \item Questions to ask: end-of-quarter stuffing? obsolete stock awaiting write-off? deliberate stockpiling ahead of a price rise?
+    \item Cross-check with the inventory footnote and any LIFO reserve disclosures.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Channel stuffing & Excessive sales pushed into the distribution chain \\
+    Bill-and-hold & Billing while goods remain with the seller \\
+    Allowance method & Estimating uncollectibles before they occur \\
+    Days sales outstanding & Average collection period in days \\
+    LIFO reserve & FIFO inventory $-$ LIFO inventory \\
+    Inventory turnover & COGS / average inventory \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Revenue is recognized when obligations are satisfied; timing games (stuffing, bill-and-hold) distort it.
+    \item The bad-debt allowance is an estimate --- and an earnings-management lever.
+    \item DSO and turnover reveal collection quality; investigate gaps against stated credit terms.
+    \item FIFO, LIFO, and average costing report different profits for identical operations.
+    \item The LIFO reserve restores comparability; inventory turnover flags obsolescence and stuffing.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 6 covers long-lived assets: capitalization, depreciation, and impairment.
+  \end{block}
+\end{frame}
+
+\end{document}

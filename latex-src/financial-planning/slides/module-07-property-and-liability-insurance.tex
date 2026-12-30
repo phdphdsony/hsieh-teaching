@@ -1,0 +1,264 @@
+% =========================================================
+% Module 7: Property and Liability Insurance
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 10
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Property and Liability Insurance}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~10}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Property Risk and Homeowners Insurance}
+
+\begin{frame}{Property and Liability Risk}
+  \begin{itemize}
+    \item Your house, car, and belongings carry \textbf{two distinct exposures}:
+      \begin{itemize}
+        \item \textbf{Property risk}: the asset itself is damaged or stolen (fire, storm, theft, flood).
+        \item \textbf{Liability risk}: someone else is harmed \emph{and the law holds you responsible} --- the legal bills and awards can exceed the asset's value.
+      \end{itemize}
+    \item Liability is the more dangerous exposure: awards are \textbf{uncapped} while a damaged car is not worth more than a car.
+    \item Severe property perils are often \textbf{excluded} from standard policies (flood, earthquake) and require separate cover.
+    \item Risk responses mirror Module 6: reduce exposure (alarms, safe driving), retain small losses (deductibles), transfer the catastrophic ones.
+  \end{itemize}
+  \begin{alertblock}{Underinsurance Trap}
+    Insuring for market price instead of \emph{rebuilding cost} is a classic error: rebuilding can exceed market value after a regional disaster.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Homeowners Insurance: What It Covers}
+  Standard homeowners policies bundle several coverages:
+  \begin{itemize}
+    \item \textbf{Dwelling (Coverage A)}: the structure --- insure at full \textbf{replacement cost}.
+    \item \textbf{Other structures (B)}: garage, fences --- usually a fixed percentage of A.
+    \item \textbf{Personal property (C)}: contents, typically $50\%$--$70\%$ of Coverage A; special items (jewelry, art) need \emph{scheduled} floaters.
+    \item \textbf{Loss of use (D)}: hotel and living costs while the home is uninhabitable.
+    \item \textbf{Personal liability (E)}: bodily injury and property damage you cause, with legal defense costs.
+    \item \textbf{Medical payments (F)}: small no-fault payments to guests.
+  \end{itemize}
+  \begin{block}{Replacement Cost versus Actual Cash Value}
+    Replacement cost pays to rebuild or buy new; actual cash value (ACV) deducts depreciation. Pay the modest premium difference for replacement cost on both structure and contents.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Policy Forms and Coverage Limits}
+  \begin{itemize}
+    \item \textbf{Policy forms} range from \emph{named-perils} (only listed causes covered) to \emph{all-risk} on the structure (everything except listed exclusions).
+    \item \textbf{Renters}: contents + liability only --- cheap and essential; the landlord's policy does not cover your belongings.
+    \item \textbf{Condominium}: contents + liability + structural parts you own ``from the walls in''.
+    \item \textbf{Inflation guard}: choose automatic inflation indexing so coverage tracks rebuilding costs.
+    \item \textbf{Review annually}: renovations raise the rebuilding cost; the original limit goes stale.
+  \end{itemize}
+  \begin{alertblock}{Know the Exclusions}
+    Flood, earthquake, sewer backup, and gradual wear are typically excluded --- if your region faces them, buy separate cover \emph{before} the season.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: The 80\% Coinsurance Rule}
+  Many policies pay full replacement cost only if you insure for at least \textbf{80\% of rebuilding cost}.
+  \textbf{Facts}: rebuilding cost \$400{,}000; policy limit \$300{,}000 (below the \$320{,}000 requirement); fire causes \$50{,}000 damage.
+  \begin{equation*}
+    \text{Payout} = \text{Loss} \times \frac{\text{coverage carried}}{\text{coverage required}} = 50{,}000 \times \frac{300{,}000}{320{,}000} \approx \$46{,}875
+  \end{equation*}
+  \begin{itemize}
+    \item You become a \textbf{co-insurer of your own loss}: \$3{,}125 penalty on one claim --- and the shortfall scales with the disaster.
+    \item The penalty applies \emph{proportionally to every claim}, not only total losses.
+  \end{itemize}
+  \begin{alertblock}{Action Item}
+    Re-estimate rebuilding cost every few years (construction prices move) and keep the limit at or above the 80\% threshold --- the premium saving from underinsuring is small, the penalty is not.
+  \end{alertblock}
+\end{frame}
+
+\section{Automobile Insurance}
+
+\begin{frame}{Automobile Insurance: Coverages}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Liability}
+      \begin{itemize}
+        \item Bodily injury and property damage you cause to others.
+        \item Written as limits, e.g.\ ``100/300/50'': \$100k per person, \$300k per accident, \$50k property.
+        \item The part most worth buying in bulk.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Damage to your own car}
+      \begin{itemize}
+        \item \emph{Collision}: your car vs.\ objects or other vehicles.
+        \item \emph{Comprehensive}: theft, weather, glass, animals.
+        \item Each carries its own deductible.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Medical payments / personal injury protection}: your own medical bills, sometimes no-fault.
+    \item \textbf{Uninsured / underinsured motorist}: protection when the at-fault driver has no cover --- recommended at levels near your liability limits.
+    \item \textbf{Drop collision/comprehensive on old cars}: when the car is worth less than the annual premium plus several deductibles, self-insure the car, never the liability.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Auto Premiums: Rating Factors}
+  \begin{itemize}
+    \item Premiums are priced on \textbf{expected claims}: driving record, age, territory, annual mileage, vehicle type, and sometimes credit history.
+    \item \textbf{Vehicle choice matters}: repair costs, theft rates, and injury claims move the comprehensive and collision price --- check insurance before buying the car.
+    \item \textbf{Claims history and points} follow you for years; one at-fault accident can raise premiums 20\%--50\%.
+    \item \textbf{Discounts to claim}: multi-policy bundles, anti-theft and safety equipment, defensive-driving courses, low mileage, telematics ``pay-how-you-drive'' programs.
+    \item \textbf{Shop the whole market} at every renewal: identical coverages routinely differ 20\%+ between insurers, and loyalty is rarely priced in your favor.
+  \end{itemize}
+\end{frame}
+
+\section{Liability Exposure}
+
+\begin{frame}{Liability Exposure and Umbrella Policies}
+  \begin{itemize}
+    \item \textbf{Sources of liability} grow with life: tenants and guests at home, teenage drivers, volunteer work, social media defamation, an at-fault multi-car accident.
+    \item Base policies cap liability (homeowners often \$100{,}000--\$300{,}000; auto ``100/300'') --- a serious injury award \textbf{exceeds these caps routinely}.
+    \item The \textbf{personal umbrella policy} adds \$1M+ of liability above your auto and homeowners limits.
+    \item Cost is low because it pays only above your primary policies: roughly \$150--\$300 per year for the first \$1M.
+    \item Insurers usually require raising the underlying auto liability limits first.
+  \end{itemize}
+  \begin{block}{Who Needs It}
+    Anyone whose net worth, future earnings, or visible assets make them a target --- which is most households past their first home.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Is Your Net Worth Covered?}
+  \textbf{Facts}: net worth \$900{,}000; future earnings worth millions; auto liability \$300{,}000 per accident; \$2M umbrella costs about \$250 per year.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Without umbrella}
+      \begin{itemize}
+        \item At-fault accident with \$800{,}000 injury award.
+        \item Auto pays \$300{,}000.
+        \item \textbf{\$500{,}000 shortfall} hits savings, home equity, and future wages.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{With umbrella}
+      \begin{itemize}
+        \item Auto pays \$300{,}000.
+        \item Umbrella pays the remaining \$500{,}000.
+        \item Cost of that protection: about \textbf{\$0.0000125 per dollar} of added coverage, i.e.\ \$250/\$1M.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Decision Rule}
+    Buy the umbrella when assets plus expected lifetime earnings comfortably exceed your underlying liability caps --- the premium is trivial compared to the exposure.
+  \end{alertblock}
+\end{frame}
+
+\section{Deductibles and Claims}
+
+\begin{frame}{Deductibles: The Trade-Off}
+  \begin{itemize}
+    \item The \textbf{deductible} is the loss portion you retain per claim; raising it transfers small losses back to yourself and cuts the premium.
+    \item Correct logic: choose the highest deductible your \textbf{emergency fund can absorb without borrowing}.
+    \item Compare \emph{expected} out-of-pocket change against the certain premium saving --- do it per year, over a holding horizon.
+    \item A deductible does not change the \emph{size} of disasters you are insured against --- only who pays the frequent small ones.
+    \item Keep collision and comprehensive deductibles separate; some insurers allow different levels on each.
+  \end{itemize}
+  \begin{block}{When to Skip Claims}
+    For losses barely above the deductible, consider paying out of pocket: a small claim can cost you a claims-free discount and raise future premiums by more than the payout.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing a Deductible}
+  \textbf{Facts}: raising the auto deductible from \$500 to \$1{,}000 saves \$140 per year; you expect a claim roughly once in 7 years.
+  \begin{equation*}
+    \text{Extra expected out-of-pocket per claim} = \$500
+  \end{equation*}
+  \begin{equation*}
+    \text{Extra expected cost per year} = \frac{500}{7} \approx \$71 \quad < \quad \$140 \text{ saved}
+  \end{equation*}
+  \begin{itemize}
+    \item Expected gain: about \textbf{\$69 per year} --- take the higher deductible \emph{if} \$1{,}000 sits in the emergency fund (Module 4's tiers pay off here).
+    \item Sensitivity: a bad driver with a claim every 3 years expects $500/3 \approx \$167 > \$140$ --- keep the lower deductible.
+  \end{itemize}
+  \begin{alertblock}{The General Rule}
+    Self-insure small, frequent, budgetable losses; insure large, rare, budget-breaking ones. Deductibles are the dividing line you control.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[shrink=10]{The Claims Process}
+  \begin{enumerate}
+    \item \textbf{Protect people first}: medical care, police report for theft or accidents --- the report anchors the claim.
+    \item \textbf{Document immediately}: photos, witness names, damaged items list; keep damaged property until the adjuster has seen it.
+    \item \textbf{Notify the insurer promptly}: late notice can jeopardize coverage.
+    \item \textbf{Mitigate further damage}: temporary repairs are covered; permanent repairs \emph{before} approval usually are not.
+    \item \textbf{Meet the adjuster with your own numbers}: contractor estimates, receipts, a home inventory (photos of each room, stored outside the home).
+    \item \textbf{Settle in writing}; if the offer is low, negotiate with evidence or use appraisal clauses.
+  \end{enumerate}
+  \begin{block}{The Home Inventory}
+    The best claim-speeding tool: a room-by-room photo/video inventory with receipts, updated yearly and stored in the cloud.
+  \end{block}
+\end{frame}
+
+\begin{frame}[shrink=15]{Practical Premium-Saving Steps}
+  \begin{itemize}
+    \item \textbf{Raise deductibles} to the emergency fund's capacity (about \$69/year net gain per \$500 step in our example).
+    \item \textbf{Bundle} auto and homeowners with one insurer; ask annually for the bundle discount to be re-applied.
+    \item \textbf{Install protection}: alarms, deadbolts, detectors --- insurers price measurable risk reduction.
+    \item \textbf{Review coverage annually}: drop collision on old cars; remove obsolete floaters; update limits after renovations.
+    \item \textbf{Shop at renewal} and after any premium jump --- collect at least three quotes with identical limits and deductibles.
+    \item \textbf{Ask about group and alumni/employer programs} --- often 5\%--10\% off for the same contract.
+  \end{itemize}
+  \begin{alertblock}{Never Cut Here}
+    Save on deductibles and add-ons --- never on liability limits. Coverage that runs out exactly when a disaster occurs is the most expensive insurance of all.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Property policies bundle \textbf{dwelling, contents, loss of use, liability, and medical} --- insure the structure at full \textbf{replacement cost}.
+    \item Meet the \textbf{80\% coinsurance threshold}, or every claim is paid proportionally: the \$50{,}000 example paid only \$46{,}875.
+    \item Buy auto liability in bulk, and drop damage cover on cars worth less than premium plus deductible.
+    \item An \textbf{umbrella policy} costs a few hundred dollars a year and covers the gap between net-worth exposure and base limits.
+    \item Set \textbf{deductibles} by expected-value arithmetic plus emergency-fund capacity; document possessions \emph{before} the loss.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8 moves from protection to growth: risk and return, asset allocation, funds versus ETFs, and disciplined investing.
+  \end{block}
+\end{frame}
+
+\end{document}

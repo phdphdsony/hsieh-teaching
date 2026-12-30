@@ -1,0 +1,238 @@
+% =========================================================
+% Module 2: Probability Judgment and Heuristics
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 2]{Module 2: Probability Judgment and Cognitive Heuristics}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Judgment Under Uncertainty}
+
+\begin{frame}{Judgment Under Uncertainty}
+  \begin{itemize}
+    \item Finance requires probability judgments: ``What is the chance of a recession?'' ``How likely is default?''
+    \item Bayesian updating is the normative benchmark:
+      \[
+        P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}.
+      \]
+    \item In practice people substitute \textbf{heuristics} -- mental shortcuts.
+    \item Heuristics are efficient but generate \textbf{systematic, predictable biases}.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    A heuristic is a rule of thumb that simplifies judgment; a bias is the systematic error it produces.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Base-Rate Neglect: A Worked Example}
+  \begin{itemize}
+    \item Bayes: a company announces strong earnings. Prior $P(\text{good firm}) = 0.5$.
+    \item Signal accuracy: $P(\text{strong earnings} \mid \text{good}) = 0.8$, $P(\text{strong earnings} \mid \text{bad}) = 0.3$.
+    \item Correct posterior:
+      \[
+        P(\text{good} \mid S) = \frac{0.8 \times 0.5}{0.8 \times 0.5 + 0.3 \times 0.5} = \frac{0.40}{0.55} \approx 0.727.
+      \]
+    \item A person who ignores the prior and reasons only from the signal would say $0.8$.
+  \end{itemize}
+  \begin{alertblock}{Bias}
+    Base-rate neglect: overreacting to vivid new information and underweighting prior odds.
+  \end{alertblock}
+\end{frame}
+
+\section{Availability Heuristic}
+
+\begin{frame}{Availability Heuristic}
+  \begin{itemize}
+    \item People judge probability by \textbf{how easily examples come to mind}.
+    \item Ease of recall is driven by:
+      \begin{itemize}
+        \item Recency: yesterday's crash feels more probable today.
+        \item Vividness: plane crashes versus car accidents.
+        \item Media coverage: headline events are overweighted.
+      \end{itemize}
+    \item In markets: investors overextrapolate from salient news, driving short-run momentum and long-run reversals.
+  \end{itemize}
+  \begin{block}{Finance Application}
+    After a well-publicized bankruptcy, investors overprice risk in \emph{all} firms, not only in similar firms.
+  \end{block}
+\end{frame}
+
+\section{Representativeness}
+
+\begin{frame}{Representativeness Heuristic}
+  \begin{itemize}
+    \item People judge $P(A \mid B)$ by how \textbf{representative} $A$ is of $B$ -- how similar, how typical.
+    \item Two systematic errors:
+      \begin{itemize}
+        \item \textbf{Base-rate neglect}: similarity crowds out prior frequencies.
+        \item \textbf{Sample-size neglect}: small samples are treated as representative (\emph{law of small numbers}).
+      \end{itemize}
+    \item A stock with a great story ``looks like'' a great stock -- regardless of the price paid.
+  \end{itemize}
+  \begin{alertblock}{Consequence}
+    Investors chase hot stocks, hot funds, and hot IPOs, then are disappointed: \emph{glamour} stocks underperform value stocks.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Sample-Size Neglect in Fund Evaluation}
+  \begin{itemize}
+    \item Fund A: $+25\%$ this year (one observation). Fund B: average $+8\%$ over 15 years.
+    \item Representativeness says: ``A is a winner fund'' from a single year.
+    \item Statistically, one strong year is weak evidence: under $H_0$ of no skill, $P(\text{one year} \geq 25\%)$ is substantial.
+    \item Money chases last year's stars -- yet persistence in fund performance is weak in the data.
+  \end{itemize}
+  \begin{block}{Key Point}
+    Treating small samples as informative inflates beliefs about skill and fuels performance-chasing behavior.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Conjunction Fallacy}
+  \begin{block}{The Linda Problem}
+    Linda is 31, outspoken, philosophy graduate, social-justice activist. Which is more probable?
+    \begin{itemize}
+      \item $A$: Linda is a bank teller.
+      \item $B$: Linda is a bank teller and active in the feminist movement.
+    \end{itemize}
+    Most people answer $B$ -- yet $B$ is a subset of $A$ and cannot be more probable.
+  \end{block}
+  \begin{itemize}
+    \item Cause: representativeness -- the detailed description \emph{feels} more typical of Linda.
+    \item Finance echo: scenario narratives that are rich in detail feel more probable than broad scenarios; forecasters sell vivid stories.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gambler's Fallacy and Hot Hands}
+  \begin{itemize}
+    \item \textbf{Gambler's fallacy}: after five coin-flip heads, tails ``must be due'' -- small-sample thinking applied to independent events.
+    \item \textbf{Hot-hand belief}: streaks are read as genuine momentum in random sequences.
+    \item In markets:
+      \begin{itemize}
+        \item Some investors sell after several up days expecting a ``correction'' (gambler's fallacy).
+        \item Others chase streaks expecting continuation (hot hand).
+        \item Both read structure into noise -- but in opposite directions.
+      \end{itemize}
+  \end{itemize}
+  \begin{block}{Key Point}
+    Law-of-small-numbers reasoning produces both premature mean-reversion beliefs and premature trend beliefs.
+  \end{block}
+\end{frame}
+
+\section{Anchoring and Adjustment}
+
+\begin{frame}{Anchoring and Adjustment}
+  \begin{itemize}
+    \item Estimates start from an initial value (\textbf{anchor}) and are adjusted \textbf{insufficiently}.
+    \item Anchors can be arbitrary -- even random numbers shift estimates.
+    \item Classic demonstration: the wheel-of-fortune experiment (Tversky and Kahneman).
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Anchoring: the tendency to rely on the first piece of information offered when making numerical estimates.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Insufficient Adjustment}
+  \begin{itemize}
+    \item Task: estimate the percentage of African countries in the UN.
+    \item Group 1 sees anchor 65: median estimate $\approx 45\%$.
+    \item Group 2 sees anchor 10: median estimate $\approx 25\%$.
+    \item True answer at the time: about $30\%$ -- both groups stayed too close to their anchor.
+  \end{itemize}
+  \begin{tabular}{lcc}
+    \toprule
+    Anchor & Median estimate & Error \\
+    \midrule
+    65 & 45\% & too high \\
+    10 & 25\% & too low \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Anchoring in Financial Settings}
+  \begin{itemize}
+    \item \textbf{Target prices}: analysts' forecasts cluster near prior prices and consensus.
+    \item \textbf{Purchase price}: investors anchor on what they paid; the stock ``must recover'' to break even.
+    \item \textbf{Credit decisions}: loan officers anchor on initial application figures.
+    \item \textbf{Bids and mergers}: first offer shapes the whole negotiation range.
+  \end{itemize}
+  \begin{alertblock}{Practice Point}
+    Whenever a number is quoted first -- by a client, a seller, or a model -- assume it pulls subsequent judgment toward itself.
+  \end{alertblock}
+\end{frame}
+
+\section{Overconfidence and Calibration}
+
+\begin{frame}{Overconfidence and Calibration}
+  \begin{itemize}
+    \item \textbf{Calibration}: do stated confidence levels match realized frequencies?
+    \item Well-calibrated: ``80\% sure'' events occur about 80\% of the time.
+    \item Typical finding: people are \textbf{overconfident} -- 98\%-confidence intervals contain truth only about 60\% of the time.
+    \item Overconfidence has three faces: overestimation, overprecision, and \emph{better-than-average} beliefs (Module 3).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Implications for Forecasting in Finance}
+  \begin{itemize}
+    \item Analyst forecasts are too narrow: dispersion of outcomes exceeds dispersion of forecasts.
+    \item Overconfident traders trade more, earn less, and hold less-diversified portfolios (Barber and Odean).
+    \item Confident forecasters update too little: anchors plus overprecision slow learning.
+    \item Remedies: track forecasting records, use prediction intervals, require outside views (base rates).
+  \end{itemize}
+  \begin{block}{Takeaway}
+    Good forecasters are rare because good \emph{calibration}, not confidence, is the scarce skill.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The normative rule is Bayesian updating; in practice people use heuristics.
+    \item Availability: vivid, recent events are overweighted.
+    \item Representativeness: base-rate neglect and small-sample neglect drive glamour-chasing.
+    \item Anchoring: estimates cling to initial values -- worked example showed a 20-point swing from an arbitrary number.
+    \item Overconfidence means confidence intervals are too narrow; calibration is what to manage.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3: framing effects, loss aversion, and mental accounting.
+  \end{block}
+\end{frame}
+
+\end{document}

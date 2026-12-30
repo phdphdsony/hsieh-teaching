@@ -1,0 +1,311 @@
+% =========================================================
+% Module 2: Measuring Your Financial Position
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 2
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Measuring Your Financial Position}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Personal Balance Sheet}
+
+\begin{frame}{Why Measure Your Financial Health?}
+  \begin{itemize}
+    \item Two statements summarize a household's finances:
+      \begin{itemize}
+        \item \textbf{Balance sheet}: financial position \emph{at a point in time} (a photo).
+        \item \textbf{Income statement}: flows \emph{over a period} (a movie).
+      \end{itemize}
+    \item They provide the raw material for \textbf{ratios} that benchmark you against healthy norms.
+    \item A first diagnostic reveals \emph{where the plan must act}: too little saving, too much debt, too little liquidity.
+    \item Rule of practice: update both statements \textbf{at least once a year}.
+  \end{itemize}
+  \begin{block}{Accounting Anchor}
+    \begin{equation}
+      \text{Net Worth} = \text{Total Assets} - \text{Total Liabilities}
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Balance Sheet: What You Own}
+  \textbf{Assets}, listed at realistic market value:
+  \begin{itemize}
+    \item \textbf{Liquid assets}: cash on hand, checking accounts, savings accounts --- usable immediately at full value.
+    \item \textbf{Investments}: stocks, bonds, mutual funds, retirement accounts.
+    \item \textbf{Real property}: home, land --- use conservative market estimates.
+    \item \textbf{Personal property}: vehicles, furniture, electronics --- these \emph{depreciate}; value them honestly.
+  \end{itemize}
+  \begin{alertblock}{Valuation Discipline}
+    Price personal property at what it would fetch \emph{today}, not what it cost. A 3-year-old car and an aging television are worth far less than their original price tags.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Balance Sheet: What You Owe}
+  \textbf{Liabilities}: outstanding debts at current principal balances.
+  \begin{itemize}
+    \item \textbf{Current (short-term) liabilities}: due within one year --- credit card balances, utility bills, short-term installments.
+    \item \textbf{Long-term liabilities}: due beyond one year --- mortgage, car loans, student loans.
+  \end{itemize}
+  \begin{itemize}
+    \item \textbf{Net worth} is the residual claim of the household:
+      \begin{equation*}
+        \text{Net Worth} = \text{Assets} - \text{Liabilities}
+      \end{equation*}
+    \item Positive net worth can still hide fragility if assets are illiquid while debt is due now.
+  \end{itemize}
+  \begin{block}{Insolvency}
+    A household is \emph{insolvent} when total liabilities exceed total assets, i.e., net worth is negative.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: A Household Balance Sheet}
+  \begin{table}
+    \small
+    \begin{tabular}{lr@{\hspace{8mm}}lr}
+      \toprule
+      \textbf{Assets} & & \textbf{Liabilities} & \\
+      \midrule
+      Cash and checking & \$3{,}000  & Credit card balance & \$4{,}000 \\
+      Savings account   & 12{,}000  & Car loan            & 9{,}000   \\
+      Investments       & 55{,}000  & Mortgage            & 240{,}000 \\
+      Car               & 15{,}000  & \textbf{Total}      & \textbf{253{,}000} \\
+      Home              & 320{,}000 & & \\
+      Furnishings       & 10{,}000  & & \\
+      \textbf{Total}    & \textbf{415{,}000} & & \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{block}{Net Worth}
+    \begin{equation*}
+      \text{Net Worth} = 415{,}000 - 253{,}000 = \$162{,}000
+    \end{equation*}
+  \end{block}
+\end{frame}
+
+\section{The Personal Income Statement}
+
+\begin{frame}{The Personal Income Statement}
+  Measures flows over a period (usually a year):
+  \begin{block}{Structure}
+    \begin{equation*}
+      \text{Total Income} - \text{Total Expenses} = \text{Cash Surplus or Deficit}
+    \end{equation*}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Income sources}: wages and salaries, bonuses, interest and dividends, rental income, government transfers.
+    \item \textbf{Fixed expenses}: rent or mortgage, insurance premiums, loan payments --- predictable contractual amounts.
+    \item \textbf{Variable expenses}: food, utilities, transport, entertainment --- controllable within the year.
+    \item A \textbf{surplus} funds asset accumulation; a \textbf{deficit} must be financed by debt or by selling assets --- both erode net worth.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=15]{Worked Example: Annual Income Statement}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Income}
+      \begin{itemize}
+        \item Salary: \$72{,}000
+        \item Interest: \$800
+        \item \textbf{Total}: \$72{,}800
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Expenses}
+      \begin{itemize}
+        \item Housing: \$24{,}000
+        \item Food: \$9{,}600
+        \item Transport: \$6{,}000
+        \item Insurance: \$3{,}600
+        \item Debt payments: \$9{,}600
+        \item Savings: \$7{,}200
+        \item Other: \$6{,}400
+        \item \textbf{Total}: \$66{,}400
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{block}{Surplus}
+    \begin{equation*}
+      72{,}800 - 66{,}400 = \$6{,}400 \quad \text{(surplus, about } 8.8\% \text{ of income)}
+    \end{equation*}
+    Treat the \$7{,}200 of savings as a \emph{contracted expense}: pay yourself first, then spend what remains.
+  \end{block}
+\end{frame}
+
+\section{Financial Ratios}
+
+\begin{frame}{Solvency and Liquidity Ratios}
+  \begin{block}{Solvency Ratio}
+    \begin{equation*}
+      \frac{\text{Net Worth}}{\text{Total Assets}} = \frac{162{,}000}{415{,}000} = 39.0\%
+    \end{equation*}
+    Higher is safer; a ratio above $50\%$ is generally comfortable.
+  \end{block}
+  \begin{block}{Liquidity Ratio (months of coverage)}
+    \begin{equation*}
+      \frac{\text{Liquid Assets}}{\text{Monthly Expenses}} = \frac{15{,}000}{66{,}400/12} = \frac{15{,}000}{5{,}533} \approx 2.7 \text{ months}
+    \end{equation*}
+    Guidelines: at least 2--3 months for dual-income households; 6 months or more for single earners or volatile incomes.
+  \end{block}
+  \begin{itemize}
+    \item This household is solvent but \textbf{under-liquid}: the emergency reserve needs to grow before aggressive investing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[shrink=10]{Savings and Debt Ratios}
+  \begin{block}{Savings Rate}
+    \begin{equation*}
+      \frac{\text{Annual Savings}}{\text{Annual Income}} = \frac{7{,}200}{72{,}800} \approx 9.9\%
+    \end{equation*}
+    Aim for $10\%$ or more; retirement savers often target $15\%$ including employer contributions.
+  \end{block}
+  \begin{block}{Debt-to-Income Ratio (monthly view)}
+    \begin{equation*}
+      \frac{\text{Monthly Debt Payments}}{\text{Monthly Gross Income}} = \frac{800}{6{,}000} \approx 13.3\%
+    \end{equation*}
+    Lenders typically require total debt service (including housing) below roughly $36\%$ of gross income.
+  \end{block}
+  \begin{itemize}
+    \item Track \textbf{net worth growth} over time: the trend is the best single summary of financial health.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ratio Benchmarks at a Glance}
+  \begin{table}
+    \small
+    \begin{tabular}{lll}
+      \toprule
+      Ratio & Formula (short) & Healthy Signal \\
+      \midrule
+      Solvency        & Net worth / total assets        & $> 50\%$ \\
+      Liquidity       & Liquid assets / monthly outgo   & 3--6 months \\
+      Savings rate    & Savings / gross income          & $> 10\%$ \\
+      Debt-to-income  & Debt payments / gross income    & $< 36\%$ (incl.\ housing) \\
+      Consumer debt   & Non-housing debt / gross income & $< 20\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{alertblock}{Use Benchmarks as Directions, Not Laws}
+    The right number depends on life stage, income stability, and goals. A young family may rightly run a lower liquidity ratio than a retiree; a high-debt medical resident expects falling ratios as income rises.
+  \end{alertblock}
+\end{frame}
+
+\section{Budgeting and Tracking}
+
+\begin{frame}{The Budget: Planning Cash Flows}
+  \begin{itemize}
+    \item A \textbf{budget} is the income statement written \emph{in advance}: planned income and planned spending by category.
+    \item \textbf{Deficit budget} is acceptable only if it is planned (e.g., a home purchase year) and temporary.
+    \item Practical sequence:
+      \begin{enumerate}
+        \item Forecast take-home income for the month.
+        \item List fixed obligations first.
+        \item Assign target amounts to variable categories.
+        \item Reserve a line for \textbf{saving} --- treat it as a bill.
+        \item Sum: the plan must balance or deliberately use existing reserves.
+      \end{enumerate}
+    \item Envelope-style limits or automated transfers help enforce the plan without daily willpower.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Monthly Cash Budget}
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Take-home income}: \$4{,}500
+      \vspace{2mm}
+
+      \textbf{Planned outlays}
+      \begin{itemize}
+        \item Rent: \$1{,}500
+        \item Food: \$600
+        \item Transport: \$300
+        \item Utilities: \$250
+        \item Insurance: \$200
+        \item Debt payments: \$250
+        \item Entertainment: \$300
+        \item Other: \$400
+        \item Savings: \$600
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{Total planned outlays}
+      \begin{equation*}
+        \$4{,}400 \quad\Rightarrow\quad \text{surplus } \$100
+      \end{equation*}
+      \begin{itemize}
+        \item Savings rate on take-home pay: $600/4{,}500 \approx 13.3\%$ --- solid.
+        \item Only \$100 of slack: one \$600 car repair would force borrowing unless an emergency fund exists.
+        \item Action: trim ``Other'' by \$100 and route it to the emergency reserve until it holds 3 months of expenses (\$4{,}400 $\times$ 3 $\approx \$13{,}200$).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tracking, Reviewing, and Adjusting}
+  \begin{itemize}
+    \item \textbf{Record} actual spending against the budget --- banking apps or a simple ledger suffice.
+    \item \textbf{Variance analysis}: for each category, compare actual vs.\ planned; investigate persistent overruns.
+    \item \textbf{Adjust} the budget after life events: new job, marriage, a child, relocation, illness.
+    \item \textbf{Annual review} of the full picture: redo the balance sheet and income statement, recompute ratios, reset goals.
+    \item Automation sequence: paycheck $\rightarrow$ savings and investments $\rightarrow$ bills $\rightarrow$ spending money. \emph{Pay yourself first.}
+  \end{itemize}
+  \begin{alertblock}{Common Failure Mode}
+    Budgets fail when categories are unrealistic. Set targets you can live with for a year, not targets that require heroic discipline.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The \textbf{balance sheet} ($\text{net worth} = \text{assets} - \text{liabilities}$) is a photo; the \textbf{income statement} is a movie.
+    \item Value assets honestly --- personal property at resale value, investments at market.
+    \item \textbf{Ratios} translate statements into diagnosis: solvency ($>50\%$), liquidity (3--6 months), savings rate ($>10\%$), debt-to-income ($<36\%$).
+    \item A \textbf{budget} makes the income statement a forward-looking control tool; track variances and adjust after life events.
+    \item Pay yourself first: automate saving before spending decisions begin.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3 turns to tax planning: marginal rates, deductions and credits, tax-advantaged accounts, and basic tax-saving strategies.
+  \end{block}
+\end{frame}
+
+\end{document}

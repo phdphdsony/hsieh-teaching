@@ -1,0 +1,220 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 9]{Module 9: Valuation Applications}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~12--13}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{From Analysis to Valuation}
+
+\begin{frame}{Why Valuation Completes the Analysis}
+  \begin{itemize}
+    \item Modules 2--8 produced \textbf{clean, normalized, forecast} financial statements.
+    \item Valuation converts those forecasts into an \textbf{estimate of firm or equity value}.
+    \item Two broad approaches:
+      \begin{itemize}
+        \item \textbf{Relative valuation}: price by comparison with similar firms using multiples.
+        \item \textbf{Absolute valuation}: discount expected future cash flows or residual income.
+      \end{itemize}
+    \item The output is a disciplined opinion: value vs.\ market price $\Rightarrow$ buy, hold, or sell.
+  \end{itemize}
+  \begin{alertblock}{Prerequisite}
+    Valuation built on distorted earnings is worthless --- accounting analysis (Module 2) is not optional.
+  \end{alertblock}
+\end{frame}
+
+\section{Market Multiples}
+
+\begin{frame}{Price-to-Earnings (P/E) Ratio}
+  \begin{block}{Definition}
+    $\text{P/E} = \dfrac{\text{Price per share}}{\text{EPS}}$, often computed on trailing (last year) or forward (next year) EPS.
+  \end{block}
+  \begin{itemize}
+    \item Intuition: how many dollars investors pay per dollar of current earnings.
+    \item Theoretical anchor: $P/E \approx \dfrac{1 - b}{r - g}$ for a constant-growth firm with retention $b$.
+    \item High P/E reflects high expected growth, low risk, or \textbf{temporarily depressed} earnings.
+    \item Trailing P/E is misleading when current EPS contains one-off items --- use normalized EPS (Module 2).
+    \item Compare within the industry and against the firm's own history.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Price-to-Book (P/B) Ratio}
+  \begin{block}{Definition}
+    $\text{P/B} = \dfrac{\text{Market value of equity}}{\text{Book value of equity}}$
+  \end{block}
+  \begin{itemize}
+    \item Book value: the accountant's measure of invested capital; P/B measures value \textbf{added on top} of it.
+    \item Link to profitability: justified P/B $= 1 + \dfrac{\text{ROE} - r}{r - g}$.
+    \item P/B $> 1$ sustained $\Leftrightarrow$ ROE above the cost of equity $\Leftrightarrow$ real economic profit.
+    \item Caveats: book value ignores internally created intangibles (Module 6); buybacks and accounting choices distort it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{EV/EBITDA Multiple}
+  \begin{block}{Definition}
+    $\text{EV} = \text{Market equity} + \text{Debt} + \text{Minority interest} - \text{Cash}$;\\
+    $\text{EV/EBITDA} = \dfrac{\text{Enterprise value}}{\text{EBITDA}}$
+  \end{block}
+  \begin{itemize}
+    \item Capital-structure neutral: compares whole firms regardless of debt mix.
+    \item Less distorted by depreciation policy than P/E --- useful across accounting regimes.
+    \item Standard in leveraged buyouts and debt capacity analysis (Module 10).
+    \item Weakness: ignores capital expenditure needs; EBITDA definitions vary (Module 2).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Multiples in Action}
+  Firm: price \$30, EPS \$2.50, book equity per share \$12, EV \$480m, EBITDA \$96m.
+  \begin{tabular}{lcc}
+    \toprule
+    Multiple & This firm & Industry average \\
+    \midrule
+    P/E & $30/2.50 = 12.0\times$ & $15\times$ \\
+    P/B & $30/12 = 2.5\times$ & $2.0\times$ \\
+    EV/EBITDA & $480/96 = 5.0\times$ & $6.0\times$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item P/E below peers suggests under-valuation or expected weakness; EV/EBITDA also below.
+    \item P/B above peers with \textbf{lower} P/E: likely a high-ROE, asset-heavy firm --- verify ROE $>$ cost of equity.
+    \item Implied value at industry P/E: $15 \times 2.50 = \$37.50$ per share.
+  \end{itemize}
+\end{frame}
+
+\section{Present-Value Models}
+
+\begin{frame}{Dividend Discount Model Refresher}
+  \begin{block}{Constant Growth (Gordon) Model}
+    $P_0 = \dfrac{D_1}{r - g}$, where $D_1$ is next year's dividend, $r$ the cost of equity, $g$ the growth rate of dividends.
+  \end{block}
+  \begin{itemize}
+    \item Works only for firms that actually pay dividends with stable payout.
+    \item Connects to Module 8: $g$ must not exceed the sustainable growth rate ROE $\times (1-b)$ for long.
+    \item Worked mini example: $D_1 = \$2$, $r = 10\%$, $g = 4\%$ $\Rightarrow$ $P_0 = 2/(0.10-0.04) = \$33.33$.
+    \item Small changes in $r - g$ swing value hugely --- always show sensitivity.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Residual Income Model Refresher}
+  \begin{block}{Definition}
+    $\text{Residual income} = \text{Net income} - r \times \text{Book equity}$;\\
+    $P_0 = \text{Book equity}_0 + \sum \dfrac{\text{RI}_t}{(1+r)^t}$ (with terminal value).
+  \end{block}
+  \begin{itemize}
+    \item Values equity as book capital plus the present value of \textbf{economic profit}.
+    \item RI is zero when the firm earns exactly its cost of equity --- then P/B $=1$ is fair.
+    \item Directly links Modules 4 (ROE), 8 (forecasts), and valuation.
+    \item Especially useful for firms paying no dividends, provided book values are meaningful.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Residual Income Valuation}
+  Book equity \$500m; cost of equity $10\%$; forecast income: Year 1 \$62m, Year 2 \$70m; terminal value of RI at Year 2 growing $2\%$ forever.
+  \begin{tabular}{lcrr}
+    \toprule
+    Year & Income & RI $=$ NI $-$ $0.10\times$BE & PV at $10\%$ \\
+    \midrule
+    1 & \$62m & \$12m & \$10.9m \\
+    2 & \$70m & \$18m & \$14.9m \\
+    TV & & $18\times1.02/(0.10-0.02)=229.5$ & 189.7m \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Value}
+    $V_0 = 500 + 10.9 + 14.9 + 189.7 \approx \$715.5$m. Market cap of \$650m would suggest undervaluation --- check assumptions.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Terminal Value: The Heavy Tail of Valuation}
+  \begin{itemize}
+    \item Most value sits in the terminal period --- often $60\%$--$80\%$ of the total.
+    \item Terminal growth $g$ should be no more than long-run nominal GDP growth; never above it for a going concern.
+    \item Alternatives: perpetuity growth formula, exit multiple (EV/EBITDA $\times$ projected EBITDA).
+    \item Test: recompute value with $g$ moved by one point --- if the answer doubles, the estimate is fragile.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Valuation Quality Depends on Accounting Quality}
+  \begin{itemize}
+    \item Aggressive accruals inflate EPS $\Rightarrow$ deflate true P/E, inflate false P/E: garbage multiples.
+    \item Capitalized costs, hidden leases, and unrecognized liabilities distort P/B and EV.
+    \item Checklist before valuing:
+      \begin{enumerate}
+        \item Normalize earnings (remove nonrecurring items).
+        \item Adjust for off-balance-sheet obligations.
+        \item Align accounting methods across comparables (LIFO reserve, depreciation).
+        \item Verify forecast inputs against sustainable growth.
+      \end{enumerate}
+  \end{itemize}
+  \begin{alertblock}{Bottom Line}
+    ``Value the business, not the accounting'' --- but only accounting that reflects the business can be valued.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    P/E ratio & Price per dollar of earnings \\
+    P/B ratio & Price relative to book equity \\
+    EV/EBITDA & Enterprise value per dollar of EBITDA \\
+    Dividend discount model & $P_0 = D_1/(r-g)$ \\
+    Residual income & Net income minus equity charge \\
+    Terminal value & Value of cash flows beyond the forecast horizon \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Valuation is the final step: multiples for relative value, discount models for absolute value.
+    \item P/E, P/B, and EV/EBITDA each have blind spots; use several and normalize inputs.
+    \item Gordon and residual income models tie value directly to ROE, growth, and the cost of equity.
+    \item Terminal value dominates results --- constrain its growth and test sensitivity.
+    \item No valuation exceeds the quality of the accounting beneath it.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10 shifts to the lender's viewpoint: liquidity, solvency, and credit scoring.
+  \end{block}
+\end{frame}
+
+\end{document}

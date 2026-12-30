@@ -1,0 +1,225 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 8]{Module 8: Pro Forma Forecasting}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~10--11}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Percent-of-Sales Forecasting}
+
+\begin{frame}{The Percent-of-Sales Method}
+  \begin{block}{Core Assumption}
+    Most income statement items and spontaneous balance sheet items (receivables, inventory, payables) vary \textbf{proportionally with sales}.
+  \end{block}
+  \begin{itemize}
+    \item Step 1: forecast sales growth $g$ --- the anchor of the whole model.
+    \item Step 2: project income statement items as ratios of sales (COGS $= 60\%$ of sales, SG\&A $= 25\%$, etc.).
+    \item Step 3: project working-capital accounts at their historical percent of sales.
+    \item Step 4: let \textbf{debt or equity} become the balancing item (plug) that makes the balance sheet foot.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forecasting Sales: The Anchor Assumption}
+  \begin{itemize}
+    \item Every percent-of-sales projection starts from the revenue forecast --- get it wrong and everything else fails.
+    \item Build it from components: expected volume growth $\times$ expected price change; or product line by product line.
+    \item Cross-checks:
+      \begin{itemize}
+        \item Industry growth and market-share trends.
+        \item Capacity constraints: cannot sell from factories you do not have.
+        \item Macro sensitivity: GDP, interest rates, exchange rates for exporters.
+      \end{itemize}
+    \item A firm growing far above its industry for years is either winning share (ask why it is sustainable) or the forecast is optimistic.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Projecting the Income Statement: Worked Example}
+  Base year sales \$1{,}000, growing $10\%$. COGS $60\%$; SG\&A $20\%$; depreciation $5\%$; interest fixed at \$20 on debt of \$400 at $5\%$; tax $25\%$.
+  \begin{tabular}{lrr}
+    \toprule
+    Item & Base & Forecast \\
+    \midrule
+    Sales & \$1{,}000 & \$1{,}100 \\
+    COGS (60\%) & (600) & (660) \\
+    SG\&A (20\%) & (200) & (220) \\
+    Depreciation (5\%) & (50) & (55) \\
+    Interest & (20) & (20) \\
+    Income before tax & 130 & 145 \\
+    Tax (25\%) & (32.5) & (36.25) \\
+    \midrule
+    \textbf{Net income} & \textbf{97.5} & \textbf{108.75} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Projecting the Balance Sheet and the Plug}
+  Assume assets scale with sales: total assets $= 90\%$ of sales. Payables $= 15\%$ of sales. Equity $=$ prior equity $+$ net income $-$ dividends ($40\%$ payout).
+  \begin{tabular}{lrr}
+    \toprule
+    & Base & Forecast \\
+    \midrule
+    Total assets & \$900 & \$990 \\
+    Payables & 150 & 165 \\
+    Equity & 550 & $550 + 108.75 - 43.5 = 615.25$ \\
+    \midrule
+    Required new debt (plug) & 200 & $990 - 165 - 615.25 = 209.75$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Interpretation}
+    Growth of \$100 in sales requires \$90 of new assets, funded by \$15 of spontaneous payables and \$65.25 of retained earnings --- plus external financing. That external need is the \textbf{financing deficit}.
+  \end{block}
+\end{frame}
+
+\section{Sustainable Growth}
+
+\begin{frame}{Sustainable Growth Rate}
+  \begin{block}{Key Formula}
+    $g^{*} = \text{ROE} \times \text{retention ratio} = \text{ROE} \times (1 - \text{payout ratio})$
+  \end{block}
+  \begin{itemize}
+    \item The growth a firm can finance \textbf{without changing leverage} and without new equity.
+    \item Retention: the fraction of earnings kept in the business.
+    \item Growth beyond $g^{*}$ must be funded by more debt, new equity, or a higher ROE.
+    \item Firms pushing growth above sustainable levels accumulate leverage --- a credit warning sign.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Sustainable Growth}
+  ROE $= 15\%$; payout ratio $= 40\%$.
+  \begin{block}{Computation}
+    $g^{*} = 0.15 \times (1 - 0.40) = 0.15 \times 0.60 = 9\%$.
+  \end{block}
+  \begin{itemize}
+    \item If the firm targets $12\%$ growth: it needs ROE of $12/0.60 = 20\%$, higher payout sacrifice, or more debt.
+    \item Link with Module 4: raising $g^{*}$ requires better margin, turnover, or (riskier) more leverage.
+    \item Compare planned growth with $g^{*}$ in every pro forma review.
+  \end{itemize}
+\end{frame}
+
+\section{Scenario and Sensitivity Analysis}
+
+\begin{frame}{Scenario and Sensitivity Analysis}
+  \begin{itemize}
+    \item Forecasts are uncertain --- test the model, not just run it.
+    \item \textbf{Sensitivity}: flex one input at a time (e.g., margin $60\% \rightarrow 63\%$) and record the effect on net income or the financing plug.
+    \item \textbf{Scenario}: flex a coherent set of inputs together:
+      \begin{itemize}
+        \item Optimistic: sales $+15\%$, stable margins.
+        \item Base: sales $+10\%$.
+        \item Pessimistic: sales $+2\%$, margin compression, delayed collections.
+      \end{itemize}
+    \item Report the range of outcomes; point estimates invite false confidence.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Small Scenario Table}
+  Base forecast NI \$108.75 (from earlier). Effects of alternative assumptions:
+  \begin{tabular}{lcrr}
+    \toprule
+    Scenario & Sales growth & COGS ratio & Net income \\
+    \midrule
+    Optimistic & $+15\%$ & $58\%$ & $\approx \$139$ \\
+    Base & $+10\%$ & $60\%$ & \$109 \\
+    Pessimistic & $+2\%$ & $63\%$ & $\approx \$76$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Income swings from \$76 to \$139 --- a range wider than the point forecast itself.
+    \item Focus management discussion (and the analyst's questions) on the two inputs that move the answer most: growth and gross margin.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Choosing the Plug: Debt or Equity?}
+  \begin{itemize}
+    \item The financing deficit can be filled by debt, new equity, or a mix --- each choice has consequences:
+      \begin{itemize}
+        \item Debt: raises leverage, interest expense, and covenant pressure; cuts next year's net income.
+        \item Equity: dilutes existing owners but relieves risk.
+      \end{itemize}
+    \item The plug choice feeds back into the model: more debt next year means more interest, less income, lower retained earnings.
+    \item Sophisticated models iterate the plug a few times until interest and debt converge.
+    \item Present both financing plans side by side --- the differences are decision-relevant.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Forecast Quality Issues}
+  \begin{itemize}
+    \item Garbage in, garbage out: forecasts inherit the \textbf{accounting quality} problems of the base statements (Modules 2, 5--7).
+    \item Normalized base year: strip nonrecurring items before projecting ratios.
+    \item Percentage relationships drift: review whether the firm is approaching capacity (fixed costs), renegotiating credit terms, or changing product mix.
+    \item Check internal consistency: interest expense must follow the debt plug; depreciation must follow the asset base.
+    \item Compare management's own guidance and analysts' consensus as a sanity check.
+  \end{itemize}
+  \begin{alertblock}{Discipline}
+    A forecast is a set of assumptions, not a prediction. Always state the assumptions next to the numbers.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Percent-of-sales method & Items projected as ratios of forecast sales \\
+    Spontaneous accounts & Working-capital items that move with sales \\
+    Plug (balancing item) & Debt or equity adjusted to balance the sheet \\
+    Sustainable growth rate & ROE $\times$ retention \\
+    Payout ratio & Dividends / net income \\
+    Sensitivity analysis & Flexing one input at a time \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Percent-of-sales forecasting links the income statement and working capital to a single growth assumption.
+    \item The balance sheet plug reveals the external financing need of the chosen growth path.
+    \item Sustainable growth $=$ ROE $\times$ retention: growth beyond it requires more leverage or equity.
+    \item Scenario and sensitivity analysis expose the range, not just a point estimate.
+    \item Forecast quality depends on normalized inputs and internal consistency.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9 applies the forecasts to valuation: multiples and present-value models.
+  \end{block}
+\end{frame}
+
+\end{document}

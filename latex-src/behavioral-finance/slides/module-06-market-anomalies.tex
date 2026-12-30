@@ -1,0 +1,221 @@
+% =========================================================
+% Module 6: Stock Market Return Anomalies
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 6]{Module 6: Stock Market Return Anomalies}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Seeking Alpha}
+
+\begin{frame}{Seeking Alpha}
+  \begin{itemize}
+    \item \textbf{Alpha} $=$ realized return minus the return justified by risk exposure (e.g., CAPM or factor models).
+      \[
+        \alpha_i = R_i - \bigl[R_f + \beta_i (R_M - R_f)\bigr].
+      \]
+    \item An \textbf{anomaly} is a pattern with persistent nonzero alpha that risk cannot explain.
+    \item Two prerequisites for a true anomaly: robust across samples/markets, and persistent out-of-sample.
+  \end{itemize}
+  \begin{block}{Caveat}
+    Every anomaly claim must pass through data mining, transaction costs, and risk-story tests.
+  \end{block}
+\end{frame}
+
+\section{Size and Value Effects}
+
+\begin{frame}{Size Effect and Value Effect}
+  \begin{itemize}
+    \item \textbf{Size effect} (Banz, 1981): small-cap stocks earned higher risk-adjusted returns than large caps, historically.
+    \item \textbf{Value effect}: low price-to-book (``value'') stocks outperformed high price-to-book (``glamour'') stocks.
+    \item Behavioral explanations:
+      \begin{itemize}
+        \item Representativeness: glamour stories get extrapolated (overpricing of winners).
+        \item Overconfidence: investors overpay for growth stories.
+        \item Loss aversion: value stocks are ``dog stocks'' -- painful to hold, so they carry a premium.
+      \end{itemize}
+    \item Rational story: value premium is compensation for distress risk -- the debate continues.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Value versus Glamour Spread}
+  \begin{itemize}
+    \item Annual value portfolio return $13\%$; glamour $9\%$; risk-free $2\%$; both $\beta = 1$; market $11\%$.
+    \item CAPM expected return for both: $2\% + 1(11\%-2\%) = 11\%$.
+    \item Alphas:
+      \[
+        \alpha_{\text{value}} = 13\% - 11\% = +2\%, \qquad \alpha_{\text{glamour}} = 9\% - 11\% = -2\%.
+      \]
+    \item A 4-percentage-point spread earned by being systematically ``boring.''
+  \end{itemize}
+\end{frame}
+
+\section{Reversal and Momentum}
+
+\begin{frame}{Reversal and Momentum Effects}
+  \begin{itemize}
+    \item \textbf{Long-horizon reversal} (3--5 years): extreme past winners underperform; extreme losers outperform.
+    \item \textbf{Short-horizon momentum} (6--12 months): past winners keep outperforming past losers.
+    \item Same asset, different horizons -- the signature of delayed, then excessive, reaction.
+  \end{itemize}
+  \begin{block}{Behavioral Reading}
+    Underreaction first (anchoring, attention limits) $\rightarrow$ momentum; then overreaction and correction $\rightarrow$ reversal.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Momentum Strategy: A Worked Example}
+  \begin{itemize}
+    \item Rank stocks by past 12-month return (skip the most recent month).
+    \item Long top decile, short bottom decile, hold 6 months, rebalance monthly.
+    \item Historical average momentum premium: roughly $0.5\%$--$1\%$ per month, gross.
+    \item But: crash risk -- in 2009 the momentum short leg rebounded violently, producing a loss of tens of percent in months.
+  \end{itemize}
+  \begin{alertblock}{Practice Point}
+    Raw alphas shrink after costs, taxes, and the risk of sharp factor crashes.
+  \end{alertblock}
+\end{frame}
+
+\section{Attention and Media Effects}
+
+\begin{frame}{Investor Attention and Media Effects}
+  \begin{itemize}
+    \item Attention is scarce; investors buy \emph{stocks that catch their eye} (Barber and Odean).
+    \item Evidence:
+      \begin{itemize}
+        \item Abnormal news and extreme returns attract retail buying (individuals are net buyers of attention-grabbing stocks).
+        \item IPOs with high first-day returns draw flows; analysts' TV appearances move prices temporarily.
+        \item Lottery-like stocks (high skewness, low price) are overpriced when attention peaks.
+      \end{itemize}
+    \item Media tone predicts short-run drift: bad-news Fridays with weekend processing delays show Monday underreaction.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Seasonality Anomalies}
+  \begin{itemize}
+    \item \textbf{January effect}: small-cap returns concentrate in early January; tax-loss selling reverses as selling pressure lifts.
+    \item \textbf{Turn-of-the-month effect}: returns cluster around month boundaries tied to payroll and fund flows.
+    \item \textbf{Overnight versus intraday}: most equity premium earned overnight; intraday average returns near zero.
+  \end{itemize}
+  \begin{block}{Interpretation}
+    Calendar patterns reflect predictable flows and investor behavior -- prices need not adjust for them if arbitrage capacity is limited.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Accruals and Asset Growth}
+  \begin{itemize}
+    \item \textbf{Accrual anomaly}: firms with high accruals (earnings far above cash flow) subsequently underperform -- accruals predict lower earnings quality and reversals.
+    \item \textbf{Asset growth}: firms expanding assets rapidly (heavy capex, acquisitive growth) earn lower future returns.
+    \item Behavioral story: investors extrapolate expansion and smooth earnings, overpricing aggressive firms (representativeness again).
+  \end{itemize}
+  \begin{alertblock}{Practical Screen}
+    Flags for overpricing: high accruals, fast asset growth, widening gap between earnings and operating cash flow.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Anomaly or Risk Factor? The Debate}
+  \begin{itemize}
+    \item Fama-French three-factor model adds size and value factors -- anomalies become ``priced risk.''
+    \item Lakonishok, Shleifer, and Vishny argue the value spread reflects \emph{mistakes}, not risk: value does worse in bad times only modestly.
+    \item Daniel and Titman: returns separate from measured factor loadings -- ``characteristics versus covariances.''
+    \item Resolution remains open; both literatures agree the raw CAPM fails badly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mapping Biases to Anomalies}
+  \begin{tabular}{ll}
+    \toprule
+    Bias (Modules 2--4) & Anomaly \\
+    \midrule
+    Representativeness & value effect, long-run reversal \\
+    Anchoring and conservatism & PEAD, momentum \\
+    Availability and attention & media-driven drift, lottery stocks \\
+    Overconfidence & high turnover, glamour overpricing \\
+    Loss aversion & equity premium, size premium \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Takeaway}
+    Anomalies are not isolated curiosities; each maps onto a documented judgment bias with a mechanism.
+  \end{block}
+\end{frame}
+
+\section{Post-Earnings-Announcement Drift}
+
+\begin{frame}{Post-Earnings-Announcement Drift}
+  \begin{itemize}
+    \item After an earnings surprise, prices continue drifting in the surprise direction for 1--2 quarters (Ball and Brown, 1968).
+    \item Standardized unexpected earnings (SUE): a high-SUE portfolio keeps earning abnormal returns after the announcement.
+    \item Behavioral interpretation: anchoring and conservatism -- investors underreact to the news and revise slowly.
+    \item Drift survives much stronger than the original momentum effect and is one of the most robust anomalies.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Anomaly Persistence After Publication}
+  \begin{itemize}
+    \item McLean and Pontiff (2016): post-publication anomaly returns decline to roughly 58\% of in-sample size.
+    \item Two forces:
+      \begin{itemize}
+        \item Arbitrage capital flows in, compressing mispricing.
+        \item Some in-sample results were data-mined and evaporate.
+      \end{itemize}
+    \item Implication: published anomalies are partially real, partially statistical illusion -- and competition erodes what is real.
+  \end{itemize}
+  \begin{block}{Takeaway}
+    Anomalies decay but do not fully die; capacity and crowding matter for strategy design.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Alpha is return above risk-based benchmarks; anomalies are persistent unexplained alphas.
+    \item Size and value effects reflect glamour overpricing and loss-averse reluctance to hold dog stocks.
+    \item Momentum (6--12 months) and reversal (3--5 years) frame the underreaction-then-overreaction cycle.
+    \item Attention and media effects drive retail buying and short-run drift.
+    \item PEAD is the flagship underreaction anomaly; published anomalies decay to roughly half their size.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7: bubbles and herding behavior.
+  \end{block}
+\end{frame}
+
+\end{document}

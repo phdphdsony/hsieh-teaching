@@ -1,0 +1,177 @@
+% =========================================================
+% Money and Banking - Problem Set 2 (Modules 5-7)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Money and Banking --- Market Efficiency, Asymmetric Information, and Bank Management}\\[6pt]
+  {\large Money and Banking}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: F. S. Mishkin, \textit{The Economics of Money, Banking, and Financial Markets}, 13th edition, Chapters 7--10}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following appears on the \textbf{liability} side of a commercial bank's balance sheet?
+  \begin{enumerate}[label=(\alph*)]
+    \item Loans
+    \item Securities
+    \item Checkable deposits
+    \item Reserves
+  \end{enumerate}
+  \item Before granting a mortgage, a bank cannot distinguish safe borrowers from risky ones, and the riskiest applicants are the most eager to take out a loan. This is an example of:
+  \begin{enumerate}[label=(\alph*)]
+    \item moral hazard
+    \item adverse selection
+    \item free riding
+    \item diversification
+  \end{enumerate}
+  \item If the stock market is efficient in the \emph{weak} form, which of the following strategies cannot consistently earn abnormal returns?
+  \begin{enumerate}[label=(\alph*)]
+    \item Trading rules based only on past stock prices (technical analysis)
+    \item Fundamental analysis using newly published financial statements
+    \item Trading on private inside information
+    \item Buying and holding a diversified index fund
+  \end{enumerate}
+  \item With a required reserve ratio of 10\%, a bank that receives a new \$1,000 checkable deposit must hold required reserves of:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$0
+    \item \$100
+    \item \$900
+    \item \$1,000
+  \end{enumerate}
+  \item If the required reserve ratio is 10\%, banks hold no excess reserves, and the public holds no currency, a \$1,000 increase in banking-system reserves raises total checkable deposits by at most:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$1,000
+    \item \$9,000
+    \item \$10,000
+    \item \$100,000
+  \end{enumerate}
+  \item A bank has rate-sensitive assets of \$400 million and rate-sensitive liabilities of \$300 million. If market interest rates rise, the bank's net interest income (profit) will:
+  \begin{enumerate}[label=(\alph*)]
+    \item rise
+    \item fall
+    \item stay exactly the same
+    \item move unpredictably, since the gap is negative
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Deposit creation with a T-account.} The required reserve ratio is 10\%. First National Bank receives a new deposit of \$100 in a customer's checking account.
+  \begin{enumerate}[label=(\alph*)]
+    \item Show the bank's T-account immediately after the deposit arrives.
+    \item If the bank makes the largest loan it legally can, show the T-account after the loan is made.
+    \item What is the maximum amount of \emph{additional} lending by First National Bank?
+    \item What is the maximum increase in total checkable deposits in the banking system?
+  \end{enumerate}
+  \item \textbf{Bank profitability.} A bank reports net profit after taxes of \$5 million, total assets of \$250 million, and bank capital of \$25 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the bank's return on assets (ROA).
+    \item Compute the bank's return on equity (ROE).
+    \item Compute the equity multiplier and state what it measures.
+  \end{enumerate}
+  \item \textbf{Income (interest-rate) gap analysis.} A bank has rate-sensitive assets of \$400 million and rate-sensitive liabilities of \$300 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the income gap.
+    \item If interest rates rise by 2 percentage points, by how much does the bank's profit change?
+    \item If interest rates fall by 1 percentage point, by how much does the bank's profit change?
+  \end{enumerate}
+  \item \textbf{Required and excess reserves.} Safe Harbor Bank has checkable deposits of \$10 million and total reserves of \$1.8 million. The required reserve ratio is 15\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the bank's required reserves and excess reserves.
+    \item What is the maximum amount of new loans the bank can make?
+    \item Suppose the central bank raises the required reserve ratio to 20\%. Recompute required reserves and describe the bank's position.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Checkable deposits are funds the bank owes to its customers, so they are liabilities. Loans, securities, and reserves are assets the bank holds.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} Adverse selection is an asymmetric-information problem that arises \emph{before} the transaction: those most likely to produce an adverse outcome are the ones who most actively seek the loan. Post-loan risk-taking would be moral hazard.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} Weak-form efficiency says current prices already reflect all information contained in past prices, so technical analysis cannot systematically beat the market. (Strategies based on new public information or inside information are ruled out only by semi-strong and strong efficiency.)
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Required reserves $= 0.10 \times \$1{,}000 = \$100$. The remaining \$900 is excess reserves available for lending.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} The simple deposit multiplier is $1/rr = 1/0.10 = 10$, so total deposits rise by at most $10 \times \$1{,}000 = \$10{,}000$ (\$1,000 initial deposit plus \$9,000 newly created).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} The bank has a positive income gap ($400 - 300 = \$100$ million). With more rate-sensitive assets than liabilities, rising rates raise interest income more than interest expense, so profit rises.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Reserves $+\$100$, Checkable deposits $+\$100$.
+\textbf{(b)} Reserves \$10, Loans \$90, Checkable deposits \$100.
+\textbf{(c)} The bank can lend its excess reserves of $\$100 - \$10 = \$90$.
+\textbf{(d)} Total deposit creation $= \$100/0.10 = \$1{,}000$, i.e., the initial \$100 plus at most \$900 newly created in other banks as loans are redeposited.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $ROA = 5/250 = 2\%$.
+\textbf{(b)} $ROE = 5/25 = 20\%$.
+\textbf{(c)} Equity multiplier $= 250/25 = 10$; it measures the amount of assets per dollar of capital, showing how leveraged the bank is ($ROE = ROA \times EM$).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} $GAP = 400 - 300 = \$100$ million (positive gap).
+\textbf{(b)} $\Delta\text{Profit} = GAP \times \Delta i = 100 \times 0.02 = \$2$ million increase.
+\textbf{(c)} $\Delta\text{Profit} = 100 \times (-0.01) = -\$1$ million, a decrease of \$1 million.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Required reserves $= 0.15 \times 10 = \$1.5$ million; excess reserves $= 1.8 - 1.5 = \$0.3$ million.
+\textbf{(b)} The bank can lend at most its excess reserves, \$0.3 million.
+\textbf{(c)} Required reserves rise to $0.20 \times 10 = \$2$ million, but reserves are only \$1.8 million, so the bank has a \$0.2 million \emph{shortfall} and must reduce loans or borrow reserves.
+\end{ansbox}
+
+\end{document}

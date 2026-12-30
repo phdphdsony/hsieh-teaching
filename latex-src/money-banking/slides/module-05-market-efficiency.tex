@@ -1,0 +1,247 @@
+% =========================================================
+% Money and Banking - Module 5: The Stock Market, Rational Expectations, and Market Efficiency
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Market Efficiency and Rational Expectations}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Expectations Formation}
+
+\begin{frame}{Adaptive versus Rational Expectations}
+  \begin{itemize}
+    \item \textbf{Adaptive expectations}: expectations of a variable are formed from its past values only:
+      \[
+        \pi^e_t = \pi^e_{t-1} + \lambda (\pi_{t-1} - \pi^e_{t-1})
+      \]
+      Slow to incorporate new information; systematically wrong at turning points.
+    \item \textbf{Rational expectations} (Muth, 1961): forecasts are \emph{optimal} -- they equal the best possible forecast using all available information.
+    \item Rational expectations do \emph{not} mean perfect foresight; they mean errors are not systematic.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rational Expectations Formalized}
+  \begin{block}{Two Equivalent Statements}
+    \begin{enumerate}
+      \item Expected price equals the optimal forecast given all information:
+        \[
+          P^e_t = P^*_t
+        \]
+      \item Forecast errors are unpredictable -- they have zero mean on average and cannot be systematically exploited:
+        \[
+          E[P_{t+1} - P^e_{t+1} \mid \Omega_t] = 0
+        \]
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item If a predictable error existed, people would use it -- and in doing so, eliminate it. Expectations of \emph{smart} agents differ from those of mechanically adaptive agents.
+  \end{itemize}
+\end{frame}
+
+\section{The Efficient Market Hypothesis}
+
+\begin{frame}{Deriving the Efficient Market Hypothesis}
+  \begin{itemize}
+    \item In equilibrium, investors require an expected return equal to the asset's \textbf{equilibrium return} $R^*$:
+      \[
+        R^e_{t+1} = R^*
+      \]
+    \item By rational expectations, the expected return based on all information equals the optimal forecast:
+      \[
+        R^e_{t+1} = \frac{P^e_{t+1} - P_t + C}{P_t}
+      \]
+    \item Equating the two and solving for today's price gives the \textbf{fundamental value}:
+      \[
+        P_t = \frac{P^*_{t+1} + C}{1 + R^*}
+      \]
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    If the market price were below this level, everyone would buy and the price would jump up instantly. In efficient markets, prices already \emph{contain} all publicly available information.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Random Walk and Its Implications}
+  \begin{itemize}
+    \item Suppose a stock sells for \$100 with an equilibrium expected return of 10\% per year.
+    \item The best forecast of next year's price is
+      \[
+        P^e_{t+1} = 100 \times 1.10 = \$110
+      \]
+    \item Any publicly known reason to forecast above \$110 would make traders buy now, pushing today's price up until the forecast returns to exactly \$110.
+  \end{itemize}
+  \begin{block}{Random Walk}
+    Price changes are unpredictable beyond the expected return: prices follow a \emph{random walk}. ``A hot tip worth \$10{,}000 cannot come through public channels -- if it could, the market would have already moved.''
+  \end{block}
+\end{frame}
+
+\begin{frame}{Strong, Semi-Strong, and Weak Forms}
+  \begin{center}
+    \begin{tabular}{ll}
+      \toprule
+      Form & Information Set Already in Prices \\
+      \midrule
+      Weak & Past prices and volumes \\
+      Semi-strong & All publicly available information \\
+      Strong & All information, including insider information \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Weak form $\Rightarrow$ technical analysis cannot beat the market.
+    \item Semi-strong form $\Rightarrow$ prices adjust within minutes of announcements.
+    \item Strong form is rejected: insiders do profit -- which is why insider trading is illegal.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence on the EMH}
+  \begin{itemize}
+    \item \textbf{Stock market}: technical trading rules add no value once transaction costs are counted (supports weak form); event studies show near-instant price adjustment (supports semi-strong).
+    \item \textbf{Insider trading}: insiders earn abnormal returns (rejects strong form).
+    \item \textbf{Foreign exchange}: exchange rates are close to a random walk; professional forecasts barely outperform naive ones.
+    \item \textbf{Bond market}: interest rates show some mean reversion -- predictable components exist, so EMH holds less strictly there.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Anomalies}
+  \begin{itemize}
+    \item \textbf{Small-firm effect}: small stocks historically earned abnormal returns -- especially in January.
+    \item \textbf{Overreaction}: extreme losers subsequently outperform extreme winners.
+    \item \textbf{Value and momentum effects}: low P/E stocks and recent winners earn abnormal returns over some horizons.
+    \item Important caveat: many published anomalies shrink or vanish after their discovery -- markets learn.
+  \end{itemize}
+  \begin{alertblock}{Interpretation}
+    Anomalies may reflect omitted \emph{risk} factors rather than free lunches: higher returns often simply compensate for higher risk.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Behavioral Finance Critique}
+  \begin{itemize}
+    \item \textbf{Loss aversion} (Kahneman--Tversky): losses hurt more than equal gains please; investors hold losers and sell winners.
+    \item \textbf{Overconfidence}: excessive trading, under-diversification.
+    \item \textbf{Herd behavior}: investors follow the crowd, inflating bubbles and deepening crashes.
+    \item \textbf{Limits to arbitrage}: ``the market can stay irrational longer than you can stay solvent'' -- smart money may be unable to correct mispricing.
+  \end{itemize}
+  \begin{block}{Bottom Line}
+    Behavioral finance explains anomalies and bubbles, but EMH remains a strong first approximation -- no trading strategy reliably beats the market.
+  \end{block}
+\end{frame}
+
+\section{Practical Implications}
+
+\begin{frame}{Worked Example: Is the Stock Fairly Priced?}
+  \begin{itemize}
+    \item Forecast dividend next year $D_1 = \$5$, growth $g = 3\%$ forever, required return $k = 10\%$.
+  \end{itemize}
+  \begin{block}{Gordon Growth Valuation}
+    \[
+      P^* = \frac{D_1}{k - g} = \frac{5}{0.10 - 0.03} = \$71.43
+    \]
+    Market price \$60 $\Rightarrow$ the model says \emph{undervalued} -- buy.
+  \end{block}
+  \begin{alertblock}{Sensitivity Warning}
+    With $g = 4\%$: $P^* = 5/0.06 = \$83.33$; with $g = 8\%$: $P^* = 5/0.02 = \$250$. Small changes in long-run expectations move fair values enormously -- valuation is about \emph{expectations}, not just arithmetic.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Fees Compound Too}
+  \begin{itemize}
+    \item Invest \$10{,}000 for 30 years; gross market return 7\% per year.
+  \end{itemize}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Index Fund (0.05\% fee)}
+      \[
+        10{,}000 \times (1.07)^{30} \approx \$76{,}100
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{High-Fee Fund (1.5\% fee)}
+      Net return 5.5\%:
+      \[
+        10{,}000 \times (1.055)^{30} \approx \$49{,}800
+      \]
+    \end{block}
+  \end{columns}
+  \begin{alertblock}{Lesson}
+    A 1.45 percentage-point annual fee gap consumes roughly \$26{,}000 -- a third of the outcome. If markets are efficient, low-cost \textbf{indexing} is the rational default.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Practical Implications for Investors}
+  \begin{itemize}
+    \item ``Hot tips'' from public channels are worthless -- the information is already in the price.
+    \item Stock prices respond to \emph{new} news only; expect jumps at announcements, nothing predictable before.
+    \item Actively managed funds rarely beat the market after fees; evaluate managers against appropriate risk benchmarks.
+    \item Rational strategy: diversify broadly, minimize costs, buy and hold, and do not try to time the market.
+  \end{itemize}
+  \begin{block}{For Managers and Policymakers}
+    Security prices are informative -- they guide capital allocation; corporate managers should treat market valuations as market verdicts on their investment plans.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Bubbles: The Challenge to Market Efficiency}
+  \begin{itemize}
+    \item \textbf{Tech bubble (late 1990s)} and \textbf{housing bubble (mid 2000s)}: prices rose far above any reasonable fundamental value -- then collapsed.
+    \item Credit-driven bubbles can undermine balance sheets when they burst -- a core concern of Module 6 on financial crises.
+    \item Rational-expectations models allow bubbles under limited arbitrage; behavioral models emphasize herd behavior and loss-shifting.
+  \end{itemize}
+  \begin{alertblock}{Balanced View}
+    Markets are efficient enough that beating them is nearly impossible -- but not so efficient that sustained mispricing (bubbles) never happens.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Rational expectations mean optimal forecasts: errors are unpredictable and cannot be systematically exploited.
+    \item EMH: prices reflect all available information and equal fundamental values; prices follow a random walk.
+    \item Evidence supports weak and semi-strong forms; strong form and several anomalies challenge it; behavioral finance explains the gaps.
+    \item Practical prescriptions: diversify, index, minimize fees, and hold -- and remember that bubbles can still distort prices for years.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 6 explains why financial intermediaries -- not stock markets -- dominate finance: transaction costs and asymmetric information (Mishkin Ch.~8).
+  \end{block}
+\end{frame}
+
+\end{document}

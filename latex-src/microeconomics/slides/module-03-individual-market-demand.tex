@@ -1,0 +1,382 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 3]{Module 3: Individual and Market Demand}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{From Individual to Market Demand}
+
+\begin{frame}{The Price-Consumption Curve}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.28]
+        \draw[->] (0,0) -- (20,0) node[right] {$F$};
+        \draw[->] (0,0) -- (0,14) node[above] {$C$};
+        \draw[thick,NTHUPurple] (0,20/2) -- (40/2,0);
+        \draw[thick,NTHUPurple] (0,20/1.25) -- (80/2,0);
+        \draw[thick,NTHUPurple] (0,20/0.8) -- (100/2,0);
+        \draw[dashed] (10,5) -- (10,0);
+        \draw[dashed] (16,2) -- (16,0);
+        \node[below] at (10,0) {$A$};
+        \node[below] at (16,0) {$B$};
+        \node[fill,circle,inner sep=1.2pt,NTHUGold] at (10,5) {};
+        \node[fill,circle,inner sep=1.2pt,NTHUGold] at (16,2) {};
+        \draw[thick,NTHUGold,dashed] (10,5) .. controls (13,4.5) .. (16,2);
+        \node at (13,10) {budget lines};
+        \node at (7,7) {$U_1$};
+        \node at (12.5,5.6) {$U_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item Holding income and $P_C$ fixed, lower $P_F$ pivots the budget
+            line outward.
+      \item The \textbf{price-consumption curve (PCC)} traces the optimal
+            baskets chosen as $P_F$ varies.
+      \item The right panel idea: plotting $(P_F, F)$ pairs from the PCC
+            gives the \textbf{individual demand curve}.
+      \item The PCC thus derives the law of demand from consumer theory
+            rather than assuming it.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Income-Consumption Curve and Engel Curves}
+  \begin{itemize}
+    \item \textbf{Income-consumption curve (ICC)}: the locus of optimal
+          baskets as \emph{income} varies, prices held fixed.
+      \begin{itemize}
+        \item For normal goods the ICC slopes upward: higher income raises
+              consumption of both goods.
+      \end{itemize}
+    \item The \textbf{Engel curve} plots the relationship between income and
+          the quantity of one good consumed, prices fixed.
+      \begin{itemize}
+        \item Upward-sloping Engel curve $\Rightarrow$ the good is
+              \textbf{normal}.
+        \item Downward-sloping Engel curve $\Rightarrow$ the good is
+              \textbf{inferior} (e.g., instant noodles as income rises).
+      \end{itemize}
+    \item Engel curves matter empirically: budget shares of necessities fall
+          with income (Engel's law), which guides forecasts of consumption
+          patterns in growing economies.
+  \end{itemize}
+  \begin{block}{Definition}
+    Engel curve: quantity demanded as a function of income,
+    holding prices constant.
+  \end{block}
+\end{frame}
+
+\section{Income and Substitution Effects}
+
+\begin{frame}{Two Effects of a Price Change}
+  \begin{block}{Decomposition of a Price Cut}
+    When the price of a good falls, the total change in quantity demanded is
+    the sum of two effects:
+    \[
+      \text{total effect} \;=\;
+      \underbrace{\text{substitution effect}}_{\text{relative price change}}
+      \;+\;
+      \underbrace{\text{income effect}}_{\text{purchasing power change}} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Substitution effect}: the fall in $P_F$ makes food cheaper
+          relative to clothing; consumers substitute toward food, moving
+          \emph{along the same indifference curve} to a tangency with the new
+          price ratio. Always negative w.r.t.\ own price.
+    \item \textbf{Income effect}: the price cut raises real income; consumers
+          move to a \emph{higher indifference curve}. Its direction depends
+          on whether the good is normal or inferior.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Normal Goods: Effects Reinforce Each Other}
+  \begin{itemize}
+    \item Suppose food becomes cheaper and food is a \textbf{normal} good.
+    \item \emph{Substitution effect}: buy more food (food is relatively
+          cheaper).
+    \item \emph{Income effect}: purchasing power rises, and since food is
+          normal, buy more food.
+    \item Both effects push in the same direction $\Rightarrow$ demand curve
+          is unambiguously \textbf{downward sloping}.
+    \item Graphically ( Slutsky or Hicks decomposition): we move the consumer
+          along the original indifference curve to the new price ratio, then
+          shift outward to the final indifference curve.
+    \item In practice, a temporary sale triggers mostly the substitution
+          effect; a lasting price cut also delivers the income effect.
+  \end{itemize}
+  \begin{alertblock}{Remember}
+    Substitution effect: same utility, new prices.
+    Income effect: new prices, higher utility.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Inferior Goods and Giffen Goods}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{Inferior goods}
+    \begin{itemize}
+      \item Income effect is \emph{negative}: higher real income lowers
+            consumption of the good.
+      \item Price falls $\Rightarrow$ substitution effect raises quantity,
+            income effect lowers it.
+      \item Usually substitution still dominates $\Rightarrow$ demand still
+            slopes downward (e.g., bus travel, low-quality cuts of meat).
+    \end{itemize}
+    \column{0.46\textwidth}
+    \textbf{Giffen goods (rare)}
+    \begin{itemize}
+      \item An extreme inferior good: the (negative) income effect
+            \emph{overwhelms} the substitution effect.
+      \item Price rises $\Rightarrow$ quantity demanded \emph{rises}: an
+            upward-sloping demand curve.
+      \item Classic candidate: staple food of very poor households (rice in
+            poor regions); documented experimentally on such staples.
+      \item Requires: strongly inferior good + huge budget share.
+    \end{itemize}
+  \end{columns}
+  \begin{alertblock}{Key Distinction}
+    Giffen goods are a special kind of inferior good. Not all inferior goods
+    are Giffen---only when the income effect is large enough to reverse the
+    substitution effect.
+  \end{alertblock}
+\end{frame}
+
+\section{Demand Elasticities}
+
+\begin{frame}{Price Elasticity of Demand}
+  \begin{block}{Definition}
+    \[
+      E_p = \frac{\%\,\Delta Q}{\%\,\Delta P}
+          = \frac{\Delta Q / Q}{\Delta P / P}
+          = \frac{P}{Q}\cdot\frac{\Delta Q}{\Delta P}.
+    \]
+    Percentage change in quantity demanded from a 1 percent change in price.
+  \end{block}
+  \begin{itemize}
+    \item Demand slopes down, so $E_p < 0$; conventionally we report its
+          magnitude $|E_p|$.
+    \item $|E_p| > 1$: \textbf{elastic}; $|E_p| < 1$: \textbf{inelastic};
+          $|E_p| = 1$: \textbf{unit elastic}.
+    \item Linear demand: $E_p$ varies \emph{along} the curve---elastic at
+          high prices (upper half), inelastic at low prices, unit elastic at
+          the midpoint.
+    \item Revenue test: price rise raises revenue on an inelastic segment,
+          lowers it on an elastic segment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Determinants of Price Elasticity}
+  \begin{enumerate}
+    \item \textbf{Availability of close substitutes.} More and closer
+          substitutes $\Rightarrow$ more elastic (one brand of gasoline vs.\
+          gasoline as a category).
+    \item \textbf{Share of the consumer's budget.} Big-ticket items (housing,
+          cars) tend to be more elastic than small items (salt).
+    \item \textbf{Time horizon.} Demand is more elastic in the long run:
+          consumers can adjust habits, replace durable goods (gasoline: short
+          run inelastic, long run much more elastic).
+    \item \textbf{Necessity vs.\ luxury.} Necessities are inelastic; luxuries
+          are elastic.
+    \item \textbf{Market definition.} Narrowly defined markets (a single
+          brand) are more elastic than broad ones (all food).
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Worked Example: Elasticity on a Linear Demand Curve}
+  \textbf{Problem.} Demand: $P = 10 - Q$. Compute the elasticity at
+  $P = 5$ and $P = 2$.
+  \begin{enumerate}
+    \item Inverse form: $Q = 10 - P$, so $\Delta Q/\Delta P = -1$.
+    \item At $P = 5$: $Q = 5$, so
+          $E_p = (P/Q)(\Delta Q/\Delta P) = (5/5)(-1) = -1$
+          (unit elastic---exactly the midpoint).
+    \item At $P = 2$: $Q = 8$, so
+          $E_p = (2/8)(-1) = -0.25$ (inelastic).
+  \end{enumerate}
+  \begin{block}{Revenue Implication}
+    Total revenue $R = P Q = P(10-P)$.
+    \begin{itemize}
+      \item Raising price from \$2 toward \$5 increases $R$ (inelastic
+            region).
+      \item Raising price beyond \$5 decreases $R$ (elastic region); revenue
+            peaks at $P = 5$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Cross-Price and Income Elasticity}
+  \begin{block}{Cross-Price Elasticity}
+    \[
+      E_{Q_a P_b} = \frac{\%\,\Delta Q_a}{\%\,\Delta P_b}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item $E_{Q_a P_b} > 0$: the two goods are \textbf{substitutes} (beef and
+          chicken).
+    \item $E_{Q_a P_b} < 0$: the two goods are \textbf{complements} (cars and
+          gasoline).
+    \item $E_{Q_a P_b} \approx 0$: unrelated goods.
+  \end{itemize}
+  \begin{block}{Income Elasticity}
+    \[
+      E_I = \frac{\%\,\Delta Q}{\%\,\Delta I}.
+    \]
+    $E_I > 0$: normal good (luxury if $E_I > 1$; necessity if $0 < E_I < 1$).
+    $E_I < 0$: inferior good.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Classifying Goods}
+  \textbf{Data.} The price of chicken rises by 10\%; quantity of beef demanded
+  rises by 4\%. Consumer income rises by 5\%; quantity of beef demanded rises
+  by 2\%.
+  \begin{enumerate}
+    \item Cross-price elasticity:
+          $E_{Q_{\text{beef}}, P_{\text{chicken}}} = 4/10 = +0.4 > 0$
+          $\Rightarrow$ chicken and beef are \textbf{substitutes}.
+    \item Income elasticity: $E_I = 2/5 = +0.4 > 0$
+          $\Rightarrow$ beef is a \textbf{normal} good.
+    \item Since $0 < E_I < 1$, beef behaves like a \textbf{necessity}: it
+          grows more slowly than income.
+  \end{enumerate}
+  \begin{alertblock}{Business Use}
+    Elasticities let firms and regulators forecast demand shifts: a manager
+    knowing $E_p = -2$ expects a 5\% price cut to raise quantity by about
+    10\%.
+  \end{alertblock}
+\end{frame}
+
+\section{Consumer Surplus}
+
+\begin{frame}{Consumer Surplus}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.45]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,5.5) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0,5) -- (5,0) node[below] {$D$};
+        \fill[NTHUPurple!25] (0,5) -- (0,2.5) -- (2.5,2.5) -- cycle;
+        \draw[very thick,NTHUGold] (0,2.5) -- (2.5,2.5) -- (2.5,0);
+        \node at (1.2,3.1) {$CS$};
+        \node[left] at (0,2.5) {$P_0$};
+        \node[below] at (2.5,0) {$Q_0$};
+        \node[left] at (0,5) {$P_1$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{block}{Definition}
+      \textbf{Consumer surplus} is the total benefit from consumption minus
+      total expenditure: the area below the demand curve and above the market
+      price line, up to $Q_0$.
+    \end{block}
+    \begin{itemize}
+      \item Each unit up to $Q_0$ is worth more to the consumer than $P_0$;
+            the difference is surplus.
+      \item The height $P_1$ is the consumer's \textbf{willingness to pay}
+            (reservation price) for the first unit.
+      \item Measured in dollars; for market demand, the sum over all
+            consumers.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Measuring Consumer Surplus}
+  \textbf{Problem.} Market demand: $P = 20 - 0.5Q$. Market price is \$10.
+  Find consumer surplus and the effect of a price rise to \$15.
+  \begin{enumerate}
+    \item At $P_0 = 10$: $Q_0 = (20-10)/0.5 = 20$.
+    \item Choke price (where $Q = 0$): $P_1 = 20$.
+    \item Triangular area:
+          $CS = \tfrac{1}{2} \times (20-10) \times 20 = \$100$.
+    \item At $P' = 15$: $Q' = 10$, and
+          $CS' = \tfrac{1}{2}\times(20-15)\times 10 = \$25$.
+    \item The \$5 price increase destroys \$75 of consumer surplus.
+  \end{enumerate}
+  \begin{alertblock}{Why It Matters}
+    Consumer surplus is the standard money measure of consumer welfare.
+    It lets us weigh gains to consumers against losses to producers or
+    public costs when evaluating taxes, price controls, and mergers.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Network Externalities (A Demand-Side Spillover)}
+  \begin{itemize}
+    \item For some goods, demand depends on how many \emph{other} people buy
+          them: \textbf{network externalities}.
+    \item \textbf{Positive}: telephone, social media, payment platforms---a
+          product is more valuable when more users adopt it.
+    \item \textbf{Negative} (bandwagon in reverse, ``snob'' effects): some
+          goods become less desirable when everyone owns them.
+    \item Consequence: market demand is no longer the simple horizontal sum
+          of individual demands; adoption dynamics and expectations matter.
+    \item This helps explain winner-take-most outcomes in technology markets,
+          which we revisit when studying market structure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The price-consumption curve traces optimal baskets as own price
+          varies and yields the individual demand curve; the income-consumption
+          curve yields Engel curves.
+    \item A price change decomposes into a substitution effect (always
+          toward the cheaper good) and an income effect (sign depends on
+          normal vs.\ inferior); a Giffen good is the rare inferior case
+          where the income effect dominates.
+    \item Elasticity $E_p = \%\Delta Q / \%\Delta P$ measures responsiveness;
+          it varies along a linear demand curve and governs revenue effects.
+    \item Cross-price elasticity classifies substitutes vs.\ complements;
+          income elasticity classifies normal vs.\ inferior goods.
+    \item Consumer surplus---the area under demand and above price---is the
+          money measure of consumer welfare; example: \$100 CS falls to \$25
+          when price rises from \$10 to \$15.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4 extends consumer theory to risky choices: expected utility,
+    risk aversion, and insurance.
+  \end{block}
+\end{frame}
+
+\end{document}

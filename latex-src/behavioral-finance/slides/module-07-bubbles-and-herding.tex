@@ -1,0 +1,199 @@
+% =========================================================
+% Module 7: Bubbles and Herding
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 7]{Module 7: Bubbles and Herding Behavior}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Historical Bubbles}
+
+\begin{frame}{Tulip Mania and the South Sea Bubble}
+  \begin{itemize}
+    \item \textbf{Tulip mania} (Netherlands, 1636--37): rare tulip bulbs traded at prices of houses; contracts collapsed in February 1637.
+    \item Debate on magnitude: most trading was in rare bulbs; ordinary bulbs moved less extremely (Goldgar).
+    \item \textbf{South Sea Bubble} (Britain, 1720): monopoly trading privileges plus debt-conversion schemes drove shares from \$128 to over \$1,000, then collapse; Newton reportedly ``lost,'' and even half of Parliament invested.
+  \end{itemize}
+  \begin{block}{Common Threads}
+    New asset classes, leverage, plausible-sounding stories, and buyers who purchased expecting resale, not cash flow.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Dot-Com and Housing Bubbles}
+  \begin{itemize}
+    \item \textbf{Dot-com} (1995--2000): NASDAQ up $\sim$580\%, peaked March 2000; firms with no earnings reached billions in market cap; P/Es meaningless, ``eyeballs'' became the metric.
+    \item \textbf{Housing} (2003--2007): Case-Shiller national index rose dramatically; home prices far above rental-value and construction-cost benchmarks; collapse triggered the 2008 crisis.
+  \end{itemize}
+  \begin{alertblock}{Lesson}
+    Bubbles occur even in sophisticated, regulated, modern markets -- they are a recurring feature, not ancient history.
+  \end{alertblock}
+\end{frame}
+
+\section{Anatomy of a Bubble}
+
+\begin{frame}{Anatomy of a Bubble}
+  \begin{itemize}
+    \item Stage 1 -- \textbf{Displacement}: a genuine innovation or new story (internet, securitization).
+    \item Stage 2 -- \textbf{Boom}: early gains attract capital; credit expands.
+    \item Stage 3 -- \textbf{Euphoria}: valuation metrics abandoned; ``this time is different''; new issuers multiply.
+    \item Stage 4 -- \textbf{Distress}: smart money exits; prices stall on rising volume.
+    \item Stage 5 -- \textbf{Panic and revulsion}: fire sales, defaults, and lasting distrust of the asset class.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Bubbles Are Hard to Spot in Real Time}
+  \begin{itemize}
+    \item Early gains can be rational: fundamentals genuinely improved.
+    \item Rational bubble models: if everyone expects continued appreciation, buying can be individually rational even knowing prices exceed fundamentals.
+    \item Shorting is costly and dangerous -- recall limits to arbitrage (Module 5).
+    \item Rising prices themselves loosen credit standards, feeding the boom.
+  \end{itemize}
+  \begin{block}{Warning Indicators}
+    Price-to-rent and price-to-earnings far above norms, heavy leverage, surging new issuance, and valuation stories replacing cash-flow analysis.
+  \end{block}
+\end{frame}
+
+\section{Herding}
+
+\begin{frame}{Herding Behavior}
+  \begin{block}{Key Definition}
+    Herding: investors trading in the same direction at the same time, beyond what private information justifies.
+  \end{block}
+  \begin{itemize}
+    \item Motives:
+      \begin{itemize}
+        \item \textbf{Reputational herding}: managers mimic peers -- being wrong together is safe.
+        \item \textbf{Informational herding}: infer information from others' actions.
+        \item \textbf{Career and compensation risk}: benchmark-relative pay encourages closet indexing.
+      \end{itemize}
+    \item Herding amplifies bubbles and crashes: everyone buys the rise, everyone sells the fall.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Informational Cascades}
+  \begin{itemize}
+    \item Banerjee/Bikhchandani models: early actors' decisions carry more weight than private signals.
+    \item Example: diners choose a crowded restaurant over an empty one; investors follow early movers.
+    \item A cascade can make everyone ignore excellent private information -- fragile and prone to sudden reversal.
+  \end{itemize}
+  \begin{alertblock}{Finance Application}
+    Bank runs are cascades: each depositor withdraws because others do, regardless of the bank's true solvency.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Experimental Bubble Markets}
+  \begin{itemize}
+    \item Smith, Suchanek, Williams (1988): laboratory asset with known fundamental value (dividend of \$0.24 expected each of 15 periods, so value declines deterministically).
+    \item Robust finding: prices \textbf{rise far above fundamental value}, peak near the end, then crash to zero.
+    \item Bubbles persist even with experienced subjects; experience within the \emph{same group} reduces them most.
+    \item Conclusion: bubbles do not require sophisticated manipulation -- ordinary agents suffice.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What Exactly Is a Bubble?}
+  \begin{itemize}
+    \item Working definition: a sustained period in which prices substantially exceed \textbf{fundamental value}, followed by a collapse.
+    \item Fundamental value: discounted expected cash flows.
+      \[
+        V_0 = \sum_{t=1}^{T} \frac{E[CF_t]}{(1+r)^t}.
+      \]
+    \item A bubble exists when observed $P_0$ cannot be justified by any reasonable $E[CF_t]$ and $r$.
+    \item Distinguishing bubble from boom: booms can reflect genuine productivity gains; bubbles require prices detached from cash-flow anchors.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rational Bubbles and the Greater-Fool Logic}
+  \begin{itemize}
+    \item Rational bubble model: $P_t = V_t + B_t$, where $B_t$ grows because investors expect resale at higher prices.
+    \item Each buyer can be individually rational: ``I know it is overpriced, but a bigger fool will pay more.''
+    \item The chain works until it cannot: buyer exhaustion, credit tightening, or a visible narrative collapse ends it abruptly.
+  \end{itemize}
+  \begin{alertblock}{Tension}
+    Individually rational participation can produce collectively irrational outcomes -- a recurring theme in behavioral finance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Narratives and Media Amplification}
+  \begin{itemize}
+    \item Shiller's narrative economics: contagious stories spread like epidemics and move prices.
+    \item Examples: ``the internet changes everything'' (1999); ``house prices never fall nationally'' (2006).
+    \item Media feedback loop: rising prices generate headlines, headlines recruit new buyers, new buyers push prices higher.
+    \item Measurable marks: surging Google-style search interest, media mentions, and book sales on the theme near peaks.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Price-to-Rent Diagnostic}
+  \begin{itemize}
+    \item Housing fundamental anchor: price should track the discounted stream of rents.
+    \item Historical norm: price-to-annual-rent around 15--18; city $X$ trades at 32.
+    \item Income check: median home price $\$600$K versus median household income $\$90$K, ratio $= 6.7$ versus a norm of 3--4.
+    \item Only defensible if rents or incomes will rise sharply -- a story, not arithmetic.
+  \end{itemize}
+  \begin{block}{Conclusion}
+    Two independent yardsticks both flag detachment from fundamentals: the bubble signature.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Policy Responses to Bubbles}
+  \begin{itemize}
+    \item \textbf{Mopping up} (Greenspan doctrine): do not prick bubbles; ease policy after the crash.
+    \item \textbf{Leaning against the wind}: raise rates or tighten credit as leverage and prices surge.
+    \item \textbf{Macroprudential tools}: loan-to-value caps, countercyclical capital buffers, margin requirements -- target credit, the bubble's fuel.
+    \item Behavioral dimension: bubbles need leverage and new-money narratives; policies that slow both reduce severity.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Implications and Summary}
+  \begin{itemize}
+    \item History: tulips, South Sea, dot-com, housing -- recurring with new stories.
+    \item Anatomy: displacement, boom, euphoria, distress, panic.
+    \item Herding and cascades coordinate individual biases into collective price swings.
+    \item Experiments prove bubbles arise naturally, even with known fundamentals.
+  \end{itemize}
+  \begin{block}{Practice Point}
+    For practitioners: monitor leverage and valuation dispersion, respect short-selling constraints, and expect exit difficulty before euphoria peaks.
+  \end{block}
+\end{frame}
+
+\end{document}

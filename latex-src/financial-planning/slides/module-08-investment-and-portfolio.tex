@@ -1,0 +1,309 @@
+% =========================================================
+% Module 8: Investing Fundamentals and Portfolio Construction
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 11-12
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Investing Fundamentals and Portfolio Construction}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~11--12}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Risk and Return}
+
+\begin{frame}{Risk and Return Fundamentals}
+  \begin{block}{Risk-Return Trade-Off}
+    To earn returns above the risk-free rate, investors must accept volatility; there is no free lunch in markets.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Return sources}: income (dividends, interest, rent) plus capital appreciation (price change).
+    \item \textbf{Total return}:
+      \begin{equation}
+        R = \frac{\text{income} + (\text{ending price} - \text{beginning price})}{\text{beginning price}}
+      \end{equation}
+    \item \textbf{Risk} is measured by the dispersion (standard deviation) of returns; diversifiable vs.\ market risk should be distinguished.
+    \item \textbf{Inflation and taxes} are the real hurdles: an $8\%$ nominal return with $2\%$ inflation is about $6\%$ real \emph{before} tax.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Average versus Geometric Return}
+  An investment loses $10\%$ in year 1 and gains $20\%$ in year 2.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Arithmetic average}
+      \begin{equation*}
+        \frac{(-10\%) + 20\%}{2} = 5\%
+      \end{equation*}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Geometric (compound) average}
+      \begin{equation*}
+        \sqrt{(0.90)(1.20)} - 1 = \sqrt{1.08} - 1 \approx 3.92\%
+      \end{equation*}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \$10{,}000 actually grows to \$10{,}800 --- \$3{,}920 less than five years of $5\%$ arithmetic averaging would suggest over two years.
+    \item \textbf{Volatility drag}: the more erratic the path, the bigger the gap between the two averages.
+    \item Long-run planning should use \textbf{geometric} (compound) expectations, not arithmetic ones.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Risk and Return across Asset Classes}
+  Illustrative long-run averages (stylized; actual figures vary by country and period):
+  \begin{table}
+    \small
+    \begin{tabular}{lcc}
+      \toprule
+      Asset class & Nominal return & Volatility (SD) \\
+      \midrule
+      Cash / treasury bills & $2\%$--$3\%$  & $\sim 2\%$ \\
+      Bonds (government/corporate) & $4\%$--$6\%$ & $6\%$--$10\%$ \\
+      Large-cap stocks      & $7\%$--$10\%$ & $15\%$--$20\%$ \\
+      Small-cap / emerging stocks & $9\%$--$12\%$ & $25\%$+ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Higher historical return always arrives with higher volatility --- and with \textbf{deeper, longer drawdowns}.
+    \item Short horizons should not hold volatile assets: over one year, stocks can lose $30\%$+; over 20 years, the odds tilt strongly positive.
+    \item \textbf{Horizon converts risk}: time is the main ingredient that turns stock volatility into retirement growth.
+  \end{itemize}
+\end{frame}
+
+\section{Asset Allocation}
+
+\begin{frame}[shrink=10]{Diversification and Correlation}
+  \begin{itemize}
+    \item Diversification works only across assets that do \textbf{not} move together: combining imperfectly correlated assets lowers portfolio variance below the average of the parts.
+    \item \textbf{Correlation matters more than the number of holdings}: 50 technology stocks are not a diversified portfolio.
+    \item Building blocks: domestic stocks, international stocks, bonds, and (optionally) real assets --- weakly correlated pairs.
+    \item Within a class, broad index funds diversify in one purchase; a single individual stock is a concentrated bet.
+    \item Diversification removes \textbf{company-specific risk} but not \textbf{market risk} --- in a crash, everything liquid falls together.
+  \end{itemize}
+  \begin{block}{Guideline}
+    Own every major asset class through cheap, broad vehicles; let the \emph{weights}, not stock-picking, drive your risk.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Asset Allocation by Life Stage}
+  \begin{table}
+    \small
+    \begin{tabular}{lccl}
+      \toprule
+      Life stage & Stocks & Bonds & Cash \\
+      \midrule
+      20s--30s (accumulating)  & $85$--$90\%$ & $10$--$15\%$ & Emergency fund only \\
+      40s (mid-career)         & $70$--$80\%$ & $20$--$30\%$ & Small buffer \\
+      50s--60s (pre-retirement) & $55$--$65\%$ & $30$--$40\%$ & $5\%$--$10\%$ \\
+      Retired (withdrawing)    & $40$--$50\%$ & $40$--$50\%$ & 1--2 years of spending \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item The pattern follows \textbf{human capital}: young investors hold decades of future earnings (a bond-like asset), so their financial portfolio can carry more equity risk.
+    \item Rule-of-thumb equity share $\approx 110$ minus your age --- a crude but useful starting point.
+    \item The right column matters most near retirement: \textbf{cash for 1--2 years of withdrawals} prevents forced selling in a downturn.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Shifting Allocation with Age}
+  \textbf{Investor}: \$200{,}000 portfolio.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{At age 30 (90/10)}
+      \begin{itemize}
+        \item Stocks: \$180{,}000
+        \item Bonds: \$20{,}000
+        \item Expected portfolio return $\approx 0.9 \times 8\% + 0.1 \times 3\% = 7.5\%$
+        \item Rough 35-year growth at $7.5\%$: $(1.075)^{35} \approx 11.6 \Rightarrow \$2.3$M
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{At age 60 (60/40)}
+      \begin{itemize}
+        \item Stocks: \$120{,}000
+        \item Bonds: \$80{,}000
+        \item Expected return $\approx 0.6 \times 8\% + 0.4 \times 3\% = 6.0\%$
+        \item Volatility drops sharply --- the goal now is reliability, not maximum growth.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Glide Path}
+    De-risk \emph{gradually} (a ``glide path''), e.g.\ one step every 5--10 years, rather than in a single dramatic move just before retirement.
+  \end{alertblock}
+\end{frame}
+
+\section{Investment Vehicles}
+
+\begin{frame}{Mutual Funds versus ETFs}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Mutual funds}
+      \begin{itemize}
+        \item Priced once daily at net asset value (NAV).
+        \item Allow automatic monthly investment and fractional shares.
+        \item \textbf{Load} (sales charge) and $12b$-1 marketing fees are common in retail share classes --- prefer no-load funds.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Exchange-traded funds}
+      \begin{itemize}
+        \item Trade intraday like stocks at market prices.
+        \item Typically lower expense ratios; wide choice of index ETFs.
+        \item Must be bought through a brokerage; small recurring purchases may incur commissions (often zero today).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Index funds} dominate most actively managed funds over long periods --- after \emph{fees}, few active funds beat their benchmark.
+    \item For routine monthly saving, either works: choose the cheapest broad fund available in your account platform.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Fees: The Surest Prediction of Performance}
+  \textbf{Question}: \$100{,}000 for 30 years at a $7\%$ gross market return --- with and without a $1\%$ annual fee?
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Net $7\%$ (index fund)}
+      \begin{equation*}
+        100{,}000 \times (1.07)^{30} \approx \$761{,}000
+      \end{equation*}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Net $6\%$ (1\% fee drag)}
+      \begin{equation*}
+        100{,}000 \times (1.06)^{30} \approx \$574{,}000
+      \end{equation*}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Fee Drag}
+    The $1\%$ fee costs about \textbf{\$187{,}000} --- roughly one-quarter of the final wealth --- for a service that, on average, does not beat the index. Fees are \emph{certain}; outperformance is not.
+  \end{alertblock}
+  \begin{itemize}
+    \item Check the \textbf{expense ratio} before anything else; add trading commissions and fund turnover taxes to the comparison.
+  \end{itemize}
+\end{frame}
+
+\section{Discipline: DCA and Rebalancing}
+
+\begin{frame}{Dollar-Cost Averaging}
+  \begin{block}{Dollar-Cost Averaging (DCA)}
+    Invest a fixed amount at fixed intervals regardless of price --- automatically buying \emph{more shares when prices are low} and fewer when high.
+  \end{block}
+  \textbf{Worked example}: \$300 per month for four months; fund price path \$10, \$8, \$12, \$10.
+  \begin{table}
+    \small
+    \begin{tabular}{cccc}
+      \toprule
+      Month & Price & Shares bought & Cumulative \\
+      \midrule
+      1 & \$10 & 30.0 & 30.0 \\
+      2 & \$8  & 37.5 & 67.5 \\
+      3 & \$12 & 25.0 & 92.5 \\
+      4 & \$10 & 30.0 & 122.5 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Cost per share: $\$1{,}200 / 122.5 \approx \$9.80$ --- \emph{below} the average price of \$10.
+    \item DCA also removes the timing dilemma (``is now a good time?''): the answer is \emph{every month}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rebalancing: Rules and Worked Example}
+  \begin{block}{Rebalancing}
+    Periodically restore the portfolio to its target weights --- forcing the discipline of \emph{selling high and buying low}.
+  \end{block}
+  \textbf{Worked example}: target 60/40; start \$60{,}000 stocks, \$40{,}000 bonds. Stocks rise $30\%$, bonds flat.
+  \begin{align*}
+    \text{New values:} \quad & \text{stocks } 78{,}000, \text{ bonds } 40{,}000 \;\Rightarrow\; \text{weight } 66.1\% \\
+    \text{Target:} \quad & 0.60 \times 118{,}000 = 70{,}800 \text{ in stocks}
+  \end{align*}
+  \begin{itemize}
+    \item Sell \$7{,}200 of stocks, buy \$7{,}200 of bonds: risk returns to target and gains are partially banked.
+    \item Rules: rebalance annually (\textbf{calendar}) or when a weight drifts 5 points (\textbf{bands}); use new contributions first to cut taxes and trading costs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Behavioral Pitfalls}
+  \begin{itemize}
+    \item \textbf{Panic selling}: exiting after a crash locks in losses and misses the recovery --- the strongest returns often arrive close to the worst days.
+    \item \textbf{Performance chasing}: buying last year's winner usually buys last year's expensive story.
+    \item \textbf{Market timing}: being out of the market on the handful of best days ruins decade-long returns.
+    \item \textbf{Overconfidence and trading}: higher turnover correlates with lower net returns (trading costs plus taxes).
+    \item \textbf{Paralysis by choice}: thousands of funds frighten beginners into no decision at all --- a simple three-fund portfolio solves it.
+  \end{itemize}
+  \begin{alertblock}{The Antidote}
+    Automation: fixed monthly transfers into a target allocation, rebalanced on schedule. Your future self is a better investor than your present emotions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Building Your First Portfolio}
+  \begin{enumerate}
+    \item \textbf{Prerequisites first}: emergency fund (Module 4) and high-interest debt paid (Module 5).
+    \item \textbf{Use tax-advantaged accounts} to their limits (Module 3), especially any employer matching.
+    \item \textbf{Pick the allocation} for your horizon (life-stage table) --- the single most important choice.
+    \item \textbf{Implement with 2--3 broad, cheap funds}: total market stock index, international stock index, aggregate bond index.
+    \item \textbf{Automate}: monthly DCA transfers, dividends reinvested.
+    \item \textbf{Rebalance annually} and revisit the target only at major life changes.
+  \end{enumerate}
+  \begin{block}{The Whole Strategy in One Sentence}
+    Low costs, broad diversification, steady contributions, occasional rebalancing, and the discipline to do nothing in between.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Higher returns require \textbf{accepting volatility}; plan with \textbf{geometric} returns --- volatility itself drags compounding.
+    \item \textbf{Allocation drives outcomes}: hold several weakly correlated asset classes and shift gradually from $90/10$ toward $50/50$ as retirement nears.
+    \item Vehicles: broad index \textbf{mutual funds or ETFs}; a $1\%$ fee consumed about \$187{,}000 of a 30-year \$100{,}000 portfolio's growth.
+    \item \textbf{Dollar-cost averaging} mechanizes buying (example: average cost \$9.80 vs.\ \$10 average price); \textbf{rebalancing} keeps risk on target and banks gains.
+    \item Most damage to household portfolios is \textbf{self-inflicted}: automate the plan to defeat panic and chasing.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 9 applies investing to the longest goal: retirement needs analysis, plans and pensions, withdrawal strategy, and basic estate planning.
+  \end{block}
+\end{frame}
+
+\end{document}

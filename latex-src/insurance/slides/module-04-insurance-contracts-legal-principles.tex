@@ -1,0 +1,224 @@
+% =========================================================
+% Insurance — Module 04
+% Insurance Contracts and Legal Principles (Ch. 9--10)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 4]{Module 4: Insurance Contracts and Legal Principles}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~9--10}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Insurance Contract}
+
+\begin{frame}{Requirements of a Valid Insurance Contract}
+  \begin{itemize}
+    \item Any contract needs: offer and acceptance, consideration, competent parties, legal purpose.
+    \item Insurance contracts add special features:
+      \begin{itemize}
+        \item \textbf{Aleatory}: values exchanged are unequal (premium vs.\ possible large indemnity).
+        \item \textbf{Adhesion}: drafted by the insurer; ambiguities are construed against the drafter.
+        \item \textbf{Unilateral}: only the insurer makes a legally enforceable promise.
+        \item \textbf{Conditional}: the insured must meet all conditions to claim (notice, proof of loss).
+        \item \textbf{Utmost good faith}: higher duty of honesty than ordinary contracts.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Parts of the Contract (I): Declarations and Definitions}
+  \begin{block}{Declarations}
+    Statements identifying who is insured, what property is covered, the location, the period, limits, and premium --- the ``fact page.''
+  \end{block}
+  \begin{block}{Definitions}
+    A section explaining key terms (``you,'' ``we,'' ``business,'' ``motor vehicle'') so the policy can be read as a whole.
+  \end{block}
+  \begin{itemize}
+    \item Declarations tailor the standard form to a particular insured and risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Parts (II): Insuring Agreement}
+  \begin{block}{Definition}
+    The insuring agreement states the insurer's obligations and the perils covered.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Named-perils form}: covers only listed perils (fire, lightning, windstorm \ldots).
+    \item \textbf{All-risks (open-perils) form}: covers all perils except those excluded --- broader; burden shifts to insurer to show exclusion applies.
+    \item Some agreements also promise services: defense costs in liability policies, claims handling, legal assistance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Parts (III): Exclusions and Conditions}
+  \begin{block}{Why Exclusions Exist}
+    \begin{enumerate}
+      \item Some perils are commercially uninsurable (war, nuclear hazards).
+      \item Catastrophic losses would threaten solvency (flood, earthquake in standard forms).
+      \item Losses covered by other policies (avoid duplication).
+      \item Moral and morale hazard control (intentional acts).
+      \item Premiums would rise if trivial or nonfortuitous losses were covered.
+    \end{enumerate}
+  \end{block}
+  \begin{block}{Conditions}
+    Provisions on the insured's duties: notice of loss, cooperation, proof of loss, subrogation, cancellation rules.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Endorsements and Riders}
+  \begin{itemize}
+    \item \textbf{Endorsement} (P\&C) or \textbf{rider} (life/health): an attachment that modifies the contract --- adds, deletes, or changes coverage.
+    \item Examples: earthquake endorsement on a homeowners policy; inflation guard; waiver-of-premium rider on life insurance.
+    \item Endorsements usually override conflicting policy language.
+    \item Orders of precedence matter: application, endorsements, policy form.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Fundamental Legal Principles}
+
+\begin{frame}{Principle of Indemnity}
+  \begin{block}{Definition}
+    Indemnity: the insurer restores the insured to the same financial position as before the loss --- no more, no less.
+  \end{block}
+  \begin{itemize}
+    \item Purposes: prevent the insured from profiting from a loss; reduce moral hazard.
+    \item Property policies usually pay \textbf{actual cash value (ACV)}:
+      \[ \text{ACV} = \text{Replacement cost} - \text{Depreciation} \]
+    \item Exceptions: valued policies (agreed value paid), replacement-cost coverage, and life insurance (face amount is paid).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Actual Cash Value}
+  \begin{block}{Setting}
+    A television is destroyed by fire. A comparable new TV costs \$1{,}200 and has a useful life of 8 years; the old TV is 5 years old, with a salvage value of zero.
+  \end{block}
+  \begin{itemize}
+    \item Annual depreciation: $\$1{,}200 / 8 = \$150$ per year.
+    \item Accumulated depreciation: $5 \times \$150 = \$750$.
+    \item ACV $= \$1{,}200 - \$750 = \$450$.
+  \end{itemize}
+  \begin{itemize}
+    \item With replacement-cost coverage the insurer would pay the full \$1{,}200 --- a more generous exception to indemnity.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Insurable Interest}
+  \begin{block}{Definition}
+    The insured must stand to gain financially if the insured event does \emph{not} occur, and suffer financially if it does.
+  \end{block}
+  \begin{itemize}
+    \item Property insurance: insurable interest must exist \textbf{at the time of loss}.
+    \item Life insurance: required \textbf{at policy inception} (your own life, spouse, business partners, debtors within their exposure).
+    \item Purpose: turns insurance into indemnity, not a wager; removes incentive to destroy or murder; deters gambling.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Principle of Subrogation}
+  \begin{block}{Definition}
+    After paying a claim, the insurer is substituted for the insured and may recover damages from the negligent third party.
+  \end{block}
+  \begin{itemize}
+    \item Purposes: prevent double recovery (insurer + negligent party), hold the guilty party responsible, keep premiums lower.
+    \item The insured must not impair subrogation rights (e.g., by signing a release); insurer must pay first.
+    \item Does \emph{not} apply to life insurance or the insured's own medical payments coverage.
+  \end{itemize}
+  \begin{itemize}
+    \item Example: a \$10{,}000 collision loss caused by another driver. Insurer pays \$10{,}000, sues the driver, recovers \$9{,}000; the insured keeps any later recovery of the \$1{,}000 deductible from the driver.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Utmost Good Faith: Representations and Concealment}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Representation}: statements made on the application; must be truthful --- material misrepresentation lets the insurer void the contract.
+      \item \emph{Concealment}: intentional failure to reveal a material fact the applicant knew and should have disclosed.
+      \item \emph{Warranty}: a statement guaranteed to be true; breach voids coverage even if immaterial (restricted today).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Incontestability clauses in life policies limit the insurer's right to void after 2 years (except for nonpayment of premium).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Contract Interpretation}
+
+\begin{frame}{Doctrines Governing Ambiguity}
+  \begin{itemize}
+    \item \textbf{Doctrine of reasonable expectations}: coverage is granted as a reasonable person would have expected it, even if fine print says otherwise.
+    \item \textbf{Contra proferentem (adhesion rule)}: ambiguity is resolved \emph{against the insurer} who drafted the contract.
+    \item \textbf{Waiver and estoppel}: an insurer that waives a provision cannot later deny coverage based on it.
+    \item Courts favor interpretations that give the policy a purpose and avoid forfeiture.
+  \end{itemize}
+  \begin{alertblock}{Policy Message}
+    Drafters of insurance contracts bear the cost of unclear language.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Applying the Principles}
+  \begin{block}{Scenario}
+    Dana's car (insured value \$20{,}000) is hit by a negligent truck driver. Loss is \$8{,}000. Dana collects \$8{,}000 from her insurer. The insurer sues the trucking firm and recovers \$7{,}000.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Indemnity}: Dana is restored to \$20{,}000-equivalent minus the accident, not better.
+    \item \textbf{Insurable interest}: Dana owns the car, so the policy is valid, not a wager.
+    \item \textbf{Subrogation}: insurer keeps the \$7{,}000 recovery; if Dana also sued and collected, total recovery could exceed the loss --- not allowed.
+    \item \textbf{Deductible}: Dana may still pursue her \$500 deductible from the wrongdoer.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Insurance contracts are aleatory, adhesive, unilateral, conditional, and of utmost good faith.
+    \item Six basic parts: declarations, definitions, insuring agreement, exclusions, conditions, endorsements.
+    \item Indemnity prevents profit from loss; ACV = replacement cost $-$ depreciation.
+    \item Insurable interest must exist at loss (property) or inception (life); subrogation lets the insurer step into the insured's shoes.
+    \item Representations, concealment, and warranties govern the utmost good faith duty.
+    \item Ambiguity is construed against the insurer; reasonable expectations can extend coverage.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 5: life insurance --- policy types, needs analysis, and annuities.
+  \end{block}
+\end{frame}
+
+\end{document}

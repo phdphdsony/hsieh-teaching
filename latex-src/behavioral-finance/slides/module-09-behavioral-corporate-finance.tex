@@ -1,0 +1,195 @@
+% =========================================================
+% Module 9: Behavioral Corporate Finance
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 9]{Module 9: Behavioral Corporate Finance}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Two Channels}
+
+\begin{frame}{Behavioral Corporate Finance: Two Channels}
+  \begin{itemize}
+    \item \textbf{Channel 1 -- Irrational investors, rational managers}: managers exploit market mispricing (market timing and catering).
+    \item \textbf{Channel 2 -- Rational investors, biased managers}: managerial overconfidence, sunk-cost thinking, and empire building distort investment.
+    \item In reality both channels operate at once: markets misprice AND managers misjudge.
+  \end{itemize}
+  \begin{block}{Key Question}
+    Corporate value depends on financing, investing, and payout decisions -- how do psychology and sentiment affect each?
+  \end{block}
+\end{frame}
+
+\section{Market Timing and Catering}
+
+\begin{frame}{Market Timing Theory of Capital Structure}
+  \begin{itemize}
+    \item Baker and Wurgler: firms issue equity when shares are \textbf{overvalued} and repurchase when undervalued.
+    \item Capital structure is the cumulative outcome of past timing -- no target leverage ratio.
+    \item Evidence: low market-to-book firms issued more equity historically; highs preceded buybacks.
+    \item IPO waves cluster in hot markets; post-IPO long-run returns are weak -- consistent with timing into overvaluation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Equity Issuance Timing}
+  \begin{itemize}
+    \item Firm fundamental value: $V = \$120$M. Market price reflects sentiment: $P = \$150$M.
+    \item Issue 2M new shares at \$50 = \$100M raised.
+    \item Value transfer to existing shareholders:
+      \[
+        \text{gain} = \$100\text{M raised} - \frac{2\text{M}}{5\text{M}} \times 120\text{M} \;(\text{new holders' share of true value}) = 100 - 48 = \$52\text{M}.
+      \]
+    \item Selling \$48M of real value for \$100M of cash: existing owners capture the sentiment premium.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    Timing assumes managers can detect overvaluation -- itself an overconfidence risk (Channel 2).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Catering Theory of Dividends}
+  \begin{itemize}
+    \item Baker and Wurgler: firms pay dividends when investors \textbf{categorically} favor payers, creating a premium.
+    \item Dividend initiation announcements: firm value jumps when the payers' premium is positive.
+    \item Catering is cheap in perception terms: a payout policy tweak reclassifies the stock into the favored category.
+  \end{itemize}
+  \begin{block}{Worked Catering Example}
+    Payers trade 5\% above non-payers of identical fundamentals. A firm with \$100M value can initiate a \$2M dividend; if the market reclassifies it, value rises $\approx \$5$M -- a net gain of \$3M less any signaling cost.
+  \end{block}
+\end{frame}
+
+\section{Managerial Biases}
+
+\begin{frame}{Managerial Overconfidence and Mergers}
+  \begin{itemize}
+    \item Roll's hubris hypothesis: CEOs overestimate their ability to extract synergies, overpay for targets, and destroy acquirer value.
+    \item Evidence: acquirer announcement returns are typically negative or near zero; premium paid averages 20--40\%.
+    \item Overconfident CEOs (measured by option exercise delays and press portrayal) bid more often and pay more.
+    \item Overconfidence plus abundant internal cash = the worst combination for acquisition discipline.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Empire Building and Free Cash Flow}
+  \begin{itemize}
+    \item Empire building: managers prefer scale to shareholder value -- prestige, compensation, and power grow with size.
+    \item Jensen's free cash flow problem: firms with cash beyond good projects overinvest (diversification discounts, unprofitable expansion).
+    \item Behavioral add-on: optimism makes weak projects look positive-NPV, so controls fail exactly where they matter most.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sunk Costs and Escalation of Commitment}
+  \begin{itemize}
+    \item Rational rule: sunk costs are irrelevant; decide on marginal costs and benefits.
+    \item Evidence: continued funding of failing projects (Concorde aircraft -- the ``Concorde fallacy'').
+    \item Prospect-theory reading: a project in the loss domain puts managers in the risk-seeking region -- gambling to break even.
+    \item Organizational factors: admitting failure damages reputation; escalation is individually rational, collectively wasteful.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Underinvestment and Financing Constraints}
+  \begin{itemize}
+    \item Paradox: overconfident CEOs overinvest when cash is plentiful but \textbf{underinvest} when cash is scarce -- they believe equity is undervalued and refuse to issue (Heaton).
+    \item Prediction: optimistic managers' investment tracks internal cash flow one-for-one.
+    \item Policy implication: keep buffers of internal funds for genuinely good projects; discipline payouts of excess cash.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Detecting Misallocation: Practical Checks}
+  \begin{itemize}
+    \item Compare hurdle rates used by management with the true cost of capital.
+    \item Examine whether project forecasts are revised upward after approval (optimism) or never closed down (escalation).
+    \item Track issuance and buyback behavior against valuation ratios (timing).
+    \item Watch dividend policy changes against payers' premium (catering).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Managerial Optimism: A Numerical NPV Bias}
+  \begin{itemize}
+    \item Project cash flows: \$20M for 5 years; true cost of capital 10\%.
+    \item True NPV (cost \$75M):
+      \[
+        PV = 20 \times \frac{1-(1.10)^{-5}}{0.10} = 20 \times 3.7908 = \$75.8\text{M} \Rightarrow NPV \approx +0.8\text{M}.
+      \]
+    \item Optimistic manager uses 18\% cash-flow growth and 9\% discount: $PV \approx \$95$M $\Rightarrow NPV \approx +20$M.
+    \item The project is marginal in reality but looks excellent -- optimism converts marginal projects into mistakes.
+  \end{itemize}
+  \begin{alertblock}{Control}
+    Independent devil's-advocate review of cash-flow assumptions before approval.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Behavioral Evidence in IPOs}
+  \begin{itemize}
+    \item Underpricing: first-day returns average 10--20\% historically -- leaving money on the table for issuers.
+    \item Overpricing waves: IPOs cluster in hot markets; three-year post-IPO returns systematically trail matched firms.
+    \item Interpretation: issuers time windows of investor optimism (timing channel); investor sentiment sets the price.
+    \item Implication for practitioners: treat IPO clusters as sentiment indicators, not just financing events.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Governance and Institutional Design}
+  \begin{itemize}
+    \item Because managers cannot fully self-correct, design matters more than willpower:
+      \begin{itemize}
+        \item Independent board review of large acquisitions.
+        \item Pay tied to long-horizon value, not size or short-term price.
+        \item Explicit hurdle rates and mandatory post-investment audits.
+        \item Kill criteria decided \emph{before} projects launch (defeats escalation).
+      \end{itemize}
+    \item Structural safeguards work because they are chosen in a cool state and bind in a hot state.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Two channels: irrational investors (timing and catering) and biased managers (overconfidence, escalation).
+    \item Firms issue equity when overvalued; capital structure is cumulative timing.
+    \item Worked issuance example: \$52M of value transferred to existing owners by selling into sentiment.
+    \item Hubris in M\&A: overpayment destroys acquirer value; empire building wastes free cash flow.
+    \item Sunk-cost escalation is prospect theory at the project level; cash-rich optimism overinvests, cash-poor optimism underinvests.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10: banking practice -- liabilities, assets, ALM, and risk management.
+  \end{block}
+\end{frame}
+
+\end{document}

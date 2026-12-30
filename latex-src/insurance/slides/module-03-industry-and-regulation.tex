@@ -1,0 +1,219 @@
+% =========================================================
+% Insurance — Module 03
+% The Insurance Industry and Its Regulation (Ch. 5--8)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: The Insurance Industry and Its Regulation}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~5--8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Types of Insurers}
+
+\begin{frame}{The Insurance Industry Landscape}
+  \begin{itemize}
+    \item \textbf{Private insurers}: stock companies, mutual companies, reciprocals, Lloyd's of London.
+    \item \textbf{Government insurers}: social insurance programs (social security, unemployment) and specialized programs (flood, crop, terrorism).
+    \item Line-of-business groups: life and health insurers, property and casualty (P\&C) insurers.
+    \item The industry is a major institutional investor: premium reserves finance bonds, mortgages, and equities.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Stock Insurers vs.\ Mutual Insurers}
+  \begin{tabular}{p{0.32\textwidth}p{0.28\textwidth}p{0.28\textwidth}}
+    \toprule
+    Feature & Stock Insurer & Mutual Insurer \\
+    \midrule
+    Ownership & Stockholders & Policyholders \\
+    Objective & Profit for owners & Member service \\
+    Surplus distribution & Dividends to stockholders & Policy dividends (returns) \\
+    Tax on dividends & Dividends taxable & Often treated as refund \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Policy dividends are \emph{refunds of overcharged premiums}, not profits --- ``dividends'' is misleading.
+    \item Advance-premium mutuals collect premiums in advance; assessment mutuals can levy extra assessments (rare today).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Other Forms of Insurers}
+  \begin{itemize}
+    \item \textbf{Reciprocal exchange}: unincorporated group of subscribers exchanging contracts; managed by an attorney-in-fact.
+    \item \textbf{Fraternal insurer}: social organization with life insurance benefits for members.
+    \item \textbf{Savings bank life insurance}: sold by banks in a few jurisdictions; low-cost plain policies.
+    \item \textbf{Blue Cross and Blue Shield}: nonprofit health care plans; now largely commercialized.
+    \item \textbf{Health maintenance organizations}: both insurer and care provider.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lloyd's of London}
+  \begin{block}{What Lloyd's Is}
+    Not an insurance company: a market place where members join together into syndicates that underwrite risks.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Members}: individuals (Names) and corporations supplying capital; liability historically unlimited for Names.
+    \item \textbf{Syndicates}: groups of members who collectively write policies through managing agents.
+    \item \textbf{Brokers} bring business to the syndicates; Lloyd's does not sell directly.
+    \item Famous for unusual, hard-to-place risks: satellites, athletes' legs, oil rigs, fine art.
+    \item Financial strength rests on chain of security: underwriting limit, member funds, central assets.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Marketing and Distribution}
+
+\begin{frame}{Agents vs.\ Brokers}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Agent}: legally represents the \textbf{principal (insurer)}; can bind the insurer by contract.
+      \item \emph{Broker}: legally represents the \textbf{insured}; solicits business and places it with insurers.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item In life insurance the terms blur: the ``agent'' often serves the customer in practice.
+    \item Brokers dominate commercial P\&C placement, where large risks need specialized handling.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Distribution Systems in P\&C Insurance}
+  \begin{itemize}
+    \item \textbf{Independent agency system}: agencies represent several insurers; own expirations (renewal lists); commissions plus profit-sharing contingencies.
+    \item \textbf{Exclusive (captive) agency}: represents one insurer; insurer owns the expirations.
+    \item \textbf{Direct writer}: salaried employees sell through mail, phone, internet; insurer owns expirations.
+    \item \textbf{Mass merchandising}: group marketing, payroll deduction, direct response.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    Distribution costs are the largest expense item for many insurers --- they drive premiums directly.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Rationale for Regulation}
+
+\begin{frame}{Why Regulate Insurance?}
+  \begin{itemize}
+    \item \textbf{Solvency}: policyholders cannot judge an insurer's financial health; failure destroys promised protection.
+    \item \textbf{Consumer protection}: contracts are complex and written by professionals (adhesion contracts).
+    \item \textbf{Fair rates and availability}: prevent excessive rates, discrimination, and market withdrawal.
+    \item Information asymmetry is the economic core: the buyer purchases a \emph{promise} whose quality is unobservable.
+    \item Insurance penetration is high: households, lenders, and firms all depend on it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Legal Basis: McCarran-Ferguson Act}
+  \begin{block}{McCarran-Ferguson Act (1945)}
+    Grants states the power to tax and regulate the business of insurance; federal antitrust laws apply only to the extent states do not regulate.
+  \end{block}
+  \begin{itemize}
+    \item Result: insurance is regulated mainly at the \textbf{state} level (insurance departments and commissioners).
+    \item The NAIC (National Association of Insurance Commissioners) coordinates: model laws, uniform exams, data reporting.
+    \item Federal involvement remains in specific areas: employee benefits (ERISA), health reform, antitrust limits.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Methods of Regulation}
+
+\begin{frame}{Three Methods of Regulation}
+  \begin{enumerate}
+    \item \textbf{Solvency regulation}: minimum capital and surplus, reserve requirements, investments limits, annual audits and exams, risk-based capital standards.
+    \item \textbf{Rate regulation}: approval or monitoring of premiums; typically strongest in personal lines (auto, homeowners).
+    \item \textbf{Policy form regulation}: approval of policy language to prevent misleading or unfair provisions.
+  \end{enumerate}
+  \begin{itemize}
+    \item Additional tools: licensing of companies and agents, market conduct exams, unfair trade practice laws, continuing education.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rate Regulation in Practice}
+  \begin{itemize}
+    \item Filing regimes: \textbf{prior approval}, \textbf{file-and-use}, \textbf{use-and-file}, open competition.
+    \item Regulators test whether rates are adequate (solvency), not excessive (consumer), and not unfairly discriminatory.
+    \item Political pressure: after disasters, regulators may restrain rate increases --- insurers then restrict underwriting instead.
+  \end{itemize}
+  \begin{alertblock}{Debate}
+    Strict rate regulation can suppress supply and cause market exits; loose regulation risks overcharging consumers. The trade-off shapes every catastrophe-prone state's market.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Is a Filing Rate Adequate?}
+  \begin{block}{Setting}
+    An insurer files an auto rate. Expected losses are \$420 per policy; expenses are $26\%$ of the gross premium; target profit is $4\%$ of the gross premium.
+  \end{block}
+  \begin{itemize}
+    \item Permissible loss ratio: $1 - 0.26 - 0.04 = 0.70$.
+    \item Rate needed: $\$420 / 0.70 = \$600$.
+    \item The filing proposes \$570. Its loss ratio at that price: $420/570 = 73.7\% > 70\%$ --- \textbf{inadequate}.
+    \item Required increase: $600/570 - 1 \approx 5.3\%$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Guaranty Funds}
+  \begin{block}{Mechanism}
+    If an insurer becomes insolvent, the state guaranty fund pays \emph{other insurers} in the state to cover policyholder claims, subject to caps.
+  \end{block}
+  \begin{itemize}
+    \item Funded by post-insolvency assessments on surviving insurers --- not by premiums in advance.
+    \item Typical caps: \$300{,}000--\$500{,}000 for life insurance death benefits; \$100{,}000--\$500{,}000 for P\&C claims (varies by state).
+    \item Moral hazard: safety net may weaken market discipline on weak insurers --- hence the need for strong solvency regulation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Private insurers: stock (stockholder-owned) vs.\ mutual (policyholder-owned); plus reciprocals, fraternals, Lloyd's market.
+    \item Agents represent the insurer and can bind it; brokers represent the insured.
+    \item Distribution: independent agencies own expirations; exclusive agencies and direct writers do not.
+    \item Rationale for regulation: solvency, consumer protection, fair rates --- grounded in information asymmetry.
+    \item McCarran-Ferguson (1945) makes states the primary regulators; NAIC coordinates.
+    \item Tools: solvency, rate, and policy-form regulation; guaranty funds protect policyholders after insolvency.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4: insurance contracts and fundamental legal principles.
+  \end{block}
+\end{frame}
+
+\end{document}

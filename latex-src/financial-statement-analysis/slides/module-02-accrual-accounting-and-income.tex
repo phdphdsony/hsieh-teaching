@@ -1,0 +1,260 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 2]{Module 2: Accrual Accounting and Income Measurement}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~2--3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Accrual versus Cash Accounting}
+
+\begin{frame}{Review: Why Accruals Exist}
+  \begin{itemize}
+    \item Cash accounting records events only when cash moves --- too slow for credit economies.
+    \item Accrual accounting recognizes \textbf{economic events} when they occur: sales on credit, unused assets, obligations already incurred.
+    \item Accruals create a timing gap between income and cash:
+      \begin{itemize}
+        \item \textbf{Revenues} precede cash (receivables) or cash precedes revenues (deferred revenue).
+        \item \textbf{Expenses} precede cash (payables, accrued wages) or cash precedes expenses (prepaid rent, equipment).
+      \end{itemize}
+    \item The balance sheet holds the ``difference'': receivables, payables, prepaid items, and depreciation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Income Measurement under Accruals}
+  \begin{block}{Income Definition}
+    $\text{Net income} = \text{Revenues} - \text{Expenses}$, with revenues matched to the period of economic activity.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Revenue recognition}: record when earned and realized (or realizable).
+    \item \textbf{Matching principle}: associate expenses with the revenues they help generate.
+    \item Productive assets give up their value over time; that consumed value is recorded as \textbf{depreciation} or cost of goods sold.
+    \item Result: income is an \textbf{opinion-laden measure}, not a pure fact.
+  \end{itemize}
+\end{frame}
+
+\section{Income Measurement: A Worked Example}
+
+\begin{frame}{Worked Example: Building Annual Income}
+  Merit Co.\ in its first year: sold goods costing \$60{,}000 for \$100{,}000; collected \$80{,}000. Bought equipment \$30{,}000 (5-year life, straight-line). Paid wages \$22{,}000; owed \$3{,}000 more.
+  \begin{block}{Accrual Income Statement}
+    \begin{tabular}{lr}
+      \toprule
+      Sales revenue & \$100{,}000 \\
+      Cost of goods sold & (60{,}000) \\
+      Wages expense ($22{,}000+3{,}000$) & (25{,}000) \\
+      Depreciation ($30{,}000/5$) & (6{,}000) \\
+      \midrule
+      \textbf{Net income} & \textbf{\$9{,}000} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item Cash basis would show $80{,}000 - 60{,}000 - 30{,}000 - 22{,}000 = -32{,}000$.
+    \item Both views are informative; they answer different questions.
+  \end{itemize}
+\end{frame}
+
+\section{Earnings Quality}
+
+\begin{frame}{What Is Earnings Quality?}
+  \begin{block}{Definition}
+    Earnings quality is the degree to which reported income reflects the firm's true, sustainable economic performance.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Permanent earnings}: expected to recur --- the part investors value most.
+    \item \textbf{Transient earnings}: one-off gains or losses (asset sales, write-offs, lawsuits).
+    \item High-quality earnings: recurring, backed by cash, based on conservative estimates.
+    \item Low-quality earnings: inflated by aggressive accruals, one-time items, or classification games.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Signals of Low Earnings Quality}
+  \begin{itemize}
+    \item Income rising while operating cash flow falls --- income outruns cash.
+    \item Large or growing \textbf{noncash accruals} relative to income.
+    \item Frequent ``one-time'' charges that recur every few years.
+    \item Revenues from activities outside the core business late in the year.
+    \item Aggressive estimates: long depreciation lives, low bad-debt allowances.
+    \item Related-party transactions or complex, unexplainable structures.
+  \end{itemize}
+  \begin{alertblock}{Analyst Habit}
+    Always compare $\Delta$Net income with $\Delta$Operating cash flow over several years.
+  \end{alertblock}
+\end{frame}
+
+\section{Management Incentives to Manipulate}
+
+\begin{frame}{Why Managers Manage Earnings}
+  \begin{itemize}
+    \item \textbf{Contracting incentives}: bonuses tied to income targets; debt covenants based on ratios.
+    \item \textbf{Market incentives}: meeting or beating analyst forecasts to support share price.
+    \item \textbf{Political incentives}: avoiding scrutiny in regulated or sensitive industries.
+    \item \textbf{Job security}: poor first years can trigger dismissal; managers smooth to appear stable.
+  \end{itemize}
+  \begin{block}{Key Distinction}
+    Earnings management can be within GAAP (choice of estimates) or outside GAAP (fraud). The analyst must detect both.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Income Shifting}
+  \begin{itemize}
+    \item \textbf{Income shifting} moves income \emph{between periods}.
+    \item Increase current income: lengthen depreciation lives, delay write-offs, ease bad-debt allowances, ship extra goods.
+    \item Decrease current income: ``big bath'' restructuring, extra write-offs, accelerate expenses --- often in an already-bad year.
+    \item Big bath logic: if the year is bad anyway, take all losses now so future years look clean.
+  \end{itemize}
+  \begin{alertblock}{Detection Tip}
+    Watch changes in accounting estimates disclosed in the notes; small estimate changes can move income materially.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Classification and Income Smoothing}
+  \begin{itemize}
+    \item \textbf{Classification shifting}: not changing total income, but moving items \emph{between} categories:
+      \begin{itemize}
+        \item Recurring expenses shown as ``nonrecurring'' or ``extraordinary''.
+        \item Operating losses parked below the operating line in ``other'' items.
+      \end{itemize}
+    \item \textbf{Income smoothing}: damping true volatility to appear stable and low-risk.
+    \item Tools: reserves and allowances, investment gains timed for sale, derivative accounting.
+    \item Smoothing is not always bad --- conservative smoothing can be prudent; aggressive smoothing is deception.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Reserve That Moves Income}
+  Bad-debt allowance: prior year $8\%$ of \$1{,}000{,}000 receivables = \$80{,}000. This year management sets $4\%$ of \$1{,}100{,}000 = \$44{,}000.
+  \begin{block}{Effect}
+    \begin{tabular}{lr}
+      \toprule
+      Expense at $8\%$ & \$88{,}000 \\
+      Expense at $4\%$ & 44{,}000 \\
+      \midrule
+      Income boost from estimate change & \textbf{\$44{,}000} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item No cash changed hands --- only an estimate moved.
+    \item A $4$-point estimate change lifted income by \$44{,}000: always read the allowance note.
+  \end{itemize}
+\end{frame}
+
+\section{EBITDA and Nonrecurring Items}
+
+\begin{frame}{EBITDA: Concept and Use}
+  \begin{block}{Definition}
+    $\text{EBITDA} = \text{Net income} + \text{Interest} + \text{Taxes} + \text{Depreciation} + \text{Amortization}$.
+  \end{block}
+  \begin{itemize}
+    \item Approximates \textbf{operating cash flow} before working-capital changes.
+    \item Removes financing choices (interest) and tax regimes --- useful for comparing firms.
+    \item Widely used in valuation multiples (EV/EBITDA, Module 9) and debt capacity tests (Module 10).
+    \item Weakness: ignores real capital reinvestment needs; depreciation is not ``free'' --- assets wear out.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    EBITDA is not a GAAP measure; firms may define it differently. Recompute it yourself from the statements.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing EBITDA}
+  Given: Net income \$150; interest expense \$30; tax expense \$50; depreciation \$60; amortization \$10; gain on asset sale \$20.
+  \begin{block}{Reconciliation}
+    \begin{tabular}{lr}
+      \toprule
+      Net income & \$150 \\
+      $+$ Interest & 30 \\
+      $+$ Taxes & 50 \\
+      $+$ Depreciation & 60 \\
+      $+$ Amortization & 10 \\
+      $-$ Nonrecurring gain & (20) \\
+      \midrule
+      \textbf{Recurring EBITDA} & \textbf{\$280} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item Removing the nonrecurring gain gives a cleaner base for forecasting and valuation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Separating Permanent from Transient Items}
+  \begin{itemize}
+    \item Ask three questions about every unusual item:
+      \begin{enumerate}
+        \item Will it recur? (Write-offs of the same asset class every few years do.)
+        \item Is it operating or financing in nature?
+        \item Does it carry cash consequences, or is it purely an accounting entry?
+      \end{enumerate}
+    \item Restructuring charges: transient if truly one-off; disguised operating cost if repeated.
+    \item Analysts often build a ``normalized'' income statement before computing ratios.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Earnings quality & Degree income reflects true sustainable performance \\
+    Permanent earnings & Income expected to recur \\
+    Income shifting & Moving income across periods \\
+    Classification shifting & Moving items between income categories \\
+    Income smoothing & Damping reported volatility \\
+    EBITDA & Income before interest, tax, depreciation, amortization \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Accrual income measures economic activity; cash measures resources moved.
+    \item Estimates embedded in accruals create room for judgment --- and manipulation.
+    \item Earnings quality separates permanent from transient, cash-backed from paper income.
+    \item Managers shift, classify, and smooth income because contracts and markets reward targets.
+    \item EBITDA is a useful comparison tool but ignores capital costs; use it with care.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3 turns to the balance sheet and the statement of cash flows.
+  \end{block}
+\end{frame}
+
+\end{document}

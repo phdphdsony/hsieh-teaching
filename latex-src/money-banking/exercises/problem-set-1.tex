@@ -1,0 +1,169 @@
+% =========================================================
+% Money and Banking - Problem Set 1 (Modules 1-4)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Money and Banking --- Money, Interest Rates, and the Bond Market}\\[6pt]
+  {\large Money and Banking}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: F. S. Mishkin, \textit{The Economics of Money, Banking, and Financial Markets}, 13th edition, Chapters 1--6}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following is \textbf{not} one of the three classic functions of money?
+  \begin{enumerate}[label=(\alph*)]
+    \item Medium of exchange
+    \item Unit of account
+    \item Store of value
+    \item Guarantee that inflation will remain at zero
+  \end{enumerate}
+  \item A \$1,000 face-value coupon bond pays an annual coupon of \$50 (a 5\% coupon rate) and currently sells for exactly \$1,000. Its yield to maturity is:
+  \begin{enumerate}[label=(\alph*)]
+    \item less than 5\%
+    \item exactly 5\%
+    \item greater than 5\%
+    \item impossible to determine without knowing the maturity
+  \end{enumerate}
+  \item A consol (perpetuity) pays \$60 every year forever. If the market interest rate is 6\%, the price of the consol is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$600
+    \item \$1,000
+    \item \$1,060
+    \item \$3,600
+  \end{enumerate}
+  \item According to the Fisher equation, if the nominal interest rate is 9\% and expected inflation is 4\%, the real interest rate is approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item 13\%
+    \item 5\%
+    \item 4\%
+    \item $-5$\%
+  \end{enumerate}
+  \item In the liquidity preference framework, an increase in income (output), holding the money supply fixed:
+  \begin{enumerate}[label=(\alph*)]
+    \item shifts money demand to the left and lowers the interest rate
+    \item shifts money demand to the right and raises the interest rate
+    \item shifts money supply to the right and lowers the interest rate
+    \item leaves the interest rate unchanged
+  \end{enumerate}
+  \item Under the expectations theory of the term structure, if the 1-year interest rate is 3\% today and the 1-year rate expected one year from now is 5\%, the 2-year interest rate today is approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item 3\%
+    \item 4\%
+    \item 5\%
+    \item 8\%
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Price of a coupon bond.} A 2-year bond with a face value of \$1,000 pays annual coupons of \$80 (a coupon rate of 8\%). The yield to maturity on comparable bonds is 10\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the present value of each payment.
+    \item Compute the price of the bond. Does it sell at a discount, at par, or at a premium? Explain the intuition in one sentence.
+  \end{enumerate}
+  \item \textbf{Holding-period return.} You buy a 6\% coupon bond (face value \$1,000) for \$1,000. One year later, immediately after receiving the coupon, you sell it for \$960.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute your rate of capital gain.
+    \item Compute your current yield (coupon payment divided by the purchase price).
+    \item Compute your total holding-period return over the year.
+  \end{enumerate}
+  \item \textbf{Fisher effect.} Suppose the real interest rate is 3\% and expected inflation is 4\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the approximate nominal interest rate.
+    \item If expected inflation rises to 6\% while the real interest rate stays at 3\%, what happens to the nominal interest rate and to the price of existing long-term bonds?
+  \end{enumerate}
+  \item \textbf{Forward rate from spot rates.} The 1-year spot rate is 3\% and the 2-year spot rate is 4\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Using the expectations hypothesis, compute the implied 1-year forward rate for next year (that is, $f$ in $(1+i_{2})^{2}=(1+i_{1})(1+f)$).
+    \item Interpret your answer: what must investors expect the 1-year rate to be next year?
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (d).} Money functions as a medium of exchange, a unit of account, and a store of value. Money does not guarantee zero inflation; in fact, high money growth typically causes inflation.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} When a coupon bond sells at par (price equals face value), the yield to maturity exactly equals the coupon rate, regardless of maturity.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} The price of a perpetuity is $P = C/i = 60/0.06 = \$1{,}000$. Higher interest rates would lower the consol's price proportionally.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} The Fisher equation gives $i \approx r + \pi^{e}$, so $r \approx i - \pi^{e} = 9\% - 4\% = 5\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Higher income raises the demand for money (people want more liquidity for transactions), shifting money demand right; with money supply fixed, the equilibrium interest rate rises.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Under the expectations hypothesis the 2-year rate equals the average of the current 1-year rate and the expected future 1-year rate: $(3\% + 5\%)/2 = 4\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} $PV_{1} = 80/1.10 = \$72.73$ and $PV_{2} = (80+1{,}000)/1.10^{2} = 1{,}080/1.21 = \$892.56$.
+\textbf{(b)} Price $= 72.73 + 892.56 = \$965.29$, so the bond sells at a \emph{discount}: the coupon rate (8\%) is below the yield to maturity (10\%), so investors need a lower price to earn the market return.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} Capital gain $= (960 - 1{,}000)/1{,}000 = -4\%$.
+\textbf{(b)} Current yield $= 60/1{,}000 = 6\%$.
+\textbf{(c)} Holding-period return $= 6\% - 4\% = 2\%$: the return can be positive even when the bond loses value, as long as the coupon more than offsets the capital loss.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Nominal rate $\approx 3\% + 4\% = 7\%$.
+\textbf{(b)} The nominal rate rises to about $3\% + 6\% = 9\%$. Because bond prices move inversely to interest rates, the prices of existing long-term bonds fall.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} $(1.04)^{2} = (1.03)(1+f)$, so $1+f = 1.0816/1.03 = 1.0501$, giving $f \approx 5.0\%$.
+\textbf{(b)} Investors must expect the 1-year rate next year to be about 5\%, since the 2-year rate (4\%) is the average of 3\% today and roughly 5\% expected next year.
+\end{ansbox}
+
+\end{document}

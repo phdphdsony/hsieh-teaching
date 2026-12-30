@@ -1,0 +1,265 @@
+% =========================================================
+% Module 6: Life and Health Insurance
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 8-9
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Life and Health Insurance}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~8--9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Risk Management and Life Insurance}
+
+\begin{frame}{Insurance in the Financial Plan}
+  \begin{block}{Principle of Indemnity and Pooling}
+    Insurance trades a small, certain premium for protection against a large, uncertain loss; the pool of premiums funds the rare claims.
+  \end{block}
+  \begin{itemize}
+    \item Four risk responses: \textbf{avoid}, \textbf{reduce}, \textbf{retain}, \textbf{transfer}. Insurance is transfer --- appropriate for severe, low-frequency risks.
+    \item \textbf{Insure the big, undiversifiable losses} (death of a breadwinner, disability, major illness, liability); \textbf{retain small predictable ones} (deductibles, minor repairs).
+    \item Insurability requires an \emph{insurable interest} --- you must suffer a genuine loss for a claim to be valid.
+    \item In the life cycle, protection peaks when others \textbf{depend on your income} and declines as assets accumulate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Life Insurance Needs Analysis: Income Replacement}
+  \textbf{Who needs it?} Anyone whose death would create financial loss for others --- and usually nobody else.
+  \begin{block}{Needs-Based Estimate}
+    \begin{equation}
+      \text{Coverage needed} = \underbrace{\text{final expenses}}_{\text{funeral, debts}} + \underbrace{\text{education funds}}_{\text{children}} + \underbrace{PV \text{ of lost income share}}_{\text{annuity for survivors}} - \underbrace{\text{assets and existing cover}}_{\text{what survivors already have}}
+    \end{equation}
+  \end{block}
+  \begin{itemize}
+    \item Replace only the \textbf{share of income actually spent on survivors} --- typically $60\%$--$75\%$, not $100\%$.
+    \item Discount at a conservative real rate ($3\%$--$5\%$), because survivors will invest the proceeds.
+    \item Add \textbf{specific debts} (mortgage, loans) if the goal is to retire them outright.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Needs Analysis}
+  \textbf{Facts}: age 40, income \$60{,}000; survivors need $70\%$ of it for 20 years; final expenses \$15{,}000; debts \$100{,}000; education fund \$120{,}000; liquid assets \$100{,}000; existing coverage \$150{,}000; discount rate $4\%$.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Income replacement}
+      \begin{itemize}
+        \item Loss per year: $0.70 \times 60{,}000 = \$42{,}000$
+        \item 20-year annuity factor at $4\%$: $13.59$
+        \item $42{,}000 \times 13.59 = \$570{,}800$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{Total need}
+      \begin{itemize}
+        \item $570{,}800 + 15{,}000 + 100{,}000 + 120{,}000 = \$805{,}800$
+        \item \textbf{Less resources}: $805{,}800 - 100{,}000 - 150{,}000 = \$555{,}800$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Simple Cross-Check}
+    Quick rules (5--10$\times$ income) would suggest \$300{,}000--\$600{,}000 --- the needs method gives a defensible point (\$556{,}000) inside that range, tailored to this family's debts and savings.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Term Life Insurance}
+  \begin{itemize}
+    \item Pure protection for a fixed \textbf{term} (1, 5, 10, 20, or 30 years); pays the face amount only if death occurs within the term.
+    \item \textbf{No cash value}: premiums buy insurance only --- which is why term is by far the cheapest per dollar of coverage.
+    \item \textbf{Level premium} term locks the rate for the term; \textbf{annual renewable} term starts cheap and rises each year.
+    \item Premiums rise with age and health: buy \textbf{before} health problems appear; underwriting can refuse or surcharge risky applicants.
+    \item \textbf{Renewability and convertibility} clauses: renew without new health evidence; convert to permanent coverage later.
+  \end{itemize}
+  \begin{block}{Match Term to Liability}
+    Cover the years the income replacement is needed: children's dependency or the mortgage term. When the term ends and assets have grown, coverage can end too.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Whole Life and Universal Life}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Whole life}
+      \begin{itemize}
+        \item Fixed premiums, coverage for life.
+        \item Builds guaranteed \emph{cash value} --- a savings element you can borrow against.
+        \item Level death benefit; expensive per unit of cover.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Universal life}
+      \begin{itemize}
+        \item Flexible premiums and adjustable death benefit.
+        \item Cash value earns a declared rate tied to market rates.
+        \item Charges deducted monthly; underfunding can lapse the policy.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Variable} variants invest the cash value in fund portfolios --- returns and risk are yours.
+    \item The savings element is typically sold for \emph{forced saving} and lifelong need --- but its internal costs and low early cash values make it poor short-term savings.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Term versus Permanent: A Comparison}
+  \begin{table}
+    \footnotesize
+    \begin{tabular}{p{2.8cm}p{4.4cm}p{4.8cm}}
+      \toprule
+      Feature & Term & Whole / Universal \\
+      \midrule
+      Cost per \$1M cover & Lowest & 5--10$\times$ higher \\
+      Duration & Fixed term & Lifetime \\
+      Cash value & None & Builds over the years \\
+      Premiums & Level for term, rise at renewal & Level for life (UL: flexible) \\
+      Best suited to & Temporary needs on a budget & Lifelong needs, estate liquidity \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{alertblock}{The Classic Advice}
+    ``Buy term and invest the difference'' suits most young families: the premium saving, invested in diversified funds, usually builds more wealth than the policy's cash value. Reserve permanent cover for \textbf{lifelong obligations} --- a dependent with special needs, estate liquidity, or business continuity.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Annuities: The Other Side of Insurance}
+  \begin{itemize}
+    \item An annuity is insurance against \textbf{living too long}: pay a lump sum (or premiums), receive income for life or a fixed period.
+    \item \textbf{Immediate}: single premium now, payments starting within a year --- used at retirement.
+    \item \textbf{Deferred}: accumulate tax-deferred now, annuitize later.
+    \item \textbf{Payment options}: life only (highest payment); life with period certain; joint-and-survivor (continues for spouse).
+    \item The insurer's \textbf{mortality credit}: payments to the long-lived are funded by those who die early --- a return unavailable from bonds.
+  \end{itemize}
+  \begin{block}{Worked Snippet}
+    \$300{,}000 buying a 20-year-certain annuity at $5\%$ pays about
+    $300{,}000 \times 0.05 / (1 - 1.05^{-20}) \approx \$24{,}100$ per year --- but a life-only option may pay more, while inflation-linked options pay less.
+  \end{block}
+\end{frame}
+
+\section{Health Insurance}
+
+\begin{frame}[shrink=8]{Health Insurance: Key Concepts}
+  \begin{itemize}
+    \item Health costs are the \textbf{leading trigger of household financial distress} --- the coverage decision is a planning decision.
+    \item Core contract terms:
+      \begin{itemize}
+        \item \textbf{Premium}: the fixed periodic cost of the policy.
+        \item \textbf{Deductible}: what you pay before the insurer pays anything.
+        \item \textbf{Co-insurance}: your percentage share of covered costs after the deductible.
+        \item \textbf{Co-payment}: a flat fee per visit or prescription.
+        \item \textbf{Out-of-pocket maximum}: the annual cap on your share --- the true ``worst case'' number.
+      \end{itemize}
+    \item \textbf{Plan types}: indemnity (fee-for-service) versus managed care (networks, gatekeeping).
+    \item High-deductible plans paired with tax-advantaged savings fit healthy households with reserves.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Types of Health Coverage}
+  \begin{itemize}
+    \item \textbf{Group plans} (employer): cheapest per unit of cover --- value the employer's premium share as compensation when changing jobs.
+    \item \textbf{Individual plans}: bought directly or via marketplaces; check \emph{pre-existing condition} rules.
+    \item \textbf{Government programs}: national schemes and subsidies for low-income households (structure varies by jurisdiction).
+    \item \textbf{Gap coverage}:
+      \begin{itemize}
+        \item \emph{Critical illness} insurance: a lump sum on diagnosis of listed diseases.
+        \item \emph{Hospital indemnity}: daily cash during hospitalization.
+        \item \emph{Long-term care} insurance: pays for extended nursing or home care --- a distinct risk from hospitalization.
+      \end{itemize}
+  \end{itemize}
+  \begin{alertblock}{Transition Rule}
+    Never drop old coverage before new coverage is confirmed in force --- a coverage gap can permanently exclude conditions discovered in the gap.
+  \end{alertblock}
+\end{frame}
+
+\section{Disability Coverage}
+
+\begin{frame}{Disability Income Insurance}
+  \begin{itemize}
+    \item During a working life, the \textbf{risk of disability is higher than the risk of death} --- yet death cover is far more commonly held.
+    \item \textbf{Group long-term disability} through employers typically replaces about $60\%$ of salary --- but the benefit may be taxable when the employer paid the premium.
+    \item Key policy terms:
+      \begin{itemize}
+        \item \textbf{Definition of disability}: ``own occupation'' is far better than ``any occupation''.
+        \item \textbf{Waiting (elimination) period}: 30--180 days before benefits start --- longer waits cut premiums.
+        \item \textbf{Benefit period}: to age 65 is standard for long-term cover.
+        \item \textbf{Residual/partial benefits}: pay proportionally when you return part-time.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Disability Gap}
+  \textbf{Facts}: salary \$60{,}000; group LTD pays $60\% = \$36{,}000$, and the benefit is \emph{taxable} because the employer paid premiums; marginal tax rate $20\%$.
+  \begin{align*}
+    \text{After-tax group benefit} &= 36{,}000 \times (1 - 0.20) = \$28{,}800 \\
+    \text{After-tax need} &= 0.70 \times 60{,}000 = \$42{,}000 \\
+    \text{Gap} &= 42{,}000 - 28{,}800 = \$13{,}200 \text{ per year}
+  \end{align*}
+  \begin{itemize}
+    \item An individual policy closing this gap costs a few hundred dollars a year, priced by occupation class, health, and waiting period.
+  \end{itemize}
+  \begin{alertblock}{Moral}
+    Insure the \emph{paycheck} --- every other line of the plan (savings, mortgage, education) depends on it.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Coordinating Your Coverage}
+  \begin{itemize}
+    \item Sequence the protection budget: \textbf{disability and health first}, then term life sized by needs analysis, then specialty covers (long-term care, liability umbrella in Module 7).
+    \item \textbf{Household inventory}: list every policy, premium, coverage limit, and exclusion in one place; tell a family member where it is.
+    \item \textbf{Coordinate benefits} when two policies cover the same risk: most contracts contain anti-double-dipping clauses --- owning two plans does not double payment.
+    \item \textbf{Review triggers}: marriage, a child, a home purchase, a salary jump, divorce, or a health change each move the needs number.
+    \item \textbf{Let coverage shrink as wealth grows}: self-insurance replaces mortality and disability risk gradually --- re-run the needs analysis every few years.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Insurance transfers \textbf{severe, low-frequency} risks; retain the small ones through deductibles and reserves.
+    \item Size life cover by \textbf{needs analysis} --- final expenses, debts, education, discounted income replacement, less existing assets: the example family needed about \$556{,}000.
+    \item \textbf{Term} is the cheap, efficient answer to temporary dependency; permanent policies serve lifelong needs despite higher costs.
+    \item \textbf{Annuities} pool longevity risk --- the mirror image of life insurance.
+    \item Health and \textbf{disability} coverage protect the plan's engine, the paycheck; check the after-tax size of group disability and fill the gap individually.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7 protects the other side of the balance sheet: homeowners and auto insurance, liability exposure, and umbrella policies.
+  \end{block}
+\end{frame}
+
+\end{document}

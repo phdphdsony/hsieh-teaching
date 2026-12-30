@@ -1,0 +1,239 @@
+% =========================================================
+% Module 4: Prospect Theory
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 4]{Module 4: Prospect Theory}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{From Expected Utility to Prospect Theory}
+
+\begin{frame}{Why Expected Utility Is Not Enough}
+  \begin{itemize}
+    \item Expected utility fails on four empirical regularities:
+      \begin{itemize}
+        \item Choices depend on \emph{framing} (Module 3).
+        \item Loss aversion: gains and losses are not symmetric.
+        \item Simultaneous gambling and insuring.
+        \item The Allais paradox and certainty overweighting.
+      \end{itemize}
+    \item Kahneman and Tversky (1979) proposed \textbf{prospect theory} to fit the evidence.
+  \end{itemize}
+  \begin{block}{Key Idea}
+    People evaluate prospects relative to a \textbf{reference point}, using a value function and a probability weighting function.
+  \end{block}
+\end{frame}
+
+\section{Reference-Point Dependence}
+
+\begin{frame}{Reference-Point Dependence}
+  \begin{itemize}
+    \item Outcomes are coded as \textbf{gains or losses relative to a reference point}, usually the status quo.
+    \item The reference point can move:
+      \begin{itemize}
+        \item Purchase price of a stock becomes the anchor for that position.
+        \item Prior peak wealth: falling from a peak feels like a loss.
+        \item Expectations: a predicted raise that fails to arrive is a loss.
+      \end{itemize}
+    \item The same final wealth can feel good or bad depending on where the reference lies.
+  \end{itemize}
+  \begin{alertblock}{Implication}
+    Risk attitudes depend on recent history -- investors who are ``under water'' act very differently from those sitting on gains.
+  \end{alertblock}
+\end{frame}
+
+\section{The Value Function}
+
+\begin{frame}{The Value Function}
+  \begin{itemize}
+    \item Gains: $v(x) = x^{\alpha}$ with $\alpha \approx 0.88$ -- concave (risk averse).
+    \item Losses: $v(x) = -\lambda(-x)^{\beta}$ with $\beta \approx 0.88$ -- convex (risk seeking).
+    \item Loss aversion: $\lambda \approx 2.25$ -- losses hurt about twice as much.
+    \item Kink at the reference point: marginal value jumps there.
+  \end{itemize}
+  \[
+    V = \sum_i \pi(p_i)\, v(x_i)
+  \]
+\end{frame}
+
+\begin{frame}{Worked Example: Evaluating a Prospect}
+  \begin{itemize}
+    \item Prospect: $+100$ with $p=0.5$; $-50$ with $p=0.5$. Reference point 0.
+    \item Parameters: $\alpha=\beta=0.88$, $\lambda=2.25$, ignore weighting for now.
+    \item Value:
+      \[
+        V = 0.5(100^{0.88}) + 0.5\bigl(-2.25 \times 50^{0.88}\bigr).
+      \]
+      $100^{0.88} \approx 57.5$; $50^{0.88} \approx 30.7$.
+      \[
+        V \approx 0.5(57.5) - 0.5(2.25)(30.7) = 28.75 - 34.5 = -5.8 < 0.
+      \]
+  \end{itemize}
+  \begin{alertblock}{Contrast with Expected Utility}
+    Expected value is $+25$, yet prospect theory value is negative: the loss-weighted evaluation rejects a gamble a risk-neutral agent would love.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Reflection Effect}
+  \begin{itemize}
+    \item In the gain domain people are risk averse: prefer \$3,000 sure over \$4,000 with $p=0.8$ (both EV \$2,400 vs \$3,000).
+    \item In the loss domain preferences \textbf{reflect}: prefer \$4,000 loss with $p=0.8$ over \$3,000 sure loss.
+    \item Explanation: convex value function for losses plus loss aversion -- people gamble to escape losses.
+    \item Finance echo: investors \emph{hold losers} and \emph{sell winners} (disposition effect).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Lottery and Insurance Choices}
+  \begin{itemize}
+    \item Prospect theory reconciles two puzzles: people buy insurance \emph{and} lottery tickets.
+    \item Probability weighting (next) makes small probabilities overweighted:
+      \begin{itemize}
+        \item Small chance of huge lottery win $\Rightarrow$ overweighted $\Rightarrow$ buy tickets.
+        \item Small chance of large house fire $\Rightarrow$ overweighted $\Rightarrow$ buy insurance.
+      \end{itemize}
+    \item Expected utility with concave utility cannot easily deliver both behaviors at once.
+  \end{itemize}
+\end{frame}
+
+\section{Probability Weighting}
+
+\begin{frame}{The Probability Weighting Function}
+  \begin{itemize}
+    \item Objective probabilities are transformed: $\pi(p)$ with
+      \[
+        \pi(p) = \frac{p^{\gamma}}{\bigl(p^{\gamma} + (1-p)^{\gamma}\bigr)^{1/\gamma}}, \quad \gamma \approx 0.61.
+      \]
+    \item Overweighting of small $p$: $\pi(0.01) > 0.01$.
+    \item Underweighting of moderate-to-large $p$: $\pi(0.9) < 0.9$.
+    \item Subcertainty: $\pi(p) + \pi(1-p) < 1$.
+  \end{itemize}
+  \begin{tabular}{lcccc}
+    \toprule
+    $p$ & 0.01 & 0.10 & 0.50 & 0.90 \\
+    \midrule
+    $\pi(p)$ & 0.042 & 0.183 & 0.421 & 0.656 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Worked Example: Adding Probability Weights}
+  \begin{itemize}
+    \item Prospect: win \$1,000 with $p=0.05$; else \$0. Reference 0.
+    \item Weight: $\pi(0.05) \approx 0.13$ (small probabilities overweighted).
+    \item Prospect-theory value ($\alpha=0.88$):
+      \[
+        V = \pi(0.05) \times 1000^{0.88} \approx 0.13 \times 380 \approx 49.4.
+      \]
+    \item Expected value is only $0.05 \times 1000 = \$50$, yet the weighted value of the gain alone is nearly as high as the full EV -- lottery play looks almost free.
+    \item Mirror case: with $p=0.90$, $\pi(0.90) \approx 0.62$ -- large probabilities are underweighted, so insurance feel cheap and hedging is shunned.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Fourfold Pattern of Risk Attitudes}
+  \begin{tabular}{lll}
+    \toprule
+    & Gains & Losses \\
+    \midrule
+    Small probability & risk seeking (lotteries) & risk averse (insurance) \\
+    Large probability & risk averse (sure gain) & risk seeking (gamble) \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item One framework, four behaviors -- each observed in laboratory and field data.
+    \item Finance echo: investors buy deep out-of-the-money options (small $p$ gains) and avoid hedging portfolios (small $p$ losses).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Loss Aversion Around the Kink}
+  \begin{itemize}
+    \item Consider accepting gamble: $+10$ with $p=0.5$, $-10$ with $p=0.5$, reference 0.
+    \item Value:
+      \[
+        V = 0.5(10^{0.88}) - 0.5(2.25 \times 10^{0.88}) = 0.5 \times 7.59 - 0.5 \times 17.1 = -4.76 < 0.
+      \]
+    \item Expected value zero, yet rejected: the kink from $\lambda$ dominates local curvature.
+    \item Thaler's ask/bid gap: asking prices for risky assets exceed buying prices -- a WTA/WTP wedge predicted by the kink.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Prospect Theory versus Expected Utility}
+  \begin{tabular}{p{5.5cm}p{5.5cm}}
+    \toprule
+    Expected Utility & Prospect Theory \\
+    \midrule
+    Utility of final wealth & Value of gains/losses from reference \\
+    Concave everywhere & Concave in gains, convex in losses \\
+    Objective probabilities & Weighted probabilities \\
+    Cannot explain gambling + insuring & Explains both via overweighting \\
+    Frame-invariant & Frame-dependent \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Assessment}
+    Prospect theory is the most influential descriptive model of decision under risk in economics and finance.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Applications in Finance}
+  \begin{itemize}
+    \item \textbf{Equity premium puzzle}: myopic loss aversion -- checking portfolios yearly makes stocks' loss-years painful enough to demand a big premium.
+    \item \textbf{Disposition effect}: in the loss domain, convexity favors gambling -- hold losers; in the gain domain, concavity favors cashing in -- sell winners.
+    \item \textbf{Asset pricing}: preferences over skewness; lottery-type stocks (IPOs, small caps) can be overpriced.
+    \item \textbf{Corporate finance}: managers' risk seeking in the loss domain leads to escalation of failing projects.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Prospect theory evaluates gains and losses from a reference point.
+    \item Value function: concave in gains, convex in losses, kinked at the origin with $\lambda \approx 2.25$.
+    \item Worked example: a positive-EV prospect evaluated negatively once losses were weighted by $\lambda$.
+    \item Probability weighting explains lotteries and insurance simultaneously.
+    \item Reflection effect: risk averse in gains, risk seeking in losses -- mirrored preferences.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5: if investors behave this way, is the market still efficient?
+  \end{block}
+\end{frame}
+
+\end{document}

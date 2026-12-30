@@ -1,0 +1,215 @@
+% =========================================================
+% Insurance — Module 06
+% Health and Disability Insurance (Ch. 15)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Health and Disability Income Insurance}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~15}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Health Insurance Basics}
+
+\begin{frame}{Basic Cost-Sharing Devices}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Deductible}: the amount the insured pays before benefits begin (calendar or per-cause).
+      \item \emph{Coinsurance}: the insured shares a percentage of eligible expenses above the deductible (often 20\%).
+      \item \emph{Stop-loss limit (out-of-pocket maximum)}: the cap on the insured's annual cost-sharing; beyond it the insurer pays 100\%.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Deductibles reduce small claims (expensive to process) and control morale hazard.
+    \item Internal limits apply to specific services; coordination of benefits prevents double recovery across multiple plans.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Major Medical Settlement}
+  \begin{block}{Setting}
+    Plan: deductible \$500, coinsurance $20\%$, annual out-of-pocket stop-loss \$4{,}000. Eligible hospital bill: \$8{,}000.
+  \end{block}
+  \begin{itemize}
+    \item Amount above deductible: $8{,}000 - 500 = \$7{,}500$.
+    \item Insured's coinsurance share: $20\% \times 7{,}500 = \$1{,}500$.
+    \item Insured pays: $500 + 1{,}500 = \$2{,}000$; insurer pays \$6{,}000.
+  \end{itemize}
+  \begin{itemize}
+    \item Check stop-loss: \$2{,}000 $<$ \$4{,}000, so the cap is not reached.
+    \item If the bill were \$25{,}000: insured pays $500 + 0.20 \times 24{,}500 = \$5{,}400$, capped at \$4{,}000; insurer pays \$21{,}000.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Comparing Two Plans}
+  \begin{tabular}{lcc}
+    \toprule
+    Feature & Plan A & Plan B \\
+    \midrule
+    Annual premium & \$1{,}200 & \$2{,}400 \\
+    Deductible & \$2{,}000 & \$500 \\
+    Coinsurance & 30\% & 10\% \\
+    Stop-loss & \$6{,}000 & \$3{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item Expected annual bills \$5{,}000. Plan A out-of-pocket: $2{,}000 + 0.30(3{,}000) = \$2{,}900$; total cost $2{,}900 + 1{,}200 = \$4{,}100$.
+    \item Plan B: $500 + 0.10(4{,}500) = \$950$; total cost $950 + 2{,}400 = \$3{,}350$.
+    \item Plan B costs less this year, but A is cheaper if bills stay low --- the choice depends on health status and risk aversion.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Managed Care: HMO, PPO, POS}
+  \begin{itemize}
+    \item \textbf{HMO}: insurer organizes or contracts the provider network; often gatekeeper (primary care physician) referrals; low cost-sharing; limited choice.
+    \item \textbf{PPO}: discount-for-volume agreements; in-network care cheaper than out-of-network; no gatekeeper.
+    \item \textbf{POS plan}: HMO-style primary care plus the option to go outside the network at higher cost-sharing.
+  \end{itemize}
+  \begin{block}{Economic Logic}
+    Managed care attacks provider moral hazard by steering care, negotiating prices, and reviewing utilization (preauthorization).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Consumer-Driven and Public Coverage}
+  \begin{itemize}
+    \item \textbf{HDHP with health savings account}: high deductible plus tax-advantaged savings; encourages price sensitivity for routine care.
+    \item \textbf{Affordable Care Act essentials}: guaranteed issue (no medical underwriting), no pre-existing-condition exclusions, essential health benefits, premium subsidies tied to income.
+    \item Public programs: Medicare (elderly, disabled), Medicaid (means-tested) --- demand for private plans depends on this landscape.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Disability Income Insurance}
+
+\begin{frame}{Why Disability Income Insurance?}
+  \begin{itemize}
+    \item Disability threatens the \emph{flow} of income, not just the stock of assets.
+    \item Long disability at age 35 can remove 30 years of earnings --- often more valuable than a death benefit.
+    \item Workers compensation covers only \emph{work-related} injuries; social security disability has strict standards and a 5-month waiting period.
+    \item Group coverage through employers is common but often insufficient and not portable.
+  \end{itemize}
+  \begin{alertblock}{Gap Analysis}
+    Compare existing protection (employer, social insurance) against the income actually needed; buy individual coverage for the gap.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Defining Disability}
+  \begin{block}{Own-Occupation vs.\ Any-Occupation}
+    \begin{itemize}
+      \item \emph{Own-occ}: benefits are paid if you cannot perform \textbf{your own occupation} --- broadest definition.
+      \item \emph{Any-occ}: benefits require that you cannot perform \textbf{any occupation suited to you} by education, training, or experience --- much harder to satisfy.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Residual (partial) disability} benefits replace part of the income loss when returning part-time.
+    \item Broader definitions cost more; professionals often buy own-occ coverage.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Contract Terms}
+  \begin{itemize}
+    \item \textbf{Benefit percentage}: individual policies typically replace 50--70\% of income; full replacement would destroy the incentive to return to work.
+    \item \textbf{Benefit period}: 2 years, 5 years, to age 65 or 67, or lifetime.
+    \item \textbf{Elimination (waiting) period}: 30, 60, 90, 180 days before benefits begin --- like a deductible in time.
+    \item \textbf{Noncancelable}: insurer cannot change terms or premiums (most valuable guarantee).
+    \item \textbf{Guaranteed renewable}: coverage cannot be canceled, but premiums for the whole class can rise.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Trade-Offs in Policy Design}
+  \begin{tabular}{lll}
+    \toprule
+    Feature Choice & More Coverage & Lower Premium \\
+    \midrule
+    Definition of disability & Own occupation & Any occupation \\
+    Elimination period & 30 days & 90--180 days \\
+    Benefit period & To age 65 & 2--5 years \\
+    Renewal guarantee & Noncancelable & Guaranteed renewable \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item The premium falls sharply with a longer elimination period --- the first place to economize.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Replacement Ratio}
+  \begin{block}{Setting}
+    Mei earns \$60{,}000 gross; \$10{,}500 of her salary goes to taxes and work expenses that stop if she is disabled. Target gross replacement ratio: 65\%.
+  \end{block}
+  \begin{itemize}
+    \item Target benefit: $0.65 \times 60{,}000 = \$39{,}000$ per year $= \$3{,}250$ per month.
+    \item Adjust for lost expenses: net income loss $= 60{,}000 - 10{,}500 = \$49{,}500$; $65\%$ of net need $= \$32{,}175$ $\Rightarrow$ about \$2{,}700 per month.
+    \item Offset other income: short-term group disability pays \$1{,}200 per month for 6 months.
+    \item Individual policy needed after 6 months: $2{,}700 - 0 = \$2{,}700$ per month; check group coordination before finalizing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing the Elimination Period}
+  \begin{block}{Setting}
+    Mei has an emergency fund of \$10{,}000 and monthly essential spending of \$3{,}000.
+  \end{block}
+  \begin{itemize}
+    \item The fund covers $10{,}000 / 3{,}000 \approx 3.3$ months of essentials $\Rightarrow$ a 90-day elimination period is self-insurable.
+    \item Quoted premiums: 30-day EP \$2{,}160 per year; 90-day EP \$1{,}290 per year --- saving \$870 per year.
+    \item Over 25 years at $4\%$ interest, the saving accumulates to $\approx\$36{,}000$.
+    \item Keep the emergency fund replenished; if it is drained by a disability, a 180-day EP becomes risky.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Cost sharing: deductible + coinsurance + stop-loss limit controls both cost and morale hazard.
+    \item Worked major-medical example: \$8{,}000 bill under \$500/20\%/\$4{,}000 terms $\Rightarrow$ insured pays \$2{,}000.
+    \item Managed care (HMO, PPO, POS) steers and prices care; HDHPs restore price sensitivity.
+    \item Disability income insurance replaces the income stream; own-occ definitions are the broadest.
+    \item Key dials: benefit percentage, benefit period, elimination period, renewal guarantee.
+    \item Match the elimination period to your emergency fund; aim for a realistic replacement ratio, not 100\%.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7: homeowners and personal auto insurance.
+  \end{block}
+\end{frame}
+
+\end{document}

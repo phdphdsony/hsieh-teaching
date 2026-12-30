@@ -1,0 +1,234 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 3]{Module 3: Balance Sheet and Statement of Cash Flows}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~3--4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Balance Sheet Structure and Measurement}
+
+\begin{frame}{The Balance Sheet Identity}
+  \begin{block}{Fundamental Equation}
+    $\text{Assets} = \text{Liabilities} + \text{Stockholders' Equity}$
+  \end{block}
+  \begin{itemize}
+    \item A snapshot of financial position at a \textbf{point in time}.
+    \item Assets: resources controlled by the firm from past events, expected to yield benefits.
+    \item Liabilities: obligations requiring future sacrifice of resources.
+    \item Equity: residual claim --- what remains after creditors are satisfied.
+    \item Analyst use: structure of financing (debt vs.\ equity), asset quality, and hidden obligations.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Current versus Noncurrent Classification}
+  \begin{itemize}
+    \item \textbf{Current items}: expected to be converted to cash, sold, or settled within one year (or operating cycle).
+    \item Current assets: cash, marketable securities, receivables, inventory, prepaid expenses.
+    \item Current liabilities: payables, accrued expenses, short-term debt, current portion of long-term debt.
+    \item Noncurrent assets: property, plant and equipment (PP\&E), long-term investments, intangibles.
+    \item Noncurrent liabilities: long-term bonds, lease obligations, pension liabilities, deferred taxes.
+  \end{itemize}
+  \begin{alertblock}{Why the Split Matters}
+    The current/noncurrent division underlies liquidity analysis (current and quick ratios, Module 10).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Sample Balance Sheet}
+  \begin{tabular}{lrlr}
+    \toprule
+    \multicolumn{2}{c}{Assets} & \multicolumn{2}{c}{Liabilities \& Equity} \\
+    \midrule
+    Cash & \$ 40 & Accounts payable & \$ 60 \\
+    Receivables & 80 & Short-term debt & 40 \\
+    Inventory & 110 & Long-term debt & 150 \\
+    PP\&E (net) & 220 & Common equity & 200 \\
+    \midrule
+    \textbf{Total} & \textbf{\$450} & \textbf{Total} & \textbf{\$450} \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Quick Reads}
+    Working capital $= 230 - 100 = \$130$; debt ratio $= (100+150)/450 = 55.6\%$; equity finances $44.4\%$ of assets.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Measurement Issues in the Balance Sheet}
+  \begin{itemize}
+    \item Most assets are recorded at \textbf{historical cost}, not current value.
+    \item Some items measured at fair value (many financial instruments), others at amortized cost.
+    \item \textbf{Unrecognized items}: internally generated brands, human capital, many contingent liabilities.
+    \item Off-balance-sheet financing (leases, SPVs) can hide leverage --- see Module 7.
+    \item Comparability problem: two firms may carry similar assets at very different book values.
+  \end{itemize}
+\end{frame}
+
+\section{The Statement of Cash Flows}
+
+\begin{frame}{Three Categories of Cash Flows}
+  \begin{block}{Structure}
+    \begin{itemize}
+      \item \textbf{Operating (CFO)}: cash from producing and selling goods --- the engine of the firm.
+      \item \textbf{Investing (CFI)}: purchases and sales of long-term assets and investments.
+      \item \textbf{Financing (CFF)}: borrowing, repaying debt, issuing stock, paying dividends.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item $\Delta \text{Cash} = \text{CFO} + \text{CFI} + \text{CFF}$.
+    \item CFO can be computed \textbf{directly} (list receipts and payments) or \textbf{indirectly} (from net income, adjusting out accruals).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Indirect Method: From Income to Cash}
+  Start: Net income \$9{,}000 (Module 2 example). Depreciation \$6{,}000; receivables rose \$20{,}000; payables rose \$3{,}000.
+  \begin{block}{Operating Section}
+    \begin{tabular}{lr}
+      \toprule
+      Net income & \$9{,}000 \\
+      $+$ Depreciation (noncash) & 6{,}000 \\
+      $-$ Increase in receivables & (20{,}000) \\
+      $+$ Increase in payables & 3{,}000 \\
+      \midrule
+      \textbf{Cash from operations} & \textbf{(\$2{,}000)} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item Profitable on paper, cash-negative in fact --- accruals consumed the cash.
+    \item This reconciliation is the analyst's window on \textbf{earnings quality} (Module 2).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cash Flow Patterns across the Life Cycle}
+  \begin{tabular}{lccc}
+    \toprule
+    Stage & CFO & CFI & CFF \\
+    \midrule
+    Introduction & $-$ & $-$ & $+$ \\
+    Growth & $+$ or $-$ & $-$ & $+$ \\
+    Maturity & $+$ & $\approx 0$ & $-$ \\
+    Decline & $+$ & $+$ & $-$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Startups burn cash in operations and invest heavily, financed by owners and lenders.
+    \item Mature firms generate cash and return it --- dividends and buybacks exceed new financing.
+    \item A ``mature pattern'' in a young firm may signal stalled growth; a ``startup pattern'' in an old firm may signal distress or reinvention.
+  \end{itemize}
+\end{frame}
+
+\section{Free Cash Flow}
+
+\begin{frame}{Free Cash Flow: Definitions}
+  \begin{block}{Common Definitions}
+    \begin{itemize}
+      \item $\text{FCF}_{\text{firm}} = \text{CFO} - \text{Capital expenditures}$ (available to all capital providers).
+      \item $\text{FCF}_{\text{equity}} = \text{CFO} - \text{CapEx} + \text{Net borrowing}$ (available to shareholders).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item FCF is the cash the firm could distribute without harming its investment program.
+    \item It is the base for discounted cash flow valuation (Module 9).
+    \item Definitions differ across sources; state yours clearly and apply it consistently.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Free Cash Flow}
+  Continuing the example: CFI $= -\$30{,}000$ (equipment purchase). CFF $= +\$26{,}000$ (borrowing to cover the gap).
+  \begin{block}{Computation}
+    \begin{tabular}{lr}
+      \toprule
+      CFO & (\$2{,}000) \\
+      $-$ CapEx & (30{,}000) \\
+      \midrule
+      \textbf{FCF to the firm} & \textbf{(\$32{,}000)} \\
+      $+$ Net borrowing & 26{,}000 \\
+      \midrule
+      FCF to equity & (\$6{,}000) \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item Negative FCF is normal for a growing first-year firm --- if investments earn more than their cost.
+    \item Persistent negative FCF with weak investments is a red flag: it means permanent reliance on outside funding.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Using Cash Flow Analysis Diagnostically}
+  \begin{itemize}
+    \item CFO persistently below net income $\Rightarrow$ aggressive accruals or deteriorating collections.
+    \item CFO strong but FCF negative $\Rightarrow$ heavy reinvestment; check the return on that reinvestment.
+    \item CFF-driven cash growth (borrowing while CFO falls) $\Rightarrow$ rising credit risk.
+    \item Compare the \textbf{trend} of each section across 3--5 years, not just one year.
+  \end{itemize}
+  \begin{alertblock}{Rule of Thumb}
+    ``Cash is a fact, income is an opinion.'' When they disagree, investigate before concluding.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Working capital & Current assets $-$ current liabilities \\
+    Operating cash flow (CFO) & Cash generated by core operations \\
+    Free cash flow & CFO $-$ capital expenditures \\
+    Indirect method & Reconciles net income to CFO \\
+    Life-cycle pattern & Typical CFO/CFI/CFF signs by stage \\
+    Deferred revenue & Cash received before earning it \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The balance sheet reports assets, liabilities, and equity at a date; classification drives liquidity analysis.
+    \item Book values mix historical cost, fair value, and omissions --- adjust before comparing firms.
+    \item The cash flow statement splits cash into operating, investing, and financing flows.
+    \item Cash flow signs follow a predictable life-cycle pattern.
+    \item Free cash flow links cash generation to valuation and credit capacity.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4 builds profitability analysis: ROA, ROE, and the DuPont decomposition.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,175 @@
+% =========================================================
+% Money and Banking - Problem Set 3 (Modules 8-10)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Money and Banking --- Central Banks, the Money Supply Process, Policy, and Exchange Rates}\\[6pt]
+  {\large Money and Banking}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: F. S. Mishkin, \textit{The Economics of Money, Banking, and Financial Markets}, 13th edition, Chapters 13--18}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following is \textbf{not} one of the central bank's conventional tools of monetary policy?
+  \begin{enumerate}[label=(\alph*)]
+    \item Open market operations
+    \item Discount policy (lending to banks)
+    \item Reserve requirements
+    \item Setting personal income-tax rates
+  \end{enumerate}
+  \item When the central bank conducts an open market \emph{purchase} of government bonds, the monetary base:
+  \begin{enumerate}[label=(\alph*)]
+    \item increases
+    \item decreases
+    \item is unchanged, only its composition changes
+    \item changes only if reserve requirements also change
+  \end{enumerate}
+  \item In the money multiplier $m = (1+c)/(r+e+c)$, suppose initially $c=0$, $e=0$, and $r=0.10$, so $m=10$. If the public starts holding more currency (so $c$ rises), the money multiplier:
+  \begin{enumerate}[label=(\alph*)]
+    \item falls
+    \item rises
+    \item is unchanged
+    \item becomes negative
+  \end{enumerate}
+  \item The Taylor rule sets the target policy rate in response to:
+  \begin{enumerate}[label=(\alph*)]
+    \item the inflation gap only
+    \item the inflation gap and the output gap
+    \item the exchange rate and the trade balance
+    \item the growth rate of the money supply
+  \end{enumerate}
+  \item Under purchasing power parity (PPP), if a reference basket of goods costs \$100 in the United States and \pounds 80 in the United Kingdom, the long-run equilibrium exchange rate is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \pounds 1.25 per dollar
+    \item \$1.25 per pound
+    \item \$0.80 per pound
+    \item \pounds 80 per dollar
+  \end{enumerate}
+  \item If the interest rate on dollar deposits is 8\% and on euro deposits is 5\%, then under the interest parity condition the market must expect the euro to:
+  \begin{enumerate}[label=(\alph*)]
+    \item appreciate against the dollar by 3\%
+    \item depreciate against the dollar by 3\%
+    \item remain fixed against the dollar
+    \item depreciate against the dollar by 13\%
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{The money multiplier.} Suppose the currency ratio is $c = 0.25$, the excess reserves ratio is $e = 0.15$, and the required reserve ratio is $r = 0.10$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the money multiplier $m = (1+c)/(r+e+c)$.
+    \item If the monetary base is \$400 billion, what is the money supply?
+    \item Briefly explain why a rise in the currency ratio $c$ reduces the multiplier.
+  \end{enumerate}
+  \item \textbf{Taylor rule.} The Taylor rule is
+  $i = r^{*} + \pi + \tfrac{1}{2}(\pi - \pi^{*}) + \tfrac{1}{2}\,y$,
+  where $r^{*} = 2\%$ is the neutral real rate, $\pi^{*} = 2\%$ is the inflation target, and $y$ is the output gap in percentage points.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the target policy rate when inflation is 4\% and the output gap is $+1\%$.
+    \item Compute the target policy rate when inflation is at its 2\% target but the output gap is $-2\%$.
+    \item In which of the two cases is policy more expansionary (relative to inflation conditions), and why?
+  \end{enumerate}
+  \item \textbf{PPP exchange rate.} A reference basket of goods costs \$200 in the United States and \yen 26{,}000 in Japan.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the PPP exchange rate in yen per dollar.
+    \item If the actual exchange rate is \yen 150 per dollar, which currency is overvalued and which is undervalued (relative to PPP)?
+    \item Why might PPP hold better in the long run than in the short run?
+  \end{enumerate}
+  \item \textbf{Interest parity.} The interest rate on one-year dollar deposits is 8\% and on one-year euro deposits is 5\%. Uncovered interest parity holds.
+  \begin{enumerate}[label=(\alph*)]
+    \item What must be the expected rate of depreciation of the euro against the dollar over the year?
+    \item Suppose instead that investors expect the dollar to depreciate by 2\% against the euro. What dollar interest rate would make dollar and euro deposits equally attractive if the euro rate stays at 5\%?
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (d).} Tax policy is a fiscal instrument controlled by the government, not a monetary policy tool. The conventional monetary tools are open market operations, discount policy, and reserve requirements (plus interest on reserves).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a).} An open market purchase pays for bonds with new money, raising bank reserves and the monetary base one-for-one with the purchase.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} When the public holds more currency, banks lose deposits that could be multiplied through lending, so more of each dollar of base money leaks out of the banking system and the multiplier falls.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} The Taylor rule responds to both the inflation gap ($\pi - \pi^{*}$) and the output gap ($y$), raising the policy rate when either turns positive.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} PPP implies the exchange rate equals the ratio of prices: $E = 100/80 = \$1.25$ per pound, so a basket costs the same in both countries.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Interest parity requires equal expected returns: the euro's 5\% interest rate plus a 3\% expected euro depreciation equals the dollar's 8\% return, so the euro must be expected to depreciate by 3\%.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} $m = (1+0.25)/(0.10+0.15+0.25) = 1.25/0.50 = 2.5$.
+\textbf{(b)} Money supply $= m \times MB = 2.5 \times \$400\text{ billion} = \$1{,}000$ billion.
+\textbf{(c)} A higher $c$ means more base money is held as currency, which earns no return and is never lent out, so less of the base supports deposit creation and $m$ falls.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $i = 2 + 4 + \tfrac{1}{2}(4-2) + \tfrac{1}{2}(1) = 2 + 4 + 1 + 0.5 = 7.5\%$.
+\textbf{(b)} $i = 2 + 2 + \tfrac{1}{2}(0) + \tfrac{1}{2}(-2) = 3\%$.
+\textbf{(c)} In case (b) policy is more expansionary: inflation is on target and output is below potential, so the rule calls for a much lower rate to stimulate the economy.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} $E_{PPP} = 26{,}000/200 = \yen 130$ per dollar.
+\textbf{(b)} At \yen 150 per dollar the dollar buys more yen than PPP implies, so the dollar is \emph{overvalued} and the yen is \emph{undervalued} (Japanese goods are cheaper than U.S. goods).
+\textbf{(c)} PPP neglects transportation costs, tariffs, and nontraded goods and services, and prices are sticky in the short run; arbitrage eliminates these gaps only gradually, so PPP works better in the long run.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Interest parity: dollar return $=$ euro return $+$ expected euro depreciation, so expected euro depreciation $= 8\% - 5\% = 3\%$ per year.
+\textbf{(b)} Equal returns require $i_{\$} = i_{\pounds/euro} + \text{expected dollar depreciation} = 5\% + 2\% = 7\%$; a 7\% dollar rate exactly offsets the dollar's expected 2\% depreciation.
+\end{ansbox}
+
+\end{document}

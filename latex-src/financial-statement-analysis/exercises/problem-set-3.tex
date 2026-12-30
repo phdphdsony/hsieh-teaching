@@ -1,0 +1,241 @@
+% =========================================================
+% Problem Set 3 -- Financial Statement Analysis (Modules 8-10)
+% Covers Subramanyam Ch. 11-20 (selection): pro forma
+% forecasting, sustainable growth, valuation applications,
+% credit analysis and Altman Z-score.
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Financial Statement Analysis --- Pro Forma Forecasting, Sustainable Growth, Valuation, and Credit Analysis}\\[6pt]
+  {\large Financial Statement Analysis}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Subramanyam, K.\,R., \textit{Financial Statement Analysis}, 11th edition, Chapters 11--20 (selected sections)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item In percent-of-sales pro forma forecasting, the account that is left to
+        ``plug'' the balance sheet (balancing forecasted assets against forecasted
+        liabilities and equity) is typically:
+  \begin{enumerate}[label=(\alph*)]
+    \item Cash
+    \item Accounts receivable
+    \item The external financing needed (new debt or equity)
+    \item Cost of goods sold
+  \end{enumerate}
+
+  \item The sustainable growth rate is best computed as:
+  \begin{enumerate}[label=(\alph*)]
+    \item Return on equity times the dividend payout ratio.
+    \item Return on equity times the retention (plowback) ratio.
+    \item Return on assets times the asset turnover ratio.
+    \item Net income divided by total liabilities.
+  \end{enumerate}
+
+  \item Residual income (abnormal earnings) for a period is defined as:
+  \begin{enumerate}[label=(\alph*)]
+    \item Net income minus a charge for the equity capital employed
+          (required return times beginning book value of equity).
+    \item Operating income minus interest expense.
+    \item Net income minus all cash dividends declared.
+    \item Free cash flow minus capital expenditures.
+  \end{enumerate}
+
+  \item In credit (default risk) analysis, which ratio best measures a borrower's
+        capacity to meet its \emph{interest} obligations out of operating earnings?
+  \begin{enumerate}[label=(\alph*)]
+    \item Inventory turnover
+    \item Gross profit margin
+    \item Days sales outstanding
+    \item Interest coverage ratio (EBIT / interest expense)
+  \end{enumerate}
+
+  \item Under Altman's original Z-score model for public manufacturers, a Z-score
+        below $1.8$ places a firm in the:
+  \begin{enumerate}[label=(\alph*)]
+    \item Safe (non-distress) zone
+    \item Distress zone
+    \item Grey zone
+    \item Growth zone
+  \end{enumerate}
+
+  \item In the residual income valuation model, holding everything else constant,
+        equity value rises when:
+  \begin{enumerate}[label=(\alph*)]
+    \item The cost of equity capital rises.
+    \item Residual income is expected to be zero forever.
+    \item Expected future residual income rises.
+    \item The book value of equity falls to zero.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Percent-of-sales forecast and the plug.} Delta Supply currently
+        reports sales of \$2{,}000 thousand and total assets of \$800 thousand.
+        Accounts payable and accruals (spontaneous liabilities) total \$120
+        thousand, and equity is \$500 thousand (no new equity will be issued).
+        Sales are forecast to grow to \$2{,}500 thousand next year. All assets and
+        spontaneous liabilities vary directly with sales; the after-tax profit
+        margin is $4\%$ and the dividend payout ratio is $40\%$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Forecast total assets and spontaneous liabilities.
+          \item Compute forecast net income and the addition to retained earnings.
+          \item Compute the external financing needed (the plug).
+        \end{enumerate}
+
+  \item \textbf{Sustainable growth rate.} Marlin Inc.\ reports net income of \$210
+        thousand, pays cash dividends of \$63 thousand, and has year-end equity
+        of \$1{,}000 thousand (use this as the equity base).
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute return on equity and the retention ratio.
+          \item Compute the sustainable growth rate. What does this rate mean for
+                the firm's sales growth if it will not issue new equity and keeps
+                its leverage ratio constant?
+        \end{enumerate}
+
+  \item \textbf{Residual income valuation.} Verity Corp.\ has book value of equity
+        of \$500 thousand, which is expected to remain constant because dividends
+        are expected to equal earnings. The cost of equity is $10\%$, and net
+        income is forecast at \$60 thousand per year indefinitely.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute the annual residual income.
+          \item Value the equity as book value plus the present value of perpetual
+                residual income.
+          \item Briefly explain why the equity is worth more than its book value.
+        \end{enumerate}
+
+  \item \textbf{Altman Z-score.} For Northgate Industries (a public manufacturer),
+        working capital is \$150 thousand, retained earnings are \$200 thousand,
+        EBIT is \$80 thousand, the market value of equity is \$600 thousand, book
+        value of total liabilities is \$400 thousand, sales are \$1{,}200 thousand,
+        and total assets are \$1{,}000 thousand. Use
+        $Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5$ with
+        $X_1 = WC/TA$, $X_2 = RE/TA$, $X_3 = EBIT/TA$, $X_4 = MVE/TL$,
+        $X_5 = Sales/TA$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute each of the five ratios.
+          \item Compute the Z-score and state the bankruptcy-risk zone.
+        \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} The plug is the balancing amount of external financing (new
+debt or equity) needed to make forecast assets equal forecast liabilities plus
+equity. The operating accounts (receivables, cash as used here, COGS) are all
+forecast directly from the percent-of-sales assumptions.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} $g = ROE \times b$, where $b$ is the retention ratio
+($1 -$ payout). The firm can only sustainably grow as fast as internally
+generated equity: ROE multiplied by the share of earnings plowed back.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} Residual income is earnings above the required return on book
+equity: $RI = NI - (r_e \times \text{beginning book equity})$. Only positive
+residual income indicates the firm is creating value beyond investors' required
+return.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} Interest coverage (EBIT divided by interest expense) directly
+measures how many times operating earnings can absorb interest payments.
+The other ratios concern efficiency and profitability rather than debt service.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} In Altman's original model, $Z < 1.8$ signals the distress
+zone, $1.8 \le Z \le 3.0$ the grey zone, and $Z > 3.0$ the safe zone.
+So a score below 1.8 indicates a high risk of financial distress.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} Value $=$ book equity $+$ expected future residual income
+capitalized; higher expected residual income raises value directly.
+A higher cost of equity (a) lowers the capitalized value of any given income
+stream, and zero residual income (b) leaves value at book value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Assets grow with sales by the factor $2{,}500/2{,}000 = 1.25$:
+forecast assets $= 800 \times 1.25 = \$1{,}000$ thousand; spontaneous
+liabilities $= 120 \times 1.25 = \$150$ thousand.
+\textbf{(b)} Forecast net income $= 4\% \times 2{,}500 = \$100$ thousand;
+dividends $= 40\% \times 100 = \$40$; addition to retained earnings
+$= \$60$ thousand, so equity rises from \$500 to \$560 thousand.
+\textbf{(c)} External financing needed $= 1{,}000 - 150 - 560 = \$290$ thousand
+of new debt or equity.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $ROE = 210/1{,}000 = 21\%$; retention ratio
+$= (210-63)/210 = 0.70$.
+\textbf{(b)} $g = 21\% \times 0.70 = 14.7\%$. Marlin can grow sales and assets
+at $14.7\%$ per year without issuing new equity or changing leverage, because
+retained earnings of \$147 thousand supply exactly the $14.7\%$ increase in
+equity financing.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} $RI = 60 - (10\% \times 500) = 60 - 50 = \$10$ thousand per year.
+\textbf{(b)} Value $= 500 + 10/0.10 = 500 + 100 = \$600$ thousand.
+\textbf{(c)} The firm earns \$60 on equity that only needs to earn \$50
+($10\%$ of \$500), so shareholders receive \$10 per year above their required
+return; this abnormal earning power adds \$100 thousand of capitalized value
+beyond the \$500 thousand book value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} $X_1 = 150/1{,}000 = 0.15$; $X_2 = 200/1{,}000 = 0.20$;
+$X_3 = 80/1{,}000 = 0.08$; $X_4 = 600/400 = 1.5$; $X_5 = 1{,}200/1{,}000 = 1.2$.
+\textbf{(b)}
+$Z = 1.2(0.15) + 1.4(0.20) + 3.3(0.08) + 0.6(1.5) + 1.0(1.2)
+   = 0.18 + 0.28 + 0.264 + 0.90 + 1.20 = 2.824 \approx 2.82$.
+This lies in the grey zone ($1.8$--$3.0$): not currently distressed, but the
+firm warrants continued credit monitoring.
+\end{ansbox}
+
+\end{document}

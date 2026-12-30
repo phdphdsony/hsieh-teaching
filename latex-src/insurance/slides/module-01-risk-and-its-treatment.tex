@@ -1,0 +1,287 @@
+% =========================================================
+% Insurance — Module 01
+% Risk and Its Treatment (Ch. 1)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Risk and Its Treatment}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~1}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{The Meaning of Risk}
+
+\begin{frame}{What Is Risk?}
+  \begin{block}{Definition: Risk}
+    \emph{Risk} is defined as uncertainty concerning the occurrence of a loss.
+  \end{block}
+  \begin{itemize}
+    \item Risk exists whenever the outcome is uncertain and at least one possible outcome is undesirable.
+    \item Note: risk is \emph{uncertainty about loss}, not the loss itself.
+    \item Related but different terms: \emph{chance of loss} and \emph{degree of risk}.
+    \item Insurance deals with \textbf{economic uncertainty}: losses that can be measured in money.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Chance of Loss and Degree of Risk}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Chance of loss}: the probability that an event that causes a loss will occur.
+      \item \emph{Degree of risk}: the relative variation of actual loss from expected loss.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Objective probability: long-run relative frequency, based on actual data.
+    \item Subjective probability: a personal estimate of the chance of loss.
+    \item A low chance of loss does not mean low risk: risk depends on \emph{variation}, not only on frequency.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Risk vs.\ Chance of Loss: An Illustration}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{City A}
+      10 out of 100 houses burn down each year (long-run average is stable).
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{City B}
+      10 out of 100 houses burn down in year 1, 5 in year 2, 20 in year 3 (high variation).
+    \end{block}
+  \end{columns}
+  \vspace{0.4cm}
+  \begin{itemize}
+    \item Same chance of loss ($10\%$), but City B has a \emph{higher degree of risk}.
+    \item Higher variation $\Rightarrow$ more uncertainty $\Rightarrow$ greater need for insurance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Objective Risk vs.\ Subjective Risk}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Objective risk} (relative variation of actual from expected loss) is measurable and declines as the number of exposures increases.
+      \item \emph{Subjective risk} is uncertainty based on a person's mental condition or state of mind.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Example: a driver who has been drinking \emph{feels} confident, but objective risk is high.
+    \item Subjective risk explains why people buy insurance even when objective loss is unlikely.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Perils and Hazards}
+
+\begin{frame}{Peril vs.\ Hazard}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Peril}: the cause of the loss (fire, flood, theft, earthquake).
+      \item \emph{Hazard}: a condition that increases the chance of loss, or the severity of loss.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Example: a house fire --- the fire is the peril; unlocked doors and faulty wiring are hazards.
+    \item Insurance policies are written against \textbf{perils}; hazards affect premiums and eligibility.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Three Types of Hazards}
+  \begin{block}{Classification}
+    \begin{itemize}
+      \item \textbf{Physical hazard}: a physical condition that increases loss frequency or severity (icy roads, defective wiring, unsafe building materials).
+      \item \textbf{Moral hazard}: dishonesty or character defects that increase loss (fraudulent claims, arson, faked theft).
+      \item \textbf{Morale hazard}: carelessness or indifference to loss because insurance exists (leaving keys in an unlocked car).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Moral and morale hazards cannot be seen or measured directly, but they raise real costs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Insurers Worry About Moral Hazard}
+  \begin{itemize}
+    \item Fraud and inflated claims raise premiums for \emph{all} policyholders.
+    \item Examples:
+      \begin{itemize}
+        \item Staging an auto ``accident'' to collect damages.
+        \item Overstating the value of stolen property.
+        \item Arson for profit when a business is failing.
+      \end{itemize}
+    \item Insurer responses: underwriting screening, deductibles, claims investigation, subrogation, and fraud bureaus.
+    \item Deductibles work because they leave part of the loss on the insured, restoring an incentive to take care.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Basic Categories of Risk}
+
+\begin{frame}{Major Categories of Risk}
+  \begin{block}{Three Personal Risk Categories}
+    \begin{itemize}
+      \item \textbf{Personal risks}: risks that directly affect an individual or family (premature death, poor health, old age, unemployment).
+      \item \textbf{Property risks}: risks associated with direct or consequential losses to property (fire, theft, flood).
+      \item \textbf{Liability risks}: risks of being legally liable for injury or damage to others.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Each category is handled by a different set of insurance lines.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Personal Risks in Detail}
+  \begin{itemize}
+    \item \textbf{Premature death}: loss of human capital; dependents lose future income of the breadwinner.
+    \item \textbf{Old age}: insufficient income during retirement (longevity risk).
+    \item \textbf{Poor health}: catastrophic medical bills plus loss of earned income.
+    \item \textbf{Unemployment}: income loss from cyclical, seasonal, or structural causes.
+  \end{itemize}
+  \begin{block}{Why These Risks Matter}
+    Each risk threatens both the \emph{stock} of assets and the \emph{flow} of income of a household.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Liability Risk: The Most Difficult Risk}
+  \begin{itemize}
+    \item Liability losses have \textbf{no maximum}: judgments and settlements can be enormous.
+    \item A lien can be placed on your income and assets to satisfy a judgment.
+    \item Defense costs can be huge even if you are not found liable.
+    \item Damages may be awarded years after the act took place (long ``tail'').
+  \end{itemize}
+  \begin{block}{Direct vs.\ Consequential Loss}
+    Direct loss: the physical loss itself (fire destroys a house).\\
+    Consequential loss: a financial loss that follows the direct loss (lost rental income while the house is rebuilt).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Pure Risk vs.\ Speculative Risk}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Pure risk}: outcomes are only loss or no loss (fire, theft, premature death).
+      \item \emph{Speculative risk}: outcomes are profit, loss, or no loss (investing in stocks, starting a business).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Private insurers normally insure \textbf{only pure risks}.
+    \item Why? Pure risks are more predictable by the law of large numbers, and society gains when they are covered.
+    \item Speculative risks can be managed with diversification and derivatives, not insurance.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Methods of Handling Risk}
+
+\begin{frame}{Five Methods of Handling Risk}
+  \begin{enumerate}
+    \item \textbf{Avoidance}: do not undertake the activity (never drive, never own a home) --- often impractical.
+    \item \textbf{Loss control}: loss prevention (reduce frequency) and loss reduction (reduce severity); e.g., seat belts, sprinklers.
+    \item \textbf{Retention}: keep the loss yourself (deductibles, self-insurance, no insurance).
+    \item \textbf{Noninsurance transfers}: transfer risk by contract (hold-harmless agreements, leasing, hedging).
+    \item \textbf{Insurance}: transfer pure risk to the insurer for a premium.
+  \end{enumerate}
+  \begin{alertblock}{Rule of Thumb}
+    Retain the small, predictable losses; transfer the severe, uncertain ones.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Expected Loss}
+  \begin{block}{Setting}
+    A firm owns 200 identical warehouses. Each year, the chance of a fire at any warehouse is $0.02$, and a fire causes a loss of \$50{,}000.
+  \end{block}
+  \begin{itemize}
+    \item Expected number of fires: $200 \times 0.02 = 4$ per year.
+    \item Total expected loss per year: $4 \times \$50{,}000 = \$200{,}000$.
+    \item Expected loss per warehouse: $0.02 \times \$50{,}000 = \$1{,}000$.
+  \end{itemize}
+  \begin{itemize}
+    \item With objective risk declining as exposures grow, the firm's \emph{relative variation} of actual loss around \$200{,}000 is small --- but a single \$50{,}000 fire is catastrophic for one warehouse owner.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Retention vs.\ Insurance}
+  \begin{block}{Decision}
+    Pure premium per warehouse is \$1{,}000. The insurer charges a gross premium with a $30\%$ loading: $1{,}000 \times 1.30 = \$1{,}300$.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Full retention}: expected cost \$1{,}000, but a single fire costs \$50{,}000 --- survival risk if the firm's liquid capital is small.
+    \item \textbf{Insurance}: certain cost \$1{,}300, no catastrophic outcome; the extra \$300 buys certainty and insurer services (claims handling, loss control advice).
+    \item \textbf{Partial retention}: insure with a \$10{,}000 deductible; premium falls, small losses retained, catastrophe covered.
+  \end{itemize}
+  \begin{alertblock}{Conclusion}
+    The loading charge is the ``price of certainty''; it is worth paying for high-severity losses.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Comparing the Methods}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Method & Best For & Main Limitation \\
+    \midrule
+    Avoidance & Trivial, unnecessary risks & Forfeits activity's benefits \\
+    Loss control & Frequent, preventable losses & Cannot eliminate risk \\
+    Retention & Small, high-frequency losses & Catastrophic exposure remains \\
+    Noninsurance transfer & Contract-based, identifiable & Counterparty risk \\
+    Insurance & Severe, infrequent pure risks & Premium loading, exclusions \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item In practice, risk management combines methods: loss control + deductibles + insurance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Risk is \emph{uncertainty concerning loss}; degree of risk is relative variation of actual from expected loss.
+    \item Objective risk is measurable and falls with more exposures; subjective risk is a state of mind.
+    \item Peril = cause of loss; hazards (physical, moral, morale) raise frequency or severity.
+    \item Major risk categories: personal, property, and liability; insurers cover pure, not speculative, risks.
+    \item Five handling methods: avoidance, loss control, retention, noninsurance transfer, insurance.
+    \item Insurance is worthwhile when losses are low-frequency and high-severity.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 2: the insurance mechanism --- requirements of an insurable risk, pooling, and the law of large numbers.
+  \end{block}
+\end{frame}
+
+\end{document}

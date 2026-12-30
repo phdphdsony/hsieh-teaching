@@ -1,0 +1,297 @@
+% =========================================================
+% Module 3: Tax Planning
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 3
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 3]{Module 3: Tax Planning}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Tax Fundamentals}
+
+\begin{frame}{Taxes in the Financial Plan}
+  \begin{itemize}
+    \item For many households, taxes are among the \textbf{largest single annual expenses} --- often exceeding spending on housing or food.
+    \item Tax planning is \textbf{legal arrangement} of affairs to minimize tax over time; tax \emph{evasion} (hiding income) is illegal.
+    \item The planner's levers: \textbf{timing} (when income and deductions fall), \textbf{income type} (taxable vs.\ favored), and \textbf{account location} (taxable vs.\ sheltered).
+    \item Objective: maximize \textbf{after-tax} wealth, never minimize the tax bill alone.
+  \end{itemize}
+  \begin{alertblock}{Principle}
+    A strategy that saves tax but reduces pre-tax return, locks up savings you will need, or adds risk is a bad trade. Judge every tax move by its after-tax, after-risk outcome.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Progressive Marginal Rates}
+  \begin{itemize}
+    \item Most income tax systems are \textbf{progressive}: the rate rises as income rises.
+    \item Rates apply in \textbf{brackets}: only the income \emph{within} each bracket pays that bracket's rate.
+  \end{itemize}
+  \begin{table}
+    \small
+    \begin{tabular}{lc}
+      \toprule
+      Taxable income bracket & Rate \\
+      \midrule
+      \$0 -- \$20{,}000        & $10\%$ \\
+      \$20{,}001 -- \$60{,}000 & $20\%$ \\
+      Above \$60{,}000         & $30\%$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item These illustrative brackets (used throughout this module) show the mechanics; actual rates differ by jurisdiction and change over time --- always check current rules.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing a Tax Bill}
+  Taxable income $= \$80{,}000$ under the illustrative brackets:
+  \begin{align*}
+    \text{First bracket:}  &\quad 20{,}000 \times 10\% = \$2{,}000 \\
+    \text{Second bracket:} &\quad 40{,}000 \times 20\% = \$8{,}000 \\
+    \text{Third bracket:}  &\quad 20{,}000 \times 30\% = \$6{,}000 \\
+    \text{Total tax:}      &\quad \$16{,}000
+  \end{align*}
+  \begin{alertblock}{Two Frequent Misconceptions}
+    \begin{itemize}
+      \item ``A raise that pushes me into the $30\%$ bracket costs me more than the raise'' --- false: only the \emph{excess} above \$60{,}000 is taxed at $30\%$.
+      \item ``I pay $30\%$ on everything'' --- false: the \emph{average} rate here is far lower.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Marginal versus Average Tax Rates}
+  \begin{block}{Definitions}
+    \begin{equation*}
+      \text{Marginal rate} = \text{tax on the \emph{next} dollar}
+      \qquad
+      \text{Average rate} = \frac{\text{total tax}}{\text{taxable income}}
+    \end{equation*}
+  \end{block}
+  In the previous example:
+  \begin{itemize}
+    \item \textbf{Marginal rate} $= 30\%$ --- the rate that governs decisions about extra income and extra deductions.
+    \item \textbf{Average rate} $= 16{,}000 / 80{,}000 = 20\%$ --- the share of income paid in tax.
+  \end{itemize}
+  \begin{itemize}
+    \item \textbf{Decision rule}: evaluate raises, side income, deductions, and investments at the \textbf{marginal} rate; use the average rate only to describe the overall burden.
+    \item Deductions reduce taxable income and are worth $\text{marginal rate} \times \text{deduction}$ in tax saved.
+  \end{itemize}
+\end{frame}
+
+\section{Taxable versus Tax-Advantaged Income}
+
+\begin{frame}{Taxable versus Tax-Advantaged Income}
+  \begin{itemize}
+    \item \textbf{Fully taxable income}: wages, interest on ordinary deposits, most investment gains when realized.
+    \item \textbf{Favored income types} (jurisdiction-dependent):
+      \begin{itemize}
+        \item \emph{Excluded} income: employer-provided benefits, certain allowances.
+        \item \emph{Deferred} income: gains taxed only when withdrawn or realized.
+        \item \emph{Exempt} income: certain government bond interest, retirement income allowances.
+      \end{itemize}
+    \item \textbf{Timing matters}: unrealized gains are not taxed --- holding an appreciating asset defers tax until sale, and the \emph{unpaid tax keeps compounding} in your favor.
+    \item Long-term holding periods often carry lower rates than short-term trading in many systems.
+  \end{itemize}
+  \begin{block}{Practical Consequence}
+    Turnover has a tax cost: frequent trading realizes gains and pays tax \emph{now}; patient holding defers it, sometimes for decades.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Deductions versus Credits}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Deductions} reduce \emph{taxable income}.
+      \begin{equation*}
+        \text{Tax saved} = \text{deduction} \times \text{marginal rate}
+      \end{equation*}
+      A \$1{,}000 deduction at a $30\%$ marginal rate saves \$300.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Credits} reduce \emph{tax owed}, dollar for dollar.
+      \begin{equation*}
+        \text{Tax saved} = \text{credit}
+      \end{equation*}
+      A \$1{,}000 credit saves \$1{,}000 at any income level (if not phased out).
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item A credit is \textbf{worth more} than an equal-sized deduction, and worth more to lower-bracket taxpayers than a deduction is.
+    \item \textbf{Standard vs.\ itemized}: taxpayers usually take whichever total deduction is larger; keep records to prove itemized items.
+    \item Refundable credits can pay out beyond the tax due; nonrefundable credits cannot reduce tax below zero.
+  \end{itemize}
+\end{frame}
+
+\section{Tax-Deferred and Tax-Exempt Accounts}
+
+\begin{frame}{Tax-Deferred versus Tax-Exempt Accounts}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Tax-deferred accounts}
+      \begin{itemize}
+        \item Contributions may be deducted now.
+        \item Earnings compound \emph{without} annual tax.
+        \item Withdrawals taxed as income later.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Tax-exempt accounts}
+      \begin{itemize}
+        \item Contributions from after-tax pay.
+        \item Earnings compound untaxed.
+        \item \emph{Qualified withdrawals are tax-free}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{block}{The Choice Reduces to Rate Arbitrage}
+    Deferred accounts win when your tax rate in retirement is \emph{lower} than today; exempt accounts win when it is \emph{higher} or when you expect tax rates to rise. Diversifying across both types hedges the uncertainty.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: The Value of Tax Deferral}
+  Save \$5{,}000 per year for 30 years; assets earn $7\%$; a $20\%$ tax applies to investment income.
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Taxable account}
+      \begin{itemize}
+        \item After-tax return: $7\% \times (1-0.20) = 5.6\%$
+        \item $FVA = 5{,}000 \times \dfrac{(1.056)^{30} - 1}{0.056}$
+        \item $= 5{,}000 \times 73.73 \approx \$368{,}600$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Tax-deferred account}
+      \begin{itemize}
+        \item Full $7\%$ compounding:
+        \item $FVA = 5{,}000 \times \dfrac{(1.07)^{30} - 1}{0.07} = 5{,}000 \times 94.46 \approx \$472{,}300$
+        \item Taxed once at $20\%$ on withdrawal: $\approx \$377{,}800$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Bonus: Rate Arbitrage}
+    If the withdrawal rate is only $10\%$, the deferred balance nets $\approx \$425{,}100$ --- deferral plus lower retirement rates is worth over \$56{,}000 more than the taxable account.
+  \end{alertblock}
+\end{frame}
+
+\section{Tax-Saving Strategies}
+
+\begin{frame}{Basic Tax-Saving Strategies}
+  \begin{enumerate}
+    \item \textbf{Maximize favored accounts first}: shelter as much saving as allowed in tax-deferred or tax-exempt accounts before taxable investing.
+    \item \textbf{Time income and deductions}: shift income into a lower-rate year; accelerate deductions into a high-rate year (where rules permit).
+    \item \textbf{Choose income type}: prefer interest income that is exempt or deferred; favor long-term over short-term gains where the rate schedule rewards it.
+    \item \textbf{Harvest losses}: realize losses to offset gains; unused losses often carry forward.
+    \item \textbf{Use family rate differences} (where allowed): shift income toward members in lower brackets.
+    \item \textbf{Document everything}: deductions survive only with receipts and records.
+  \end{enumerate}
+  \begin{alertblock}{Guardrail}
+    Never let the tax tail wag the economic dog: evaluate each strategy by after-tax return, liquidity cost, and penalties for early access.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Placement and Timing Choices}
+  \textbf{Setup}: \$2{,}000 of savings earning $6\%$ for 20 years; marginal rate $30\%$ now and $20\%$ at withdrawal.
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Taxable account}
+      \begin{itemize}
+        \item After-tax return $= 6\% \times 0.7 = 4.2\%$
+        \item $FV = 2{,}000 \times (1.042)^{20}$
+        \item $= 2{,}000 \times 2.2770 \approx \$4{,}554$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Tax-deferred account}
+      \begin{itemize}
+        \item $FV = 2{,}000 \times (1.06)^{20} = 2{,}000 \times 3.2071 \approx \$6{,}414$
+        \item After $20\%$ withdrawal tax: $\approx \$5{,}131$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{block}{Read the Numbers}
+    Deferral gains \$577 here. The gain is largest when (i) the horizon is long, (ii) the return is high, and (iii) the withdrawal rate is well below the contribution rate. At short horizons or near-zero returns, the paperwork may not be worth it.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Common Tax-Planning Mistakes}
+  \begin{itemize}
+    \item \textbf{Ignoring tax on returns}: comparing investments by pre-tax yield alone.
+    \item \textbf{Leaving employer matching unused}: forfeiting matched contributions is declining a guaranteed return.
+    \item \textbf{Paying tax unnecessarily early}: cashing out sheltered accounts before retirement triggers tax \emph{plus} often penalties.
+    \item \textbf{Missing documentation}: losing deductions for want of a receipt.
+    \item \textbf{Chasing exotic shelters}: aggressive schemes add audit risk and fees that exceed the tax saved.
+    \item \textbf{Forgetting withholding and estimates}: underpayment can bring penalties; overpayment is an interest-free loan to the government.
+  \end{itemize}
+  \begin{alertblock}{Compliance First}
+    The foundation of tax planning is filing correctly and on time; optimization comes only after compliance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tax Planning over the Life Cycle}
+  \begin{itemize}
+    \item \textbf{Early career}: build the sheltered-account habit; contributions are cheap because your marginal rate is low --- consider exempt accounts while rates are low.
+    \item \textbf{Peak earnings}: maximize deductions and deferrals; now deferral buys the big rate gap (high marginal rate now, lower later).
+    \item \textbf{Near retirement}: plan the \emph{withdrawal order} --- taxable first, deferred next, exempt last --- to manage rates year by year.
+    \item \textbf{Retirement}: manage income to stay in low brackets; time large deductions (medical, charitable) into high-income years.
+    \item \textbf{Estate transition}: understand how untaxed balances pass to heirs under current rules.
+  \end{itemize}
+  \begin{block}{Takeaway}
+    Tax planning is mostly \emph{sequencing}: the same dollars face very different lifetime taxes depending on when they are earned, sheltered, and withdrawn.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Progressive systems tax income in \textbf{brackets}; only decisions about the \emph{next} dollar use the \textbf{marginal} rate.
+    \item \textbf{Deductions} scale with your marginal rate; \textbf{credits} are flat dollar savings --- credits are worth more.
+    \item \textbf{Sheltered accounts} turn tax drag into compounding: on \$5{,}000/year for 30 years at $7\%$, deferral was worth tens of thousands of dollars.
+    \item Core strategies: fill favored accounts, time income and deductions, prefer favored income types, harvest losses, and keep records.
+    \item Judge every move by \textbf{after-tax, after-risk wealth} --- not by the size of the tax saving alone.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 4 covers cash and liquid assets: emergency funds, money market instruments, deposit insurance, and the liquidity--yield trade-off.
+  \end{block}
+\end{frame}
+
+\end{document}

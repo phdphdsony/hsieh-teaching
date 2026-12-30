@@ -1,0 +1,382 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 7]{Module 7: Market Power and Monopoly}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~10--11}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Monopoly and Market Power}
+
+\begin{frame}{Monopoly and Its Sources}
+  \begin{block}{Definition}
+    A \textbf{monopoly} is a market with a single seller facing the entire
+    (downward-sloping) market demand curve. More generally, \textbf{market
+    power} is the ability of a seller to set price above marginal cost
+    profitably.
+  \end{block}
+  \begin{itemize}
+    \item Sources of monopoly power:
+      \begin{itemize}
+        \item \textbf{Patents and copyrights}: legal protection of
+              innovation (pharmaceuticals).
+        \item \textbf{Licenses and franchises}: government-granted exclusive
+              rights (utilities).
+        \item \textbf{Economies of scale}: natural monopoly when one firm can
+              serve the market at lower cost than several (grid, rail).
+        \item \textbf{Control of essential resources} (historically: De Beers
+              and diamonds).
+        \item \textbf{Network effects and switching costs}: large user bases
+              entrench platforms.
+      \end{itemize}
+    \item Market power is a matter of degree and persistence: entry erodes
+          it over time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Average and Marginal Revenue for a Monopolist}
+  \begin{block}{Linear Demand}
+    If $P = a - bQ$, then revenue is $R = P Q = aQ - bQ^2$ and
+    \[
+      MR = a - 2 b Q .
+    \]
+    MR has the same intercept as demand but \emph{twice} the slope.
+  \end{block}
+  \begin{itemize}
+    \item To sell one more unit, the monopolist must lower the price on
+          \emph{all} units---so $MR < P$ whenever demand slopes down.
+    \item Example: $P = 6 - Q$. At $Q = 1$: $R = 5$, $MR$ of the second unit
+          $= 4$; at $Q = 2$: $R = 8$, $MR = 3$: each extra unit adds less
+          than its price.
+    \item MR can even become negative on the inelastic half of demand: there
+          a price \emph{cut} raises quantity but lowers revenue.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Monopolist's Output Decision}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.52]
+        \draw[->] (0,0) -- (6.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,6.4) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0,6) -- (6,0) node[below] {$D=AR$};
+        \draw[very thick,NTHUPurple!60] (0,6) -- (3,0) node[below] {$MR$};
+        \draw[very thick,NTHUGold] (0.3,2) -- (6,2) node[right] {$MC$};
+        \draw[dashed] (2,2) -- (2,0);
+        \draw[dashed] (2,4) -- (0,4);
+        \node[below] at (2,0) {$Q_m$};
+        \node[left] at (0,4) {$P_m$};
+        \node[fill,circle,inner sep=1.1pt,NTHUPurple] at (2,4) {};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item Monopoly has \emph{no supply curve}: the quantity chosen depends
+            on demand and MC jointly, not on price alone.
+      \item Rule: set $MR = MC$, then \emph{read price off the demand
+            curve} ($P_m > MC$).
+      \item Producing where demand is elastic is guaranteed: at the optimum
+            $MR = MC > 0$, and $MR > 0$ only in the elastic region.
+      \item Markup: the gap between price and marginal cost is the source of
+            monopoly profit.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: The Monopolist's Choice}
+  \textbf{Problem.} Demand $P = 100 - Q$; constant marginal cost
+  $MC = 20$.
+  \begin{enumerate}
+    \item Revenue: $R = (100 - Q)Q$; marginal revenue:
+          $MR = 100 - 2Q$.
+    \item Set $MR = MC$: $100 - 2Q = 20 \Rightarrow Q_m = 40$.
+    \item Price from demand: $P_m = 100 - 40 = 60$.
+    \item Profit: $(P_m - MC) Q_m = (60-20) \times 40 = \$1{,}600$.
+    \item Competitive benchmark: $P = MC \Rightarrow Q_c = 80$,
+          $P_c = 20$, zero profit.
+  \end{enumerate}
+  \begin{alertblock}{Compared with Competition}
+    The monopolist charges three times the competitive price and sells half
+    as much output.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{A Rule of Thumb: The Lerner Markup Formula}
+  \begin{block}{Markup Rule}
+    \[
+      \frac{P - MC}{P} = \frac{1}{|E_p|}
+      \qquad\Longleftrightarrow\qquad
+      P = \frac{MC}{1 - 1/|E_p|}.
+    \]
+    The Lerner index $(P-MC)/P$ measures the degree of monopoly power.
+  \end{block}
+  \begin{itemize}
+    \item Derivation: $MR = P(1 + 1/E_p)$ and $MR = MC$ at the optimum.
+    \item Less elastic demand $\Rightarrow$ larger markup: monopoly power
+          and elasticity are two sides of the same coin.
+    \item Check with the worked example: at $Q_m = 40$, $E_p = -1.5$, so
+          $(60-20)/60 = 2/3 = 1/1.5$. Consistent.
+  \end{itemize}
+  \begin{alertblock}{Limit}
+    If demand were perfectly elastic ($|E_p| \to \infty$), the rule gives
+    $P = MC$: no market power---exactly the competitive case.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Applying the Markup Rule}
+  \textbf{Problem.} A monopolist has $MC = \$10$ and faces demand with
+  elasticity $|E_p| = 2$. What price maximizes profit?
+  \begin{enumerate}
+    \item Markup formula:
+          $P = \dfrac{MC}{1 - 1/|E_p|} = \dfrac{10}{1 - 0.5} = \$20$.
+    \item Lerner index: $(20 - 10)/20 = 0.5$.
+    \item If elasticity fell to $4$ (more competition), price would fall to
+          $10/(1 - 0.25) = \$13.33$.
+  \end{enumerate}
+  \begin{block}{Empirical Use}
+    Regulators and economists estimate $|E_p|$ and marginal cost to infer
+    whether observed markups indicate market power, as in antitrust
+    investigations of dominant platforms.
+  \end{block}
+\end{frame}
+
+\section{The Social Cost of Monopoly}
+
+\begin{frame}{Deadweight Loss of Monopoly}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.5]
+        \draw[->] (0,0) -- (6.4,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,5.4) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0,5) -- (5,0) node[below] {$D$};
+        \draw[very thick,NTHUPurple!60] (0,5) -- (2.5,0) node[below] {$MR$};
+        \draw[very thick,NTHUGold] (0.3,1) -- (5.6,1) node[right] {$MC$};
+        \fill[NTHUPurple!30] (2,3) -- (2,1) -- (4,1) -- cycle;
+        \draw[dashed] (2,3) -- (2,0);
+        \draw[dashed] (4,1) -- (4,0);
+        \node[below] at (2,0) {$Q_m$};
+        \node[below] at (4,0) {$Q_c$};
+        \node[left] at (0,3) {$P_m$};
+        \node[left] at (0,1) {$P_c$};
+        \node at (2.7,1.7) {$DWL$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item Monopoly restricts output from $Q_c$ to $Q_m$ and raises price
+            from $P_c$ to $P_m$.
+      \item Consumers lose surplus: transferred to the firm as profit
+            \emph{plus} a pure loss.
+      \item The deadweight loss is the shaded triangle: the surplus on units
+            between $Q_m$ and $Q_c$ that no one captures.
+      \item Additional social costs: rent seeking (lobbying, patent races),
+            X-inefficiency (slack cost control).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Measuring the Deadweight Loss}
+  \textbf{Setup.} Continue from the earlier example: $P = 100 - Q$,
+  $MC = 20$. Monopoly: $Q_m = 40$, $P_m = 60$; competition:
+  $Q_c = 80$, $P_c = 20$.
+  \begin{enumerate}
+    \item Consumer surplus under monopoly:
+          $\tfrac{1}{2}(100-60)(40) = \$800$.
+    \item Consumer surplus under competition:
+          $\tfrac{1}{2}(100-20)(80) = \$3{,}200$.
+    \item Monopoly profit: $\$1{,}600$ (a transfer from consumers).
+    \item Deadweight loss:
+          $\tfrac{1}{2}(P_m - P_c)(Q_c - Q_m) = \tfrac{1}{2}(40)(40)
+          = \$800$.
+    \item Welfare falls from \$3{,}200 to \$800 + \$1{,}600 = \$2{,}400.
+  \end{enumerate}
+  \begin{alertblock}{Reading the Numbers}
+    Society loses \$800---equal here to the monopoly's own profit---yet the
+    monopolist still finds monopoly profitable: private gain, social loss.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Regulating Monopoly: The Natural Monopoly Case}
+  \begin{itemize}
+    \item A \textbf{natural monopoly} has steep scale economies: one firm
+          minimizes cost; splitting it up raises average cost.
+    \item \textbf{Marginal-cost pricing} ($P = MC$) is efficient but may
+          leave the firm with losses when AC is falling---requiring a
+          subsidy.
+    \item \textbf{Average-cost pricing} (``fair rate of return''): set
+          $P = AC$: zero profit, no subsidy, but some deadweight loss
+          remains and the firm may over-invest in capital (Averch--Johnson
+          effect).
+    \item Alternatives: price-cap regulation (incentive to cut costs),
+          franchising bids (competition \emph{for} the market), and public
+          ownership.
+    \item Regulators face an information problem: they cannot observe true
+          costs precisely, which is why incentive-based schemes are popular.
+  \end{itemize}
+\end{frame}
+
+\section{Price Discrimination}
+
+\begin{frame}{First-Degree (Perfect) Price Discrimination}
+  \begin{itemize}
+    \item Charge \emph{each consumer} the maximum willingness to pay for
+          every unit.
+    \item The firm captures the entire consumer surplus; output expands to
+          the competitive level ($P = MC$ on the last unit), so there is
+          \textbf{no deadweight loss}---only a redistribution from consumers
+          to the firm.
+    \item Requirements: the firm must know each buyer's demand and prevent
+          resale---almost never met exactly.
+    \item Approximate examples: individualized prices by a car dealer with
+          haggling; academic journal subscriptions matched to institution
+          size; personalized online prices.
+    \item Welfare insight: perfect discrimination shows that monopoly
+          inefficiency comes from \emph{uniform pricing}, not market power
+          alone.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Second-Degree: Nonlinear Pricing}
+  \begin{itemize}
+    \item Prices depend on quantity (or quality) purchased; each consumer
+          \textbf{self-selects} the block meant for her type.
+    \item Examples:
+      \begin{itemize}
+        \item \textbf{Block pricing}: electricity tiers---first 100 kWh at a
+              high rate, later blocks cheaper.
+        \item \textbf{Quantity discounts}: bulk packages, family plans.
+        \item \textbf{Versioning}: premium vs.\ standard software;
+              airline business vs.\ economy cabins.
+      \end{itemize}
+    \item Logic: high-value buyers buy large amounts (or buy quality);
+          low-value buyers smaller amounts---the firm profits without
+          knowing any individual's type in advance.
+    \item Constraint: prices must leave each type at least its surplus from
+          participating; too aggressive a menu drives out the low type.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Third-Degree Price Discrimination}
+  \begin{block}{The Two-Market Rule}
+    Set marginal revenue equal in each market and equal to MC:
+    \[
+      MR_1 = MR_2 = MC
+      \qquad\Longrightarrow\qquad
+      P_i = \frac{MC}{1 - 1/|E_i|}.
+    \]
+    The group with the \emph{less elastic} demand pays the \emph{higher}
+    price.
+  \end{block}
+  \begin{itemize}
+    \item Segmentation must be observable and resale must be prevented:
+          student discounts, senior fares, regional pricing of e-books.
+    \item Standard examples: airlines (business vs.\ leisure travelers),
+          cinemas, international edition textbooks.
+    \item Welfare: usually raises output vs.\ uniform monopoly pricing;
+          redistribution between groups depends on elasticities.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pricing Two Markets}
+  \textbf{Problem.} $MC = \$3$. Market 1 (business) has $|E_1| = 2$; market
+  2 (students) has $|E_2| = 4$.
+  \begin{enumerate}
+    \item Market 1:
+          $P_1 = \dfrac{3}{1 - 1/2} = \$6$.
+    \item Market 2:
+          $P_2 = \dfrac{3}{1 - 1/4} = \$4$.
+    \item Check: business travelers (inelastic demand) pay 50 percent more
+          than students.
+  \end{enumerate}
+  \begin{block}{Intuition}
+    Profit is maximized when the \emph{last dollar of revenue} is the same
+    in both markets. Because market 1's quantity barely responds to price,
+    its marginal revenue falls to MC at a much higher price.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Intertemporal and Peak-Load Pricing}
+  \begin{itemize}
+    \item \textbf{Intertemporal discrimination}: separate consumers by
+          timing willingness to pay.
+      \begin{itemize}
+        \item New books released in hardcover first (impatient readers pay
+              more), paperback later.
+        \item Movie premieres, then standard runs; early-bird technology
+              pricing.
+      \end{itemize}
+    \item \textbf{Peak-load pricing}: prices track capacity cost, not
+          elasticity.
+      \begin{itemize}
+        \item Higher electricity rates at midday; higher airfares at
+              holidays; surge pricing for ride services.
+      \end{itemize}
+    \item Efficiency logic: when capacity is binding, marginal cost includes
+          congestion---peak prices ration scarce capacity and smooth demand
+          over time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Monopoly arises from patents, licenses, scale economies, control
+          of resources, and network effects; it prices above marginal cost.
+    \item For linear demand, $MR$ has twice the slope of demand; the
+          monopolist sets $MR = MC$ and reads price off demand---no supply
+          curve exists.
+    \item Markup rule: $(P-MC)/P = 1/|E_p|$; example: $MC = 10$,
+          $|E_p| = 2$ gives $P = 20$.
+    \item Monopoly creates deadweight loss: in the worked example, welfare
+          fell by \$800 while profit of \$1,600 was transferred from
+          consumers.
+    \item Natural monopolies need regulation (MC pricing with subsidy, AC
+          pricing, price caps); discrimination can raise output and even
+          eliminate DWL under perfect discrimination.
+    \item Third-degree discrimination charges less to more elastic groups:
+          $MC=3$ gave prices of \$6 (business) and \$4 (students).
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 8 studies markets between the extremes: monopolistic competition
+    and oligopoly, with game theory.
+  \end{block}
+\end{frame}
+
+\end{document}

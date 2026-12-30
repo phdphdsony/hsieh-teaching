@@ -1,0 +1,334 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 10]{Module 10: Market Failures}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~17--18}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Externalities}
+
+\begin{frame}{Externalities: Costs and Benefits Outside the Price}
+  \begin{block}{Definition}
+    An \textbf{externality} arises when the production or consumption of a
+    good imposes costs or confers benefits on third parties that are not
+    reflected in market prices.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Negative production externality}: pollution from a factory
+          downstream; \textbf{positive}: beekeeping next to an orchard.
+    \item Marginal social cost:
+          \[
+            MSC = MC + MEC ,
+          \]
+          where $MEC$ is marginal external cost.
+    \item With a negative externality, the market produces \emph{too much}:
+          firms equate price to \emph{private} MC, ignoring MEC.
+    \item With a positive externality (e.g., vaccinations, R\&D
+          spillovers), the market produces \emph{too little}: private
+          benefit understates social benefit.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Negative Production Externality}
+  \textbf{Setup.} Demand: $P = 90 - Q$. Private marginal cost:
+  $MC = 10 + Q$. Marginal external cost: $MEC = Q/2$ (e.g., pollution
+  damage rising with output). Social cost: $MSC = 10 + 1.5Q$.
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.5]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,5.0) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0,4.5) -- (5,2.0) node[below] {$D$};
+        \draw[very thick,NTHUGold] (0,0.5) -- (5,3.0) node[right] {$MC$};
+        \draw[very thick,red] (0,0.5) -- (5,4.25) node[right] {$MSC$};
+        \draw[dashed] (4,2.5) -- (4,0);
+        \draw[dashed] (0,2.5) -- (4,2.5);
+        \draw[dashed] (3.2,2.9) -- (3.2,0);
+        \draw[dashed] (0,2.9) -- (3.2,2.9);
+        \node[below] at (4,0) {$Q_0{=}40$};
+        \node[below] at (3.2,0) {$Q^*{=}32$};
+        \node[left] at (0,2.5) {50};
+        \node[left] at (0,2.9) {58};
+        \fill[NTHUPurple!30] (3.2,2.9) -- (4,2.5) -- (3.2,3.5) -- cycle;
+        \node at (3.6,3.1) {DWL};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{enumerate}
+      \item Market outcome: $90 - Q = 10 + Q \Rightarrow Q_0 = 40$,
+            $P_0 = 50$.
+      \item Efficient outcome: $90 - Q = 10 + 1.5Q \Rightarrow Q^* = 32$,
+            $P^* = 58$.
+      \item The market overproduces by 8 units.
+      \item Efficient Pigouvian tax: $t = MEC$ at $Q^* = 32/2 = \$16$ per
+            unit.
+    \end{enumerate}
+    \begin{itemize}
+      \item With the tax, the firm's cost becomes $10 + Q + 16 = 26 + Q$;
+            setting $90 - Q = 26 + Q$ reproduces $Q^* = 32$.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Corrective Policy: Taxes, Standards, and Trading}
+  \begin{itemize}
+    \item \textbf{Pigouvian tax}: per-unit tax equal to MEC at the efficient
+          output; internalizes the externality. In the example, a \$16 tax
+          moves output from 40 to 32.
+    \item \textbf{Emission standards}: direct quantity limits---effective
+          when damages are lumpy, but costly to tailor to each firm.
+    \item \textbf{Tradable permits (cap-and-trade)}: cap total emissions and
+          let firms trade allowances; abatement happens where it is
+          cheapest, and the cap guarantees the quantity target.
+    \item Compare instruments: a tax fixes price and lets quantity adjust;
+          a standard fixes quantity and lets cost adjust; permits fix
+          quantity with cost discovery through trading.
+    \item Positive externalities call for subsidies or public provision (a
+          ``negative Pigouvian tax'').
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Property Rights and the Coase Theorem}
+  \begin{block}{Coase Theorem}
+    If property rights are well defined and transaction costs are zero, the
+    parties will negotiate to the efficient outcome \emph{regardless of who
+    holds the rights}.
+  \end{block}
+  \begin{itemize}
+    \item Example: a factory pollutes a laundry. If the laundry owns clean
+          air, the factory can pay to pollute a little; if the factory can
+          pollute freely, the laundry can pay it to abate. Either way,
+          bargaining finds the efficient level of pollution.
+    \item The assignment of rights determines \emph{who pays}, not the
+          \emph{efficiency} of the outcome.
+    \item Why bargaining often fails in practice:
+      \begin{itemize}
+        \item large numbers of affected parties (holdout problems),
+        \item costly measurement of damages,
+        \item strategic behavior and missing information.
+      \end{itemize}
+    \item The Coase theorem redirects policy: first define and enforce
+          rights cheaply; resort to taxes and standards only when
+          transaction costs are high.
+  \end{itemize}
+\end{frame}
+
+\section{Public Goods}
+
+\begin{frame}{Public Goods: Nonrival and Nonexcludable}
+  \begin{center}
+    \begin{tabular}{l|ll}
+      \toprule
+       & Excludable & Nonexcludable \\
+      \midrule
+      Rival    & private goods (bread)  & common resources (fisheries) \\
+      Nonrival & club goods (cable TV)  & public goods (defense) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Nonrival}: one person's consumption does not reduce what
+          is available to others---marginal cost of an extra user is zero.
+    \item \textbf{Nonexcludable}: people cannot be prevented from consuming
+          (national defense, clean air, street lighting).
+    \item Pure public goods satisfy both properties; many real goods are
+          in between (congestible roads).
+    \item Efficiency for a public good: \emph{vertical summation} of
+          individual demands---marginal social benefit is the sum of
+          individual willingness to pay; efficient output satisfies
+          $\sum_i MB_i = MC$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Free-Rider Problem: A Worked Example}
+  \textbf{Problem.} Two roommates consider a shared lamp costing \$150.
+  Each values it at \$100.
+  \begin{enumerate}
+    \item Individual willingness to pay (\$100) is below the cost (\$150):
+          neither buys it privately.
+    \item Joint willingness to pay: $100 + 100 = \$200 > \$150$: the lamp
+          \emph{should} be provided---it creates \$50 of net benefit.
+    \item But no one can be excluded from using it, so everyone prefers to
+          let the other pay: the \textbf{free-rider problem}.
+    \item Outcome without coordination: good not provided despite positive
+          total surplus.
+  \end{enumerate}
+  \begin{alertblock}{Policy Implication}
+    Public goods must be financed collectively---through taxation and
+    public provision or binding cost-sharing agreements. Markets alone
+    underprovide nonexcludable, nonrival goods.
+  \end{alertblock}
+\end{frame}
+
+\section{Common Resources}
+
+\begin{frame}{Common Resources and the Tragedy of the Commons}
+  \begin{itemize}
+    \item \textbf{Common resources}: rival but nonexcludable---ocean
+          fisheries, groundwater, congested public roads, open grazing
+          land.
+    \item Each user captures the full private benefit of using the resource
+          but bears only a fraction of the cost of \emph{depleting} it.
+    \item Result: overuse---the \textbf{tragedy of the commons}. Fish
+          stocks collapse; aquifers are drained; pastures degrade.
+    \item Formal intuition: private marginal cost $<$ social marginal cost
+          (each extra catch reduces everyone else's stock): the same wedge
+          as the negative externality diagram, applied to a stock.
+    \item Overuse is not about irrationality or greed; individually
+          rational behavior aggregates into collective ruin.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solutions to Commons Overuse}
+  \begin{enumerate}
+    \item \textbf{Privatization}: assign property rights (fences,
+          individual fishing quotas) so owners internalize the stock's
+          future value.
+    \item \textbf{Quotas and caps}: total allowable catch with individual
+          tradable shares; caps on groundwater extraction.
+    \item \textbf{Taxes or fees}: per-unit charges equal to the marginal
+          congestion or depletion cost.
+    \item \textbf{Community management}: self-governed common-pool
+          arrangements with monitoring and graduated sanctions (Elinor
+          Ostrom's field evidence).
+    \item All solutions work by closing the gap between private and social
+          cost---the same principle as the Pigouvian tax.
+  \end{enumerate}
+\end{frame}
+
+\section{Asymmetric Information}
+
+\begin{frame}{Adverse Selection: The Market for Lemons}
+  \begin{block}{Setup}
+    \textbf{Asymmetric information}: one side of a transaction knows
+    something the other does not. \textbf{Adverse selection}: the informed
+    side self-selects in a way that worsens the pool of trades.
+  \end{block}
+  \begin{itemize}
+    \item Classic used-car example: half the cars are good (worth \$10{,}000),
+          half are lemons (worth \$4{,}000). Buyers cannot tell.
+    \item Buyers will pay at most the average value \$7{,}000.
+    \item Owners of good cars withdraw (their car is worth more than
+          \$7{,}000); the pool worsens; buyers lower offers further...
+    \item The market can spiral to trading only lemons---or no trade at
+          all, even though both sides would gain from honest trades.
+  \end{itemize}
+  \begin{alertblock}{Where It Appears}
+    Insurance (high-risk applicants buy most), credit markets, used goods,
+    health care.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Market Responses: Signaling and Screening}
+  \begin{itemize}
+    \item \textbf{Signaling} (informed side moves): take a costly action
+          that only ``good types'' find worthwhile.
+      \begin{itemize}
+        \item Education as a signal of ability (costly but easier for the
+              able).
+        \item Warranties and brand reputations for used cars; long
+              guarantees distinguish confident sellers.
+      \end{itemize}
+    \item Signaling must be \emph{costly} and differentially so---cheap talk
+          is not credible.
+    \item \textbf{Screening} (uninformed side moves): design menus that make
+          types self-select.
+      \begin{itemize}
+        \item Insurance with deductibles: high-risk types prefer low
+              deductibles with high premiums.
+        \item Menu pricing of quality tiers (connects to second-degree
+              price discrimination in Module 7).
+      \end{itemize}
+    \item Institutions also respond: certification, third-party inspection,
+          disclosure laws, and reputation platforms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Moral Hazard and the Principal--Agent Problem}
+  \begin{itemize}
+    \item \textbf{Moral hazard}: after a contract is signed, one party's
+          hidden \emph{actions} (not type) shift risk onto others.
+      \begin{itemize}
+        \item Fully insured drivers brake less; insured homeowners are
+              laxer about fire prevention.
+        \item Employees exert less effort when effort is unobservable.
+      \end{itemize}
+    \item Solutions: deductibles and co-pays (keep some risk on the
+          agent), monitoring, performance pay, deferred compensation.
+    \item \textbf{Principal--agent problem}: the principal's objectives and
+          the agent's diverge, and actions are unobservable---managers vs.\
+          shareholders, salespeople vs.\ the firm.
+    \item Efficiency-wage logic: paying above the market wage raises the
+          cost of job loss, eliciting effort when monitoring is imperfect.
+    \item Design principle: align incentives---make the agent internalize
+          the consequences of her actions as far as risk-sharing allows.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Externalities drive a wedge between private and social cost:
+          example---demand $90-Q$, private MC $10+Q$, external cost $Q/2$
+          gives market output 40 versus efficient 32; a Pigouvian tax of
+          \$16 restores efficiency.
+    \item Policy tools: taxes, standards, and tradable permits; the Coase
+          theorem shows that clear rights plus low transaction costs can
+          achieve efficiency through bargaining.
+    \item Public goods are nonrival and nonexcludable; efficient provision
+          sums demands vertically, but free riding causes underprovision:
+          the \$150 lamp valued at \$200 goes unbought.
+    \item Common resources are overused because users ignore the stock
+          depletion they impose on others; quotas, rights, and community
+          management close the gap.
+    \item Asymmetric information causes adverse selection (lemons spiral),
+          moral hazard (hidden action), and the principal--agent problem;
+          signals, screens, deductibles, and incentive pay are the market's
+          remedies.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    Modules 1--10 traced the arc from supply and demand to strategic
+    interaction and market failure: the same marginal-benefit/marginal-cost
+    logic throughout, plus the design questions that arise when prices
+    cannot do all the work.
+  \end{block}
+\end{frame}
+
+\end{document}

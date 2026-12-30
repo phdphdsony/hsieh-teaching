@@ -1,0 +1,243 @@
+% =========================================================
+% Insurance — Module 10
+% Reinsurance, Catastrophe Risk, and Insurer Financials (Ch. 6--8)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Reinsurance, Catastrophe Risk, and Insurer Financials}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~6--8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Reinsurance}
+
+\begin{frame}{What Is Reinsurance?}
+  \begin{block}{Definition}
+    Reinsurance is the transfer of insurance risk from a primary insurer (the \emph{cedant}) to a reinsurer; the portion passed on is the \emph{cession}, and reinsurers may pass risk onward by \emph{retrocession}.
+  \end{block}
+  \begin{itemize}
+    \item Functions:
+      \begin{itemize}
+        \item Increase capacity for large single risks (skyscrapers, jumbo life cases).
+        \item Stabilize operating results over time.
+        \item Limit the loss from a catastrophic event.
+        \item Provide underwriting expertise and surplus relief.
+      \end{itemize}
+    \item No direct relationship to the original policyholder: the cedant remains liable to its insureds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Facultative vs.\ Treaty Reinsurance}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \emph{Facultative}: each risk is offered and accepted individually --- reinsurer may decline any case.
+      \item \emph{Treaty}: the reinsurer must accept \emph{all} risks in the agreed class falling within the treaty terms.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Facultative suits unusual, very large, or nonstandard risks; slow and costly per case.
+    \item Treaty suits routine portfolios: automatic, low administration, stable pricing.
+    \item In practice, most business is written under treaties, with facultative support for outliers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Proportional Reinsurance: Quota Share}
+  \begin{itemize}
+    \item The cedant passes a fixed \emph{percentage} of every premium and every loss in the class.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    A 50\% quota-share treaty on a book with gross premium \$10{,}000{,}000 and losses \$6{,}000{,}000:
+    \begin{itemize}
+      \item Ceded premium: $0.50 \times 10{,}000{,}000 = \$5{,}000{,}000$ (ceding commission paid back to the cedant).
+      \item Recovered losses: $0.50 \times 6{,}000{,}000 = \$3{,}000{,}000$.
+      \item Retained by cedant: \$5{,}000{,}000 premium, \$3{,}000{,}000 losses.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Result: proportional risk sharing on \emph{every} policy --- frequency and severity both shared.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Surplus Share (Surplus Treaty)}
+  \begin{itemize}
+    \item The cedant retains a fixed amount of coverage per risk (\emph{retention}); the reinsurer takes the surplus in agreed \emph{lines}.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Retention: \$2{,}000{,}000; treaty: 3 lines (\$6{,}000{,}000 ceded capacity); total capacity \$8{,}000{,}000.
+    \begin{itemize}
+      \item Risk of \$8{,}000{,}000: cedant keeps 2/8 $= 25\%$; reinsurer takes 6/8 $= 75\%$ of premium and losses.
+      \item A smaller \$1{,}000{,}000 risk stays entirely with the cedant.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Larger risks load proportionally more onto the reinsurer --- unlike quota share.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Excess-of-Loss Reinsurance}
+  \begin{itemize}
+    \item The reinsurer pays losses \emph{above} an attachment point, up to a layer limit.
+    \item \textbf{Per-risk XOL}: huge single exposures (a plant, a jumbo life case).
+    \item \textbf{Per-occurrence XOL}: aggregate losses from one event (earthquake, hailstorm) hitting many policies.
+    \item \textbf{Aggregate XOL}: caps the year's total losses across all events.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Layer \$5{,}000{,}000 excess of \$5{,}000{,}000 (``5M xs 5M''). A hurricane causes \$12{,}000{,}000 of losses.
+    \begin{itemize}
+      \item Cedant pays the first \$5{,}000{,}000 (retention).
+      \item Reinsurer pays the layer: $\min(12{,}000{,}000 - 5{,}000{,}000,\ 5{,}000{,}000) = \$5{,}000{,}000$.
+      \item Remaining \$2{,}000{,}000 needs another layer (e.g., ``10M xs 10M'' or higher).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Catastrophe Risk}
+
+\begin{frame}{Catastrophe Risk and Cat Modeling}
+  \begin{itemize}
+    \item Catastrophes are \textbf{correlated} losses: one event hits thousands of exposure units at once --- pooling fails locally.
+    \item \textbf{Cat models} combine four modules:
+      \begin{itemize}
+        \item \emph{Hazard}: event frequency and intensity (storm tracks, quake magnitude).
+        \item \emph{Exposure}: where and what is insured.
+        \item \emph{Vulnerability}: damage ratios by building type.
+        \item \emph{Financial}: conversion into insured losses by policy terms.
+      \end{itemize}
+    \item Outputs: probable maximum loss (PML), annual expected loss, exceedance-probability curves, return periods (e.g., 1-in-250-year loss).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Managing Catastrophe Risk}
+  \begin{itemize}
+    \item \textbf{Geographic diversification}: limit accumulations per zip code, per county (PML management).
+    \item \textbf{Per-occurrence XOL reinsurance} layered to the modeled PML.
+    \item \textbf{Alternative capital}:
+      \begin{itemize}
+        \item \emph{Cat bonds}: investors lose principal if a defined event occurs; proceeds pre-fund claims.
+        \item \emph{Industry loss warranties}: payout triggered by industry-wide loss index.
+        \item \emph{Sidecars}: quota-share vehicles backed by capital markets.
+      \end{itemize}
+    \item Public backstops for uninsurable exposures (state windpools, national flood insurance).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Insurer Financials and Solvency}
+
+\begin{frame}{Reading Insurer Financial Statements}
+  \begin{itemize}
+    \item \textbf{Assets}: mostly investments; admitted assets count toward statutory capital.
+    \item \textbf{Liabilities}: reserves dominate:
+      \begin{itemize}
+        \item \emph{Unearned premium reserve}: premium for the not-yet-elapsed coverage period.
+        \item \emph{Loss reserves}: estimates for reported and incurred-but-not-reported (IBNR) claims --- the largest and most uncertain item.
+      \end{itemize}
+    \item \textbf{Surplus} $=$ assets $-$ liabilities: the buffer protecting policyholders.
+    \item Statutory accounting (SAP) is conservative: it stresses liquidity and claims-paying ability.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Profitability Ratios}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item Loss ratio $=$ losses incurred $/$ premiums earned.
+      \item Expense ratio $=$ underwriting expenses $/$ premiums written (or earned).
+      \item Combined ratio $=$ loss ratio $+$ expense ratio; below $100\%$ means an underwriting profit.
+      \item Investment ratio offsets investment income against underwriting losses (the ``trade ratio'').
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Insurers can accept combined ratios above 100\% when investment income is strong --- the float pays for the business.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Combined Ratio}
+  \begin{block}{Setting}
+    Premiums earned: \$100{,}000{,}000. Losses incurred: \$62{,}000{,}000. Underwriting expenses: \$34{,}000{,}000. Investment income relative to earned premium: $8\%$.
+  \end{block}
+  \begin{itemize}
+    \item Loss ratio: $62/100 = 62\%$.
+    \item Expense ratio: $34/100 = 34\%$.
+    \item Combined ratio: $62 + 34 = 96\%$ $\Rightarrow$ underwriting profit of \$4{,}000{,}000 (4 points).
+    \item Trade ratio: $96 - 8 = 88\%$ $\Rightarrow$ overall profitability is comfortable.
+    \item If losses had run at 70\%: combined $= 104\%$; investment income barely offsets the underwriting loss.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Underwriting Cycle}
+  \begin{itemize}
+    \item \textbf{Hard market}: capacity scarce, premiums rise, terms tighten, insurers exit weak lines.
+    \item \textbf{Soft market}: capacity abundant, premiums fall, terms loosen, volume grows.
+    \item Drivers: profitability shocks (catastrophes, investment losses), capital inflows and outflows, competition.
+    \item Cycle follows the supply of insurance capital, not only demand.
+    \item Risk managers plan for cycles: buy long-term limits and stable treaties in soft markets.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solvency Regulation and Risk-Based Capital}
+  \begin{itemize}
+    \item Regulators monitor capital \emph{relative to risk}, not just to size.
+    \item \textbf{Risk-based capital (RBC)}: a statutory minimum capital computed from the insurer's own risk profile --- asset risk, underwriting risk, interest-rate risk, business risk.
+    \item Falling below RBC thresholds triggers escalating regulatory action: filing plans, restrictions, takeover.
+    \item Other tools: annual statements, exams, actuarial opinions, early-warning ratios (e.g., premium-to-surplus).
+    \item Insolvency protection: guaranty funds assessed on surviving insurers (Module 3).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Reinsurance: capacity, stable results, catastrophe protection.
+    \item Facultative = case-by-case; treaty = automatic coverage.
+    \item Proportional forms split premium and losses by percentage; XOL pays excess layers (worked: 5M xs 5M).
+    \item Cat models give PML and return periods; cat bonds add capacity.
+    \item Combined ratio = loss + expense ratio (worked example: $96\%$).
+    \item Cycle: hard vs.\ soft markets; RBC ties required capital to risk.
+  \end{itemize}
+  \begin{block}{Course Complete}
+    Risk concepts, lines of insurance, industry finance and regulation.
+  \end{block}
+\end{frame}
+
+\end{document}

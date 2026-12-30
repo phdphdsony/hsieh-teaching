@@ -1,0 +1,224 @@
+% =========================================================
+% Module 3: Framing, Loss Aversion, and Mental Accounting
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 3]{Module 3: Framing, Loss Aversion, and Mental Accounting}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Decision Framing}
+
+\begin{frame}{Decision Framing}
+  \begin{itemize}
+    \item A \textbf{frame} is the way a decision problem is described or perceived.
+    \item Rational preferences should be \textbf{invariant} to framing; observed preferences are not.
+    \item Framing is powerful because people perceive \emph{gains and losses relative to a reference point}, not final wealth.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    A framing effect occurs when substantively identical descriptions lead to systematically different choices.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Framing Example: The Disease Problem}
+  \begin{block}{Positive Frame -- ``lives saved''}
+    \begin{itemize}
+      \item Program A: 200 people saved for sure.
+      \item Program B: 400 saved with $p=0.5$; 0 saved with $p=0.5$.
+    \end{itemize}
+    Most people choose \textbf{A} (risk averse).
+  \end{block}
+  \begin{block}{Negative Frame -- ``lives lost''}
+    \begin{itemize}
+      \item Program C: 400 people die for sure.
+      \item Program D: nobody dies with $p=0.5$; 800 die with $p=0.5$.
+    \end{itemize}
+    Most people choose \textbf{D} (risk seeking) -- even though A and C, B and D are the same programs.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Framing in Financial Products}
+  \begin{itemize}
+    \item ``90\% survival rate'' versus ``10\% mortality rate'' changes insurance demand.
+    \item ``Fee of 1\%'' versus ``return reduced from 7\% to 6\%'' -- the first frame hides a 14\% haircut on returns.
+    \item Morningstar-style rankings emphasize recent returns, encouraging performance chasing.
+    \item Banks frame credit lines as ``available liquidity'' -- increasing borrowing relative to a ``debt'' frame.
+  \end{itemize}
+  \begin{alertblock}{Practice Point}
+    Sellers choose frames; investors should learn to \emph{reframe} before deciding.
+  \end{alertblock}
+\end{frame}
+
+\section{Loss Aversion and the Endowment Effect}
+
+\begin{frame}{Loss Aversion}
+  \begin{itemize}
+    \item Losses \textbf{loom larger} than gains: the pain of losing \$1,000 exceeds the pleasure of gaining \$1,000.
+    \item In prospect theory (Module 4) the loss-aversion coefficient $\lambda$ is roughly 2 to 2.5.
+    \item Consequences:
+      \begin{itemize}
+        \item Reluctance to realize losses (disposition effect, Module 8).
+        \item The equity premium puzzle: stocks must offer large premiums to compensate for loss risk.
+        \item Myopic loss aversion: frequent evaluation makes risky assets less attractive.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Endowment Effect}
+  \begin{itemize}
+    \item Owning an object increases its value \emph{to the owner}: willingness to accept (WTA) far exceeds willingness to pay (WTP).
+    \item Mug experiments: median WTA about twice median WTP.
+    \item In finance: investors under-diversify toward employer stock; family firms refuse to sell despite attractive offers.
+  \end{itemize}
+  \begin{block}{Why It Happens}
+    Giving up a possession is coded as a \emph{loss} relative to current holdings -- and losses loom larger.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ambiguity Aversion}
+  \begin{itemize}
+    \item \textbf{Risk}: probabilities are known. \textbf{Ambiguity}: probabilities are unknown.
+    \item Ellsberg urn: people prefer a 50-50 known urn over an ambiguous urn even when expected odds are identical.
+    \item In markets: investors shun unfamiliar markets, currencies, and asset classes; home bias results.
+    \item Ambiguity aversion can also explain participation puzzles -- many households hold no stocks at all.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Status Quo Bias and Defaults}
+  \begin{itemize}
+    \item People stick with the current state even when switching dominates.
+    \item Samuelson and Zeckhauser: alternative choices rise sharply simply by being labeled the status quo.
+    \item Default architecture in retirement plans: automatic enrollment and default funds dramatically shape lifetime portfolios.
+    \item In markets: dividend reinvestment plans, auto-renewing insurance, and inherited brokerage allocations persist for decades.
+  \end{itemize}
+  \begin{block}{Design Insight}
+    Because inertia is strong, the \emph{default} is the real decision -- choose architectures deliberately.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Reframing a Fund Fee}
+  \begin{itemize}
+    \item Frame 1: ``The management fee is only 1\% per year.''
+    \item Frame 2: ``The fee takes your 7\% gross return down to 6\% -- a 14.3\% cut of your earnings.''
+    \item Arithmetic check:
+      \[
+        \frac{1\%}{7\%} \approx 14.3\% \text{ of returns consumed}.
+      \]
+    \item Long horizon: \$100,000 at 6\% versus 7\% for 30 years gives about \$574,000 versus \$761,000 -- a \$187,000 difference from a ``small'' fee.
+  \end{itemize}
+  \begin{alertblock}{Lesson}
+    Always convert percentage-of-assets frames into percentage-of-wealth and dollar frames.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Reference Dependence: Wage and Price Framing}
+  \begin{itemize}
+    \item Kahneman, Knetsch, and Thaler: cutting wages when inflation is 5\% feels different from a 5\% nominal raise followed by 10\% inflation -- though real wages fall identically.
+    \item Money illusion: nominal frames dominate real ones.
+    \item Finance applications:
+      \begin{itemize}
+        \item Investors evaluate nominal returns, ignoring inflation reference drift.
+        \item ``Discount from list price'' frames exploit the reference price.
+        \item Coupon bonds feel safer than equivalent total-return strategies.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\section{Overconfidence}
+
+\begin{frame}{Overconfidence: Three Faces}
+  \begin{itemize}
+    \item \textbf{Miscalibration}: confidence intervals too narrow; probabilities assigned too extreme.
+    \item \textbf{Better-than-average effect}: most drivers, fund pickers, and CEOs rate themselves above the median -- impossible.
+    \item \textbf{Illusion of control}: belief that personal skill influences outcomes that are largely chance.
+  \end{itemize}
+  \begin{block}{Evidence}
+    Barber and Odean: the most active retail traders underperformed the market by about 6 percentage points annually; men traded more than women and earned less.
+  \end{block}
+\end{frame}
+
+\section{Mental Accounting}
+
+\begin{frame}{Mental Accounting}
+  \begin{itemize}
+    \item People segregate money into \textbf{mental accounts}: dividend income, salary, ``house money,'' retirement savings.
+    \item Money is not fungible in the mind, though it is in fact.
+    \item Consequences:
+      \begin{itemize}
+        \item Spending tax refunds more freely than salary.
+        \item Holding losing positions in one account while the portfolio as a whole should be rebalanced.
+        \item ``House money'' effect: gambling with recent winnings as if they were not real wealth.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hedonic Editing: A Worked Example}
+  \begin{itemize}
+    \item Thaler's hedonic editing principle: frame outcomes to maximize pleasure.
+    \item Value function $v(\cdot)$: concave for gains, convex for losses, steeper for losses.
+    \item Two gains of \$50 each: segregate.
+      \[
+        v(50) + v(50) > v(100) \quad \text{(concavity)}.
+      \]
+    \item Two losses of \$50 each: integrate.
+      \[
+        v(-100) > v(-50) + v(-50) \quad \text{(convexity)}.
+      \]
+    \item Gain of \$100 and loss of \$50: integrate if $v(100) + v(-50) \geq 0$ -- a ``silver lining'' only when the gain is large.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Identical problems framed as gains versus losses flip choices (disease problem).
+    \item Loss aversion ($\lambda \approx 2$--$2.5$) drives the endowment effect and equity premium demands.
+    \item Ambiguity aversion explains participation and home-bias puzzles.
+    \item Overconfidence appears as miscalibration, better-than-average beliefs, and illusion of control.
+    \item Mental accounting and hedonic editing predict how people bundle gains and losses.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 4 formalizes these findings into prospect theory.
+  \end{block}
+\end{frame}
+
+\end{document}

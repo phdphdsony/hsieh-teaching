@@ -1,0 +1,254 @@
+% =========================================================
+% Problem Set 1 -- Financial Statement Analysis (Modules 1-4)
+% Covers Subramanyam Ch. 1-4: FSA framework, accrual accounting
+% and income, balance sheet and cash flow analysis, ROA/ROE.
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Financial Statement Analysis --- FSA Framework, Accrual Income, Cash Flows, and Profitability}\\[6pt]
+  {\large Financial Statement Analysis}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Subramanyam, K.\,R., \textit{Financial Statement Analysis}, 11th edition, Chapters 1--4}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item In the four-step framework for business and financial statement analysis,
+        which step makes direct use of forecasted (pro forma) financial statements?
+  \begin{enumerate}[label=(\alph*)]
+    \item Business strategy analysis
+    \item Accounting analysis
+    \item Financial analysis
+    \item Prospective analysis
+  \end{enumerate}
+
+  \item Under accrual accounting, revenue is generally recognized when:
+  \begin{enumerate}[label=(\alph*)]
+    \item Cash is collected from the customer.
+    \item The product is first manufactured or the order is first placed.
+    \item The performance obligation is satisfied, that is, the earnings process
+          is complete and the amount is realizable.
+    \item The related expenses are paid in cash.
+  \end{enumerate}
+
+  \item When net cash flow from operations is prepared by the \emph{indirect} method,
+        which of the following items is \emph{added back} to net income?
+  \begin{enumerate}[label=(\alph*)]
+    \item Collection of accounts receivable
+    \item Depreciation expense
+    \item Cash paid to suppliers
+    \item Cash collected from customers
+  \end{enumerate}
+
+  \item Which of the following is a \emph{noncash investing and financing} activity
+        that should be disclosed separately in a note or supplementary schedule?
+  \begin{enumerate}[label=(\alph*)]
+    \item Payment of cash dividends
+    \item Collection of a long-term note receivable
+    \item Repayment of a bank loan with cash
+    \item Issuing common stock in exchange for a piece of land
+  \end{enumerate}
+
+  \item A company reports a net profit margin of $5\%$ and an asset turnover of $2.4$.
+        Its return on assets (ROA) is:
+  \begin{enumerate}[label=(\alph*)]
+    \item $4.8\%$
+    \item $12.0\%$
+    \item $20.0\%$
+    \item $7.4\%$
+  \end{enumerate}
+
+  \item Holding net income and total assets constant, which of the following changes
+        would increase return on equity (ROE) while leaving ROA unchanged?
+  \begin{enumerate}[label=(\alph*)]
+    \item Replacing common equity with debt, when the after-tax borrowing rate is
+          below ROA (increasing financial leverage).
+    \item Reducing the asset turnover ratio.
+    \item Paying a larger cash dividend.
+    \item Increasing the corporate tax rate with all pre-tax amounts unchanged.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Free cash flow.} During 2025, Nexa Manufacturing reported:
+        net cash flow from operations of \$240 thousand; purchases of property,
+        plant, and equipment (capital expenditures) of \$160 thousand; dividends
+        paid of \$40 thousand; and proceeds of \$25 thousand from selling old
+        equipment (already included in investing cash flows).
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute free cash flow, defined as net cash flow from operations
+                minus capital expenditures.
+          \item Briefly interpret the result: can the firm finance its capital
+                spending and its dividend from internally generated cash?
+        \end{enumerate}
+
+  \item \textbf{Cash flow pattern classification.} For each firm below, summarize
+        the signs of the three cash flow components (CFO = operating, CFI = investing,
+        CFF = financing) and identify the likely stage or condition of the firm
+        (e.g., start-up/early growth, growth via expansion, mature/self-financing,
+        financial distress/turnaround):
+        \begin{itemize}
+          \item \textbf{Firm A:} CFO positive, CFI negative, CFF positive.
+          \item \textbf{Firm B:} CFO negative, CFI positive, CFF positive.
+          \item \textbf{Firm C:} CFO positive, CFI positive, CFF negative.
+        \end{itemize}
+
+  \item \textbf{Three-way DuPont decomposition.} Aster Inc.\ reports the following
+        for the year just ended (in thousands of dollars; average balances equal
+        year-end balances):
+
+        \begin{center}
+        \begin{tabular}{lr@{\hspace{1.2cm}}lr}
+          \toprule
+          \multicolumn{2}{c}{Income Statement} & \multicolumn{2}{c}{Balance Sheet} \\
+          \midrule
+          Sales                & \$1{,}000 & Total assets    & \$1{,}250 \\
+          Operating income (EBIT) & 150    & Total liabilities & 625 \\
+          Interest expense     & 30        & Total equity    & 625 \\
+          Pre-tax income (EBT) & 120       &                 & \\
+          Income tax (25\%)    & 30        &                 & \\
+          Net income           & \$90      &                 & \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+
+        Compute (a) net profit margin, (b) asset turnover, (c) financial leverage
+        (assets/equity), and (d) return on equity using the three-way DuPont
+        identity $ROE = \text{margin} \times \text{turnover} \times \text{leverage}$.
+
+  \item \textbf{Five-way DuPont decomposition.} Using the data of Q9, decompose ROE as
+        \[
+          ROE=\underbrace{\frac{NI}{EBT}}_{\text{tax burden}}
+             \times\underbrace{\frac{EBT}{EBIT}}_{\text{interest burden}}
+             \times\underbrace{\frac{EBIT}{Sales}}_{\text{EBIT margin}}
+             \times\underbrace{\frac{Sales}{Assets}}_{\text{turnover}}
+             \times\underbrace{\frac{Assets}{Equity}}_{\text{leverage}}.
+        \]
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute each of the five factors and verify that their product
+                equals the ROE from Q9.
+          \item Suppose interest expense rises to \$60 (tax rate still $25\%$).
+                Recompute net income, the interest burden, and ROE.
+        \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (d).} Prospective analysis directly produces forecasts of future
+earnings and cash flows, typically through pro forma financial statements and
+valuation. Strategy, accounting, and financial analysis are the preparation
+steps that feed these forecasts.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c).} Under accrual accounting, revenue is recorded when it is
+\emph{earned} (the earnings process is essentially complete) and is
+\emph{realizable or realized}, independent of when cash is received.
+Options (a) and (d) describe cash-basis triggers.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} Depreciation is a noncash expense that reduced net income but
+used no operating cash, so it is added back under the indirect method.
+The other items are cash receipts or payments that are part of operating cash flow itself.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} Exchanging the company's own stock for land acquires an asset
+and issues equity with no cash flow, so it is a noncash investing and financing
+activity disclosed separately. The other three all involve actual cash flows.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} By the DuPont identity for ROA,
+$ROA = \text{net profit margin} \times \text{asset turnover}
+     = 5\% \times 2.4 = 12.0\%$.
+Note that margin and turnover trade off against each other across industries.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} ROE exceeds ROA whenever the firm earns more on assets than
+the after-tax cost of borrowed funds, so substituting debt for equity raises ROE
+while ROA (which ignores financing) is unchanged. A dividend payment (c) changes
+neither numerator nor denominator here and leverage is what drives the wedge.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} $FCF = 240 - 160 = \$80$ thousand.
+\textbf{(b)} Yes: free cash flow of \$80 thousand comfortably covers the
+\$40 thousand dividend, leaving \$40 thousand of discretionary cash for debt
+repayment, buybacks, or growth. The firm is financing itself internally and is
+not dependent on external funding for these outlays.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} \textbf{Firm A} (CFO $+$, CFI $-$, CFF $+$): operating cash funds part
+of expansion and the firm borrows or issues securities for the rest --- a
+\emph{growth} pattern. \textbf{Firm B} (CFO $-$, CFI $+$, CFF $+$): operations
+consume cash while the firm sells assets and raises financing --- a
+\emph{financial distress / turnaround} pattern. \textbf{Firm C} (CFO $+$,
+CFI $+$, CFF $-$): strong operating cash is used to shrink debt and even build
+financial assets --- a \emph{mature / harvesting} pattern.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Net profit margin $= 90/1{,}000 = 9\%$.
+\textbf{(b)} Asset turnover $= 1{,}000/1{,}250 = 0.8$.
+\textbf{(c)} Financial leverage $= 1{,}250/625 = 2.0$.
+\textbf{(d)} $ROE = 0.09 \times 0.8 \times 2.0 = 14.4\%$, which agrees with the
+direct computation $NI/Equity = 90/625 = 14.4\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Tax burden $= 90/120 = 0.75$; interest burden $= 120/150 = 0.8$;
+EBIT margin $= 150/1{,}000 = 15\%$; turnover $= 0.8$; leverage $= 2.0$.
+Product $= 0.75 \times 0.8 \times 0.15 \times 0.8 \times 2.0 = 14.4\%$.
+\textbf{(b)} With interest of \$60: $EBT = 90$, tax $= 22.5$, $NI = 67.5$;
+interest burden $= 90/150 = 0.6$;
+$ROE = 0.75 \times 0.6 \times 0.15 \times 0.8 \times 2.0 = 10.8\%$
+(check: $67.5/625 = 10.8\%$). More leverage-driven interest reduces the
+interest burden and ROE.
+\end{ansbox}
+
+\end{document}

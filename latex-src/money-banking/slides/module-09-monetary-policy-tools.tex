@@ -1,0 +1,205 @@
+% =========================================================
+% Money and Banking - Module 9: Tools of Monetary Policy
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Tools of Monetary Policy}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~15--16}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Policy Hierarchy}
+
+\begin{frame}{Tools, Targets, and Goals}
+  \begin{block}{The Chain of Monetary Policy}
+    \[
+      \text{Tools} \rightarrow \text{Operating targets} \rightarrow \text{Intermediate targets} \rightarrow \text{Goals}
+    \]
+    Tools: open market operations, discount policy, interest on reserves, reserve requirements. Targets: reserves and the short-term market rate. Goals: price stability, employment, and growth.
+  \end{block}
+  \begin{itemize}
+    \item The central bank cannot directly control employment or prices -- it controls \emph{instruments} whose effects cascade.
+    \item Good intermediate targets must be measurable, controllable, and predictably related to goals.
+  \end{itemize}
+\end{frame}
+
+\section{The Four Tools}
+
+\begin{frame}{Tool 1: Reserve Requirements}
+  \begin{itemize}
+    \item Raising the required ratio $r$ increases the demand for reserves, pushing short-term rates up (tightening); lowering it is expansionary.
+    \item Effects are powerful but blunt and discontinuous -- a small change moves the multiplier a lot.
+    \item Rarely used as an active instrument: frequent changes would disrupt bank liquidity management.
+  \end{itemize}
+  \begin{block}{Link to Module 8}
+    Recall the multiplier $m = \frac{1+c}{r+e+c}$: raising $r$ lowers $m$, shrinking deposit creation for any monetary base.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tool 2: Discount Policy}
+  \begin{itemize}
+    \item Banks borrow from the central bank at the \textbf{discount rate}; borrowing raises reserves and the monetary base.
+    \item Functions: (1) backstop liquidity facility; (2) \textbf{lender of last resort} in panics (Bagehot: lend freely, at a penalty rate, against good collateral); (3) a signal of policy stance.
+    \item A rate \emph{below} the market rate invites arbitrage borrowing; a \emph{penalty} rate keeps the window for emergencies.
+  \end{itemize}
+  \begin{alertblock}{Moral Hazard Warning}
+    A reliable rescue option encourages banks to take more risk. Stigma (banks avoid borrowing lest it signal trouble) and penalty pricing are designed to limit the hazard.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tool 3: Interest on Reserves (IOR)}
+  \begin{itemize}
+    \item Since the 2008 crisis, central banks pay interest on reserves held at the central bank.
+    \item The IOR rate becomes the \textbf{floor} for short-term market rates: no bank lends to another bank for less than it can earn risk-free at the central bank.
+    \item With huge reserves (an \emph{ample-reserves} regime), open market operations are no longer needed to steer the rate -- changing IOR moves the whole structure of short rates.
+  \end{itemize}
+  \begin{block}{Quick Comparison}
+    Raising IOR tightens policy \emph{without} changing the monetary base -- a fundamentally new way to control rates after balance sheets ballooned.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tool 4: Open Market Operations}
+  \begin{itemize}
+    \item Purchases of securities inject reserves and lower rates; sales do the reverse.
+    \item \textbf{Advantages}: initiated by the central bank, flexible in size (from tiny to huge), precise, easily reversed, and settled instantly.
+    \item \textbf{Repurchase agreements (repos)} handle temporary injections; outright purchases change the long-run balance sheet.
+  \end{itemize}
+  \begin{block}{Why the Preferred Tool}
+    No announcement effects from mechanical rules, no stigma for counterparties, and no distortions of bank intermediation -- unlike reserve-requirement changes or selective discounting.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Corridor (Floor) System}
+  \begin{itemize}
+    \item \textbf{Floor}: interest on reserves -- banks will not lend to each other below this risk-free return.
+    \item \textbf{Ceiling}: discount rate -- banks will not pay market rates above the price of borrowing from the central bank.
+    \item The overnight market rate trades inside the corridor; in an ample-reserves floor system, it sits near the IOR floor.
+  \end{itemize}
+  \begin{block}{Worked Logic}
+    If IOR $= 2.0\%$ and the discount rate $= 2.5\%$, the fed funds rate should stay within $[2.0\%, 2.5\%]$ -- arbitrage pins it wherever reserves are ample.
+  \end{block}
+\end{frame}
+
+\section{Goals and Strategy}
+
+\begin{frame}{Goals of Monetary Policy}
+  \begin{itemize}
+    \item \textbf{Price stability}: low, stable inflation -- the primary long-run goal; inflation undermines money's functions.
+    \item \textbf{High employment and output stability}: demand management cushions cycles.
+    \item \textbf{Financial-market stability}: interest-rate and asset-price calm to limit crises.
+    \item \textbf{Exchange-rate stability} and \textbf{external balance} for open economies.
+  \end{itemize}
+  \begin{alertblock}{The Trade-Off}
+    Short run: inflation and employment can move in opposite directions (the Phillips-curve tension). Long run: no trade-off -- low inflation supports both. Mandates range from single-goal (price stability) to dual-goal arrangements.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Targets: Operating versus Intermediate}
+  \begin{block}{Operating Targets}
+    Variables responding to tools within days: reserves, the monetary base, the overnight rate.
+  \end{block}
+  \begin{block}{Intermediate Targets}
+    Variables between targets and goals: monetary aggregates, longer-term rates, sometimes exchange rates or inflation forecasts.
+  \end{block}
+  \begin{itemize}
+    \item Criteria: measurable, controllable, and predictably related to the goals.
+    \item Modern practice: inflation targeting -- announce a numeric inflation goal and set the short rate to achieve it over the medium term.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Taylor Rule}
+  \begin{block}{Policy Prescription}
+    \[
+      i_t = \pi_t + r^* + a_\pi (\pi_t - \pi^*) + a_y \, (y_t - y^*)
+    \]
+    $i_t$ = nominal policy rate; $\pi_t$ = inflation; $\pi^*$ = inflation target; $y_t - y^*$ = output gap; $r^*$ = real equilibrium rate; standard weights $a_\pi = a_y = 0.5$, with $r^* = 2\%$, $\pi^* = 2\%$.
+  \end{block}
+  \begin{itemize}
+    \item The coefficient on inflation exceeds 1 -- the \textbf{Taylor principle}: raise real rates when inflation rises, or inflation expectations destabilize.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Taylor Rule with Numbers}
+  Current inflation $\pi = 4\%$, target $\pi^* = 2\%$, output gap $= +2\%$, $r^* = 2\%$.
+  \begin{block}{Calculation}
+    \[
+      i = 4 + 2 + 0.5\,(4 - 2) + 0.5\,(2)
+        = 4 + 2 + 1 + 1 = 8\%
+    \]
+  \end{block}
+  \begin{block}{Second Scenario: Recession}
+    Inflation $\pi = 1\%$, output gap $= -2\%$:
+    \[
+      i = 1 + 2 + 0.5\,(1 - 2) + 0.5\,(-2)
+        = 1 + 2 - 0.5 - 1 = 1.5\%
+    \]
+  \end{block}
+  \begin{itemize}
+    \item If the recommended rate were negative -- the \textbf{zero lower bound} problem -- policy must turn to unconventional tools.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Rules versus Discretion and Credibility}
+  \begin{itemize}
+    \item \textbf{Time inconsistency} (Kydland--Prescott): a central bank promising low inflation has an incentive to create surprise inflation for a temporary output gain.
+    \item Agents anticipate this; the result is high inflation with no output benefit.
+    \item \textbf{Credibility} anchors expectations: independent central banks, published targets, and transparent reaction functions (like the Taylor rule) discipline policy.
+  \end{itemize}
+  \begin{block}{Taylor Rule as a Rule of Thumb}
+    The rule is a benchmark, not a straitjacket: deviations are acceptable when justified -- but persistent deviations erode credibility and shift inflation expectations.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Policy works through a hierarchy: tools set operating targets, which steer intermediate targets toward goals.
+    \item Open market operations are the classic precise tool; interest on reserves is the modern day-to-day instrument; discount policy is the crisis backstop; reserve requirements are the blunt reserve lever.
+    \item The corridor system bounds overnight rates between IOR and the discount rate.
+    \item The Taylor rule prescribes rates systematically; credible, rule-like behavior anchors inflation expectations and defeats time inconsistency.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10 opens the economy: exchange rates, purchasing power parity, interest parity, and central-bank intervention (Mishkin Ch.~17--18).
+  \end{block}
+\end{frame}
+
+\end{document}

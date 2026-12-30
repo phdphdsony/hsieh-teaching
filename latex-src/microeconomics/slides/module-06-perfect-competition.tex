@@ -1,0 +1,346 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 6]{Module 6: Perfect Competition}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~8--9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Profit Maximization}
+
+\begin{frame}{The Four Assumptions of Perfect Competition}
+  \begin{enumerate}
+    \item \textbf{Price taking}: each firm is small relative to the market
+          and treats the market price as given.
+    \item \textbf{Product homogeneity}: all firms sell an identical product,
+          so buyers have no reason to pay more to one seller.
+    \item \textbf{Free entry and exit}: firms can enter when profits are
+          positive and leave when losses persist; resources are mobile.
+    \item \textbf{Perfect information}: buyers and sellers know prices and
+          product quality.
+  \end{enumerate}
+  \begin{itemize}
+    \item Few real markets meet all conditions exactly, but many (agricultural
+          commodities, standardized services) come close enough that the
+          model predicts well.
+    \item The model is also the benchmark against which monopoly and
+          oligopoly outcomes are measured.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Marginal Revenue, Marginal Cost, and Profit Maximization}
+  \begin{block}{General Rule}
+    Output is chosen to maximize $\pi(q) = R(q) - C(q)$, which requires
+    \[
+      MR(q) = MC(q).
+    \]
+    If $MR > MC$, expanding output adds profit; if $MR < MC$, cut back.
+  \end{block}
+  \begin{itemize}
+    \item For a price-taking firm, $R(q) = P q$, so
+          $MR = \Delta R / \Delta q = P$.
+    \item Therefore the competitive firm's rule is
+          $\boxed{P = MC(q)}$: it supplies along its marginal cost curve.
+    \item The demand curve facing a \emph{single} competitive firm is
+          horizontal at the market price---perfectly elastic---even though
+          \emph{market} demand slopes downward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing Short-Run Output}
+  \textbf{Problem.} Market price $P = \$50$. Costs:
+  $TC = q^2 + 20 q + 100$, so $FC = 100$, $MC = 2q + 20$.
+  \begin{enumerate}
+    \item Set $P = MC$: $50 = 2q + 20 \Rightarrow q^* = 15$.
+    \item Revenue: $50 \times 15 = 750$.
+    \item Total cost at $q = 15$: $15^2 + 20(15) + 100 = 625$.
+    \item Profit: $\pi = 750 - 625 = \$125$.
+  \end{enumerate}
+  \begin{block}{Second-Order Check}
+    $MC$ must be \emph{rising} at the optimum (else the $P = MC$ point is a
+    loss-maximizing trough): $MC = 2q + 20$ increases in $q$, so $q^* = 15$
+    is indeed the profit-maximizing choice.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Seeing the Profit on the Cost Diagram}
+  \begin{center}
+    \begin{tikzpicture}[scale=0.58]
+      \draw[->] (0,0) -- (9.4,0) node[below] {$q$};
+      \draw[->] (0,0) -- (0,4.6) node[left] {price, cost};
+      \draw[very thick,NTHUGold] plot[smooth] coordinates
+        {(3.4,2.6) (5,1.8) (6,1.6) (7,1.75) (8,2.2)} node[right] {$ATC$};
+      \draw[very thick,NTHUPurple] (4,1.0) -- (8.6,4.2) node[right] {$MC$};
+      \draw[very thick,red] (0,3.2) -- (9,3.2) node[right] {$P$};
+      \fill[NTHUGold!40] (0.5,1.62) rectangle (6.5,3.2);
+      \draw[dashed] (6.5,3.2) -- (6.5,0);
+      \node[below] at (6.5,0) {$q^*$};
+      \draw[dashed] (0,1.62) -- (6.5,1.62);
+      \node[left] at (0,1.62) {$ATC(q^*)$};
+      \node[left] at (0,3.2) {$P$};
+      \node at (3.4,2.4) {$\pi$};
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Profit is the shaded rectangle: price minus average total cost,
+          times quantity: $\pi = (P - ATC(q^*)) \, q^*$.
+    \item The vertical gap at $q^*$ is the margin per unit; the horizontal
+          width is the number of units.
+    \item Maximizing \emph{profit} is not the same as minimizing \emph{cost
+          per unit}: what matters is the last unit's margin ($P - MC$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Shutdown Rule}
+  \begin{block}{Short-Run Shutdown}
+    Produce nothing if, at every positive output level, revenue is below
+    \emph{variable} cost:
+    \[
+      \text{Shut down iff } P < \min AVC.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Fixed costs are sunk in the short run and must be paid whether or
+          not the firm operates; only variable cost is avoidable.
+    \item Operating at a loss ($P < ATC$) is still better than closing as
+          long as $P \ge AVC$: revenue covers all variable costs and part of
+          the fixed cost.
+    \item \textbf{Break-even price} $= \min ATC$ (zero profit);
+          \textbf{shut-down price} $= \min AVC$.
+    \item In the long run all costs are avoidable, so exit occurs whenever
+          $P < \min ATC$ persistently.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Should the Firm Operate at a Loss?}
+  \textbf{Setup.} Same cost function: $TC = q^2 + 20q + 100$;
+  $AVC = q + 20$ (minimized near $q=0$ at \$20); $ATC = q + 20 + 100/q$
+  (minimized at $q = 10$, $ATC = \$40$).
+  \begin{center}
+    \begin{tabular}{rrrrl}
+      \toprule
+      $P$ & $q^* = (P-20)/2$ & Profit & Decision \\
+      \midrule
+      \$50 & 15 & $+\$125$ & operate \\
+      \$25 & 2.5 & $-\$93.75$ & operate: covers $VC = 55$ and part of $FC$ \\
+      \$18 & --- & $-\$100$ & shut down: cannot even cover $VC$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item At $P = 25$: revenue $62.5$, variable cost $56.25$? No:
+          $VC = q^2 + 20q = 6.25 + 50 = 56.25$; operating loses
+          $56.25 - 62.5 = -93.75$ total, better than losing the full \$100.
+    \item At $P = 18 < \min AVC = 20$: every unit adds losses; closing loses
+          only the fixed \$100.
+  \end{itemize}
+\end{frame}
+
+\section{Firm and Industry Supply}
+
+\begin{frame}{The Firm's Short-Run Supply Curve}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.52]
+        \draw[->] (0,0) -- (5.6,0) node[below] {$q$};
+        \draw[->] (0,0) -- (0,4.6) node[left] {$P$};
+        \draw[very thick,NTHUGold] plot[smooth] coordinates
+          {(0.6,2.6) (1.3,2.0) (2.2,1.75) (3.0,1.7) (3.8,2.0) (4.7,2.6)}
+          node[right] {$AVC$};
+        \draw[very thick,NTHUPurple] (0.6,3.4) -- (4.9,0.9)
+          node[right] {$MC$ (supply)};
+        \draw[dashed] (3.0,1.7) -- (3.0,0);
+        \node[below] at (3.0,0) {shutdown $P$};
+        \node[left] at (0,1.7) {$\min AVC$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item The firm produces where $P = MC$, as long as $P \ge \min AVC$.
+      \item Hence the short-run supply curve is the \textbf{rising portion
+            of the MC curve above AVC}.
+      \item Below $\min AVC$, supply drops to zero: a kinked (discontinuous)
+            curve.
+      \item This is the fundamental building block: the \emph{supply curve
+            of a competitive firm is its marginal cost curve}.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Industry Supply in the Short Run}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.52]
+        \draw[->] (0,0) -- (10.4,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.4) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.6,0.6) -- (2.0,3.6) node[above] {$S_1$};
+        \draw[very thick,NTHUGold] (2.6,0.6) -- (4.0,3.6) node[above] {$S_2$};
+        \draw[very thick,NTHUPurple!60] (5.2,0.6) -- (8.0,3.6) node[above] {$S=S_1+S_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item Short-run industry supply is the \textbf{horizontal sum} of all
+            firms' supply curves.
+      \item With many identical firms, market supply is flatter (more
+            elastic) than each firm's MC curve.
+      \item Market equilibrium: where market supply meets market demand; the
+            resulting price is what each firm takes as given.
+      \item As price rises, existing firms move up their MC curves---no new
+            firms yet (entry takes time).
+    \end{itemize}
+  \end{columns}
+\end{frame}
+% note: fixed typo in frame title below in source order
+\begin{frame}{Short-Run versus Long-Run Equilibrium}
+  \begin{itemize}
+    \item \textbf{Short run}: fixed number of firms; each earns possibly
+          positive or negative profit; $P = MC$ at each firm.
+    \item \textbf{Entry}: if $P > \min ATC$, profits attract entrants;
+          industry supply shifts right; $P$ falls.
+    \item \textbf{Exit}: if $P < \min ATC$, losses drive firms out; supply
+          shifts left; $P$ rises.
+    \item \textbf{Long-run equilibrium}: entry/exit stops when
+          \[
+            P = MC = \min ATC .
+          \]
+    \item Firms produce at their efficient scale; industry output adjusts
+          entirely through the number of firms, not their size.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Long-Run Industry Supply Curve}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.52]
+        \draw[->] (0,0) -- (5.8,0) node[below] {$Q$};
+        \draw[->] (0,0) -- (0,4.4) node[left] {$P$};
+        \draw[very thick,NTHUPurple] (0.5,3.6) -- (5.2,0.8) node[below] {$D_1$};
+        \draw[very thick,NTHUPurple!60] (1.2,3.9) -- (5.9,1.1) node[below] {$D_2$};
+        \draw[very thick,NTHUGold] (0.8,0.8) -- (5.0,3.4) node[above] {$S_1$};
+        \draw[very thick,NTHUGold!60] (2.0,0.8) -- (5.9,3.2) node[above] {$S_2$};
+        \draw[dashed] (0,2.0) -- (4.6,2.0);
+        \node[left] at (0,2.0) {$P^{LR}$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item In a \textbf{constant-cost industry}, entry does not raise input
+            prices: the long-run supply curve is \emph{horizontal} at
+            $P = \min ATC$.
+      \item Demand shifts change quantity, not long-run price: price is
+            ``anchored'' to minimum average cost.
+      \item In an \textbf{increasing-cost industry}, entry bids up input
+            prices, so LR supply slopes upward.
+      \item Housing and natural-resource markets show strongly
+            increasing-cost behavior; digital goods may show decreasing
+            costs.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Zero Economic Profit: Why Firms Stay in Business}
+  \begin{block}{Economic versus Accounting Profit}
+    Economic profit subtracts \emph{opportunity costs}---including the
+    owners' next-best return on capital and their own labor.
+  \end{block}
+  \begin{itemize}
+    \item Long-run equilibrium in perfect competition gives \textbf{zero
+          economic profit}: $P = \min ATC$.
+    \item Zero economic profit means owners earn exactly their opportunity
+          cost: competitive returns on capital and effort---enough to stay.
+    \item Accounting profit is typically positive; it counts only explicit
+          costs.
+    \item Implication: above-normal profits are transient signals that draw
+          resources into an industry; below-normal losses push them out.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Producer Surplus and Welfare}
+  \begin{itemize}
+    \item \textbf{Producer surplus (PS)}: the area above the supply (MC)
+          curve and below the market price---the sum of ``margins'' over all
+          units produced.
+      \begin{itemize}
+        \item For a firm with $MC$ rising, $PS = R - VC$: revenue minus
+              avoidable cost.
+        \item In the long run, PS equals \textbf{economic rent} earned by
+              scarce inputs.
+      \end{itemize}
+    \item Total welfare $=$ consumer surplus $+$ producer surplus; in
+          competitive equilibrium it is maximized:
+          every unit valued above marginal cost is produced, none valued
+          below it.
+    \item Any price away from the intersection (tax, control, monopoly)
+          removes a triangle of welfare---the deadweight loss studied in the
+          next modules.
+  \end{itemize}
+  \begin{alertblock}{The Invisible Hand, Formalized}
+    Competitive equilibrium allocates output to the buyers who value it most
+    and production to the firms that can make it most cheaply.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Perfect competition assumes price taking, homogeneous products,
+          free entry and exit, and full information.
+    \item Profit maximization requires $MR = MC$; for a price taker this is
+          $P = MC$, and profit equals $(P - ATC)q$---worked example: $P=50$
+          gave $q^*=15$ and $\pi = \$125$.
+    \item The short-run supply curve is MC above AVC; shut down when price
+          cannot cover variable cost ($P < \min AVC$), even though a loss
+          above AVC is tolerable.
+    \item Industry supply is the horizontal sum of firm MC curves; entry and
+          exit drive the long run to $P = \min ATC$ with zero economic
+          profit.
+    \item Welfare: consumer surplus plus producer surplus is maximized in
+          competitive equilibrium; economic profit is zero but firms earn
+          their opportunity cost.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7 examines monopoly: what happens when one firm controls the
+    market.
+  \end{block}
+\end{frame}
+
+\end{document}

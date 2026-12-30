@@ -1,0 +1,217 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 6]{Module 6: Analysis of Long-Lived Assets}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~7--8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Capitalization versus Expensing}
+
+\begin{frame}{The Capitalization Decision}
+  \begin{block}{The Rule}
+    Expenditures producing benefits over \textbf{multiple periods} are capitalized as assets; benefits within the current period are expensed immediately.
+  \end{block}
+  \begin{itemize}
+    \item Clear cases: buildings, machines, vehicles $\rightarrow$ capitalize; routine repairs $\rightarrow$ expense.
+    \item Gray areas: software development, startup costs, some advertising --- judgment required.
+    \item Capitalizing shifts cost to future periods via depreciation, raising \textbf{current} income and cash from operations (investment outflow, not operating outflow).
+    \item Aggressive capitalization is a classic earnings-management device.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Capitalize or Expense?}
+  Company spends \$60{,}000 on a project. Option A: expense it now. Option B: capitalize, depreciate straight-line over 3 years. Tax rate ignored for simplicity.
+  \begin{tabular}{lccc}
+    \toprule
+    Income effect & Year 1 & Year 2 & Year 3 \\
+    \midrule
+    Option A (expense) & (60) & 0 & 0 \\
+    Option B (capitalize) & (20) & (20) & (20) \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Year 1 income differs by \$40{,}000 --- same economics, different optics.
+    \item Early years of aggressive capitalization inflate income; \textbf{total} cost over 3 years is identical.
+    \item Analyst test: examine capital expenditures for items that look like routine operating costs (e.g., ``maintenance capitalization'').
+  \end{itemize}
+\end{frame}
+
+\section{Depreciation Methods}
+
+\begin{frame}{Depreciation Methods and Income Effects}
+  \begin{itemize}
+    \item \textbf{Straight-line}: equal amounts each period --- smooth income.
+    \item \textbf{Accelerated} (double-declining balance): bigger charges early, smaller later --- front-loads expense.
+    \item \textbf{Units of production}: expense follows usage --- ties cost to activity.
+    \item In early years: accelerated depreciation $\Rightarrow$ \textbf{lower} income than straight-line; in later years the ranking reverses.
+    \item Firms can also manipulate via \textbf{estimated useful lives} and salvage values --- check the depreciation footnote for changes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Method Comparison}
+  Machine cost \$50{,}000; salvage \$5{,}000; life 5 years.
+  \begin{tabular}{lccc}
+    \toprule
+    Year & Straight-line & Double-declining & Units (usage) \\
+    \midrule
+    1 & \$9{,}000 & \$20{,}000 & \$12{,}000 \\
+    2 & 9{,}000 & 12{,}000 & 10{,}000 \\
+    3 & 9{,}000 & 7{,}200 & 9{,}000 \\
+    4 & 9{,}000 & 4{,}320 & 5{,}000 \\
+    5 & 9{,}000 & 1{,}480$^{*}$ & 4{,}000 \\
+    \midrule
+    Total & 45{,}000 & 45{,}000 & 40{,}000$^{**}$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item $^{*}$Year 5 DDB is the plug that brings book value down to salvage.
+    \item $^{**}$Usage example assumed total lifetime output of 40{,}000 units; totals to depreciable cost if estimates are met.
+    \item Same machine, same cash --- reported income path differs materially.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparing Firms with Different Depreciation Choices}
+  \begin{itemize}
+    \item A straight-line firm looks more profitable than an accelerated firm \emph{early in asset lives}, even with identical economics.
+    \item Age of the asset base matters: check accumulated depreciation / gross PP\&E.
+    \item Average depreciable life $\approx$ gross depreciable asset cost / depreciation expense.
+    \item Adjust for comparability: recompute depreciation hypothetically under a common method when differences are large.
+    \item Remember cash flow is unaffected --- depreciation is noncash; taxes are affected (depreciation shields income).
+  \end{itemize}
+\end{frame}
+
+\section{Asset Impairment}
+
+\begin{frame}{Impairment: When Values Collapse}
+  \begin{block}{Concept}
+    An impairment loss is recognized when carrying value exceeds the recoverable amount --- the asset can no longer generate its book value in future benefits.
+  \end{block}
+  \begin{itemize}
+    \item Triggers: closed plants, obsolete technology, adverse market or legal changes.
+    \item Test: compare carrying amount with undiscounted (or discounted, under IFRS) future cash flows; write down to fair value.
+    \item Write-downs hit income immediately and reduce future depreciation.
+    \item Red flag: impairment ``kitchen sinks'' taken once to clear the deck --- or impairments that recur every downturn.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Impairment and Analyst Judgment}
+  \begin{itemize}
+    \item An impairment is an admission that past capitalization was too optimistic --- review what it says about \textbf{management's forecasting record}.
+    \item Treating recurring impairments as ``nonrecurring'' is dangerous: some firms impair in every cycle.
+    \item Write-down of inventory or receivables follows similar logic (lower of cost or market / allowance logic).
+    \item After impairment, later reversal can create artificial income spikes (allowed under IFRS, generally not US GAAP for PP\&E).
+  \end{itemize}
+\end{frame}
+
+\section{Intangibles and R\&D}
+
+\begin{frame}{Intangible Assets and R\&D}
+  \begin{itemize}
+    \item Purchased intangibles (patents, trademarks) appear on the balance sheet at cost; \textbf{internally generated} ones generally do not.
+    \item R\&D is expensed as incurred under US GAAP --- innovation-heavy firms look ``asset-light'' and their best assets are invisible.
+    \item Finite-lived intangibles are amortized; indefinite-lived (goodwill) are tested for impairment annually.
+    \item \textbf{Goodwill} arises in acquisitions as the excess of price over identifiable net assets; impairment of goodwill signals failed acquisitions.
+  \end{itemize}
+  \begin{alertblock}{Consequence}
+    Cross-firm comparisons of ROA are biased against R\&D-intensive firms: their true asset base is understated. Adjust by capitalizing R\&D for analytical purposes when comparing.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Disposal of Long-Lived Assets}
+  \begin{itemize}
+    \item Sale: remove cost and accumulated depreciation; the difference between proceeds and book value is a \textbf{gain or loss} on disposal.
+    \item Gains/losses are usually \textbf{nonrecurring} --- exclude them from normalized income.
+    \item Firms can time asset sales to ``harvest'' gains and dress up a weak year.
+    \item Check the income statement classification (operating vs.\ nonoperating) and the cash flow statement treatment (proceeds are investing inflows).
+  \end{itemize}
+  \begin{block}{Mini Example}
+    Machine cost \$50{,}000, accumulated depreciation \$30{,}000 (book value \$20{,}000), sold for \$24{,}000 $\Rightarrow$ gain \$4{,}000. Recurring earnings exclude this gain.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Accounting Choices and Ratio Distortions}
+  \begin{tabular}{lll}
+    \toprule
+    Choice & Effect on Income & Effect on Ratios \\
+    \midrule
+    Capitalize (vs.\ expense) & Higher now & Higher ROA/ROE now \\
+    Straight-line (vs.\ accelerated) & Higher early & Higher early ROA \\
+    Longer useful lives & Higher & Higher margin \\
+    Slow impairments & Higher & Overstates asset quality \\
+    Aggressive software capitalization & Higher & Higher CFO, asset base \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Direction is usually predictable: aggressive choices raise near-term income and asset values.
+    \item Compare each target firm against a ``conservative twin'' to estimate the distortion.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Capitalization & Recording expenditure as an asset \\
+    Depreciation & Allocating asset cost over useful life \\
+    Accelerated methods & Larger depreciation in early years \\
+    Impairment & Write-down when value is unrecoverable \\
+    Goodwill & Excess of purchase price over net identifiable assets \\
+    R\&D expense & Research and development, expensed as incurred \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Capitalize-vs-expense choices shift income across periods; watch the gray areas.
+    \item Depreciation methods and lives shape the reported income path without changing cash.
+    \item Impairments reveal past over-optimism; recurring impairments are effectively operating costs.
+    \item R\&D-intensive firms carry invisible assets --- adjust comparisons accordingly.
+    \item Disposal gains are transient: normalize before judging performance.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7 analyzes liabilities, leases, and off-balance-sheet financing.
+  \end{block}
+\end{frame}
+
+\end{document}

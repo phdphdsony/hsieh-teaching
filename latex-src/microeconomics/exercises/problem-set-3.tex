@@ -1,0 +1,247 @@
+% =========================================================
+% Problem Set 3 -- Microeconomics: Imperfect Competition,
+% Factor Markets, and Market Failures (Modules 8--10,
+% Pindyck Ch. 12--18)
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Microeconomics --- Imperfect Competition, Factor Markets, and Market Failures}\\[6pt]
+  {\large Microeconomics (Modules 8--10)}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Pindyck and Rubinfeld, \textit{Microeconomics}, 9th edition, Chapters 12--18}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item In long-run equilibrium under monopolistic competition, each firm:
+  \begin{enumerate}[label=(\alph*)]
+    \item earns positive economic profit and sets price equal to marginal cost
+    \item earns zero economic profit but charges a price above marginal cost
+    \item earns positive economic profit and charges a price above marginal cost
+    \item produces exactly at the minimum of its average total cost curve
+  \end{enumerate}
+
+  \item In a Bertrand duopoly with identical products and constant marginal cost, the
+        equilibrium outcome is:
+  \begin{enumerate}[label=(\alph*)]
+    \item the same as the monopoly outcome
+    \item the same as the competitive outcome, with price equal to marginal cost
+    \item the same as the Cournot outcome
+    \item no trade at all between firms and consumers
+  \end{enumerate}
+
+  \item A pair of strategies is a Nash equilibrium if:
+  \begin{enumerate}[label=(\alph*)]
+    \item each player's strategy maximizes the \emph{joint} profit of the players
+    \item each player's strategy is the one that yields the highest possible payoff
+          regardless of the other player's choice
+    \item neither player, taking the other player's strategy as given, can obtain a
+          higher payoff by unilaterally switching strategies
+    \item the game is repeated infinitely many times
+  \end{enumerate}
+
+  \item In a competitive labor market, a profit-maximizing firm hires labor up to the
+        point where:
+  \begin{enumerate}[label=(\alph*)]
+    \item the marginal revenue product of labor equals the wage
+    \item the marginal product of labor is zero
+    \item the wage equals the price of the firm's output
+    \item the average product of labor equals the wage
+  \end{enumerate}
+
+  \item A steel factory imposes a negative external cost on downstream fishermen. In the
+        absence of any intervention, the market equilibrium:
+  \begin{enumerate}[label=(\alph*)]
+    \item produces less than the efficient output
+    \item produces more than the efficient output, because marginal social cost exceeds
+          marginal private cost
+    \item produces exactly the efficient output
+    \item produces the efficient output only if the externality is constant
+  \end{enumerate}
+
+  \item For a public good (non-rival and non-excludable), the efficient level of
+        provision satisfies:
+  \begin{enumerate}[label=(\alph*)]
+    \item each individual's marginal benefit equals marginal cost
+    \item the sum of all individuals' marginal benefits equals marginal cost
+    \item total benefit equals zero
+    \item price equals marginal cost in each separate market
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item A Cournot duopoly faces market demand $P = 100 - q_1 - q_2$. Each firm has
+        constant marginal cost $MC = 10$ and no fixed costs.
+        \begin{enumerate}[label=(\alph*)]
+          \item Derive each firm's reaction (best-response) function.
+          \item Find the Cournot equilibrium quantities, the market price, and each
+                firm's profit.
+          \item Compare with the outcome if the two firms formed a cartel (joint
+                profit-maximizing monopoly): total output, price, and total profit.
+          \item What would price, total output, and profit be if instead the firms
+                competed in prices (Bertrand)?
+        \end{enumerate}
+
+  \item Now suppose the same market ($P = 100 - q_1 - q_2$) is a Stackelberg duopoly in
+        which Firm 1 is the leader and Firm 2 the follower. The leader's marginal cost
+        is $MC_1 = 10$ and the follower's is $MC_2 = 20$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Derive the follower's reaction function.
+          \item Taking the follower's reaction into account, find the leader's
+                profit-maximizing output.
+          \item Find the follower's output, the market price, and each firm's profit.
+        \end{enumerate}
+
+  \item The demand for paper is $P = 60 - Q$ (this is also the marginal social benefit),
+        the paper industry's marginal private cost is $MPC = 10 + Q$, and each ton of
+        paper imposes a constant marginal external cost of \$6 on fisheries downstream.
+        \begin{enumerate}[label=(\alph*)]
+          \item Find the unregulated market equilibrium price and quantity.
+          \item Derive the marginal social cost and find the efficient output and the
+                corresponding price paid by buyers.
+          \item What per-unit Pigouvian tax restores the efficient output?
+          \item Compute the deadweight loss in the unregulated equilibrium.
+        \end{enumerate}
+
+  \item A city park (a public good) is consumed by two residents. Resident 1's marginal
+        benefit is $MB_1 = 20 - Q$ and Resident 2's is $MB_2 = 30 - Q$, where $Q$ is the
+        size of the park (in acres). The marginal cost of park land is constant at
+        $MC = \$40$ per acre.
+        \begin{enumerate}[label=(\alph*)]
+          \item State the efficiency condition for a public good and compute the
+                efficient park size.
+          \item Verify that at the efficient size the sum of marginal benefits equals
+                marginal cost.
+          \item How much of the park would each resident provide privately, acting
+                alone? What does this illustrate?
+        \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Free entry dissipates economic profit (the demand curve is tangent to
+ATC), but because the firm still faces a downward-sloping demand curve, price exceeds
+marginal cost and output falls short of the minimum-ATC scale (excess capacity).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} With identical products, any firm charging above marginal cost is
+undercut by its rival, so price competition drives price down to marginal cost --- the
+Bertrand paradox: two firms suffice for the competitive outcome.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} A Nash equilibrium is a set of strategies that are mutually best
+responses: given what the others are doing, no player gains from a unilateral deviation.
+It need not maximize joint payoff (e.g.\ the prisoners' dilemma).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} The marginal revenue product of labor ($MRP_L = MR \times MP_L$; in
+perfect competition $= P \times MP_L$) is the extra revenue from one more worker. Hiring
+while $MRP_L > w$ adds to profit and stops where $MRP_L = w$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Because producers and consumers ignore the external cost, market supply
+reflects only private cost, so marginal social cost exceeds marginal private cost and the
+unregulated market output exceeds the efficient output --- a deadweight loss results.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} A public good benefits everyone at once (non-rivalry), so its marginal
+social benefit is the \emph{vertical sum} of individual marginal benefits. Efficiency
+(Samuelson condition) requires $\sum_i MB_i = MC$; each user alone values it too little to
+pay, causing free-riding and underprovision.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Firm 1: $\pi_1 = (100 - q_1 - q_2 - 10)q_1$, so
+$MR_1 = 100 - 2q_1 - q_2 = 10$ and $q_1 = 45 - q_2/2$; by symmetry
+$q_2 = 45 - q_1/2$.
+(b) Solving: $q_1 = q_2 = 30$, so $Q = 60$, $P = 100 - 60 = \$40$, and each firm earns
+$(40 - 10) \times 30 = \$900$.
+(c) Cartel: $MR = 100 - 2Q = 10$ gives $Q = 45$, $P = \$55$, total profit
+$= (55 - 10) \times 45 = \$2{,}025 > \$1{,}800$ (Cournot total); each firm has an
+incentive to cheat on the cartel.
+(d) Bertrand: price is undercut to marginal cost, $P = \$10$, $Q = 90$, and each firm's
+profit is \$0.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Follower: $MR_2 = 100 - q_1 - 2q_2 = 20$, so
+$q_2 = 40 - q_1/2$.
+(b) Substitute into the leader's demand:
+$P = 100 - q_1 - (40 - q_1/2) = 60 - q_1/2$, so
+$\pi_1 = (60 - q_1/2 - 10)q_1 = (50 - q_1/2)q_1$; maximizing gives $50 - q_1 = 0$, hence
+$q_1 = 50$.
+(c) Follower: $q_2 = 40 - 25 = 15$; price $P = 100 - 50 - 15 = \$35$; profits:
+$\pi_1 = (35 - 10) \times 50 = \$1{,}250$ and $\pi_2 = (35 - 20) \times 15 = \$225$.
+The leader commits to a large output and earns more than the follower.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Unregulated: $60 - Q = 10 + Q$ gives $Q_M = 25$, $P_M = \$35$.
+(b) $MSC = MPC + MEC = 16 + Q$; efficiency: $60 - Q = 16 + Q$ gives $Q^* = 22$ and buyers
+pay $P^* = 60 - 22 = \$38$.
+(c) A Pigouvian tax equal to the marginal external cost at the efficient output, i.e.\
+\textbf{\$6 per ton}, shifts private cost to social cost and achieves $Q = 22$.
+(d) $DWL = \tfrac{1}{2} \times 6 \times (25 - 22) = \$9$ (the triangle between MSC and
+demand over the 3 excess units).
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) Efficiency requires the vertical sum of marginal benefits to equal
+marginal cost: $MB_1 + MB_2 = (20 - Q) + (30 - Q) = 50 - 2Q = 40$, so
+$Q^* = 5$ acres.
+(b) At $Q = 5$: $MB_1 = 15$, $MB_2 = 25$, and $15 + 25 = 40 = MC$. Verified.
+(c) Alone, Resident 1 would need $20 - Q = 40$ and Resident 2 would need $30 - Q = 40$;
+neither equation holds for any positive $Q$, so each buys \textbf{zero} acres: each hopes
+to free-ride on the other. This illustrates the free-rider problem --- public goods are
+underprovided by private markets, so provision typically requires collective action such
+as taxation.
+\end{ansbox}
+
+\end{document}

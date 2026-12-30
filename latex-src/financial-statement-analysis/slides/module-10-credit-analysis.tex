@@ -1,0 +1,249 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 10]{Module 10: Credit Analysis}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~9--10}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Credit Risk Framework}
+
+\begin{frame}{The Lender's Question Set}
+  \begin{itemize}
+    \item \textbf{Liquidity}: can the firm pay its bills over the next 12 months?
+    \item \textbf{Solvency}: can it carry its debt burden over the long run?
+    \item \textbf{Cash flow coverage}: does operating cash comfortably cover interest and maturities?
+    \item \textbf{Collateral and covenants}: what protections exist if things go wrong?
+    \item Credit analysis values the \textbf{downside}, not the upside --- bondholders share little in growth but bear much of failure.
+  \end{itemize}
+  \begin{block}{Contrast with Equity Analysis}
+    Investors ask about growth and returns; lenders ask about survival and repayment. Same statements, opposite emphasis.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Sources and Structure of Credit Risk}
+  \begin{itemize}
+    \item Business risk: volatile revenues and margins weaken repayment capacity.
+    \item Financial risk: leverage multiplies the volatility (Module 4).
+    \item Refinancing risk: large debt maturities concentrated in one year (the maturity ``wall'' from the debt footnote).
+    \item Off-balance-sheet exposures: leases, guarantees, pension deficits (Module 7) --- add them back before scoring.
+    \item Management risk: earnings quality problems often precede credit problems.
+  \end{itemize}
+\end{frame}
+
+\section{Liquidity Ratios}
+
+\begin{frame}{Liquidity Ratios}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item Current ratio $= \dfrac{\text{Current assets}}{\text{Current liabilities}}$.
+      \item Quick ratio $= \dfrac{\text{Cash} + \text{Marketable securities} + \text{Receivables}}{\text{Current liabilities}}$.
+      \item Defensive interval $= \dfrac{\text{Quick assets}}{\text{Daily operating expenses}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item The quick ratio excludes inventory --- the least liquid current asset.
+    \item A high ratio is not automatically good: idle cash earns little; excessive receivables may be uncollectible.
+    \item Check asset quality: a current ratio of 2 built on stale inventory is weaker than 1.4 in cash.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Two Liquidity Profiles}
+  \begin{tabular}{lcc}
+    \toprule
+    & Firm X & Firm Y \\
+    \midrule
+    Cash \& securities & \$20 & \$10 \\
+    Receivables & 40 & 50 \\
+    Inventory & 90 & 20 \\
+    Current assets & 150 & 80 \\
+    Current liabilities & 100 & 40 \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Ratios}
+    Current: X $= 1.5$, Y $= 2.0$. Quick: X $= 0.6$, Y $= 1.5$.
+  \end{block}
+  \begin{itemize}
+    \item Y looks safer on both measures despite lower total liquidity --- its current assets are \textbf{higher quality}.
+    \item Rank liquidity by composition first, size second.
+  \end{itemize}
+\end{frame}
+
+\section{Solvency and Coverage}
+
+\begin{frame}{Solvency Ratios}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item Debt/equity $= \dfrac{\text{Total debt}}{\text{Total equity}}$.
+      \item Debt-to-assets $= \dfrac{\text{Total debt}}{\text{Total assets}}$.
+      \item Long-term debt to capital $= \dfrac{\text{LT debt}}{\text{LT debt} + \text{equity}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Define ``debt'' consistently: usually interest-bearing obligations, excluding payables --- state the definition used.
+    \item Adjust for leases, guarantees, and unfunded pensions before comparing (Module 7).
+    \item High leverage is tolerable with stable cash flows (utilities) and dangerous with volatile ones (semiconductors).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Interest Coverage Ratios}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item Times interest earned $= \dfrac{\text{EBIT}}{\text{Interest expense}}$.
+      \item EBITDA coverage $= \dfrac{\text{EBITDA}}{\text{Interest expense}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Coverage below $2\times$--$3\times$ generally alarms lenders; above $6\times$--$8\times$ is comfortable.
+    \item Use \textbf{normalized} EBIT: one-off gains cannot pay interest (Module 2).
+    \item Coverage varies with the cycle --- compute it on trough-year earnings for safety.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cash-Flow-Based Coverage}
+  \begin{block}{Key Measures}
+    \begin{itemize}
+      \item CFO-to-debt $= \dfrac{\text{Operating cash flow}}{\text{Total debt}}$ (annual repayment capacity).
+      \item CFO-to-interest $= \dfrac{\text{CFO} + \text{interest paid}}{\text{Interest paid}}$.
+      \item Free cash flow coverage $= \dfrac{\text{FCF}}{\text{Interest} + \text{scheduled principal}}$.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Accrual coverage can be managed; cash rarely lies (Modules 2--3).
+    \item Rule of thumb: CFO/total debt above $40\%$--$50\%$ supports strong ratings; below $20\%$ signals stress.
+    \item Combine: high accrual coverage with weak CFO coverage is a classic pre-default signature.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Coverage Comparison}
+  EBIT \$120; interest \$40; CFO \$150; total debt \$600.
+  \begin{tabular}{lc}
+    \toprule
+    Measure & Value \\
+    \midrule
+    Times interest earned & $120/40 = 3.0\times$ \\
+    CFO / total debt & $150/600 = 25\%$ \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Accrual coverage of $3\times$ looks acceptable; cash repayment capacity of $25\%$ looks thin.
+    \item The gap suggests heavy accrual income but weak cash conversion --- examine working capital and earnings quality.
+    \item Conclusion style for a lender: not ``bad'', but \textbf{watch-list worthy} with covenants and monitoring.
+  \end{itemize}
+\end{frame}
+
+\section{Altman Z-Score}
+
+\begin{frame}{The Altman Z-Score Model}
+  \begin{block}{Original Model (Manufacturing)}
+    $Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5$
+    \begin{itemize}
+      \item $X_1 = $ working capital / total assets
+      \item $X_2 = $ retained earnings / total assets
+      \item $X_3 = $ EBIT / total assets
+      \item $X_4 = $ market equity / total liabilities
+      \item $X_5 = $ sales / total assets
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item $Z > 2.99$: safe zone; $1.81 < Z < 2.99$: grey zone; $Z < 1.81$: distress zone.
+    \item The model combines profitability, liquidity, leverage, and efficiency into one distress score.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing a Z-Score}
+  (in \$m) Working capital 60; total assets 400; retained earnings 45; EBIT 38; market equity 210; total liabilities 220; sales 500.
+  \begin{tabular}{lccc}
+    \toprule
+    Component & Ratio & Weight & Score \\
+    \midrule
+    $X_1$ & $60/400 = 0.150$ & 1.2 & 0.180 \\
+    $X_2$ & $45/400 = 0.113$ & 1.4 & 0.158 \\
+    $X_3$ & $38/400 = 0.095$ & 3.3 & 0.314 \\
+    $X_4$ & $210/220 = 0.955$ & 0.6 & 0.573 \\
+    $X_5$ & $500/400 = 1.250$ & 1.0 & 1.250 \\
+    \midrule
+    \textbf{Z} & & & \textbf{2.475} \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item $Z = 2.48$ falls in the \textbf{grey zone}: viable today, but monitor closely --- especially $X_2$ (young firm, low retained earnings).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Credit Ratings and the Lender's Conclusion}
+  \begin{itemize}
+    \item Agencies (S\&P, Moody's, Fitch) grade bonds from AAA/Aaa down to D; investment grade is BBB$-$/Baa3 and above.
+    \item Ratings correlate with the ratios covered here: leverage, coverage, CFO-to-debt, and margin stability.
+    \item Spread logic: lower rating $\Rightarrow$ higher yield demanded $\Rightarrow$ higher cost of debt (which feeds back into DuPont, Module 4).
+    \item A complete credit memo: liquidity, solvency, coverage, cash flow, Z-score, covenants, and maturity profile --- with your recommendation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Current ratio & Current assets / current liabilities \\
+    Quick ratio & Quick assets / current liabilities \\
+    Debt/equity & Interest-bearing debt / equity \\
+    Times interest earned & EBIT / interest expense \\
+    CFO-to-debt & Operating cash flow / total debt \\
+    Altman Z-score & Weighted distress-prediction composite \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Credit analysis studies the downside: liquidity for the short run, solvency and coverage for the long run.
+    \item Judge liquidity by asset composition, not just by ratio size.
+    \item Coverage on accruals can be flattering --- confirm with CFO-based measures.
+    \item The Altman Z-score condenses leverage, profitability, liquidity, and efficiency into one distress score; grey-zone firms need monitoring.
+    \item Adjust all ratios for leases, guarantees, and pensions before concluding.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    You can now move from strategy and accounting analysis (Modules 1--2) through statements, ratios, forecasts, valuation, and credit (Modules 3--10) --- the complete analytical chain.
+  \end{block}
+\end{frame}
+
+\end{document}

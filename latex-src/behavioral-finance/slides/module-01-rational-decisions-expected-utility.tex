@@ -1,0 +1,242 @@
+% =========================================================
+% Module 1: Rational Decisions and Expected Utility
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 1]{Module 1: Rational Decisions and Expected Utility}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Rationality in Decision-Making}
+
+\begin{frame}{Rational versus Irrational Decision-Making}
+  \begin{itemize}
+    \item Traditional finance assumes people are \textbf{rational}: consistent, self-interested, and utility-maximizing.
+    \item Rationality has two layers:
+      \begin{itemize}
+        \item \textbf{Normative}: how a person \emph{should} decide (the benchmark).
+        \item \textbf{Descriptive}: how people \emph{actually} decide (often different).
+      \end{itemize}
+    \item Behavioral finance asks: what happens when the two layers diverge?
+  \end{itemize}
+  \begin{alertblock}{Key Question}
+    If real investors are not perfectly rational, can markets still be efficient?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{What Does ``Rational'' Require?}
+  \begin{itemize}
+    \item \textbf{Completeness}: the decision-maker can rank all alternatives.
+    \item \textbf{Transitivity}: if $A \succ B$ and $B \succ C$, then $A \succ C$.
+    \item Choices respond to \textbf{new information} in the right direction.
+    \item Preferences are \textbf{stable} across framing and context.
+  \end{itemize}
+  \begin{block}{Why It Matters}
+    Asset-pricing models (CAPM, present value) rest on rational preferences. Violations translate directly into mispricing predictions.
+  \end{block}
+\end{frame}
+
+\section{Expected Utility Theory}
+
+\begin{frame}{Expected Utility Theory}
+  \begin{itemize}
+    \item A decision-maker facing risky outcomes maximizes
+      \[
+        EU = \sum_{i} p_i \, u(x_i)
+      \]
+      where $p_i$ are probabilities, $x_i$ are wealth outcomes, and $u(\cdot)$ is the utility function.
+    \item Only the \emph{ranking} of expected utility matters, not its level.
+    \item Compare gambles by computing $EU$ for each; choose the highest.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Expected utility theory (von Neumann and Morgenstern): preferences over risky prospects are represented by the expectation of utility over outcomes.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing Expected Utility}
+  \begin{itemize}
+    \item Utility function: $u(x) = \sqrt{x}$. Gamble G: win \$100 with $p=0.5$, win \$0 with $p=0.5$.
+    \item Expected value: $EV = 0.5(100) + 0.5(0) = \$50$.
+    \item Expected utility:
+      \[
+        EU(G) = 0.5\sqrt{100} + 0.5\sqrt{0} = 0.5(10) = 5.
+      \]
+    \item Certainty equivalent: $CE$ solves $\sqrt{CE} = 5$, so $CE = \$25$.
+  \end{itemize}
+  \begin{alertblock}{Interpretation}
+    The risk-averse investor values the gamble at \$25, well below its \$50 expected value. The gap is the price of bearing risk.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Certainty Equivalent and Risk Premium}
+  \begin{itemize}
+    \item \textbf{Certainty equivalent ($CE$)}: the sure amount that delivers the same utility as the gamble.
+    \item \textbf{Risk premium}: $RP = EV - CE$.
+    \item Risk aversion: $u$ concave $\Rightarrow$ $RP > 0$.
+    \item Risk neutrality: $u$ linear $\Rightarrow$ $RP = 0$; risk seeking: $RP < 0$.
+  \end{itemize}
+  \begin{tabular}{lccc}
+    \toprule
+    Investor & $u(x)$ & $CE$ & $RP$ \\
+    \midrule
+    Risk averse & $\sqrt{x}$ & \$25 & \$25 \\
+    Risk neutral & $x$ & \$50 & \$0 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Another Worked Example: Insurance Demand}
+  \begin{itemize}
+    \item Wealth \$100; loss \$36 occurs with $p = 0.2$. Utility $u(x)=\sqrt{x}$.
+    \item Without insurance:
+      \[
+        EU = 0.8\sqrt{100} + 0.2\sqrt{64} = 0.8(10) + 0.2(8) = 9.6.
+      \]
+      $CE = 9.6^2 = \$92.16$; expected loss $= 0.2(36) = \$7.20$.
+    \item Actuarially fair premium is \$7.20; the consumer would pay up to $100 - 92.16 = \$7.84$.
+  \end{itemize}
+  \begin{block}{Takeaway}
+    The \$0.64 difference between fair premium and maximum willingness to pay is the risk premium insurers can charge.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Graphical Intuition: Concave Utility}
+  \begin{itemize}
+    \item With $u(x)=\sqrt{x}$: $u(0)=0$, $u(25)=5$, $u(100)=10$.
+    \item Utility rises with wealth but at a \textbf{decreasing rate}: each extra dollar adds less utility than the one before.
+    \item The chord joining $u(0)$ and $u(100)$ lies \emph{below} the curve -- expected utility of the gamble is below utility of expected wealth.
+      \[
+        EU(G) = 5 < u(EV) = \sqrt{50} \approx 7.07.
+      \]
+    \item The vertical distance between $u(EV)$ and $EU$ is the risk premium in utility units.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Measuring Risk Aversion}
+  \begin{itemize}
+    \item Arrow-Pratt absolute risk aversion:
+      \[
+        ARA(x) = -\frac{u''(x)}{u'(x)}.
+      \]
+    \item Example: $u(x)=\sqrt{x}$ gives $u'(x)=\tfrac{1}{2}x^{-1/2}$, $u''(x)=-\tfrac{1}{4}x^{-3/2}$.
+      \[
+        ARA(x) = \frac{1}{2\sqrt{x}} \quad \Rightarrow \quad \text{decreasing with wealth}.
+      \]
+    \item Prediction: wealthier investors hold more risky assets -- consistent with portfolio data.
+  \end{itemize}
+  \begin{block}{Key Point}
+    Risk aversion is not aversion to uncertainty per se; it is curvature of utility over wealth.
+  \end{block}
+\end{frame}
+
+\section{Axioms and Violations}
+
+\begin{frame}{The Axioms Behind Expected Utility}
+  \begin{itemize}
+    \item \textbf{Ordering}: preferences are complete and transitive.
+    \item \textbf{Dominance}: if one prospect is better in every state, it is preferred.
+    \item \textbf{Continuity}: indifference can be established with suitable probabilities.
+    \item \textbf{Independence}: adding a common lottery to two prospects does not reverse preferences.
+  \end{itemize}
+  \begin{block}{Key Point}
+    If all axioms hold, expected utility maximization is \emph{proven} to be the rational decision rule. The empirical question is whether they hold.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Allais Paradox}
+  \begin{block}{Choice Set A}
+    \begin{itemize}
+      \item $a_1$: \$1 million for sure.
+      \item $a_2$: \$5 million with $p=0.10$; \$1 million with $p=0.89$; \$0 with $p=0.01$.
+    \end{itemize}
+    Most people choose $a_1$.
+  \end{block}
+  \begin{block}{Choice Set B}
+    \begin{itemize}
+      \item $b_1$: \$1 million with $p=0.11$; \$0 with $p=0.89$.
+      \item $b_2$: \$5 million with $p=0.10$; \$0 with $p=0.90$.
+    \end{itemize}
+    Most people choose $b_2$ -- violating the independence axiom.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Why the Allais Paradox Matters}
+  \begin{itemize}
+    \item Under independence, choosing $a_1 \succ a_2$ forces $b_1 \succ b_2$.
+    \item Common preference pattern: $a_1 \succ a_2$ but $b_2 \succ b_1$ -- an inconsistency.
+    \item Interpretation: people \textbf{overweight certainty}; the sure \$1 million looms large.
+    \item This motivates \textbf{prospect theory} (Module 4) with its probability weighting function.
+  \end{itemize}
+\end{frame}
+
+\section{Implications for Finance}
+
+\begin{frame}{Implications for Finance}
+  \begin{itemize}
+    \item Expected utility underlies portfolio selection: investors trade off mean and variance because of concave utility.
+    \item Risk premiums exist because marginal utility of wealth is decreasing.
+    \item But if utility depends on \emph{reference points} or \emph{gains and losses}, observed behavior shifts:
+      \begin{itemize}
+        \item Simultaneous purchase of lottery tickets and insurance.
+        \item Under-diversification and excess trading.
+      \end{itemize}
+  \end{itemize}
+  \begin{alertblock}{Bridge to Behavioral Finance}
+    Modules 2--4 systematically replace the rational benchmark with psychologically realistic preferences.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Rationality requires completeness, transitivity, and coherent updating; real people often violate these.
+    \item Expected utility: $EU=\sum p_i u(x_i)$; concave $u$ implies risk aversion.
+    \item Worked example: $\sqrt{\cdot}$ utility gave $CE=\$25$ for a \$50 gamble, so $RP=\$25$.
+    \item The Allais paradox shows systematic violations of the independence axiom.
+    \item These cracks in the rational benchmark motivate behavioral finance.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 2 examines how people form probability judgments -- heuristics and biases.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,204 @@
+% =========================================================
+% Insurance — Module 09
+% Social Insurance, Pensions, and Group Insurance (Ch. 16--17)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Social Insurance, Pensions, and Group Insurance}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~16--17}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Social Insurance}
+
+\begin{frame}{What Is Social Insurance?}
+  \begin{block}{Defining Principles}
+    \begin{itemize}
+      \item Coverage is \textbf{compulsory}: participation by law, not by choice.
+      \item Eligibility rests on past employment or residence; benefits are set by \textbf{statute}, not contract.
+      \item Financing is by \textbf{earmarked contributions} from workers and employers.
+      \item Redistributive element: benefits are partly related to need, not only to contributions.
+      \item Rationale: private markets fail for long-term, nondiversifiable risks (old age, mass unemployment, disability).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Social Security (OASDI)}
+  \begin{itemize}
+    \item Old-Age, Survivors, and Disability Insurance: retirement, survivors', and disability benefits.
+    \item Financed by payroll tax: $6.2\%$ employee $+\ 6.2\%$ employer on covered wages up to an annual cap.
+    \item Full retirement age: 67 for those born in 1960 or later; early (reduced) retirement at 62; delayed credits for later claims.
+    \item Annual cost-of-living adjustments (COLA) index benefits to inflation.
+    \item Long-run issue: rising old-age dependency ratio pressures the trust funds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Social Security Benefit Formula}
+  \begin{block}{Progressive Replacement Rates}
+    Average indexed monthly earnings (AIME) are converted to the primary insurance amount (PIA) with three brackets --- example brackets:
+    \[ 90\% \text{ of first } \$1{,}100 + 32\% \text{ of next } \$5{,}535 + 15\% \text{ of the remainder} \]
+  \end{block}
+  \begin{itemize}
+    \item Low earners get a high replacement rate; high earners a lower rate --- deliberate redistribution.
+    \item Benefits are adjusted for early/late retirement by statutory factors.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Unemployment Insurance}
+  \begin{itemize}
+    \item Federal-state system; benefits paid to involuntarily unemployed workers who meet earnings and job-search requirements.
+    \item Typically replaces about half of prior wages for up to 26 weeks (extended in recessions).
+    \item Financed by \textbf{payroll taxes on employers} with \textbf{experience rating}: firms whose laid-off workers claim benefits pay higher rates.
+    \item Experience rating internalizes the cost of layoffs --- an incentive for stable employment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Workers Compensation as Social Insurance}
+  \begin{itemize}
+    \item Compulsory program covering work-related injury and disease regardless of fault.
+    \item Benefits: medical care, disability income (typically about two-thirds of wages), rehabilitation, death benefits.
+    \item \textbf{Exclusive remedy}: workers comp benefits replace common-law negligence suits against the employer.
+    \item Delivered by private insurers, monopolistic state funds, or self-insurance; premiums experience rated.
+    \item No-fault design removes litigation cost and delay --- the classic trade of limited benefits for certain payment.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Pension Plans}
+
+\begin{frame}{Defined Benefit vs.\ Defined Contribution}
+  \begin{tabular}{p{0.36\textwidth}p{0.27\textwidth}p{0.27\textwidth}}
+    \toprule
+    Feature & Defined Benefit (DB) & Defined Contribution (DC) \\
+    \midrule
+    Promise & Formula-based benefit & Contributions only \\
+    Investment risk & Employer & Employee \\
+    Portability & Low & High (account balance) \\
+    Funding & Actuarial funding of liability & Employee account \\
+    Account statements & Not individual & Individual balances \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item Modern trend: from DB to DC (401(k)-type plans) shifts longevity and market risk to workers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: DB Benefit Formula}
+  \begin{block}{Setting}
+    Plan formula: $1.5\% \times$ years of service $\times$ final average salary (average of the last 3 years). Yuki retires after 30 years; final average salary \$60{,}000.
+  \end{block}
+  \begin{itemize}
+    \item Accrued replacement: $1.5\% \times 30 = 45\%$.
+    \item Annual pension: $0.45 \times 60{,}000 = \$27{,}000$ per year $= \$2{,}250$ per month.
+    \item A 10-year-career employee at \$60{,}000 would get only $15\% \times 60{,}000 = \$9{,}000$ --- DB rewards long tenure.
+    \item Compare the benefit to social security PIA and personal savings to gauge retirement readiness.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Vesting and Funding}
+  \begin{itemize}
+    \item \textbf{Vesting}: the right to employer contributions if employment ends. Minimum standards: 3-year cliff vesting, or 2--6 year graded schedule.
+    \item \textbf{Funding}: DB plans require actuarial contributions; funded status $=$ plan assets $-$ present value of promised benefits.
+    \item Underfunded plans pose risk to participants; the \textbf{PBGC} (Pension Benefit Guaranty Corporation) insures private DB benefits up to statutory caps --- a form of social insurance for pensions.
+    \item DC plans: vesting on employer contributions, immediate vesting of employee salary deferrals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: DC Plan Accumulation}
+  \begin{block}{Setting}
+    First-year salary \$50{,}000, growing $3\%$ per year. The employee contributes $10\%$ of salary; net investment return $6\%$ per year; horizon 30 years.
+  \end{block}
+  \begin{itemize}
+    \item Growing annuity future value with $C_1 = 5{,}000$, $g = 0.03$, $r = 0.06$, $n = 30$:
+    \[ FV = \frac{C_1}{r-g}\Bigl[(1+r)^n - (1+g)^n\Bigr] = \frac{5{,}000}{0.03}\bigl[1.06^{30} - 1.03^{30}\bigr] \]
+    \item $1.06^{30} \approx 5.743$; $1.03^{30} \approx 2.427$.
+    \item $FV = 166{,}667 \times 3.316 \approx \$552{,}700$.
+  \end{itemize}
+  \begin{alertblock}{Intuition}
+    Long horizons and returns dominate results --- start early, diversify, minimize fees.
+  \end{alertblock}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Group Insurance}
+
+\begin{frame}{Group vs.\ Individual Insurance}
+  \begin{itemize}
+    \item \textbf{Group insurance}: one master contract, individual certificates; written on a group (employer, union, association).
+    \item Lower per-person cost: mass marketing, simplified administration, no individual medical underwriting.
+    \item Adverse selection is controlled by \textbf{eligibility rules}, not health exams:
+      \begin{itemize}
+        \item A substantial proportion of eligible members must join (e.g., 75\% for noncontributory plans).
+        \item Benefits must not be freely chosen by each member (employee chooses among plans, not amounts).
+      \end{itemize}
+    \item Risks: discontinuity at job change; premiums rise if the group's claims deteriorate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Group Life and Group Health}
+  \begin{itemize}
+    \item \textbf{Group life}: often a multiple of salary (1--2x) paid by the employer; convertible to individual policies at group rates on termination.
+    \item \textbf{Group health}: major medical, dental, vision; plan design with deductibles and networks as in Module 6.
+    \item \textbf{Nondiscrimination rules}: benefits must not disproportionately favor highly compensated employees.
+    \item COBRA-type continuation rights let departing workers keep coverage for a period at their own cost.
+    \item Individual insurance remains essential for the self-employed and those between jobs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Social insurance: compulsory, statutory, contribution-financed, redistributive --- created where private markets fail.
+    \item OASDI: payroll tax $6.2\% + 6.2\%$, progressive PIA brackets, COLA indexation.
+    \item Unemployment insurance uses employer experience rating to internalize layoff costs.
+    \item Workers comp: no-fault, exclusive remedy, statutory benefits.
+    \item DB promises a formula benefit (worked example: $45\% \times \$60{,}000 = \$27{,}000$); DC shifts investment risk to workers (accumulation example: $\approx \$552{,}700$).
+    \item Vesting rules and the PBGC protect workers; group insurance controls adverse selection through eligibility design.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10: reinsurance, catastrophe risk, and insurer financials.
+  \end{block}
+\end{frame}
+
+\end{document}

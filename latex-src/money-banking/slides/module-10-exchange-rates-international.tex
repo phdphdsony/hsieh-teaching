@@ -1,0 +1,253 @@
+% =========================================================
+% Money and Banking - Module 10: Exchange Rates and the International Financial System
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Exchange Rates and the International Financial System}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~17--18}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Foreign Exchange Market}
+
+\begin{frame}{Quotes, Appreciation, and Depreciation}
+  \begin{itemize}
+    \item \textbf{Foreign exchange market}: the market where currencies trade; \textbf{exchange rate} $E$ = price of one currency in terms of another (e.g., dollars per euro).
+    \item \textbf{Appreciation}: a currency's value rises; \textbf{depreciation}: its value falls.
+    \item Appreciation makes exports dearer to foreigners and imports cheaper to residents.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    $E$ moves from \$1.20 per euro to \$1.25 per euro: the euro appreciates by
+    \[
+      \frac{1.25 - 1.20}{1.20} = 4.2\%
+    \]
+    The dollar's value in euro terms falls from $1/1.20$ to $1/1.25$ euros per dollar:
+    \[
+      \frac{0.800 - 0.833}{0.833} \approx -4.0\% \quad (\text{dollar depreciates})
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Law of One Price and Purchasing Power Parity}
+  \begin{block}{Theory}
+    \textbf{Law of one price}: identical goods should sell for the same price across countries once converted at the going exchange rate. Applying it to a common basket of goods gives \textbf{purchasing power parity (PPP)}:
+    \[
+      E = \frac{P_{\text{US}}}{P_{\text{UK}}}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Intuition: if goods were cheaper abroad, arbitrage (buying there, selling here) would equalize prices -- in the long run.
+    \item The \emph{Big Mac index} is a lighthearted single-good application of the same logic.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: PPP}
+  \begin{itemize}
+    \item A basket costs \$100 in the U.S.\ and 50 pounds sterling in the U.K. Then
+    \[
+      E = \frac{100}{50} = 2.0 \; \text{dollars per pound}
+    \]
+    \item U.S.\ prices rise 10\% to \$110; U.K.\ prices unchanged:
+    \[
+      E = \frac{110}{50} = 2.2 \; \text{dollars per pound} \quad (\text{dollar depreciates } 10\%)
+    \]
+  \end{itemize}
+  \begin{block}{Relative PPP}
+    \[
+      \%\Delta E = \pi^{\text{US}} - \pi^{\text{UK}}
+    \]
+    If U.S.\ inflation is 5\% and U.K.\ inflation 2\%, the dollar depreciates about $5 - 2 = 3\%$ per year.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Long-Run Determinants of Exchange Rates}
+  \begin{center}
+    \begin{tabular}{lc}
+      \toprule
+      Factor (Rise in $\dots$) & Effect on Domestic Currency's Value \\
+      \midrule
+      Domestic price level & Depreciation \\
+      Domestic tariffs and quotas & Appreciation \\
+      Preference for domestic goods & Appreciation \\
+      Domestic productivity & Appreciation \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item PPP captures only the price-level channel; tariffs, preferences, and productivity shift the curve too.
+    \item This explains why PPP \emph{fails} in the short run: prices are sticky while these other factors move.
+  \end{itemize}
+\end{frame}
+
+\section{Exchange Rates in the Short Run}
+
+\begin{frame}{The Interest Parity Condition}
+  \begin{block}{Setting: Asset Approach to the Exchange Rate}
+    Short-run exchange rates equate \emph{expected returns} on domestic and foreign deposits (their interest rates plus expected currency changes).
+  \end{block}
+  \begin{equation}
+    R^D = R^F - \frac{E^e_{t+1} - E_t}{E_t}
+    \qquad\Longleftrightarrow\qquad
+    R^D = R^F + \frac{E^e_{t+1} - E_t}{E_t}\Big|_{\text{foreign}}
+  \end{equation}
+  \begin{itemize}
+    \item Left form: the domestic rate equals the foreign rate minus the \emph{expected appreciation of the domestic currency}.
+    \item If returns differed, arbitrage would move spot $E_t$ until the expected returns equalize again.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Interest Parity with Numbers}
+  Domestic (dollar) deposit rate $R^D = 10\%$; foreign (euro) rate $R^F = 6\%$.
+  \begin{block}{Equilibrium Requirement}
+    The dollar must be expected to \emph{appreciate} by 4\% against the euro:
+    \[
+      R^D = R^F - \text{expected appreciation of } \$ \;\Rightarrow\; 10\% = 6\% - (-4\%)
+    \]
+  \end{block}
+  \begin{block}{Expected Returns Comparison}
+    \begin{center}
+      \begin{tabular}{lc}
+        \toprule
+        Deposit & Expected Return in Dollars \\
+        \midrule
+        Dollar deposit & $10\%$ \\
+        Euro deposit ($6\% + 4\%$ expected dollar appreciation) & $10\%$ \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+    Indifferent -- the parity condition holds. If investors expected only 2\% dollar appreciation, euro deposits yield $8\% < 10\%$: excess demand for dollars bids the dollar up today until parity is restored.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Shifts in the Short-Run Exchange Rate}
+  \begin{center}
+    \begin{tabular}{lc}
+      \toprule
+      Change & Effect on Domestic Currency Value \\
+      \midrule
+      Domestic interest rate $R^D \uparrow$ & Appreciation \\
+      \quad (driven by expected inflation $\uparrow$) & Depreciation \\
+      Foreign interest rate $R^F \uparrow$ & Depreciation \\
+      Expected future exchange rate $E^e \uparrow$ & Appreciation \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Subtle Point}
+    A nominal rate rise \emph{caused by} higher expected inflation predicts future depreciation, so the currency may fall despite higher rates. Separate the \emph{real} from the \emph{nominal} component of $R^D$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Why PPP Fails in the Short Run}
+  \begin{itemize}
+    \item Many goods are \textbf{nontraded} (haircuts, housing) -- arbitrage cannot equalize their prices.
+    \item Prices are \textbf{sticky}: goods prices adjust slowly, exchange rates adjust within seconds, so $E$ swings while $P$ crawls.
+    \item Define the \textbf{real exchange rate}: $E_{\text{real}} = E_{\text{nominal}} \times P^{US}/P^{F}$; it measures competitiveness, and it is far from constant.
+  \end{itemize}
+  \begin{block}{Evidence}
+    PPP describes long-run trends reasonably (especially between high-inflation economies) but short-run deviations of 20--30\% can persist for years.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Carry Trade}
+  \begin{itemize}
+    \item \textbf{Carry trade}: borrow in the low-interest currency, invest in the high-interest currency, pocket the differential \emph{if} the exchange rate stands still.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Yen rate 0.5\%, dollar rate 5\%. Borrow yen, deposit dollars: expected profit $\approx 4.5$ percentage points per year if the exchange rate does not move.
+    \[
+      \text{But a 5\% yen appreciation erases the profit entirely.}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item Interest parity says the high-yield currency should be \emph{expected} to depreciate -- on average the carry trade earns nothing after crashes.
+    \item Carry trades unwind violently in crises (``going up the escalator, down the elevator'').
+  \end{itemize}
+\end{frame}
+
+\section{Intervention and Exchange-Rate Regimes}
+
+\begin{frame}{Central-Bank Intervention in the FX Market}
+  \begin{block}{Unsterilized Intervention}
+    Central bank buys \$1B of foreign assets, paying with domestic currency:
+    \[
+      \text{Foreign assets } +\$1B, \quad \text{Monetary base } +\$1B
+      \quad\Rightarrow\quad \text{Domestic currency depreciates.}
+    \]
+  \end{block}
+  \begin{block}{Sterilized Intervention}
+    The bank simultaneously sells \$1B of domestic bonds:
+    \[
+      \text{Monetary base unchanged} \Rightarrow \text{little effect on } E_t
+    \]
+    unless expected future exchange rates shift (imperfect asset substitutability).
+  \end{block}
+  \begin{itemize}
+    \item Only \emph{unsterilized} intervention reliably moves spot rates, because it changes money and interest rates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exchange-Rate Regimes}
+  \begin{itemize}
+    \item \textbf{Floating regime}: the market sets the rate; monetary policy is free -- the dominant regime among large economies.
+    \item \textbf{Fixed regime}: the central bank pegs the rate, buying or selling reserves to defend the peg; monetary policy is sacrificed to the peg.
+    \item \textbf{Currency board}: full backing of the currency by foreign reserves; a hard peg (e.g., Hong Kong).
+    \item \textbf{Capital controls}: restrictions on cross-border flows can sustain pegs but invite evasion and distortion.
+  \end{itemize}
+  \begin{alertblock}{The Impossible Trinity}
+    A country can achieve at most two of: fixed exchange rate, free capital mobility, independent monetary policy.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Exchange rates price currencies; appreciation and depreciation reshape trade competitiveness in both directions.
+    \item Long run: purchasing power parity ties $E$ to relative prices; tariffs, preferences, and productivity shift the anchor.
+    \item Short run: the interest parity condition equates expected returns across currency deposits; domestic rates, foreign rates, and expected future rates move the spot rate.
+    \item Only unsterilized intervention reliably moves exchange rates; regimes trade monetary-policy independence against exchange-rate stability -- the impossible trinity.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    These ten modules trace money from its functions, through interest rates and asset pricing, to banks, central banking, and the open economy -- the complete Mishkin toolkit for Money and Banking.
+  \end{block}
+\end{frame}
+
+\end{document}

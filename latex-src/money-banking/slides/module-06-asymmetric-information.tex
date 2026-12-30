@@ -1,0 +1,231 @@
+% =========================================================
+% Money and Banking - Module 6: Asymmetric Information and Financial Structure
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Asymmetric Information and the Financial System}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~8}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Basic Facts about Financial Structure}
+
+\begin{frame}{Eight Facts about Financial Structure Around the World}
+  \begin{enumerate}
+    \item Stocks are not the most important source of external finance.
+    \item Issuing marketable debt and equity is not the primary way firms finance operations.
+    \item Indirect finance is many times more important than direct finance.
+    \item Banks are the most important source of external funds.
+    \item Financial systems are among the most heavily regulated sectors.
+    \item Only large, well-established firms have easy access to securities markets.
+    \item Collateral is a prevalent feature of debt contracts.
+    \item Debt contracts are complicated legal documents with restrictive covenants.
+  \end{enumerate}
+  \begin{alertblock}{The Task}
+    A good theory of the financial system must explain \emph{all} of these patterns. The keys: transaction costs, risk sharing, and asymmetric information.
+  \end{alertblock}
+\end{frame}
+
+\section{Transaction Costs and Risk Sharing}
+
+\begin{frame}{Transaction Costs and Economies of Scale}
+  \begin{itemize}
+    \item Transaction costs (brokerage fees, legal costs, screening time) block many savers from lending directly.
+    \item Intermediaries exploit \textbf{economies of scale}: one large transaction instead of thousands of small ones.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Buying \$10{,}000 of one bond costs a household a 2\% commission:
+    \[
+      10{,}000 \times 0.02 = \$200 \quad (\$0.20 \text{ per } \$1{,}000)
+    \]
+    An intermediary pooling 1{,}000 such households buys \$10 million at a 0.2\% institutional rate:
+    \[
+      10{,}000{,}000 \times 0.002 = \$20{,}000 \Rightarrow \$20 \text{ per household}
+    \]
+    Costs per saver fall by \textbf{90\%}.
+  \end{block}
+  \begin{itemize}
+    \item Expertise (legal departments, screening software) is another ``technology'' whose fixed cost is shared.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Risk Sharing: Asset Transformation}
+  \begin{itemize}
+    \item Intermediaries create and sell assets with low risk (deposits) and acquire assets with higher risk (loans) -- \textbf{asset transformation}.
+    \item \textbf{Diversification}: pooling many small, imperfectly correlated investments lowers overall risk.
+    \item \textbf{Pooling}: many small savers together can fund one large, indivisible project.
+  \end{itemize}
+  \begin{block}{Worked Example}
+    Ten investors each hold \$10{,}000; a project needs \$100{,}000 and pays \$120{,}000 or \$80{,}000 with equal probability.
+    \[
+      \text{Expected payoff per investor} = \tfrac{1}{2}(12{,}000) + \tfrac{1}{2}(8{,}000) = \$10{,}000
+    \]
+    Through an intermediary fund, each investor can instead hold small fractions of \emph{many} projects -- same expected return, much lower risk through diversification.
+  \end{block}
+\end{frame}
+
+\section{Adverse Selection}
+
+\begin{frame}{The Lemons Problem}
+  \begin{block}{Akerlof's Market for Lemons}
+    Buyers cannot tell quality before purchase; sellers can. Prices pool good and bad quality, driving the good out of the market.
+  \end{block}
+  \begin{block}{Worked Example: Used Cars}
+    Good cars worth \$100{,}000, lemons worth \$50{,}000; half of each on the market. Buyers offer the average value:
+    \[
+      0.5 \times 100{,}000 + 0.5 \times 50{,}000 = \$75{,}000
+    \]
+    At \$75{,}000, owners of good cars withdraw them $\Rightarrow$ only lemons trade $\Rightarrow$ market collapses.
+  \end{block}
+  \begin{itemize}
+    \item The same unraveling occurs when investors cannot distinguish good from bad firms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Adverse Selection in Securities Markets}
+  \begin{itemize}
+    \item If investors cannot tell good firms from lemons, they price \emph{all} new stock conservatively: good firms get too low a price and refuse to issue $\Rightarrow$ mostly bad firms issue -- and investors know it.
+    \item Hence the \textbf{pecking order}: firms prefer (1) internal funds, (2) debt, (3) new equity -- issuing equity signals ``we think our shares are overpriced.''
+    \item Only \emph{large, well-established} firms with long public track records can sell securities at fair prices (fact 6).
+  \end{itemize}
+  \begin{alertblock}{Explains Fact 1 and Fact 3}
+    Stocks are a minor external-finance source, and intermediaries dominate: banks \emph{screen} borrowers before lending, resolving the information gap that public investors cannot.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tools to Solve Adverse Selection}
+  \begin{itemize}
+    \item \textbf{Private production and sale of information}: rating agencies, analyst reports -- but a \emph{free-rider problem} undermines it (everyone uses the same information, so no one pays).
+    \item \textbf{Government regulation}: disclosure requirements, accounting standards, and enforcement -- reduces but never eliminates the information gap (facts 5).
+    \item \textbf{Financial intermediation}: banks collect deposits from many savers and lend to firms they can screen locally and repeatedly -- avoiding free-riding (fact 4).
+    \item \textbf{Collateral and net worth}: a pledge of assets reduces the lender's loss if the borrower defaults, weakening the incentive to misrepresent (fact 7).
+  \end{itemize}
+\end{frame}
+
+\section{Moral Hazard}
+
+\begin{frame}{Moral Hazard in Equity Contracts: Principal--Agent Problem}
+  \begin{itemize}
+    \item \textbf{Moral hazard}: after the contract, borrowers (agents) may act in their own interest rather than the lender's (principal's).
+    \item \textbf{Principal--agent problem}: managers controlling firms owned by shareholders may pursue perks, empire-building, or shirking instead of profit maximization.
+    \item Example: a manager spends company funds on a private jet -- expected profits fall, but outside shareholders cannot easily monitor the spending.
+  \end{itemize}
+  \begin{alertblock}{Why This Hurts Equity Finance}
+    If shareholders cannot verify managerial effort, they demand compensation for hidden action -- or simply refuse to hold equity. This is a second reason stocks are a minor external-finance source.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tools to Solve Moral Hazard in Equity}
+  \begin{itemize}
+    \item \textbf{Information production and monitoring}: regular audits and reporting; but free-riding and privacy of firms limit this.
+    \item \textbf{Government regulation}: securities laws, accounting rules, criminal penalties for fraud.
+    \item \textbf{Financial intermediation}: venture capitalists use staged financing and board seats to monitor investees.
+    \item \textbf{Debt contracts}: a fixed payment promise means the lender needs to verify less -- debt becomes the contract of choice (fact 8).
+  \end{itemize}
+  \begin{block}{Key Insight}
+    Debt requires monitoring only in default states; equity requires continuous monitoring. Debt economizes on \textbf{costly state verification}.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Debt Contracts and Risk-Shifting Incentives}
+  A bank lends \$100{,}000 at 8\% (repayment \$108{,}000). The borrower chooses a project:
+  \begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      Project & Payoff & Probability \\
+      \midrule
+      Safe & \$108{,}000 for sure & 1.0 \\
+      Risky & \$130{,}000 or \$60{,}000 & 0.5 / 0.5 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Payoff Comparison}
+    \[
+      \text{Lender: safe } = \$108{,}000; \quad
+      \text{risky } = 0.5(108{,}000) + 0.5(60{,}000) = \$84{,}000
+    \]
+    The borrower keeps all upside above \$108{,}000 and bears limited downside -- so the borrower \emph{prefers} risky, the lender prefers safe.
+  \end{block}
+  \begin{itemize}
+    \item Hence \textbf{restrictive covenants} (limits on borrower risk-taking) and \textbf{collateral} (loss if default) restore incentives.
+  \end{itemize}
+\end{frame}
+
+\section{Financial Crises}
+
+\begin{frame}{Anatomy of a Financial Crisis}
+  \begin{enumerate}
+    \item \textbf{Stage 1 -- Boom}: credit expansion and asset-price euphoria; rising leverage and risk-taking.
+    \item \textbf{Stage 2 -- Crisis}: a shock (asset-price collapse, rising uncertainty, bank failures) worsens \emph{adverse selection and moral hazard} $\Rightarrow$ lending freezes, deleveraging, deep recession.
+    \item \textbf{Stage 3 -- Debt deflation}: falling prices raise real debt burdens, worsening borrowers' net worth and extending the downturn.
+  \end{enumerate}
+  \begin{alertblock}{The Asymmetric-Information Lens}
+    Every crisis is, at bottom, a collapse in the mechanisms that solve information problems: collateral values fall, screening fails, and trust evaporates.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Case Study: The 2008 Crisis}
+  \begin{itemize}
+    \item Housing boom and subprime mortgages funded through securitization; rating inflation weakened screening.
+    \item House prices turned down $\Rightarrow$ collateral values collapsed $\Rightarrow$ defaults surged.
+    \item Shadow banks (investment banks, money market funds) suffered runs; credit spreads spiked.
+    \item Governments and central banks responded with liquidity support, bank rescues, and stimulus.
+  \end{itemize}
+  \begin{block}{Policy Lesson}
+    Regulation aims to preserve the information mechanisms of finance -- but poorly designed safety nets can themselves create moral hazard (the next module's topic on bank management).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Intermediaries exist because they economize on transaction costs (economies of scale) and transform risk (diversification, pooling).
+    \item Adverse selection (lemons) explains the dominance of intermediated finance, the pecking order of financing, and why only large firms issue securities.
+    \item Moral hazard (principal--agent) explains restrictive covenants, collateral, monitoring, and the prevalence of debt contracts.
+    \item Financial crises are intensifications of asymmetric-information problems -- credit booms followed by collapses in screening and trust.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 7 turns to the intermediary at the center of the system: how banks manage liquidity, credit, capital, and interest-rate risk (Mishkin Ch.~9).
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,284 @@
+% =========================================================
+% Module 9: Retirement and Estate Planning
+% Financial Planning and Practice -- Gitman, Joehnk, and Billingsley, 14th ed., Ch. 13-14
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Retirement and Estate Planning}
+\subtitle{Financial Planning and Practice \\ Gitman, Joehnk, and Billingsley, 14th ed., Ch.~13--14}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Retirement Needs Analysis}
+
+\begin{frame}{Retirement Planning: Start Early}
+  \begin{itemize}
+    \item Retirement is the \textbf{largest single funding project} in personal finance: decades of living expenses without wage income.
+    \item Three forces shape the problem:
+      \begin{itemize}
+        \item \textbf{Longevity}: retire at 65, plan for 25+ years of spending.
+        \item \textbf{Inflation}: \$50{,}000 today at $2\%$ is $\$50{,}000 \times (1.02)^{30} \approx \$90{,}600$ in 30 years.
+        \item \textbf{Compounding}: savings started early need a \emph{fraction} of the annual contributions needed when started late.
+      \end{itemize}
+    \item The savings habit matters more than investment genius: automate contributions, raise them with every raise.
+    \item Sources of retirement income: social insurance or public pensions, \textbf{employer plans}, and \textbf{personal savings} --- build all three deliberately.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Step 1: Estimate the Retirement Nest Egg}
+  \begin{block}{The Needs Calculation in Three Steps}
+    \begin{enumerate}
+      \item \textbf{Express today's retirement spending need} (about $70\%$--$80\%$ of pre-retirement expenses --- work costs disappear).
+      \item \textbf{Inflate it to retirement date}: multiply by $(1+\pi)^{N}$.
+      \item \textbf{Convert to a lump sum}: the present value at retirement of the annual spending stream over the retirement horizon, discounted at a conservative real return.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item Then compute the \textbf{gap}: nest egg needed, minus public pension value and existing savings.
+    \item Finally, translate the gap into a \textbf{savings annuity}: the annual contribution that fills it by retirement.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Full Needs Calculation}
+  \textbf{Facts}: age 35, retire at 65 ($N=30$ years), plan 25 years of retirement, today's need \$50{,}000/year, inflation $2\%$, real return $4\%$ during retirement, contributions earn $7\%$.
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Need at retirement}
+      \begin{itemize}
+        \item $50{,}000 \times (1.02)^{30} = 50{,}000 \times 1.8114 \approx \$90{,}568$/yr
+        \item 25-year annuity factor at $4\%$: $15.62$
+        \item Nest egg: $90{,}568 \times 15.62 \approx \$1.41$M
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{Required annual saving}
+      \begin{itemize}
+        \item FV annuity factor, 30 years at $7\%$: $94.46$
+        \item $PMT = 1{,}414{,}900 / 94.46 \approx \$15{,}000$/yr
+        \item About $20\%$ of a \$75{,}000 salary --- demanding, which is exactly the point.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{Start Age Matters}
+    Starting at 25 instead of 35 gives 40 contribution years: $PMT \approx 1{,}414{,}900 / 199.6 \approx \$7{,}100$/yr. Ten years of delay \emph{doubles} the required saving.
+  \end{alertblock}
+\end{frame}
+
+\section{Building Retirement Wealth}
+
+\begin{frame}{The Power of Compound Growth}
+  \begin{itemize}
+    \item Compound growth has three levers: \textbf{amount}, \textbf{rate}, and above all \textbf{time}.
+    \item The \textbf{order of the savings calendar} is decisive: dollars invested early do the most doublings.
+    \item Keep contributions \textbf{automatic and increasing} --- a fixed percentage of salary that rises with raises.
+    \item Never interrupt compounding: cashing out a retirement account to buy a car destroys not just the balance but every future doubling it would have earned.
+  \end{itemize}
+  \begin{block}{Doubling Intuition (Rule of 72)}
+    At $7\%$, money doubles roughly every $72/7 \approx 10$ years: a dollar saved at 35 doubles 3 times by 65; a dollar saved at 55 barely doubles once.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Ana versus Ben}
+  \textbf{Both earn $8\%$; contributions of \$3{,}000 per year.}
+  \begin{columns}
+    \begin{column}{0.46\textwidth}
+      \textbf{Ana: saves ages 25--35, then stops}
+      \begin{itemize}
+        \item Value at 35: $3{,}000 \times \frac{(1.08)^{10}-1}{0.08} = 3{,}000 \times 14.49 \approx \$43{,}460$
+        \item Grows untouched for 30 years: $43{,}460 \times (1.08)^{30} = 43{,}460 \times 10.06 \approx \$437{,}300$
+        \item \textbf{Contributed: \$30{,}000}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Ben: saves ages 35--65, 30 years}
+      \begin{itemize}
+        \item $3{,}000 \times \frac{(1.08)^{30}-1}{0.08} = 3{,}000 \times 113.28 \approx \$339{,}850$
+        \item \textbf{Contributed: \$90{,}000}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{alertblock}{The Lesson}
+    Ana contributes one-third of Ben's cash and finishes with \textbf{\$97{,}000 more}. Ten early years of compounding outweigh twenty late ones. Message to every student: open the account \emph{now}, even small.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Pensions versus Self-Directed Accounts}
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \textbf{Defined-benefit (DB) pensions}
+      \begin{itemize}
+        \item Employer promises a formula-based benefit (e.g.\ $70\%$ of final salary).
+        \item Employer bears the investment risk.
+        \item Value depends on \emph{employer solvency} and your tenure.
+        \item Disappearing in the private sector.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Defined-contribution (DC) / self-directed}
+      \begin{itemize}
+        \item Contributions are fixed; \emph{you} choose investments.
+        \item You bear market risk --- allocation is your decision (Module 8).
+        \item Portable between employers.
+        \item The dominant model worldwide.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Employer matching} is an immediate $50\%$--$100\%$ return --- capture the full match before any other investment.
+    \item Track your DB entitlements when changing jobs; small early pensions are easy to forget.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Types of Retirement Plans (Overview)}
+  \begin{itemize}
+    \item \textbf{Occupational plans}: employer-sponsored, often with matching contributions; contributions frequently tax-deductible, investment growth tax-deferred (jurisdiction-specific names differ).
+    \item \textbf{Personal retirement accounts}: individual, tax-advantaged saving --- deferred or exempt models (Module 3's rate-arbitrage choice applies).
+    \item \textbf{Government schemes}: base pensions with contribution records --- understand \emph{your projected entitlement} and the earliest claiming age.
+    \item \textbf{Annuities as top-up}: convert part of the nest egg into lifetime income to cover basic living costs (Module 6).
+  \end{itemize}
+  \begin{block}{Generic Priority Order}
+    (1) employer match, (2) sheltered accounts to their cap, (3) additional taxable investing --- with the specific order adapted to local tax rules.
+  \end{block}
+\end{frame}
+
+\section{Withdrawal Strategies}
+
+\begin{frame}{Withdrawal Strategies and the 4\% Rule}
+  \begin{itemize}
+    \item The question flips at retirement: from ``how much to accumulate'' to ``\textbf{how much can I withdraw without running out}''.
+    \item \textbf{The 4\% guideline}: initial withdrawals of about $4\%$ of the portfolio, then adjusted for inflation, historically survive most 30-year retirements.
+      \begin{equation*}
+        \text{Portfolio needed} \approx \frac{\text{annual spending}}{0.04} = 25 \times \text{annual spending}
+      \end{equation*}
+      For the worked example family: $25 \times \$90{,}600 \approx \$2.27$M --- far above the annuity-based \$1.41M, showing this rule builds in a large safety margin.
+    \item \textbf{Sensible refinements}: withdraw $3.5\%$ in the first years; spend from bonds in bear markets; delay public pension claims to raise the base.
+  \end{itemize}
+  \begin{alertblock}{Sequence-of-Returns Risk}
+    Big losses \emph{just after retiring} are the lethal scenario: withdrawals then crystallize losses. Holding 1--2 years of spending in cash (Module 8) is the standard defense.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Annuities in Retirement}
+  \begin{itemize}
+    \item An annuity converts part of the nest egg into \textbf{guaranteed lifetime income} --- insuring against longevity, just as life insurance insures against early death.
+    \item \textbf{Design the income floor}: cover essential expenses from guaranteed sources (public pension + annuity); let investment withdrawals fund the flexible wants.
+    \item \textbf{Options and prices}: life-only pays most; joint-and-survivor protects a spouse; inflation-indexed options pay less per dollar.
+    \item \textbf{Costs of annuitizing}: loss of liquidity and of bequest; insurer credit risk (choose strong carriers, spread across insurers where limits exist).
+    \item A common pattern: annuitize $30\%$--$50\%$ of the portfolio for essentials, keep the rest invested for inflation protection and legacy.
+  \end{itemize}
+\end{frame}
+
+\section{Estate Planning}
+
+\begin{frame}{Estate Planning: Why It Matters}
+  \begin{block}{Estate Planning}
+    Arranging your affairs so that, on incapacity or death, your assets transfer as you intend, with minimal cost, delay, and family conflict.
+  \end{block}
+  \begin{itemize}
+    \item Without planning, \textbf{default law} decides who inherits --- often not whom you would have chosen, and courts take time and fees.
+    \item Everyone needs a basic set of documents; complexity scales with family structure and wealth:
+      \begin{itemize}
+        \item A \textbf{will}.
+        \item \textbf{Beneficiary designations} on accounts and insurance.
+        \item \textbf{Powers of attorney} for finances and healthcare.
+        \item \textbf{Advance medical directive} (living will).
+      \end{itemize}
+    \item Estate planning is also \textbf{liquidity planning}: taxes, debts, and expenses come due in cash while assets may be illiquid.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Wills and Intestacy}
+  \begin{itemize}
+    \item The \textbf{will} directs distribution of probate assets, names an \textbf{executor}, and (for parents) appoints \textbf{guardians for minor children} --- often the single most important clause.
+    \item \textbf{Dying intestate} (without a will): statutory formulas split the estate among relatives; unmarried partners may receive nothing; courts choose guardians.
+    \item \textbf{Probate}: court-supervised validation of the will; public, slow, and fee-generating --- one reason households use the tools on the next slide.
+    \item \textbf{Good practice}: review the will every 3--5 years and after marriage, divorce, births, deaths, or cross-border moves.
+    \item Requirements are formal (signature, witnesses, capacity) --- a home-made will that fails formalities equals no will.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Trusts, Beneficiaries, and Powers of Attorney}
+  \begin{itemize}
+    \item \textbf{Trusts}: a trustee holds assets for beneficiaries under written terms --- useful for minors (staged distributions), spendthrift protection, privacy, and avoiding probate.
+    \item \textbf{Revocable living trust}: you keep control during life; assets pass without probate at death --- must actually be \emph{funded} (retitled assets) to work.
+    \item \textbf{Beneficiary designations override the will}: retirement accounts and life insurance pass by contract --- outdated ex-spouse designations are a classic disaster; audit them after every life event.
+    \item \textbf{Joint ownership} with survivorship passes property automatically --- powerful and occasionally unintended.
+    \item \textbf{Durable power of attorney} (finances) and \textbf{healthcare proxy}: they act if you cannot --- incapacity planning matters even more than death planning for a prolonged illness.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Estate Liquidity}
+  \textbf{Facts}: estate \$900{,}000, composed of a home \$300{,}000, investments \$200{,}000, and a private business stake \$400{,}000. Settlement costs and taxes are estimated at \$120{,}000, due within 12 months; heirs need no cash from the business.
+  \begin{columns}
+    \column{0.46\textwidth}
+      \textbf{Without liquidity planning}
+      \begin{itemize}
+        \item Cash sources: investments \$200{,}000.
+        \item Costs paid, but heirs may be forced to sell or borrow against the business stake at a discount.
+      \end{itemize}
+    \column{0.46\textwidth}
+      \textbf{With a \$150{,}000 life insurance policy payable to the estate}
+      \begin{itemize}
+        \item Proceeds are cash \emph{at death}, typically free of income tax to heirs.
+        \item Business stays intact; costs and a family buffer are covered.
+      \end{itemize}
+  \end{columns}
+  \begin{alertblock}{Principle}
+    Plan the estate in three columns: what heirs should \emph{get}, what must be \emph{paid}, and \emph{when cash is needed} --- then match instruments to each.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}[shrink=10]{Summary}
+  \begin{itemize}
+    \item Size retirement needs explicitly: the example family needed about \textbf{\$1.41M}, requiring roughly \textbf{\$15{,}000/year} from age 35 --- or \$7{,}100/year from 25.
+    \item \textbf{Time beats amount}: Ana's \$30{,}000 of early contributions beat Ben's \$90{,}000 of late ones by \$97{,}000.
+    \item Capture \textbf{employer matches}; DC-plan investment risk and control are yours (Module 8).
+    \item At withdrawal, manage \textbf{sequence-of-returns risk}: cash reserves, conservative initial rates (about 4\% guideline), and an annuity-backed income floor.
+    \item Complete the basic estate set --- \textbf{will, beneficiary designations, powers of attorney, directive} --- and plan \textbf{liquidity} so heirs never sell the family business at a fire-sale price.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 10 closes the course with the largest purchases: rent versus buy, mortgage amortization, affordability, and the car purchase decision.
+  \end{block}
+\end{frame}
+
+\end{document}

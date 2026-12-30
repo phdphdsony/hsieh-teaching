@@ -1,0 +1,258 @@
+% =========================================================
+% Money and Banking - Module 1: Money and the Financial System
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 1]{Module 1: Money and the Financial System}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~1--3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Why Study Money, Banking, and Financial Markets?}
+
+\begin{frame}{Why Study Financial Markets?}
+  \begin{itemize}
+    \item \textbf{Bond market and interest rates}: interest rates affect decisions to borrow, save, and invest; mortgage rates shape the housing market.
+    \item \textbf{Stock market}: a place where people can get rich -- or poor -- quickly; swings in stock prices affect wealth and spending.
+    \item \textbf{Foreign exchange market}: exchange rates determine the cost of imports and the competitiveness of exports.
+  \end{itemize}
+  \begin{block}{Common Thread}
+    All three markets channel funds from savers to borrowers and transmit shocks to the whole economy.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Why Study Banking, Financial Institutions, and Money?}
+  \begin{itemize}
+    \item \textbf{Banks}: financial institutions that accept deposits and make loans; the largest financial intermediaries.
+    \item \textbf{Financial innovation}: e-finance, securitization, and fintech reshape how the system works.
+    \item \textbf{Monetary policy}: central-bank decisions about interest rates and money growth affect employment, output, and inflation.
+    \item \textbf{Money and business cycles}: money growth appears closely related to economic activity.
+    \item \textbf{Money and inflation}: sustained inflation is strongly associated with high money-supply growth.
+  \end{itemize}
+\end{frame}
+
+\section{The Structure of the Financial System}
+
+\begin{frame}{The Basic Function of Financial Markets}
+  \begin{itemize}
+    \item Financial markets \textbf{channel funds} from economic agents who have saved a surplus (lender-savers) to those who have a shortage (borrower-spenders).
+    \item \textbf{Direct finance}: borrowers borrow directly from lenders by selling them securities (bonds, stocks).
+    \item \textbf{Indirect finance}: funds flow through a \emph{financial intermediary} that borrows from savers and then lends to borrowers.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    Direct finance: Lenders $\longrightarrow$ Borrowers. \quad Indirect finance: Lenders $\longrightarrow$ Intermediary $\longrightarrow$ Borrowers.
+  \end{alertblock}
+  \begin{itemize}
+    \item The system improves \textbf{economic efficiency}: funds move to their most productive uses, and savers can consume later instead of storing goods.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Structure of Financial Markets}
+  \begin{itemize}
+    \item \textbf{Debt vs.\ equity markets}: debt instruments (bonds, loans) promise fixed payments; equity (stocks) gives ownership and dividends.
+    \item \textbf{Primary vs.\ secondary markets}: new issues are sold in the primary market; previously issued securities are traded in secondary markets.
+    \item \textbf{Exchanges vs.\ over-the-counter markets}: organized auctions (NYSE) vs.\ dealer networks (NASDAQ).
+    \item \textbf{Money vs.\ capital markets}: short-term debt instruments (less than one year) vs.\ longer-term debt and equity.
+  \end{itemize}
+  \begin{block}{Why Secondary Markets Matter}
+    They provide liquidity and price information, making primary-market securities easier to sell in the first place.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Financial Intermediaries: Types and Role}
+  \begin{itemize}
+    \item \textbf{Depository institutions}: commercial banks, thrifts (savings and loan associations, mutual savings banks), credit unions.
+    \item \textbf{Contractual savings institutions}: insurance companies, pension funds.
+    \item \textbf{Investment intermediaries}: finance companies, mutual funds, hedge funds, investment banks.
+  \end{itemize}
+  \begin{block}{Core Function}
+    Intermediaries \emph{asset-transform}: they issue their own liabilities (deposits, insurance policies) and acquire borrowers' liabilities (loans, bonds).
+  \end{block}
+  \begin{itemize}
+    \item Intermediaries lower transaction costs and reduce exposure to risk through diversification.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Economic Analysis of Financial Structure: Eight Facts}
+  \begin{itemize}
+    \item Stocks are \emph{not} the most important source of external finance for businesses.
+    \item Issuing marketable debt and equity is not the main way firms finance their operations.
+    \item Indirect finance is many times more important than direct finance.
+    \item Banks are the most important source of external funds for financing businesses.
+    \item Financial systems are among the most heavily regulated sectors of the economy.
+    \item Only large, well-established corporations have easy access to securities markets.
+    \item Collateral is a prevalent feature of debt contracts.
+    \item Debt contracts are typically complicated legal documents with restrictive covenants.
+  \end{itemize}
+  \begin{alertblock}{The Puzzle}
+    Why do intermediaries and debt dominate? The answer -- \emph{transaction costs and asymmetric information} -- comes in Module 6.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Why Small Firms Do Not Issue Securities}
+  \begin{itemize}
+    \item Suppose fixed flotation costs (legal, underwriting, disclosure) for a bond issue are \$200{,}000.
+  \end{itemize}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Small Firm: \$1{,}000{,}000 Issue}
+      \[
+        \frac{200{,}000}{1{,}000{,}000} = 20\% \text{ of proceeds}
+      \]
+      \$200{,}000 costs per \$1 million raised.
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Large Firm: \$50{,}000{,}000 Issue}
+      \[
+        \frac{200{,}000}{50{,}000{,}000} = 0.4\% \text{ of proceeds}
+      \]
+      Fixed costs are spread over a huge issue.
+    \end{block}
+  \end{columns}
+  \begin{itemize}
+    \item A bank loan, by contrast, spreads screening costs over \emph{many} small savers -- this \textbf{economies-of-scale} argument explains why indirect finance dominates for small borrowers.
+  \end{itemize}
+\end{frame}
+
+\section{Money and the Monetary Aggregates}
+
+\begin{frame}{The Meaning of Money and Its Functions}
+  \begin{block}{Definition}
+    \textbf{Money} (money supply): anything that is generally accepted as payment for goods and services or in the repayment of debts. \emph{Money is not the same as wealth or income.}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Medium of exchange}: avoids the double coincidence of wants required by barter; lowers transaction costs.
+    \item \textbf{Unit of account}: provides a common measure of value for quoting prices and recording debts.
+    \item \textbf{Store of value}: carries purchasing power from the present into the future; money is the most \emph{liquid} asset, though it loses to inflation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Barter versus Money Economy}
+  \begin{itemize}
+    \item In a barter economy with $N$ goods, every pair needs its own relative price.
+  \end{itemize}
+  \begin{equation}
+    \text{Number of relative prices} = \frac{N(N-1)}{2}
+  \end{equation}
+  \begin{block}{Numerical Comparison}
+    With $N = 1{,}000$ goods:
+    \[
+      \frac{1{,}000 \times 999}{2} = 499{,}500 \text{ relative prices}
+    \]
+    In a money economy only $N = 1{,}000$ prices are needed -- one money price per good.
+  \end{block}
+  \begin{itemize}
+    \item A single \textbf{unit of account} therefore saves an enormous amount of pricing and bargaining cost.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evolution of the Payments System}
+  \begin{enumerate}
+    \item \textbf{Commodity money}: valuable, easily standardized, divisible commodities (gold, silver).
+    \item \textbf{Fiat money}: paper currency with little intrinsic value, accepted as a government decree.
+    \item \textbf{Checks}: instructions to transfer deposits -- reduce currency transport costs.
+    \item \textbf{Electronic payment}: direct debit, automated clearinghouses, credit and debit cards.
+    \item \textbf{E-money (electronic money)}: stored-value cards and digital wallets; mobile payments.
+  \end{enumerate}
+  \begin{itemize}
+    \item Each stage lowers transaction costs; money evolves toward ever-cheaper forms of payment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Measuring Money: The Monetary Aggregates}
+  \begin{block}{M1 (most liquid assets)}
+    Currency in the hands of the public, travelers' checks, checkable deposits (demand deposits plus other checkable deposits).
+  \end{block}
+  \begin{block}{M2}
+    M1 \emph{plus} savings deposits (including money market deposit accounts), small-denomination time deposits (certificates of deposit under \$100{,}000), and retail money market mutual fund balances.
+  \end{block}
+  \begin{itemize}
+    \item Items are ranked by \textbf{liquidity}: M1 contains the most liquid assets; M2 adds slightly less liquid assets.
+    \item Different aggregates usually move together over long horizons -- but not always in the short run.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Classifying Assets into M1 and M2}
+  Classify each item: \textbf{currency in your wallet}; \textbf{a savings account}; \textbf{stocks in a brokerage account}; \textbf{a money market mutual fund balance}; \textbf{your credit card limit}.
+  \begin{block}{Solutions}
+    \begin{tabular}{ll}
+      \toprule
+      Item & Classification \\
+      \midrule
+      Currency in wallet & M1 and M2 \\
+      Savings account & M2 only \\
+      Stocks & Neither (not a means of payment) \\
+      Retail money market fund & M2 only \\
+      Credit card limit & Neither (it is debt, not money) \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{alertblock}{Common Mistake}
+    Credit is \emph{not} money: a credit card creates a liability, while money is an asset generally accepted in payment.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{How Reliable Are the Monetary Aggregates?}
+  \begin{itemize}
+    \item M1 and M2 can give \textbf{conflicting short-run signals}: one may rise while the other falls.
+    \item Data are revised: initial estimates of money growth can differ substantially from final figures.
+    \item Economies keep \emph{changing} what counts as money (new payment technologies, sweeping accounts).
+  \end{itemize}
+  \begin{block}{Practical Consequence}
+    Central banks watch the aggregates as useful guides, but no longer rely on a single aggregate as a strict intermediate target.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Financial markets and banks channel funds from savers to borrowers, affecting interest rates, stock prices, and exchange rates.
+    \item Indirect finance through intermediaries dominates, because intermediaries economize on transaction costs and mitigate information problems.
+    \item Money serves as a medium of exchange, a unit of account, and a store of value; M1 and M2 measure it with different liquidity cut-offs.
+    \item Money growth is linked to inflation and the business cycle -- the themes of the rest of this course.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 2 turns to \emph{interest rates}: present value, yield to maturity, and the distinction between rates and returns (Mishkin Ch.~4).
+  \end{block}
+\end{frame}
+
+\end{document}

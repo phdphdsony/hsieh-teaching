@@ -1,0 +1,215 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 7]{Module 7: Liabilities, Leases, and Off-Balance-Sheet Financing}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~8--9}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Current Liabilities}
+
+\begin{frame}{Current Liabilities: The Near-Term Claims}
+  \begin{itemize}
+    \item Accounts payable: amounts owed to suppliers --- a free source of financing if terms are long.
+    \item Accrued liabilities: wages, interest, taxes incurred but not yet paid.
+    \item Short-term borrowings: bank credit lines, commercial paper, current portion of long-term debt.
+    \item Deferred revenue: customer cash received before delivering goods or services.
+    \item Analyst checks: payables turnover and days payable; reliance on short-term debt as permanent financing is risky.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Days Payable: Working the Float}
+  \begin{block}{Key Measure}
+    Days payable outstanding $= \dfrac{365}{\text{Payables turnover}} = \dfrac{365 \times \text{AP}}{\text{COGS}}$
+  \end{block}
+  \begin{itemize}
+    \item Stretching payables finances the firm cheaply --- until suppliers demand cash or tighten terms.
+    \item The \textbf{cash conversion cycle} $=$ days inventory $+$ days receivable $-$ days payable.
+    \item Rising days payable together with rising receivables often signals liquidity stress.
+  \end{itemize}
+\end{frame}
+
+\section{Bonds Payable}
+
+\begin{frame}{Bonds: Issuance at Discount or Premium}
+  \begin{block}{Mechanics}
+    A bond's price is the present value of its coupons and principal at the market yield. If market rate $>$ coupon rate $\Rightarrow$ issued at a \textbf{discount}; if market rate $<$ coupon rate $\Rightarrow$ at a \textbf{premium}.
+  \end{block}
+  \begin{itemize}
+    \item Discount amortization raises interest expense above the cash coupon; premium amortization lowers it.
+    \item Carrying value converges to face value at maturity.
+    \item Disclosure check: notes list future maturities --- used to spot refinancing ``walls'' (Module 10).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Bond Issued at Discount}
+  \$100{,}000 bond, 2-year life, $8\%$ annual coupon, market rate $10\%$.
+  \begin{block}
+    Price $= \dfrac{8{,}000}{1.10} + \dfrac{108{,}000}{1.10^2} \approx 7{,}273 + 89{,}256 = \$96{,}529$.
+  \end{block}
+  \begin{tabular}{lrr}
+    \toprule
+    Year & Interest expense ($10\%$) & Carrying value (end) \\
+    \midrule
+    0 & --- & \$96{,}529 \\
+    1 & \$9{,}653 & 98{,}182 \\
+    2 & 9{,}818 & 100{,}000 \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item Book expense exceeds the \$8{,}000 coupon: the discount is extra interest spread over the life.
+    \item Effective interest, not the coupon, is the economic cost of the borrowing.
+  \end{itemize}
+\end{frame}
+
+\section{Lease Accounting}
+
+\begin{frame}{Lease Accounting Overview}
+  \begin{itemize}
+    \item A lease is renting: the lessee uses an asset while the lessor retains ownership.
+    \item Modern rules (ASC 842 / IFRS 16): most leases create a \textbf{right-of-use asset} and a matching \textbf{lease liability} on the balance sheet --- ``on-balance-sheet'' treatment.
+    \item Finance-type leases: expense is depreciation $+$ interest; short-term/small leases may remain off.
+    \item Older-style \textbf{operating lease} treatment kept assets and obligations off the books --- the classic off-balance-sheet device.
+    \item Analysts must add back capitalized lease payments when comparing firms across regimes or years.
+  \end{itemize}
+  \begin{alertblock}{Analysis Tip}
+    The lease footnote shows future minimum payments --- discount them to approximate the lease obligation even if it is not capitalized.
+  \end{alertblock}
+\end{frame}
+
+\section{Off-Balance-Sheet Financing}
+
+\begin{frame}{Off-Balance-Sheet Financing: The Motive and the Forms}
+  \begin{itemize}
+    \item Motive: show less debt $\Rightarrow$ better ratios $\Rightarrow$ cheaper capital and looser covenants.
+    \item Forms:
+      \begin{itemize}
+        \item Special purpose entities (SPVs): park debt in a separate vehicle.
+        \item Take-or-pay and throughput contracts: committed future purchases not recorded as debt.
+        \item Guarantees of others' debt: real risk, no balance-sheet trace until called.
+        \item Unconsolidated subsidiaries and equity-method affiliates.
+        \item Historically: operating leases and securitizations of receivables.
+      \end{itemize}
+  \end{itemize}
+  \begin{block}{Famous Lesson}
+    Enron used SPVs to hide leverage; the debt eventually landed back on the firm. If it walks like debt and swims like debt, analyze it as debt.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Detecting Hidden Leverage}
+  \begin{itemize}
+    \item Read the notes: guarantees, contingencies, contractual commitments, unconsolidated affiliates.
+    \item Recompute debt ratios \textbf{including} undiscounted lease obligations and guarantee exposures.
+    \item Compare depreciation and rent levels with peer firms that own their assets.
+    \item Investigate unusually profitable ``related party'' or SPV transactions --- Enron's signature.
+    \item Adjusted leverage $= \dfrac{\text{Debt} + \text{Lease liability} + \text{Guarantee exposure}}{\text{Equity}}$.
+  \end{itemize}
+\end{frame}
+
+\section{Pensions and Covenants}
+
+\begin{frame}{Pension Liabilities: An Introduction}
+  \begin{itemize}
+    \item \textbf{Defined benefit} plans promise a retirement benefit --- the firm bears investment risk and records a projected benefit obligation.
+    \item Underfunded plan: obligation exceeds plan assets $\Rightarrow$ a liability on the balance sheet, often partly unrecognized before modern rules.
+    \item Pension accounting uses smoothing corridors: actuarial gains/losses enter income slowly.
+    \item \textbf{Defined contribution} plans (401-k style) create no such obligation --- expense only the contribution.
+    \item Analyst check: funding status note, expected return assumptions, and pension expense vs.\ cash contributions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Debt Covenants}
+  \begin{block}{Definition}
+    Covenants are contract conditions in loan agreements restricting borrower behavior or requiring ratio levels (e.g., debt/equity $\leq 2$, current ratio $\geq 1.2$).
+  \end{block}
+  \begin{itemize}
+    \item Affirmative covenants: provide statements, maintain insurance, pay taxes.
+    \item Negative covenants: limit dividends, new borrowing, asset sales, mergers.
+    \item Violation consequences: loans become callable, rates rise --- a real solvency event.
+    \item Covenants create \textbf{accounting incentives}: firms near violation manage earnings and choices (Module 2).
+    \item Analysts compute headroom: how far can income or equity fall before the covenant breaks?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Contingent Liabilities and Commitments}
+  \begin{block}{Definitions}
+    \begin{itemize}
+      \item \textbf{Liability}: present obligation with probable outflow --- recorded.
+      \item \textbf{Contingent liability}: depends on a future event (lawsuit, warranty claim, guarantee) --- disclosed until probable and estimable.
+      \item \textbf{Commitment}: a future contractual obligation (purchase contracts) --- disclosed, not recorded.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Warranties: estimated and expensed in the period of sale (matching principle).
+    \item Litigation: read the contingencies note --- a ``probable loss'' estimate is already an expense.
+    \item Take-or-pay purchase commitments are debt-like: treat their capitalized value as added obligation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Days payable outstanding & Average time taken to pay suppliers \\
+    Cash conversion cycle & Inventory days $+$ receivable days $-$ payable days \\
+    Bond discount & Price below face when market yield exceeds coupon \\
+    Right-of-use asset & Balance-sheet asset from a capitalized lease \\
+    SPV & Special purpose entity holding assets or debt off books \\
+    Covenant & Contractual ratio or behavior requirement in debt \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Current liabilities finance operations; payables behavior reveals liquidity strategy.
+    \item Bonds issued below (above) face value carry effective interest above (below) the coupon.
+    \item Leases are debt-like; modern rules capitalize most of them, but footnotes still matter.
+    \item Off-balance-sheet items --- SPVs, guarantees, commitments --- must be added back to leverage.
+    \item Pension obligations and covenants shape both risk and management's accounting incentives.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 8 uses cleaned-up statements to build pro forma forecasts.
+  \end{block}
+\end{frame}
+
+\end{document}

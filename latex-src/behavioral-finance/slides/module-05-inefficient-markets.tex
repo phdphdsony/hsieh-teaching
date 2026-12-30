@@ -1,0 +1,217 @@
+% =========================================================
+% Module 5: Inefficient Markets
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 5]{Module 5: Is the Market Efficient?}
+\subtitle{Behavioral Finance and Banking Practice \\ Ackert and Deaves}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Market Efficiency Restated}
+
+\begin{frame}{The Efficient Markets Hypothesis}
+  \begin{itemize}
+    \item Prices \textbf{fully reflect} all available information (Fama).
+    \item Three forms:
+      \begin{itemize}
+        \item Weak: past prices and returns.
+        \item Semi-strong: all public information.
+        \item Strong: all information, public and private.
+      \end{itemize}
+    \item Implication: no trading strategy based on that information can earn abnormal risk-adjusted returns.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    \textbf{Alpha}: return above what risk alone justifies. In an efficient market, expected alpha is zero.
+  \end{block}
+\end{frame}
+
+\begin{frame}{A Logic Problem for Efficiency}
+  \begin{itemize}
+    \item Grossman-Stiglitz paradox: if prices fully reflect information, no one is paid to gather information -- so how does it get into prices?
+    \item Resolution: markets are \emph{close to} efficient, with just enough inefficiency to compensate informed traders.
+    \item Efficiency is a matter of degree, not a binary truth.
+  \end{itemize}
+  \begin{alertblock}{Reframing}
+    The right question is not ``is the market efficient?'' but ``how large are the inefficiencies, and are they exploitable?''
+  \end{alertblock}
+\end{frame}
+
+\section{Challenges: Overreaction and Underreaction}
+
+\begin{frame}{Overreaction}
+  \begin{itemize}
+    \item De Bondt and Thaler (1985): past ``loser'' portfolios outperform past ``winner'' portfolios over 3--5 years.
+    \item Interpretation: investors extrapolate recent performance too far; prices overshoot fundamentals and then reverse.
+    \item Predictable reversal of extreme returns is hard to reconcile with efficiency or with risk explanations alone.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Underreaction}
+  \begin{itemize}
+    \item Post-earnings-announcement drift: stock prices keep moving in the direction of earnings surprises for months (detailed in Module 6).
+    \item Momentum: 6--12 month past winners keep winning (Jegadeesh and Titman).
+    \item Interpretation: investors are too slow to incorporate news -- the mirror image of overreaction.
+  \end{itemize}
+  \begin{block}{Pattern}
+    Underreaction to news, then overreaction and correction: markets assimilate information in waves.
+  \end{block}
+\end{frame}
+
+\section{One-Price-Law Violations}
+
+\begin{frame}{Violations of the Law of One Price}
+  \begin{itemize}
+    \item Identical cash flows must sell for identical prices -- arbitrage should enforce this.
+    \item Documented violations:
+      \begin{itemize}
+        \item Siamese twin shares: Shell traded far below Royal Dutch for decades despite fixed 60-40 entitlement.
+        \item Closed-end funds: prices deviate from net asset value (discounts and premia).
+        \item Palm and 3Com: after the 2000 spin-off, Palm's stub implied a parent valuation below zero.
+        \item \textbf{LSCP}: the listed share price compared with its underlying NAV or parent value.
+      \end{itemize}
+  \end{itemize}
+  \begin{alertblock}{Lesson}
+    If identical assets misprice persistently, arbitrage is not as powerful as the textbook claims.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Joint Hypothesis Problem}
+  \begin{itemize}
+    \item Any efficiency test is a \textbf{joint} test: (i) the market is efficient, and (ii) the risk model used to price assets is correct.
+    \item A ``failed'' test means either the market is inefficient \emph{or} the benchmark misprices risk -- the two cannot be separated.
+    \item Example: the value premium could be mispricing \emph{or} distress risk compensation; the data alone cannot say.
+  \end{itemize}
+  \begin{block}{Methodological Discipline}
+    Fama: never conclude inefficiency from an anomaly without ruling out the benchmark model.
+  \end{block}
+\end{frame}
+
+\begin{frame}{How Efficiency Is Tested: Event Studies}
+  \begin{itemize}
+    \item Event-study design: measure abnormal return around a news date (announcement, split, dividend change).
+      \[
+        AR_t = R_t - E[R_t], \qquad CAR = \sum AR_t.
+      \]
+    \item Efficient prediction: prices jump \emph{at} the announcement and drift afterward only with new information.
+    \item Evidence: most public announcements are impounded quickly -- supporting semi-strong efficiency on average.
+    \item But drift patterns after earnings surprises (Module 6) show the exception.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Closed-End Fund Puzzle}
+  \begin{itemize}
+    \item Closed-end funds hold traded securities; NAV is observable, yet fund shares trade at persistent discounts (average 10--20\%) and occasional premia.
+    \item Four facets: born at a premium; trade at discounts; discounts fluctuate widely; discounts widen further at termination -- yet arbitrage fails to close them.
+    \item Behavioral reading (Lee, Shleifer, Thaler): discounts track individual-investor sentiment.
+  \end{itemize}
+  \begin{block}{Why Arbitrage Fails}
+    Buying the fund and shorting the holdings still leaves noise-trader risk: the discount can widen before it closes.
+  \end{block}
+\end{frame}
+
+\section{Limits to Arbitrage}
+
+\begin{frame}{Noise Trader Risk}
+  \begin{itemize}
+    \item Mispricing can \textbf{widen} before it closes -- because noise traders keep pushing prices away.
+    \item An arbitrageur with limited capital can be forced to unwind at the worst moment (De Long et al.).
+    \item Case: Shiller advised against internet stocks in 1996; prices doubled before falling in 2000 -- being early looked like being wrong.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Noise trader risk: the risk that irrational investors' beliefs become more extreme in the short run.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Fundamental Risk and Implementation Costs}
+  \begin{itemize}
+    \item \textbf{Fundamental risk}: even a ``correctly priced'' short can lose if bad news arrives (the market can stay irrational longer than you stay solvent).
+    \item \textbf{Implementation costs}: short-selling fees, borrow availability, transaction costs, mark-to-market margin calls.
+    \item \textbf{Agency frictions}: fund managers avoid strategies that look bad over short horizons -- ``no one gets fired for tracking the index.''
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Cost of Fighting a Bubble}
+  \begin{itemize}
+    \item Suppose Palm is overvalued by 50\% but can widen another 50\% before correcting.
+    \item Arbitrageur equity \$10M, short position fully collateralized.
+    \item If mispricing doubles first: mark-to-market loss $\approx$ \$10M $\Rightarrow$ forced liquidation at the trough.
+    \item Even a ``sure'' convergence bet is path-dependent: \emph{timing risk is real risk}.
+  \end{itemize}
+  \begin{alertblock}{Conclusion}
+    Limited arbitrage means behavioral biases \emph{can} survive in prices -- mispricing does not vanish on its own.
+  \end{alertblock}
+\end{frame}
+
+\section{Evidence For and Against Efficiency}
+
+\begin{frame}{Evidence For and Against Efficiency}
+  \begin{block}{Supporting efficiency}
+    \begin{itemize}
+      \item Most actively managed funds trail low-cost indices.
+      \item Event-study price adjustments to public news are fast.
+      \item Exploiting anomalies after publication often shrinks (McLean-Pontiff).
+    \end{itemize}
+  \end{block}
+  \begin{block}{Challenging efficiency}
+    \begin{itemize}
+      \item Long-horizon reversals and momentum.
+      \item Closed-end fund discounts; twin-share gaps.
+      \item Bubbles: internet 1995--2000, housing 2003--2007.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item EMH in three forms; alpha should be zero under each in its domain.
+    \item Grossman-Stiglitz: perfectly efficient markets are impossible -- some inefficiency is required.
+    \item Overreaction and underreaction produce predictable return patterns.
+    \item One-price violations (twins, closed-end funds, Palm-3Com LSCP) show arbitrage is bounded.
+    \item Limits to arbitrage -- noise trader risk, fundamental risk, implementation costs -- let mispricing persist.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 6: a catalog of stock market return anomalies.
+  \end{block}
+\end{frame}
+
+\end{document}

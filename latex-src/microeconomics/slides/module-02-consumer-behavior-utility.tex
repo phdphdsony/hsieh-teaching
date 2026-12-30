@@ -1,0 +1,407 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 2]{Module 2: Consumer Behavior}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Preferences and Utility}
+
+\begin{frame}{Consumer Preferences: Basic Assumptions}
+  \begin{block}{The Theory of Consumer Choice}
+    Explains how a consumer with limited income chooses between goods, given
+    market prices, to maximize her satisfaction.
+  \end{block}
+  \begin{itemize}
+    \item Consumers face a \textbf{market basket}: a combination of
+          quantities of various goods.
+    \item We assume preferences satisfy three axioms:
+      \begin{enumerate}
+        \item \textbf{Completeness}: between any two baskets $A$ and $B$, the
+              consumer prefers one to the other, or is indifferent.
+        \item \textbf{Transitivity}: if $A \succ B$ and $B \succ C$, then
+              $A \succ C$ (preferences are internally consistent).
+        \item \textbf{More is better (nonsatiation)}: consumers always prefer
+              more of a good to less.
+      \end{enumerate}
+    \item These modest assumptions are enough to build the whole theory of
+          demand.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Utility: Ranking Baskets}
+  \begin{block}{Utility Function}
+    A \textbf{utility function} assigns a number to every market basket so
+    that preferred baskets get higher numbers: if $U(A) > U(B)$, basket $A$
+    is preferred to basket $B$.
+  \end{block}
+  \begin{itemize}
+    \item Utility is \textbf{ordinal}: only the \emph{ranking} matters, not
+          the size of the difference between two utility levels.
+    \item Example: $U(F,C) = F \cdot C$ with $F$ = food, $C$ = clothing.
+      \begin{itemize}
+        \item Basket $(5,5)$: $U = 25$; basket $(10,4)$: $U = 40$; the
+              consumer prefers $(10,4)$.
+      \end{itemize}
+    \item Any increasing transformation preserves the ranking: $U = F \cdot C$
+          and $V = \log(F \cdot C)$ describe the same preferences.
+    \item We restrict attention to \emph{well-behaved} preferences: monotone
+          (more is better) and convex (consumers like averages, or diversity).
+  \end{itemize}
+\end{frame}
+
+\section{The Budget Constraint}
+
+\begin{frame}{The Budget Line}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \begin{block}{Budget Constraint}
+      \[
+        P_F F + P_C C \le I ,
+      \]
+      where $P_F$, $P_C$ are prices and $I$ is income. The \textbf{budget
+      line} is the equality: $P_F F + P_C C = I$.
+    \end{block}
+    \begin{itemize}
+      \item Example: $P_F = \$1$, $P_C = \$2$, $I = \$40$:
+            $F + 2C = 40$.
+      \item Slope of the budget line: $-\dfrac{P_F}{P_C} = -\dfrac{1}{2}$:
+            the market rate of exchange of $C$ for $F$.
+      \item Vertical intercept: $I / P_C = 20$; horizontal intercept:
+            $I / P_F = 40$.
+    \end{itemize}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.15]
+        \draw[->] (0,0) -- (46,0) node[right] {$F$};
+        \draw[->] (0,0) -- (0,23) node[above] {$C$};
+        \draw[very thick,NTHUPurple] (0,20) -- (40,0);
+        \draw[dashed] (0,20) node[left] {$I/P_C$} -- (40,0) node[below right] {$I/P_F$};
+        \node[below left] at (0,0) {$0$};
+        \node at (26,14) {Budget line};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{How Income and Prices Change the Budget Line}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.15]
+        \draw[->] (0,0) -- (46,0) node[right] {$F$};
+        \draw[->] (0,0) -- (0,23) node[above] {$C$};
+        \draw[very thick,NTHUPurple] (0,20) -- (40,0) node[below] {};
+        \draw[very thick,NTHUGold] (0,30) -- (60,0);
+        \node[left] at (0,20) {$L_1$};
+        \node[left] at (0,30) {$L_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.15]
+        \draw[->] (0,0) -- (66,0) node[right] {$F$};
+        \draw[->] (0,0) -- (0,23) node[above] {$C$};
+        \draw[very thick,NTHUPurple] (0,20) -- (40,0);
+        \draw[very thick,NTHUGold] (0,20) -- (20,0);
+        \node[above] at (30,0.5) {$P_F$ rises};
+        \node at (40,14) {$L_1$};
+        \node at (13,14) {$L_2$};
+      \end{tikzpicture}
+    \end{center}
+  \end{columns}
+  \begin{itemize}
+    \item \textbf{Income rises}: budget line shifts out \emph{in parallel}
+          (slope unchanged); the consumer can buy more of both goods.
+    \item \textbf{One price falls}: budget line pivots---the intercept on
+          that good's axis moves out; slope changes.
+    \item In both cases the set of attainable baskets (the budget set)
+          expands or reshapes, and the consumer's best choice changes.
+  \end{itemize}
+\end{frame}
+
+\section{Consumer Choice}
+
+\begin{frame}{Indifference Curves}
+  \begin{block}{Definition}
+    An \textbf{indifference curve} joins all market baskets that give the
+    consumer the same level of satisfaction; the consumer is indifferent
+    among all points on the curve.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Downward sloping}: more is better---gaining some of one
+          good must be offset by giving up some of the other to stay on the
+          same curve.
+    \item \textbf{Higher curves are preferred}: further from the origin
+          means more utility.
+    \item \textbf{Indifference curves cannot cross}: crossing would violate
+          transitivity and ``more is better.''
+    \item An \textbf{indifference map} (a family of curves) gives a complete
+          description of preferences---the only restriction is that we limit
+          attention to two goods, with ``all other goods'' as a composite.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Marginal Rate of Substitution (MRS)}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.42]
+        \draw[->] (0,0) -- (9,0) node[right] {$F$};
+        \draw[->] (0,0) -- (0,6.5) node[above] {$C$};
+        \draw[very thick,NTHUPurple] plot[smooth] coordinates
+          {(1,5.5) (2,3) (3.5,2) (6,1.4) (8.5,1.1)};
+        \draw[dashed] (1,5.5) -- (1,0);
+        \draw[dashed] (2,3) -- (2,0);
+        \draw[dashed] (3.5,2) -- (3.5,0);
+        \node[below] at (1,0) {$1$};
+        \node[below] at (2,0) {$2$};
+        \node[below] at (3.5,0) {$3$};
+        \node at (5.4,3.2) {$U_1$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{block}{MRS}
+      \[
+        \mathrm{MRS}_{FC} = - \frac{\Delta C}{\Delta F}
+        \quad \text{(slope of the indifference curve)} .
+      \]
+      The amount of clothing the consumer will give up to obtain one more
+      unit of food, holding satisfaction constant.
+    \end{block}
+    \begin{itemize}
+      \item \textbf{Diminishing MRS}: moving right along the curve, the
+            slope flattens---when much food is already held, the consumer
+            gives up less clothing for one more unit of food.
+      \item Diminishing MRS is the formal expression of \emph{convex}
+            (average-loving) preferences.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Special Cases: Substitutes and Complements}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.42]
+        \draw[->] (0,0) -- (4.5,0) node[right] {$X$};
+        \draw[->] (0,0) -- (0,4.5) node[above] {$Y$};
+        \draw[very thick,NTHUPurple] (0.4,3.6) -- (3.6,0.4);
+        \draw[very thick,NTHUGold] (0.9,4.1) -- (4.1,0.9);
+        \node at (1.4,3.4) {$U_1$};
+        \node at (2.6,3.9) {$U_2$};
+      \end{tikzpicture}
+    \end{center}
+    \textbf{Perfect substitutes}: $U = aX + bY$. Straight-line indifference
+    curves; MRS is constant. One-for-one trade-off at every point.
+    \column{0.48\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.42]
+        \draw[->] (0,0) -- (4.5,0) node[right] {$X$};
+        \draw[->] (0,0) -- (0,4.5) node[above] {$Y$};
+        \draw[very thick,NTHUPurple] (0.4,2) -- (2,2) -- (2,0.4);
+        \draw[very thick,NTHUGold] (0.4,3) -- (3,3) -- (3,0.4);
+        \node at (0.7,3.3) {$U_1$};
+        \node at (0.7,2.3) {$U_2$};
+      \end{tikzpicture}
+    \end{center}
+    \textbf{Perfect complements}: $U = \min(X, Y)$. L-shaped indifference
+    curves; the goods are consumed in fixed proportions (e.g., right and
+    left shoes).
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Marginal Utility and the MRS}
+  \begin{block}{Key Relationship}
+    \[
+      \mathrm{MRS}_{FC} = \frac{MU_F}{MU_C},
+      \qquad MU_F = \frac{\partial U}{\partial F},\;
+      MU_C = \frac{\partial U}{\partial C}.
+    \]
+    The MRS equals the ratio of the marginal utilities of the two goods.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Diminishing marginal utility}: as more of a good is
+          consumed, its additional utility falls.
+    \item \textbf{Diminishing MRS} is related but distinct: it describes how
+          the whole trade-off between two goods changes along an indifference
+          curve, holding utility constant.
+    \item For $U(F,C) = F C$: $MU_F = C$, $MU_C = F$, so
+          $\mathrm{MRS} = C/F$---as $F$ rises along the curve, MRS falls.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Optimal Choice: Tangency Condition}
+  \begin{block}{Constrained Consumer Choice}
+    Choose the basket in the budget set that lies on the \emph{highest}
+    attainable indifference curve:
+    \[
+      \text{Optimum: } \mathrm{MRS}_{FC} = \frac{P_F}{P_C}
+      \quad \Longleftrightarrow \quad
+      \frac{MU_F}{P_F} = \frac{MU_C}{P_C}.
+    \]
+  \end{block}
+  \begin{itemize}
+    \item At the optimum, the consumer's subjective trade-off (MRS) equals
+          the market trade-off (price ratio).
+    \item Equivalent statement: the \textbf{last dollar spent on each good
+          yields the same marginal utility}.
+    \item If $MU_F/P_F > MU_C/P_C$, shifting a dollar from clothing to food
+          raises utility---so the current basket is not optimal.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Finding the Optimal Basket}
+  \textbf{Problem.} $U(F,C) = F C$; $P_F = \$1$, $P_C = \$2$, $I = \$40$.
+  \begin{enumerate}
+    \item Budget line: $F + 2C = 40$.
+    \item Marginal utilities: $MU_F = C$, $MU_C = F$, so
+          $\mathrm{MRS} = C/F$.
+    \item Tangency: $\dfrac{C}{F} = \dfrac{1}{2}
+          \Rightarrow F = 2C$.
+    \item Substitute into the budget line:
+          $2C + 2C = 40 \Rightarrow C = 10$, $F = 20$.
+    \item Utility: $U = 20 \times 10 = 200$.
+  \end{enumerate}
+  \begin{alertblock}{Verification}
+    Equal marginal utility per dollar:
+    $MU_F/P_F = 10/1 = 10$ and $MU_C/P_C = 20/2 = 10$. Yes---the last dollar
+    buys the same extra utility whichever good it purchases.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Graphical Picture of the Solution}
+  \begin{center}
+    \begin{tikzpicture}[scale=0.13]
+      \draw[->] (0,0) -- (46,0) node[right] {$F$};
+      \draw[->] (0,0) -- (0,23) node[above] {$C$};
+      \draw[very thick,NTHUPurple] (0,20) -- (40,0);
+      \draw[thick,NTHUGold] plot[smooth] coordinates
+        {(6,20) (10,13.3) (14,10) (20,7.1) (26,5.4) (32,4.4) (38,3.7)};
+      \draw[thick,NTHUGold!50,dashed] plot[smooth] coordinates
+        {(3,20) (6,10) (10,6.7) (14,5) (20,3.6) (26,2.8) (32,2.3)};
+      \draw[dashed] (20,10) -- (20,0);
+      \draw[dashed] (0,10) -- (20,10);
+      \node[below] at (20,0) {$F^* = 20$};
+      \node[left] at (0,10) {$C^* = 10$};
+      \node[fill,circle,inner sep=1.6pt,NTHUPurple] at (20,10) {};
+      \node[above right] at (20,10) {optimum $E$};
+      \node at (33,8.2) {$U = 200$};
+      \node at (18,4.2) {$U = 100$};
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item The budget line is \emph{tangent} to the highest reachable
+          indifference curve $U=200$ at $E=(20,10)$.
+    \item Curves above the budget line (e.g., $U=300$) are desirable but
+          unaffordable; curves crossing the line inside are affordable but
+          inferior.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Corner Solutions}
+  \begin{itemize}
+    \item The interior tangency solution is not the whole story: sometimes
+          the optimum is at a \textbf{corner} of the budget set---buy \emph{
+          none} of one good.
+    \item This happens when MRS and the price ratio cannot be equalized at
+          any interior point, e.g., with perfect substitutes.
+    \item \textbf{Example.} $U = 2F + C$, $P_F = P_C = \$1$, $I = \$10$.
+      \begin{itemize}
+        \item MRS $= 2/1 = 2$ everywhere.
+        \item Price ratio $P_F/P_C = 1 < $ MRS: food always gives more
+              utility per dollar.
+        \item Optimum: spend everything on food: $F^* = 10$, $C^* = 0$,
+              $U = 20$.
+      \end{itemize}
+    \item Rule: buy only the good with the \emph{higher marginal utility per
+          dollar} when MRS does not equal the price ratio anywhere on the
+          indifference curve.
+  \end{itemize}
+  \begin{alertblock}{Caution}
+    A mechanical tangency calculation can mislead at corners: always check
+    whether the equal-marginal-utility-per-dollar condition has an interior
+    solution.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Revealed Preference}
+  \begin{itemize}
+    \item Preferences can be inferred from observed choices---the
+          \textbf{revealed preference} approach.
+    \item \textbf{Basic idea}: if a consumer chooses basket $A$ when basket
+          $B$ was equally affordable, then $A$ is \emph{revealed} preferred
+          to $B$.
+    \item By observing many choices under different prices and incomes, we
+          can reconstruct indifference curves without ever asking the
+          consumer to state utility.
+    \item Applications:
+      \begin{itemize}
+        \item Testing whether consumers behave consistently (transitivity).
+        \item Evaluating policy such as food stamps vs.\ cash transfers.
+        \item Measuring the value of travel time from transportation choices.
+      \end{itemize}
+    \item The theory of this module is thus not just normative arithmetic; it
+          is an empirically usable description of demand.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Preferences satisfy completeness, transitivity, and ``more is
+          better''; they are summarized by an ordinal utility function and
+          drawn as an indifference map.
+    \item The budget line $P_F F + P_C C = I$ has slope $-P_F/P_C$; income
+          shifts it in parallel, price changes pivot it.
+    \item The marginal rate of substitution (MRS) is the slope of the
+          indifference curve and equals $MU_F/MU_C$.
+    \item The optimum satisfies $\mathrm{MRS} = P_F/P_C$, i.e., equal
+          marginal utility per dollar spent on every good---watch out for
+          corner solutions.
+    \item Worked example: $U = FC$, $P_F = 1$, $P_C = 2$, $I = 40$ gives
+          $(F^*, C^*) = (20, 10)$ with utility 200.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 3 uses this framework to derive demand curves, trace income and
+    substitution effects, and introduce elasticity and consumer surplus.
+  \end{block}
+\end{frame}
+
+\end{document}

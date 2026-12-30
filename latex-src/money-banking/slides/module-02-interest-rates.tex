@@ -1,0 +1,319 @@
+% =========================================================
+% Money and Banking - Module 2: Measuring Interest Rates
+% Compile with pdflatex (twice). English-only deck, site template style.
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: Measuring Interest Rates}
+\subtitle{Money and Banking \\ Mishkin, 13th ed., Ch.~4}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Present Value}
+
+\begin{frame}{The Interest Rate and Present Value}
+  \begin{block}{Key Concept}
+    The \textbf{interest rate} is the cost of borrowing or the reward for lending, quoted per year. The \textbf{present value (PV)} of a future payment is the amount today that, if invested at rate $i$, would grow into that payment.
+  \end{block}
+  \begin{equation}
+    PV = \frac{CF}{(1+i)^n}
+  \end{equation}
+  \begin{itemize}
+    \item A dollar today is worth more than a dollar next year: it can be invested and earn interest.
+    \item Discounting converts all future cash flows into \emph{comparable} units -- dollars of today.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Future Value and the Rule of 72}
+  \begin{block}{Future Value}
+    Invest \$100 for 10 years at $i = 5\%$:
+    \[
+      FV = \$100 \times (1.05)^{10} = \$162.89
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Rule of 72}: an approximation for doubling time:
+      \[
+        \text{years to double} \approx \frac{72}{i \text{ in percent}}
+      \]
+      At $i = 6\%$: $72/6 = 12$ years; exact answer: $n$ solves $(1.06)^n = 2$, so $n \approx 11.9$ years.
+  \end{itemize}
+  \begin{alertblock}{Intuition}
+    Higher interest rates make the future arrive faster -- time literally compounds at rate $i$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: The Lottery Prize}
+  \begin{itemize}
+    \item Advertised prize: ``\$10 million!'', paid as \$500{,}000 per year for 20 years.
+    \item What is the prize really worth at $i = 5\%$?
+  \end{itemize}
+  \begin{equation}
+    PV = \sum_{n=1}^{20} \frac{500{,}000}{(1.05)^n}
+       = 500{,}000 \times \frac{1 - (1.05)^{-20}}{0.05}
+       \approx 500{,}000 \times 12.462 \approx \$6.23 \text{ million}
+  \end{equation}
+  \begin{block}{Lesson}
+    The headline number overstates value by nearly 40\%. Lenders, bondholders, and lottery winners all face the same arithmetic: discount future cash flows before comparing them.
+  \end{block}
+\end{frame}
+
+\section{Four Types of Credit-Market Instruments}
+
+\begin{frame}{The Four Basic Instruments}
+  \begin{tabular}{ll}
+    \toprule
+    Instrument & Description \\
+    \midrule
+    Simple loan & Principal plus interest repaid at maturity \\
+    Fixed-payment loan & Equal payments each period (mortgage, car loan) \\
+    Coupon bond & Coupons each year, face value at maturity \\
+    Discount bond & Bought below face value; face value repaid \\
+    \bottomrule
+  \end{tabular}
+  \begin{itemize}
+    \item \textbf{Coupon bond parts}: face value, coupon payment, coupon rate ($C/F$), maturity.
+    \item U.S.\ Treasury notes and bonds are coupon bonds; Treasury bills are discount bonds.
+    \item Each instrument has its own \textbf{yield to maturity} -- the single rate that equates the price to the present value of its payments.
+  \end{itemize}
+\end{frame}
+
+\section{Yield to Maturity}
+
+\begin{frame}{Yield to Maturity: Simple Loan}
+  \begin{block}{Definition}
+    The \textbf{yield to maturity (YTM)} is the interest rate that equates the present value of all future payments with the loan's value today. For a simple loan:
+    \[
+      i = \frac{FV - PV}{PV}
+    \]
+  \end{block}
+  \begin{block}{Worked Example}
+    Borrow \$100 today, repay \$110 in one year:
+    \[
+      i = \frac{110 - 100}{100} = \frac{10}{100} = 10\%
+    \]
+    At this rate, \$100 lent today grows to exactly \$110 in one year.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Yield to Maturity: Fixed-Payment Loan}
+  \begin{equation}
+    Loan = \sum_{n=1}^{N} \frac{FP}{(1+i)^n}
+  \end{equation}
+  \begin{block}{Worked Example}
+    A \$1{,}000 loan is repaid with \$85.81 per year for 25 years. Find $i$.
+    \[
+      1{,}000 = \sum_{n=1}^{25} \frac{85.81}{(1+i)^n}
+    \]
+    Solving (or using a financial calculator): $i = 7\%$.
+    \emph{Check}: at $7\%$ the annuity factor is
+    $\frac{1-(1.07)^{-25}}{0.07} \approx 11.65$, and $85.81 \times 11.65 \approx 1{,}000$. \checkmark
+  \end{block}
+  \begin{itemize}
+    \item Home and car loans are priced exactly this way: the quoted payment implies the true rate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Yield to Maturity: Coupon Bond}
+  \begin{equation}
+    P = \sum_{n=1}^{N} \frac{C}{(1+i)^n} + \frac{F}{(1+i)^N}
+  \end{equation}
+  \begin{block}{Worked Example}
+    10-year bond, face value \$1{,}000, coupon rate 10\% ($C = \$100$), price \$900. Solving for $i$:
+    $i \approx 11.74\%$.
+  \end{block}
+  \begin{alertblock}{Three Benchmarks to Remember}
+    \begin{itemize}
+      \item Price $=$ face value $\Rightarrow$ YTM $=$ coupon rate (bond sells ``at par'').
+      \item Price $<$ face value $\Rightarrow$ YTM $>$ coupon rate (discount bond).
+      \item Price $>$ face value $\Rightarrow$ YTM $<$ coupon rate (premium bond).
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Reading Bond Prices: A Table}
+  10-year bond, coupon rate 10\%, face value \$1{,}000 -- price and YTM move in opposite directions:
+  \begin{center}
+    \begin{tabular}{cc}
+      \toprule
+      Price of Bond (\$) & Yield to Maturity (\%) \\
+      \midrule
+      1{,}200 & 7.13 \\
+      1{,}100 & 8.48 \\
+      1{,}000 & 10.00 \\
+        900 & 11.74 \\
+        800 & 13.81 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Key Fact}
+    Bond prices and yields are \textbf{negatively related}: when the price rises, the yield falls, and vice versa. You will use this fact in every later module.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Yield to Maturity: Discount Bond and Perpetuity}
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{block}{Discount (Zero-Coupon) Bond}
+      \[
+        i = \frac{F - P}{P}
+      \]
+      Buy a 1-year T-bill for \$800, receive \$1{,}000:
+      \[
+        i = \frac{1{,}000 - 800}{800} = 25\%
+      \]
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{Perpetuity (Consol)}
+      Pays $C$ forever; price $P_c$:
+      \[
+        i = \frac{C}{P_c}
+      \]
+      \$100 forever, priced at \$2{,}000:
+      \[
+        i = \frac{100}{2{,}000} = 5\%
+      \]
+    \end{block}
+  \end{columns}
+  \begin{itemize}
+    \item If the consol's price falls to \$800, its yield jumps to $100/800 = 12.5\%$.
+  \end{itemize}
+\end{frame}
+
+\section{Current Yield, Discount Yield, and Returns}
+
+\begin{frame}{Current Yield and the Discount Yield}
+  \begin{itemize}
+    \item \textbf{Current yield}: coupon over price, $C/P$ -- a close proxy for YTM on long-maturity bonds; exact for perpetuities.
+    \item \textbf{Discount yield (yield on a discount basis)} for Treasury bills:
+      \[
+        i_{db} = \frac{F - P}{F} \times \frac{360}{\text{days to maturity}}
+      \]
+  \end{itemize}
+  \begin{block}{Worked Example}
+    1-year T-bill, face \$10{,}000, price \$9{,}000:
+    \[
+      i_{db} = \frac{1{,}000}{10{,}000} = 10\%, \qquad
+      \text{true YTM} = \frac{1{,}000}{9{,}000} = 11.1\%
+    \]
+    The discount yield \emph{understates} the true return because it uses the face value, not the price paid.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Interest Rates versus Returns}
+  \begin{block}{Rate of Return over One Holding Period}
+    \[
+      R = \frac{C + P_{t+1} - P_t}{P_t}
+    \]
+  \end{block}
+  \begin{itemize}
+    \item The \textbf{return} includes the capital gain or loss; the interest rate does not.
+    \item A bond bought at par with YTM 10\% can still deliver a \emph{negative} return if its price falls before you sell.
+    \item Returns differ from YTM whenever interest rates change over the holding period.
+  \end{itemize}
+  \begin{alertblock}{Key Intuition}
+    The YTM at purchase tells you the return only if you \emph{hold to maturity}. Sell early and the return depends on what happens to prices in between.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Maturity and Interest-Rate Risk}
+  Bond bought at par (\$1{,}000, 10\% coupon); interest rates jump from 10\% to 20\% after one year; bond is sold. One-year holding-period returns:
+  \begin{center}
+    \begin{tabular}{cc}
+      \toprule
+      Years to Maturity & Return (\%) \\
+      \midrule
+      1  & $+10.0$ \\
+      5  & $-15.9$ \\
+      10 & $-30.3$ \\
+      30 & $-39.7$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{block}{Sample Calculation (10-year bond)}
+    After one year, 9 years remain. New price at $i = 20\%$:
+    $100 \times \frac{1-(1.2)^{-9}}{0.2} + \frac{1{,}000}{1.2^{9}} \approx \$596.90$.
+    Return $= \frac{100 + 596.90 - 1{,}000}{1{,}000} = -30.3\%$.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Interest-rate risk}: the longer the maturity, the more sensitive the price -- and the return -- to rate changes.
+  \end{itemize}
+\end{frame}
+
+\section{Real versus Nominal Interest Rates}
+
+\begin{frame}{The Fisher Equation: Real versus Nominal Rates}
+  \begin{block}{Fisher Equation}
+    \[
+      i = r + \pi^e
+      \qquad\Longleftrightarrow\qquad
+      r = i - \pi^e
+    \]
+    where $i$ = nominal rate, $\pi^e$ = expected inflation, $r$ = \textbf{ex ante real rate}.
+  \end{block}
+  \begin{block}{Worked Example}
+    Nominal rate $i = 8\%$, expected inflation $\pi^e = 4\%$:
+    \[
+      r = 8\% - 4\% = 4\%
+    \]
+    If expected inflation rises to $6\%$ while $i$ stays at $8\%$, the real rate falls to $2\%$.
+  \end{block}
+  \begin{itemize}
+    \item Real rates better measure the true cost of borrowing; they can even be \textbf{negative} (e.g., the 1970s), when lenders lose purchasing power.
+    \item \emph{Ex post} real rates use actual inflation and may differ from what borrowers and lenders expected.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Present value discounts future cash flows; YTM is the rate equating price to discounted payments for all four credit-market instruments.
+    \item Bond prices and yields move in opposite directions; YTM equals the coupon rate only at par.
+    \item Discount yield understates true yield; current yield approximates YTM for long bonds.
+    \item Returns equal YTM only when held to maturity; long-maturity bonds carry substantial interest-rate risk.
+    \item Real interest rates ($r = i - \pi^e$), not nominal rates, measure the true cost of funds.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3 explains \emph{why} interest rates change: supply and demand in the bond market and the liquidity preference framework (Mishkin Ch.~5).
+  \end{block}
+\end{frame}
+
+\end{document}

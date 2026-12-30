@@ -1,0 +1,234 @@
+% =========================================================
+% Module 10: Banking Operations and Practice
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 10]{Module 10: Banking Operations and Practice}
+\subtitle{Behavioral Finance and Banking Practice \\ Hull, 5th ed.; Mishkin and Eakins, 9th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Bank Liability Business}
+
+\begin{frame}{Bank Liability Business: Deposits and Funding}
+  \begin{itemize}
+    \item Liabilities are the bank's funding sources:
+      \begin{itemize}
+        \item Checkable deposits (demand deposits) -- payable on demand.
+        \item Savings and time deposits (certificates of deposit).
+        \item Interbank and wholesale funding: repurchase agreements, commercial paper, Eurodollar markets.
+      \end{itemize}
+    \item Cost of funds is the core liability-side management variable.
+    \item Funding mix determines liquidity and rollover risk: wholesale funding evaporates faster than retail deposits.
+  \end{itemize}
+  \begin{block}{Key Definition}
+    Core deposits: stable, low-cost retail deposits -- the foundation of bank liquidity.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Weighted Cost of Funds}
+  \begin{itemize}
+    \item Funding mix: retail deposits \$700M at 1.0\%; wholesale funding \$300M at 3.5\%.
+    \item Weighted average cost of funds:
+      \[
+        \frac{700 \times 1.0\% + 300 \times 3.5\%}{1{,}000} = \frac{7 + 10.5}{1{,}000} = 1.75\%.
+      \]
+    \item Shifting \$200M from retail to wholesale raises the cost to
+      \[
+        \frac{500 \times 1.0\% + 500 \times 3.5\%}{1{,}000} = 2.25\%.
+      \]
+  \end{itemize}
+  \begin{alertblock}{Implication}
+    A funding-mix shift alone moves net interest margin by 50 basis points.
+  \end{alertblock}
+\end{frame}
+
+\section{Bank Asset Business}
+
+\begin{frame}{Bank Asset Business: Loans and Credit Analysis}
+  \begin{itemize}
+    \item Assets: reserves, securities, loans -- loans are the biggest and riskiest.
+    \item Credit analysis principles (5 Cs):
+      \begin{itemize}
+        \item Character, Capacity, Capital, Collateral, Conditions.
+      \end{itemize}
+    \item Loan pricing: spread over funding cost must cover expected loss plus operating cost plus capital charge.
+      \[
+        \text{loan rate} = \text{cost of funds} + \text{operating cost} + \text{expected loss} + \text{risk premium}.
+      \]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Loan Pricing and Expected Loss}
+  \begin{itemize}
+    \item Cost of funds 1.75\%; operating cost 0.5\%.
+    \item Borrower: $PD = 2\%$ (probability of default), $LGD = 60\%$ (loss given default).
+    \item Expected loss: $PD \times LGD = 0.02 \times 0.60 = 1.2\%$.
+    \item Break-even loan rate:
+      \[
+        1.75\% + 0.5\% + 1.2\% + \text{risk premium} \geq 3.45\%.
+      \]
+    \item With a 0.55\% capital-attributed premium, quote about 4.0\%.
+  \end{itemize}
+\end{frame}
+
+\section{Off-Balance-Sheet Activities}
+
+\begin{frame}{Off-Balance-Sheet Activities}
+  \begin{itemize}
+    \item Fee-generating activities not on the balance sheet:
+      \begin{itemize}
+        \item Loan commitments and credit lines.
+        \item Letters of credit and guarantees.
+        \item Derivatives dealing and interest-rate swaps.
+        \item Loan sales and securitization.
+      \end{itemize}
+    \item Benefits: fee income, capital efficiency.
+    \item Risks: contingent exposures can migrate onto the balance sheet in stress (e.g., drawdowns in 2008; SIVs and conduits).
+  \end{itemize}
+  \begin{block}{Key Point}
+    Off-balance-sheet does not mean off-risk: contingent liabilities amplify liquidity risk precisely when conditions deteriorate.
+  \end{block}
+\end{frame}
+
+\section{Asset-Liability Management}
+
+\begin{frame}{Asset-Liability Management and the Interest-Rate Gap}
+  \begin{itemize}
+    \item \textbf{Interest-rate gap} in a maturity bucket:
+      \[
+        GAP = \text{rate-sensitive assets} - \text{rate-sensitive liabilities (RSA} - \text{RSL)}.
+      \]
+    \item Income effect:
+      \[
+        \Delta \text{NII} = GAP \times \Delta r.
+      \]
+    \item Positive gap: income rises when rates rise; negative gap: income falls.
+    \item Maturity transformation (borrow short, lend long) creates structural negative gaps in duration terms.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Interest-Rate Gap}
+  \begin{itemize}
+    \item Next year: RSA \$500M repricing within 1 year; RSL \$350M.
+    \item $GAP = 500 - 350 = \$150$M.
+    \item If rates rise by 1 percentage point ($\Delta r = 0.01$):
+      \[
+        \Delta NII = 150 \times 0.01 = \$1.5\text{M}.
+      \]
+    \item If rates fall by 2 points: $\Delta NII = 150 \times (-0.02) = -\$3$M.
+    \item Management can hedge with swaps or adjust repricing schedules to target a desired gap.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Net Interest Margin}
+  \begin{itemize}
+    \item Interest income \$80M; interest expense \$38M; average earning assets \$1,000M.
+    \item Net interest income: $80 - 38 = \$42$M.
+    \item \textbf{NIM}:
+      \[
+        NIM = \frac{42}{1{,}000} = 4.2\%.
+      \]
+    \item NIM is the bank's core profitability measure; monitoring NIM against the gap tells whether rate moves are helping or hurting.
+  \end{itemize}
+\end{frame}
+
+\section{Risk Management and Internal Control}
+
+\begin{frame}{Bank Risk Management (Hull, 5th ed.)}
+  \begin{itemize}
+    \item \textbf{Credit risk}: probability of default, loss given default, exposure at default; mitigants include collateral, covenants, and credit limits.
+    \item \textbf{Market risk}: VaR measures -- historical simulation, model-building (variance-covariance) methods; backtesting with exception counts.
+    \item \textbf{Liquidity risk}: funding liquidity and asset liquidity; stress funding gaps.
+    \item \textbf{Operational risk}: losses from failed processes, people, systems.
+  \end{itemize}
+  \begin{block}{Mini VaR Example}
+    Portfolio \$100M, daily volatility 1\%. Under normality, 99\% one-day VaR:
+    \[
+      100 \times 2.33 \times 0.01 = \$2.33\text{M}.
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Internal Control and Capital Adequacy}
+  \begin{itemize}
+    \item Internal control: separation of duties (front, middle, back office), limits hierarchy, independent risk reporting, audit trails.
+    \item Basel capital framework: minimum capital relative to risk-weighted assets; capital tiers (equity and retained earnings core).
+    \item Capital ratios discipline risk-taking; leverage caps backstop model risk.
+  \end{itemize}
+  \begin{alertblock}{Practice Point}
+    Behavioral lessons from Modules 1--9 apply here: herding in credit booms, overconfident lending, and disposition-like forbearance on bad loans.
+  \end{alertblock}
+\end{frame}
+
+\section{Performance Evaluation}
+
+\begin{frame}{Performance Evaluation with Bank Financial Statements}
+  \begin{itemize}
+    \item Income statement: net interest income $+$ noninterest income $-$ provisions $-$ overhead $-$ taxes.
+    \item Key ratios:
+      \begin{itemize}
+        \item NIM (already defined), ROA, ROE, and the leverage relation.
+      \end{itemize}
+      \[
+        ROE = ROA \times \frac{\text{assets}}{\text{equity}}.
+      \]
+    \item Example: $ROA = 1.0\%$, assets/equity $= 12 \Rightarrow ROE = 12\%$.
+    \item High leverage magnifies both returns and losses -- capital ratios must be read alongside profitability.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Liability side: deposit and wholesale funding; a retail-to-wholesale shift cost 50 bps in the worked example.
+    \item Asset side: 5 Cs of credit, loan pricing covering expected loss ($PD \times LGD$).
+    \item Off-balance-sheet: fee income with contingent risks.
+    \item ALM: $GAP = RSA - RSL$; $\Delta NII = GAP \times \Delta r$; NIM = NII / earning assets.
+    \item Risk management: credit, market (VaR), liquidity, operational; internal control and Basel capital discipline.
+    \item Performance: ROE $=$ ROA $\times$ leverage -- profitability must be judged with capital safety.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    Modules 1--9 explained market and managerial behavior; Module 10 connected those insights to the practical operation of banks.
+  \end{block}
+\end{frame}
+
+\end{document}

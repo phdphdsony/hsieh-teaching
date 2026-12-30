@@ -1,0 +1,392 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 5]{Module 5: Production and Cost}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~6--7}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{The Production Function}
+
+\begin{frame}{The Production Function: Short Run versus Long Run}
+  \begin{block}{Production Function}
+    \[
+      Q = F(K, L)
+    \]
+    the maximum output that can be produced with any given combination of
+    capital ($K$) and labor ($L$), given the current state of technology.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Short run}: at least one input is fixed (typically plant
+          and equipment). Output changes only through variable inputs such
+          as labor.
+    \item \textbf{Long run}: \emph{all} inputs are variable; the firm can
+          change plant size and adopt new technology.
+    \item The distinction is about \emph{flexibility}, not calendar time: it
+          differs across industries (a food stall vs.\ a steel mill).
+    \item Technology is held fixed in the production function; technological
+          progress shifts the whole function upward.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A Numerical Production Function}
+  Output $Q$ (in thousand units) from labor $L$ with fixed capital:
+  \begin{center}
+    \begin{tabular}{lcccccc}
+      \toprule
+      $L$ (workers) & 0 & 1 & 2 & 3 & 4 & 5 \\
+      \midrule
+      $Q$ (output)  & 0 & 10 & 24 & 36 & 44 & 48 \\
+      Marginal product $MP_L$ & 10 & 14 & 12 & 8 & 4 \\
+      Average product $AP_L$  & 10 & 12 & 12 & 11 & 9.6 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item $MP_L = \Delta Q / \Delta L$: the extra output from one more
+          worker, capital fixed.
+    \item $AP_L = Q / L$: output per worker.
+    \item Notice: $MP_L$ first rises (specialization), then falls---and
+          eventually $AP_L$ is dragged down with it.
+  \end{itemize}
+  \begin{alertblock}{Reading the Table}
+    When $MP_L > AP_L$, average product rises; when $MP_L < AP_L$, average
+    product falls. They are equal at the maximum of $AP_L$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Isoquants}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.42]
+        \draw[->] (0,0) -- (11,0) node[right] {$L$};
+        \draw[->] (0,0) -- (0,9.5) node[above] {$K$};
+        \draw[thick,NTHUPurple] plot[smooth] coordinates
+          {(2.5,8) (4,5) (5,4) (8,2.5)};
+        \draw[thick,NTHUGold] plot[smooth] coordinates
+          {(5,8) (6.7,6) (8,5) (10,4)};
+        \node at (6,5.6) {$Q=40$};
+        \node at (3.4,5.4) {$Q=20$};
+        \node at (4.5,1.2) {Isoquant map};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{block}{Isoquant}
+      A curve showing all combinations of inputs that produce the same
+      output: $F(K, L) = Q_0$.
+    \end{block}
+    \begin{itemize}
+      \item Isoquants are the production-side analogue of indifference
+            curves: downward sloping, non-crossing, higher = more output.
+      \item Slope $= -MP_L / MP_K$: the \textbf{marginal rate of technical
+            substitution} (MRTS)---how much capital can be given up when one
+            more unit of labor is added, holding output constant.
+      \item MRTS diminishes along the curve: inputs are imperfect
+            substitutes.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Marginal and Average Product Curves}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.55]
+        \draw[->] (0,0) -- (6.2,0) node[below] {$L$};
+        \draw[->] (0,0) -- (0,4.0) node[left] {product};
+        \draw[very thick,NTHUPurple] plot[smooth] coordinates
+          {(0.5,1.2) (1.2,2.4) (1.8,2.9) (2.4,2.8) (3.0,2.35) (3.8,1.5) (4.6,0.8)}
+          node[right] {$MP_L$};
+        \draw[very thick,NTHUGold] plot[smooth] coordinates
+          {(0.6,0.8) (1.5,1.7) (2.4,2.25) (3.0,2.35) (3.8,2.1) (4.6,1.6)}
+          node[right] {$AP_L$};
+        \draw[dashed] (3.0,2.35) -- (3.0,0);
+        \node[below] at (3.0,0) {$L_1$};
+        \node[fill,circle,inner sep=1.1pt,NTHUGold] at (3.0,2.35) {};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item $MP_L$ rises first (specialization among workers), then falls
+            (diminishing returns set in): an inverted-U.
+      \item While $MP_L > AP_L$, the average product \emph{rises}; while
+            $MP_L < AP_L$, it falls.
+      \item Therefore $MP_L$ crosses $AP_L$ exactly at the maximum of
+            $AP_L$ (point at $L_1$)---the marginal drags the average.
+      \item The same geometry reappears for costs: MC crosses ATC at
+            minimum ATC.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Diminishing Marginal Returns}
+  \begin{block}{Law of Diminishing Marginal Returns}
+    As the use of one input increases (others held fixed), the marginal
+    product of that input eventually declines.
+  \end{block}
+  \begin{itemize}
+    \item In the table: adding workers to a fixed plant first raises
+          $MP_L$ (14) through better specialization, then lowers it
+          (12, 8, 4) as congestion builds.
+    \item It is a \emph{short-run} law: at least one input is fixed.
+    \item It does \emph{not} contradict long-run \textbf{returns to scale},
+          which vary \emph{all} inputs together:
+      \begin{itemize}
+        \item increasing returns: doubling inputs more than doubles output;
+        \item constant returns: output exactly doubles;
+        \item decreasing returns: output less than doubles.
+      \end{itemize}
+    \item Distinguish clearly: \emph{marginal returns} fix other inputs;
+          \emph{scale} changes all inputs proportionally.
+  \end{itemize}
+\end{frame}
+
+\section{Cost in the Short Run}
+
+\begin{frame}{Cost Concepts in the Short Run}
+  \begin{itemize}
+    \item \textbf{Fixed cost ($FC$)}: does not vary with output (rent,
+          equipment leases); incurred even at $Q = 0$.
+    \item \textbf{Variable cost ($VC$)}: rises with output (labor, materials).
+    \item \textbf{Total cost}: $TC = FC + VC$.
+    \item Unit costs:
+      \[
+        ATC = \frac{TC}{Q}, \qquad
+        AVC = \frac{VC}{Q}, \qquad
+        AFC = \frac{FC}{Q},
+        \qquad MC = \frac{\Delta TC}{\Delta Q} = \frac{\Delta VC}{\Delta Q}.
+      \]
+    \item \textbf{Marginal cost} answers the decision question: ``How much
+          extra does one more unit cost?''---fixed cost never affects it.
+    \item Sunk costs (unrecoverable) should be ignored by forward-looking
+          decisions entirely.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Full Cost Table}
+  Fixed cost is \$50; variable cost reflects hiring workers at \$10 each for
+  the production schedule of the earlier table.
+  \begin{center}
+    \begin{tabular}{rrrrrr}
+      \toprule
+      $Q$ & $FC$ & $VC$ & $TC$ & $MC$ & $ATC$ \\
+      \midrule
+      10 & 50 & 10 & 60 & 1.0 & 6.00 \\
+      24 & 50 & 20 & 70 & 0.71 & 2.92 \\
+      36 & 50 & 30 & 80 & 0.83 & 2.22 \\
+      44 & 50 & 40 & 90 & 1.25 & 2.05 \\
+      48 & 50 & 50 & 100 & 2.50 & 2.08 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item $MC$ first falls (rising $MP_L$ spreads costs), then rises once
+          diminishing returns set in.
+    \item $ATC$ is U-shaped: it falls while $MC < ATC$, bottoms out around
+          $Q = 44$ ($ATC = 2.05$), then rises when $MC > ATC$.
+    \item $AFC = 50/Q$ falls continuously; the rising portion of $ATC$ is
+          driven entirely by rising $AVC$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Shapes of the Short-Run Cost Curves}
+  \begin{center}
+    \begin{tikzpicture}[scale=0.62]
+      \draw[->] (0,0) -- (5.8,0) node[below] {$Q$};
+      \draw[->] (0,0) -- (0,4.6) node[left] {cost per unit};
+      \draw[very thick,NTHUPurple] plot[smooth] coordinates
+        {(0.5,3.0) (1,2.3) (1.8,1.9) (2.6,1.7) (3.3,2.3) (4.1,3.0) (4.9,4.0)}
+        node[right] {$MC$};
+      \draw[very thick,NTHUGold] plot[smooth] coordinates
+        {(0.8,2.8) (1.5,2.2) (2.3,1.95) (3.0,1.9) (3.7,2.15) (4.5,2.6)}
+        node[right] {$AVC$};
+      \draw[very thick,NTHUPurple!50] plot[smooth] coordinates
+        {(0.8,4.4) (1.5,3.3) (2.5,2.6) (3.3,2.3) (4.1,2.55) (4.8,3.1)}
+        node[right] {$ATC$};
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item $AVC$ and $ATC$ are U-shaped: falling average fixed cost first,
+          rising variable cost later.
+    \item $MC$ cuts $AVC$ at its minimum and cuts $ATC$ at its minimum---the
+          marginal drags the average.
+    \item The minimum of $ATC$ is the firm's \textbf{efficient scale} in the
+          short run; it reappears as the long-run competitive price anchor.
+  \end{itemize}
+\end{frame}
+
+\section{Cost in the Long Run}
+
+\begin{frame}{Cost Minimization: The Input Choice}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.42]
+        \draw[->] (0,0) -- (9,0) node[right] {$L$};
+        \draw[->] (0,0) -- (0,8) node[above] {$K$};
+        \draw[thick,NTHUPurple] plot[smooth] coordinates
+          {(1,7) (2.2,3.5) (3.2,2.4) (4.6,1.8) (6,1.4)};
+        \draw[thick,NTHUGold] (0.6,5.6) -- (6.6,0.6) node[right] {$C_0$};
+        \draw[dashed] (3.2,2.4) -- (3.2,0);
+        \draw[dashed] (0,2.4) -- (3.2,2.4);
+        \node[fill,circle,inner sep=1.2pt,NTHUPurple] at (3.2,2.4) {};
+        \node[above right] at (3.2,2.4) {$A$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{block}{Cost-Minimizing Condition}
+      \[
+        \mathrm{MRTS} = \frac{MP_L}{MP_K} = \frac{w}{r},
+        \quad\text{equivalently}\quad
+        \frac{MP_L}{w} = \frac{MP_K}{r}.
+      \]
+    \end{block}
+    \begin{itemize}
+      \item Isocost lines ($wL + rK = C$) have slope $-w/r$; the optimum
+            point $A$ is the tangency of an isocost line with the isoquant
+            for the target output.
+      \item Same logic as consumer choice: equal extra output per dollar
+            spent on each input.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Choosing Inputs to Minimize Cost}
+  \textbf{Problem.} Production: $Q = K L$. Wages $w = 4$, rental rate of
+  capital $r = 1$. Produce $Q = 100$ at minimum cost.
+  \begin{enumerate}
+    \item Marginal products: $MP_L = K$, $MP_K = L$, so
+          $\mathrm{MRTS} = K/L$.
+    \item Cost-minimizing condition: $K/L = w/r = 4 \Rightarrow K = 4L$.
+    \item Isoquant constraint: $K L = 100 \Rightarrow 4L^2 = 100
+          \Rightarrow L = 5$, $K = 20$.
+    \item Minimum cost: $wL + rK = 4(5) + 1(20) = \$40$.
+    \item Check the equal-productivity rule: $MP_L/w = 20/4 = 5$ and
+          $MP_K/r = 5/1 = 5$.
+  \end{enumerate}
+  \begin{alertblock}{Sanity Check}
+    Capital is four times as expensive as labor, yet the firm uses four
+    times as \emph{much} capital---because it is also four times as
+    productive at the margin. Only the per-dollar productivities match.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Expansion Path and Long-Run Total Cost}
+  \begin{columns}
+    \column{0.44\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.48]
+        \draw[->] (0,0) -- (7.2,0) node[below] {$L$};
+        \draw[->] (0,0) -- (0,6.8) node[above] {$K$};
+        \draw[thick,NTHUPurple] plot[smooth] coordinates
+          {(1.0,4.4) (1.8,3.0) (2.6,2.2) (3.8,1.6)};
+        \draw[thick,NTHUPurple] plot[smooth] coordinates
+          {(1.6,5.6) (2.8,4.0) (4.0,3.0) (5.6,2.2)};
+        \draw[thick,NTHUGold] (0.5,3.9) -- (3.9,0.5);
+        \draw[thick,NTHUGold] (1.1,5.7) -- (5.7,1.1);
+        \draw[thick,red,dashed] (0.2,0.2) -- (6.4,6.4) node[right] {exp.\ path};
+        \node[fill,circle,inner sep=1.1pt,NTHUPurple] at (2.2,2.2) {};
+        \node[fill,circle,inner sep=1.1pt,NTHUPurple] at (3.4,3.4) {};
+        \node[below right] at (2.2,2.2) {$Q_1$};
+        \node[below right] at (3.4,3.4) {$Q_2$};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item To produce each target output, the firm picks the tangency of an
+            isoquant with the lowest isocost line.
+      \item The \textbf{expansion path} traces these tangencies as output
+            grows; it maps output into minimum total cost, $C(Q)$.
+      \item In our example ($Q = KL$, $w = 4$, $r = 1$), the tangency
+            condition $K = 4L$ holds at every scale, so the expansion path
+            is the ray $K = 4L$.
+      \item Cost at output $Q$ is $C(Q) = 4\sqrt{Q}$: raising output from
+            100 to 200 costs \$56.57, not \$80---this technology shows
+            \emph{increasing} returns to scale, i.e., falling LRAC.
+      \item Whether the resulting LRAC curve slopes down, stays flat, or
+            rises determines scale economies---the next frame.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Economies and Diseconomies of Scale}
+  \begin{itemize}
+    \item \textbf{Economies of scale}: long-run average cost falls as output
+          rises---indivisibilities, specialization, spreading R\&D or
+          capital.
+    \item \textbf{Diseconomies of scale}: long-run average cost rises---bureaucracy,
+          coordination and incentive problems in large organizations.
+    \item The long-run average cost (LRAC) curve is the \emph{envelope} of
+          short-run ATC curves: often drawn U-shaped with a flat bottom.
+    \item \textbf{Minimum efficient scale (MES)}: the smallest output at
+          which LRAC is minimized; it determines how many firms an industry
+          can support.
+    \item \textbf{Economies of scope}: joint production of two products is
+          cheaper than separate production (banking + insurance under one
+          roof), measured by
+          $SC = \frac{C(Q_1) + C(Q_2) - C(Q_1 + Q_2)}{C(Q_1 + Q_2)}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item The production function $Q = F(K,L)$ maps inputs to maximum
+          output; the short run holds at least one input fixed, the long run
+          makes all inputs variable.
+    \item Isoquants summarize the technology; their slope is the MRTS,
+          which diminishes along the curve.
+    \item Diminishing marginal returns apply when one input varies with
+          others fixed; returns to scale apply when all inputs vary
+          proportionally.
+    \item Short-run costs: $TC = FC + VC$; $MC$ falls then rises and cuts
+          $AVC$ and $ATC$ at their minima; worked table showed $ATC$
+          bottoming at \$2.05 when $Q = 44$.
+    \item Long-run cost minimization requires $MP_L/w = MP_K/r$; example:
+          $Q = KL$, $w=4$, $r=1$ gives $(L,K) = (5,20)$ at cost \$40.
+    \item Scale economies shape industry structure through minimum efficient
+          scale; scope economies reward multi-product firms.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 6 builds the supply curve from cost: profit maximization under
+    perfect competition.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,321 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\title[Module 8]{Module 8: Monopolistic Competition and Oligopoly}
+\subtitle{Microeconomics \\ Pindyck and Rubinfeld, 9th ed., Ch.~12--13}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Monopolistic Competition}
+
+\begin{frame}{Monopolistic Competition: Characteristics and Equilibrium}
+  \begin{block}{Two Defining Features}
+    \begin{enumerate}
+      \item \textbf{Product differentiation}: brands differ (location,
+            quality, image), giving each firm some pricing power.
+      \item \textbf{Free entry}: profits attract new entrants with close
+            substitutes.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item Short run: firm faces a downward-sloping demand curve and maximizes
+          profit where $MR = MC$, earning a markup.
+    \item Long run: entry shifts each firm's demand inward and flattens it
+          until the demand curve is \emph{tangent} to AC:
+          $P = ATC$ and profit is zero (but $P > MC$ still).
+    \item Examples: restaurants, hair salons, coffee shops, clothing brands.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Excess Capacity and the Welfare Question}
+  \begin{itemize}
+    \item In long-run monopolistic-competition equilibrium the demand curve
+          is tangent to AC \emph{on its downward-sloping part}, to the left
+          of minimum average cost.
+    \item The gap between the tangency output and the efficient scale is
+          \textbf{excess capacity}: too many firms, each producing too
+          little at too high average cost.
+    \item $P > MC$ at the zero-profit equilibrium: an unexploited
+          ``triangle''---consumers would value extra units above marginal
+          cost, but no firm can profitably sell them.
+    \item Welfare assessment is ambiguous: differentiation itself is valued
+          (variety is a good), so the welfare loss from markup may be offset
+          by gains from choice.
+    \item Compare with perfect competition: $P = \min AC$, $P = MC$; compare
+          with monopoly: persistent profit.
+  \end{itemize}
+\end{frame}
+
+\section{Oligopoly and Game Theory}
+
+\begin{frame}{Oligopoly and Strategic Interdependence}
+  \begin{itemize}
+    \item \textbf{Oligopoly}: a small number of firms, each large enough that
+          its actions affect rivals' profits---strategic interdependence.
+    \item Barriers to entry preserve concentration: scale economies, patents,
+          brand loyalty, control of inputs.
+    \item No single theory fits all oligopolies; outcomes depend on whether
+          firms compete in \emph{quantities} or \emph{prices}, move
+          \emph{sequentially} or \emph{simultaneously}, and cooperate or not.
+    \item Because each firm's best action depends on rivals' actions, we
+          need \textbf{game theory}---the study of strategic interaction.
+    \item Examples: airlines on a route, smartphone operating systems,
+          OPEC in oil.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Games, Strategies, and Payoffs}
+  \begin{block}{Ingredients of a Game}
+    \begin{enumerate}
+      \item \textbf{Players}: the decision makers.
+      \item \textbf{Rules/strategies}: the actions available in what order.
+      \item \textbf{Payoffs}: outcomes for each combination of strategies.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Dominant strategy}: one that is best for a player no
+          matter what rivals do.
+    \item \textbf{Nash equilibrium}: a combination of strategies such that
+          no player can gain by unilaterally deviating---each player's choice
+          is a best response to the others'.
+    \item A game may have one, several, or no Nash equilibria; not every Nash
+          equilibrium involves dominant strategies.
+    \item Equilibrium concept replaces ``maximize given price''---here you
+          maximize given the \emph{anticipated} behavior of rivals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Prisoner's Dilemma}
+  \begin{center}
+    \begin{tabular}{l|cc}
+      \toprule
+       & Rival sets low price & Rival sets high price \\
+      \midrule
+      You set low price  & $-20,\ -20$ & $100,\ -50$ \\
+      You set high price & $-50,\ 100$ & $50,\ 50$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Payoffs are (you, rival). \textbf{Low price is a dominant strategy
+          for each firm}: whatever the rival does, low beats high.
+    \item Nash equilibrium: both set low prices and earn $-20$---even though
+          both would earn $50$ by colluding at high prices.
+    \item Individual rationality produces collective inferiority: the
+          essence of the prisoner's dilemma.
+    \item The same logic explains advertising wars, price wars in airlines,
+          and overexploitation of shared resources.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Repeated Games and Tit-for-Tat}
+  \begin{itemize}
+    \item Real oligopoly interactions repeat: the \textbf{prisoner's dilemma
+          can be escaped over time}.
+    \item \textbf{Trigger strategies}: cooperate (set high price) as long as
+          rivals did last period; punish (low price forever) after a
+          deviation.
+    \item Cooperation is sustainable if the discounted value of future
+          cooperation exceeds the one-time gain from cheating---when firms
+          are patient.
+    \item \textbf{Tit-for-tat}: mimic the rival's previous move; simple,
+          forgiving, and provably robust in tournaments.
+    \item Tacit collusion without explicit agreement (which is illegal) can
+          still emerge as equilibrium behavior---the antitrust concern with
+          parallel pricing.
+  \end{itemize}
+\end{frame}
+
+\section{Quantity and Price Competition}
+
+\begin{frame}{The Cournot Model: Setting Quantities}
+  \begin{columns}
+    \column{0.46\textwidth}
+    \begin{center}
+      \begin{tikzpicture}[scale=0.5]
+        \draw[->] (0,0) -- (6.6,0) node[right] {$q_1$};
+        \draw[->] (0,0) -- (0,6.6) node[above] {$q_2$};
+        \draw[very thick,NTHUPurple] (0,3) -- (6,0) node[below] {$R_1$};
+        \draw[very thick,NTHUGold] (0,6) -- (3,0) node[right] {$R_2$};
+        \draw[dashed] (2,2) -- (2,0);
+        \draw[dashed] (0,2) -- (2,2);
+        \node[below] at (2,0) {40};
+        \node[left] at (0,2) {40};
+        \node[fill,circle,inner sep=1.1pt,NTHUPurple] at (2,2) {};
+        \node[above right] at (2,2) {Nash};
+      \end{tikzpicture}
+    \end{center}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item Firms choose quantities \emph{simultaneously}; price clears the
+            market.
+      \item Each firm's \textbf{reaction (best-response) function} gives its
+            output as a function of the rival's.
+      \item Nash--Cournot equilibrium: intersection of the reaction
+            functions---each firm's quantity is a best response to the
+            other's.
+      \item Output lies between monopoly and competition; price lies above
+            MC but below monopoly price.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Worked Example: Cournot Duopoly}
+  \textbf{Problem.} Demand $P = 120 - Q$ where $Q = q_1 + q_2$; marginal
+  cost zero for both firms.
+  \begin{enumerate}
+    \item Firm 1 maximizes $\pi_1 = (120 - q_1 - q_2) q_1$, giving
+          $q_1 = 60 - q_2/2$ (reaction function); by symmetry
+          $q_2 = 60 - q_1/2$.
+    \item Nash equilibrium: substitute:
+          $q_1 = 60 - (60 - q_1/2)/2 = 30 + q_1/4 \Rightarrow q_1 = 40$.
+    \item So $q_1 = q_2 = 40$, total $Q = 80$, price
+          $P = 120 - 80 = 40$.
+    \item Profits: $\pi_1 = \pi_2 = 40 \times 40 = \$1{,}600$ each.
+    \item Benchmarks: monopoly (joint) would give $Q = 60$, $P = 60$;
+          competition $P = 0$.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{The Bertrand Model: Setting Prices}
+  \begin{itemize}
+    \item If instead firms compete in \textbf{prices} with identical
+          products, the logic reverses dramatically.
+    \item With homogeneous goods, undercutting the rival by a cent captures
+          the whole market.
+    \item \textbf{Bertrand paradox}: the unique equilibrium is
+          \[
+            P_1 = P_2 = MC
+          \]
+          ---duopoly behaves exactly like perfect competition!
+    \item Two firms suffice to eliminate market power when products are
+          identical and price is the strategic variable.
+    \item The paradox dissolves with capacity limits, product
+          differentiation, or repeated interaction---which is why real
+          oligopolies earn positive margins.
+    \item Lesson: the \emph{strategic variable} (price vs.\ quantity)
+          matters enormously for market outcomes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Stackelberg Model: Moving First}
+  \begin{itemize}
+    \item \textbf{Sequential quantity competition}: the leader chooses
+          output first; the follower observes and best-responds.
+    \item The leader commits to the output that maximizes profit \emph{on
+          the follower's reaction curve}---anticipating the response.
+    \item Worked example (demand $P = 120 - Q$, $MC = 0$): follower's rule
+          $q_2 = 60 - q_1/2$, so leader maximizes
+          $(120 - q_1 - (60 - q_1/2)) q_1 = (60 - q_1/2) q_1$.
+    \item First-order condition: $60 - q_1 = 0 \Rightarrow q_1 = 60$,
+          follower $q_2 = 30$, price $P = 30$.
+    \item Profits: leader $\$1{,}800$, follower $\$900$: a clear
+          \textbf{first-mover advantage} over Cournot (\$1{,}600 each).
+    \item Applications: capacity investment, market entry timing, platform
+          standard-setting.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Collusion and Cartel Instability}
+  \begin{itemize}
+    \item Firms jointly maximize profit by acting like a monopolist: in our
+          example, total output $Q = 60$, $P = 60$, shared profit \$3{,}600
+          (say \$1{,}800 each).
+    \item \textbf{Incentive to cheat}: if the rival keeps its quota of 30,
+          a firm can profitably expand: sell 60 units at $P = 60$ and earn
+          \$3{,}600---double its collusive share.
+    \item The deviation triggers punishment, collapsing output back toward
+          Cournot or lower: cartels are \emph{self-undermining}.
+    \item Factors aiding collusion: few firms, stable demand, symmetric
+          costs, frequent interaction, easy detection.
+    \item Explicit cartels are illegal in most jurisdictions (OPEC as a
+          state coalition is the notable exception); antitrust law targets
+          agreements and coordinated conduct.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparing Market Structures in One Example}
+  \textbf{Same demand ($P = 120 - Q$) and zero marginal cost throughout:}
+  \begin{center}
+    \begin{tabular}{lcccc}
+      \toprule
+      Structure & Total $Q$ & Price & Industry profit & Consumer share \\
+      \midrule
+      Competition   & 120 & 0   & 0              & maximum \\
+      Bertrand      & 120 & 0   & 0              & maximum \\
+      Stackelberg   & 90  & 30  & 2{,}700        & large \\
+      Cournot       & 80  & 40  & 3{,}200        & medium \\
+      Collusion     & 60  & 60  & 3{,}600        & small \\
+      Monopoly      & 60  & 60  & 3{,}600        & small \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item More competition (in the right dimension) raises output, lowers
+          price, and shrinks profit---consumer surplus moves in the opposite
+          direction of profit.
+    \item Quantity competition is ``softer'' than price competition.
+    \item The ordered range of outcomes is a workhorse result for thinking
+          about mergers, collusion, and deregulation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Monopolistic competition combines differentiation with free entry;
+          the long run brings zero profit, $P > MC$, and excess capacity.
+    \item Oligopoly requires game theory: Nash equilibrium---no unilateral
+          profitable deviation---is the central solution concept.
+    \item The prisoner's dilemma shows why price wars persist and how
+          repeated play with trigger or tit-for-tat strategies sustains
+          collusion.
+    \item Cournot duopoly example: $q_1 = q_2 = 40$, $P = 40$, \$1,600 each
+          from demand $P = 120 - Q$, $MC = 0$.
+    \item Bertrand price competition with identical goods drives price to
+          MC; Stackelberg leadership raises output and rewards the leader
+          (\$1{,}800 vs.\ \$1{,}600 in Cournot).
+    \item Collusion is profitable but unstable: each firm can double its
+          profit by secretly expanding output.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9 moves to factor markets: the demand for labor and capital.
+  \end{block}
+\end{frame}
+
+\end{document}

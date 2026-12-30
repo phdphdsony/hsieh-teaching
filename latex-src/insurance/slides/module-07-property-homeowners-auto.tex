@@ -1,0 +1,207 @@
+% =========================================================
+% Insurance — Module 07
+% Homeowners and Personal Auto Insurance (Ch. 19--22)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Homeowners and Personal Auto Insurance}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~19--22}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Homeowners Insurance}
+
+\begin{frame}{Homeowners Policy Forms}
+  \begin{itemize}
+    \item Package policy: property coverages (\textbf{Section I}) + liability coverages (\textbf{Section II}).
+    \item \textbf{HO-2}: broad named-perils on dwelling.
+    \item \textbf{HO-3}: the standard form --- open perils on the dwelling, named perils on personal property.
+    \item \textbf{HO-5}: open perils on both dwelling and contents.
+    \item \textbf{HO-4}: renters (contents + liability); \textbf{HO-6}: condominium unit owners.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Section I Coverages}
+  \begin{block}{Four Coverages (as percentages of Coverage A)}
+    \begin{itemize}
+      \item \textbf{Coverage A --- Dwelling}: the house and attached structures (100\%).
+      \item \textbf{Coverage B --- Other structures}: detached garage, fences (10\%).
+      \item \textbf{Coverage C --- Personal property}: worldwide, typically 50\%; special limits for theft of cash, jewelry, silverware.
+      \item \textbf{Coverage D --- Loss of use}: additional living expenses and fair rental value (20\%).
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Additional coverages: debris removal, trees, fire department charges, credit card forgery.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Section II: Liability and Medical Payments}
+  \begin{itemize}
+    \item \textbf{Coverage E --- Personal liability}: legal liability for bodily injury or property damage arising from personal activities; includes defense costs beyond the limit.
+    \item \textbf{Coverage F --- Medical payments to others}: pays medical bills of guests without regard to fault (small limits, e.g., \$1{,}000--\$5{,}000).
+  \end{itemize}
+  \begin{block}{Typical Exclusions (Section II)}
+    Business activities, professional services, auto liability, intentional acts, injuries to household employees in some states.
+  \end{block}
+  \begin{itemize}
+    \item Serious liability exposure should be handled with an umbrella policy (Module 8).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exclusions and Deductibles}
+  \begin{itemize}
+    \item Standard exclusions: flood, earthquake, earth movement, neglect, power failure off premises, ordinance or law, intentional loss.
+    \item Flood and earthquake coverage is bought separately (NFIP; endorsements).
+    \item \textbf{Deductible}: typically \$500--\$2{,}500; eliminates small claims and cuts premiums substantially.
+    \item Special limits: cash (\$200), jewelry (\$1{,}500), firearms (\$2{,}500) --- higher values need scheduled personal property endorsements.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The 80\% Coinsurance Rule}
+  \begin{block}{Setting}
+    Home replacement cost: \$300{,}000. Policy requires insurance of at least $80\%$ of replacement cost (\$240{,}000) for full replacement-cost settlement. Homeowner insures only \$180{,}000. Partial loss (replacement cost): \$50{,}000.
+  \end{block}
+  \begin{itemize}
+    \item Recovery $= \dfrac{\text{Amount carried}}{80\% \text{ of replacement cost}} \times \text{Loss}$.
+    \item Recovery $= \dfrac{180{,}000}{240{,}000} \times 50{,}000 = 0.75 \times 50{,}000 = \$37{,}500$.
+    \item Shortfall: $\$12{,}500$ borne by the homeowner --- underinsurance is penalized pro rata.
+    \item Insuring to \$240{,}000 or more would pay the full \$50{,}000.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Direct Loss vs.\ Additional Living Expenses}
+  \begin{itemize}
+    \item \textbf{Direct loss}: damage to the house and contents (Coverage A--C).
+    \item \textbf{Consequential loss}: extra costs forced by the direct loss --- motel bills, restaurant meals, lost rent (Coverage D).
+    \item Example: fire makes the home uninhabitable for 3 months. Extra rent \$2{,}000 per month, extra food \$800 per month $\Rightarrow$ Coverage D pays $(2{,}000 + 800) \times 3 = \$8{,}400$ (subject to limit).
+    \item Ordinary expenses that would exist anyway (normal groceries) are \emph{not} covered --- only the \emph{additional} part.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Personal Auto Policy}
+
+\begin{frame}{Structure of the Personal Auto Policy (PAP)}
+  \begin{block}{Six Parts}
+    \begin{itemize}
+      \item \textbf{Part A --- Liability coverage}.
+      \item \textbf{Part B --- Medical payments coverage}.
+      \item \textbf{Part C --- Uninsured motorists coverage}.
+      \item \textbf{Part D --- Physical damage coverage} (collision; other than collision).
+      \item Part E: duties after accident; Part F: general provisions.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Insured persons: named insured, spouse, family members, anyone using the car with permission.
+    \item Covered autos: owned, newly acquired, temporary substitute, and non-owned autos.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Part A: Liability Limits}
+  \begin{block}{Split Limits, e.g.\ 100/300/50}
+    \begin{itemize}
+      \item \$100{,}000 bodily injury \textbf{per person}.
+      \item \$300{,}000 bodily injury \textbf{per accident}.
+      \item \$50{,}000 property damage \textbf{per accident}.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Insurer also pays defense costs \emph{in addition to} the limits.
+    \item Combined single limit alternative: one total (e.g., \$300{,}000) available for any mix of claims.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Parts B, C, and D}
+  \begin{itemize}
+    \item \textbf{Part B (Medical payments)}: reasonable medical expenses of the insured and guests, regardless of fault; per-person limit (e.g., \$5{,}000).
+    \item \textbf{Part C (Uninsured/underinsured motorists)}: pays what an uninsured or underinsured at-fault driver would have owed; per-person limits.
+    \item \textbf{Part D (Physical damage)}:
+      \begin{itemize}
+        \item \emph{Collision}: impact with another vehicle or object, or overturn; deductible applies.
+        \item \emph{Other than collision} (comprehensive): theft, fire, glass, hail, hitting an animal; separate deductible.
+      \end{itemize}
+    \item Settlement basis: actual cash value for older cars; new-car replacement options exist.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Split Limits in an Accident}
+  \begin{block}{Setting}
+    You carry 100/300/50 and are at fault in an accident. Two injured people win judgments of \$80{,}000 and \$60{,}000. Property damage: \$70{,}000.
+  \end{block}
+  \begin{itemize}
+    \item Person 1: \$80{,}000 $<$ \$100{,}000 per-person cap $\Rightarrow$ paid in full.
+    \item Person 2: judgment \$60{,}000, but after person 1 the accident total is \$140{,}000 $<$ \$300{,}000; per-person rule applies individually $\Rightarrow$ paid in full. Total bodily injury paid: \$140{,}000.
+    \item Property damage: \$70{,}000 judgment vs.\ \$50{,}000 limit $\Rightarrow$ insurer pays \$50{,}000; you owe the \$20{,}000 gap.
+    \item An umbrella policy would pick up the \$20{,}000 excess.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Claims Settlement Process}
+  \begin{enumerate}
+    \item \textbf{Notice}: prompt report to the insurer and police (theft, hit-and-run).
+    \item \textbf{Proof of loss}: documentation of damage, receipts, medical bills.
+    \item \textbf{Adjuster's investigation}: coverage determination, reserve setting, damage appraisal.
+    \item \textbf{Settlement}: ACV check or shop authorization for repairs; depreciation applied.
+    \item \textbf{Subrogation}: insurer recovers from the at-fault party or their insurer.
+  \end{enumerate}
+  \begin{alertblock}{Duties After Loss}
+    Cooperate, protect the property from further damage, do not admit fault, submit to examination if required.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Homeowners = package policy: Section I (dwelling 100\%, other structures 10\%, contents 50\%, loss of use 20\%) + Section II (liability, medical).
+    \item HO-3 is the standard form: open perils dwelling, named perils contents.
+    \item Flood and earthquake are excluded; deductibles and special limits matter.
+    \item The 80\% coinsurance rule penalizes underinsurance pro rata (worked example: \$37{,}500 on a \$50{,}000 loss).
+    \item PAP: liability (split limits), medical payments, uninsured motorists, physical damage.
+    \item Split limits can leave gaps (worked example: \$20{,}000 property damage gap) --- umbrellas close them.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 8: commercial property and liability insurance.
+  \end{block}
+\end{frame}
+
+\end{document}

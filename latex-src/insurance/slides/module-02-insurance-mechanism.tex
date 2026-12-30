@@ -1,0 +1,236 @@
+% =========================================================
+% Insurance — Module 02
+% The Insurance Mechanism (Ch. 2)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 2]{Module 2: The Insurance Mechanism}
+\subtitle{Insurance \\ Rejda and McNamara, 14th ed., Ch.~2--3}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Definition and Requirements of Insurance}
+
+\begin{frame}{What Is Insurance?}
+  \begin{block}{Definition}
+    Insurance is the \emph{pooling of fortuitous losses} by transfer of such risks to insurers, who agree to indemnify insureds for such losses, to provide other benefits on their occurrence, or to render services connected with the risk.
+  \end{block}
+  \begin{itemize}
+    \item Four essential elements: pooling of losses, payment for fortuitous losses, risk transfer, and indemnification.
+    \item Basic principle: a large number of exposure units are combined so that losses become predictable.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Requirements of an Insurable Risk (I)}
+  \begin{block}{First Three Requirements}
+    \begin{enumerate}
+      \item \textbf{Large number of exposure units}: so the law of large numbers can predict the average loss.
+      \item \textbf{Accidental and unintentional loss}: losses must be fortuitous; intentional losses cannot be predicted or insured.
+      \item \textbf{Determinable and measurable loss}: the loss must be definite as to cause, time, place, and amount.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item Example: fire loss at a known address on a known date with an appraised value satisfies (3).
+    \item ``Pain and suffering'' alone is hard to measure --- hence policies specify how indemnity is computed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Requirements of an Insurable Risk (II)}
+  \begin{block}{Last Three Requirements}
+    \begin{enumerate}
+      \setcounter{enumi}{3}
+      \item \textbf{No catastrophic loss}: losses should not affect a huge proportion of exposures at once.
+      \item \textbf{Calculable chance of loss}: insurers need reliable, affordable loss statistics.
+      \item \textbf{Economically feasible premium}: the premium must be small relative to the potential loss.
+    \end{enumerate}
+  \end{block}
+  \begin{itemize}
+    \item Catastrophes are handled partly through reinsurance and geographic diversification (Module 10).
+    \item Economic feasibility: a \$10 premium to cover a \$1{,}000 possible loss is feasible; a \$900 premium is not.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Adverse Selection}
+  \begin{block}{Definition}
+    \emph{Adverse selection} is the tendency of persons with a higher-than-average chance of loss to seek insurance at standard rates.
+  \end{block}
+  \begin{itemize}
+    \item Examples: a driver with many tickets buying auto insurance; a firm with bad fire protection buying property insurance; terminally ill people buying large life policies.
+    \item If uninsurable risks are written at average rates, loss ratios deteriorate and honest policyholders subsidize bad risks.
+  \end{itemize}
+  \begin{alertblock}{Insurer Responses}
+    Underwriting and risk classification, agent selection, policy provisions (contestability), and reinsurance.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Moral Hazard and Morale Hazard}
+  \begin{block}{Recall and Refine}
+    \begin{itemize}
+      \item \emph{Moral hazard}: insurance creates an incentive to cause a loss deliberately (arson, faked accidents).
+      \item \emph{Morale hazard}: insurance creates indifference --- less care because someone else bears the loss.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item Deductibles, coinsurance, and experience rating reduce both by making the insured bear part of the loss.
+    \item Claims investigation and fraud penalties control moral hazard.
+    \item Both hazards are \emph{costs of insurance to society}: they raise premiums above the pure loss cost.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Pooling and the Law of Large Numbers}
+
+\begin{frame}{The Law of Large Numbers}
+  \begin{block}{Definition}
+    The law of large numbers states that as the number of exposure units increases, the \emph{relative} variation of actual loss around expected loss declines.
+  \end{block}
+  \begin{itemize}
+    \item Insurance works like pooling: each exposure contributes a small premium; the pool pays the few large losses.
+    \item Absolute variability of total losses still grows with $n$, but it grows more slowly than $n$ itself, so per-unit risk falls.
+    \item This is why insurers need millions of exposure units, and why some risks (earthquake) remain hard to insure.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pooling Losses}
+  \begin{block}{Setting}
+    2{,}000 farmers each own one barn worth \$30{,}000. The chance of fire for each barn is $0.02$ in a year.
+  \end{block}
+  \begin{itemize}
+    \item Expected number of fires: $2{,}000 \times 0.02 = 40$.
+    \item Total expected loss: $40 \times \$30{,}000 = \$1{,}200{,}000$.
+    \item \textbf{Without pooling}: each farmer faces a \$600 expected loss but a possible \$30{,}000 loss.
+    \item \textbf{With pooling}: each farmer pays $\$1{,}200{,}000 / 2{,}000 = \$600$ --- the same expected cost, but the catastrophic outcome is now shared.
+  \end{itemize}
+  \begin{alertblock}{Key Point}
+    Pooling does not reduce the \emph{expected} loss; it reduces the \emph{uncertainty} each participant faces.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing the Gross Premium}
+  \begin{block}{Setting}
+    Expected loss per exposure unit (per \$1{,}000 of property) is \$8. Insurer expenses are $25\%$ of the gross premium; target profit is $5\%$ of the gross premium.
+  \end{block}
+  \begin{itemize}
+    \item Let $P$ be the gross premium. Expenses + profit $= 30\%$ of $P$, so pure premium $= 70\%$ of $P$.
+    \item $P = \dfrac{8}{0.70} \approx \$11.43$ per \$1{,}000 of coverage.
+  \end{itemize}
+  \begin{itemize}
+    \item If actual experience runs $10\%$ worse than expected, losses are \$8.80 and $P = 8.80/0.70 \approx \$12.57$.
+    \item The loading covers selling, administrative, and claims expenses plus a safety margin.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+\section{Characteristics of an Ideally Insurable Risk}
+
+\begin{frame}{Checklist of an Ideally Insurable Risk}
+  \begin{tabular}{p{0.42\textwidth}p{0.5\textwidth}}
+    \toprule
+    Characteristic & Fails When \ldots \\
+    \midrule
+    Pure risk & Speculative outcomes (investment risk) \\
+    Many exposure units & Unique, one-of-a-kind objects \\
+    Fortuitous loss & Wear and tear, intentional acts \\
+    Determinable loss & Vague, unverifiable claims \\
+    Noncatastrophic & War, nuclear events, correlated disasters \\
+    Calculable rate & New risks with no loss history \\
+    Affordable premium & Trivial losses not worth insuring \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Application: Which Risks Are Insurable?}
+  \begin{itemize}
+    \item \textbf{Insurable}: fire, auto collision, premature death, liability to third parties.
+    \item \textbf{Difficult}: earthquake and flood (catastrophic, correlated); new technologies with no data.
+    \item \textbf{Not privately insurable}: war, deliberate destruction, gambling losses, business failure.
+    \item Some hard risks are covered by \emph{government insurance} or backed by reinsurance --- Module 10 returns to this.
+  \end{itemize}
+  \begin{block}{Nondiversifiable Risk}
+    Risks that hit many exposures simultaneously cannot be pooled away by private insurers; diversification across geography and capital markets is needed.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Insurance, Gambling, and Hedging}
+  \begin{block}{Distinctions}
+    \begin{itemize}
+      \item \textbf{Gambling} \emph{creates} a new speculative risk; insurance \emph{transfers} an existing pure risk.
+      \item Gambling is socially unproductive; insurance indemnifies victims and restores them financially.
+      \item \textbf{Hedging} transfers speculative risks (price risk) to others willing to bear them; insurance covers pure risks.
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+    \item A wheat farmer hedging with futures keeps the pure risks (fire, hail) but sheds price risk.
+    \item Insurance and hedging are complements in a complete risk-management program.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Benefits of Insurance to Society}
+  \begin{itemize}
+    \item Indemnification for loss: families and firms are restored to their pre-loss position.
+    \item Reduction of worry and fear: subjective risk falls even before any loss occurs.
+    \item Source of investment funds for infrastructure and business (premium reserves are invested).
+    \item Loss prevention: insurers fund inspection, underwriting standards, and safety programs.
+    \item Enhances credit: lenders require insurance on collateral.
+  \end{itemize}
+  \begin{alertblock}{Costs to Society}
+    Premium loadings, expenses of operating the industry, fraud, inflated claims, and increased carelessness.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Insurance pools fortuitous losses and transfers pure risk in exchange for a premium.
+    \item Six requirements of an insurable risk: many exposures, fortuitous loss, determinable loss, noncatastrophic loss, calculable chance of loss, affordable premium.
+    \item Adverse selection and moral/morale hazard threaten pooling; underwriting and policy design counter them.
+    \item The law of large numbers makes average losses predictable and per-unit risk small.
+    \item Gross premium = pure premium / (1 $-$ loading); worked example: \$8 pure premium $\Rightarrow$ \$11.43 gross.
+    \item Insurance differs fundamentally from gambling and complements hedging.
+  \end{itemize}
+  \begin{block}{Next Module}
+    Module 3: the insurance industry --- types of insurers, marketing systems, and regulation.
+  \end{block}
+\end{frame}
+
+\end{document}

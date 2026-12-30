@@ -1,0 +1,230 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- 主題與顏色 ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- 常用套件 ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- 資訊 ----------
+\title[Module 1]{Module 1: The Framework of Financial Statement Analysis}
+\subtitle{Financial Statement Analysis \\ Subramanyam, 11th ed., Ch.~1--2}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Users of Financial Statements}
+
+\begin{frame}{Who Uses Financial Statements?}
+  \begin{itemize}
+    \item \textbf{Equity investors}: assess profitability and growth prospects to decide whether shares are worth buying or selling.
+    \item \textbf{Creditors (banks, bondholders)}: evaluate the firm's ability to repay principal and interest on time.
+    \item \textbf{Managers}: use statements for planning, control, and internal performance evaluation.
+    \item \textbf{Employees and unions}: judge job security, bonus plans, and bargaining power.
+    \item \textbf{Regulators and tax authorities}: monitor compliance, fair disclosure, and taxable income.
+    \item \textbf{Suppliers and customers}: assess the durability of a trading relationship.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Different Users, Different Questions}
+  \begin{block}{The Central Idea}
+    All users analyze the same statements, but each group emphasizes a different dimension of performance.
+  \end{block}
+  \begin{itemize}
+    \item Investors focus on \textbf{earnings power}, growth, and dividend capacity.
+    \item Lenders focus on \textbf{liquidity and solvency} --- the ability to service debt under stress.
+    \item Managers focus on \textbf{efficiency} of resource use and segment performance.
+    \item Analysts integrate all perspectives into a \textbf{valuation or credit opinion}.
+  \end{itemize}
+  \begin{alertblock}{Why It Matters}
+    Because interests differ, managers may have incentives to present information favorably; the analyst must remain skeptical.
+  \end{alertblock}
+\end{frame}
+
+\section{Business Activities and Financial Statements}
+
+\begin{frame}{Business Activities Underlying the Statements}
+  \begin{itemize}
+    \item Financial statements summarize four core \textbf{business activities}:
+      \begin{enumerate}
+        \item \textbf{Planning activities}: strategy, goals, and budgets.
+        \item \textbf{Financing activities}: raising funds from owners (equity) and lenders (debt).
+        \item \textbf{Investing activities}: acquiring land, plant, equipment, and other productive assets.
+        \item \textbf{Operating activities}: producing and selling goods and services.
+      \end{enumerate}
+    \item Each activity maps to a specific statement:
+      financing $\rightarrow$ liabilities and equity; investing $\rightarrow$ assets; operating $\rightarrow$ income statement.
+    \item The statements are the \textbf{accounting output}, while business activities are the economic \textbf{input}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Four Financial Statements at a Glance}
+  \begin{tabular}{lll}
+    \toprule
+    Statement & Reports & Key Question \\
+    \midrule
+    Balance sheet & Assets, liabilities, equity at a date & Financial position \\
+    Income statement & Revenues and expenses for a period & Operating performance \\
+    Statement of cash flows & Cash inflows and outflows & Liquidity and cash generation \\
+    Statement of equity & Changes in owners' claims & Distribution and retention \\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Linkage}
+    Net income flows into retained earnings (balance sheet and equity statement), and the cash flow statement reconciles accrual income to actual cash.
+  \end{block}
+\end{frame}
+
+\section{Accrual Accounting: An Overview}
+
+\begin{frame}{Cash versus Accrual Accounting}
+  \begin{block}{Accrual Basis}
+    Revenues are recorded when \textbf{earned}, and expenses when \textbf{incurred} --- not when cash is received or paid.
+  \end{block}
+  \begin{itemize}
+    \item Example: selling goods on credit records a sale now and an account receivable; the cash arrives later.
+    \item Accrual income better reflects \textbf{economic performance} of a period than cash income.
+    \item But accruals require \textbf{estimates} (bad debts, depreciation, warranties) --- a source of potential bias.
+    \item The cash flow statement exists precisely because accrual income and cash are not the same.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A Small Accrual Example}
+  Company sells goods for \$10,000 on credit in January; collects \$6,000 in March. Pays \$7,000 of costs in January.
+  \begin{block}{January Results under Each Basis}
+    \begin{tabular}{lcc}
+      \toprule
+      & Accrual & Cash \\
+      \midrule
+      Revenue & \$10{,}000 & \$0 \\
+      Expenses & 7{,}000 & 7{,}000 \\
+      \textbf{Income} & \textbf{\$3{,}000} & \textbf{(\$7{,}000)} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \begin{itemize}
+    \item Accrual income shows the January \textbf{activity}; cash shows only the January \textbf{transfers}.
+    \item Analysts use both: accrual for performance, cash for survival capacity.
+  \end{itemize}
+\end{frame}
+
+\section{The Analysis Framework}
+
+\begin{frame}{Four-Step Analysis Framework}
+  \begin{enumerate}
+    \item \textbf{Business strategy analysis}: identify the firm's industry, competitive strategy, and drivers of profit.
+    \item \textbf{Accounting analysis}: evaluate how well the statements reflect economic reality; adjust for distortions.
+    \item \textbf{Financial analysis}: use ratios and cash flow measures to evaluate performance and risk.
+    \item \textbf{Prospective analysis}: forecast future performance and, if needed, attach a value to the firm.
+  \end{enumerate}
+  \begin{alertblock}{Sequence Matters}
+    Accounting analysis precedes ratio analysis: ratios computed on distorted numbers give distorted conclusions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Step 1: Business and Strategy Analysis}
+  \begin{itemize}
+    \item Industry analysis (Porter's five forces):
+      \begin{itemize}
+        \item Rivalry among existing firms, threat of new entrants, threat of substitutes.
+        \item Bargaining power of buyers and of suppliers.
+      \end{itemize}
+    \item Competitive strategy: \textbf{cost leadership} (Walmart) versus \textbf{differentiation} (Apple).
+    \item Strategy determines \textbf{which ratios matter most}: a cost leader is judged on margins and turnover; a differentiated firm on premium pricing.
+    \item Outputs of this step: expected profitability, key risk factors, and the accounting policies that deserve closest scrutiny.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Steps 2--4 in Brief}
+  \begin{itemize}
+    \item \textbf{Accounting analysis}: check estimates, policy choices (e.g., LIFO vs.\ FIFO), and off-balance-sheet items; ``normalize'' earnings where needed.
+    \item \textbf{Financial analysis}: ratio analysis (profitability, turnover, liquidity, solvency) plus cash flow analysis; compare over time and against competitors.
+    \item \textbf{Prospective analysis}: project income statements, balance sheets, and cash flows; value the firm with discounted cash flow or multiples.
+  \end{itemize}
+  \begin{block}{This Course}
+    Modules 2--3 handle the statements and accruals; Modules 4--10 build the financial, forecasting, valuation, and credit tools.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Mini Case: Reading a Company the Framework Way}
+  Suppose you analyze a discount retailer:
+  \begin{itemize}
+    \item \textbf{Strategy}: cost leadership, thin margins, high inventory turnover.
+    \item \textbf{Accounting check}: inventory costing and shrinkage estimates are critical; lease obligations may be off balance sheet.
+    \item \textbf{Financial ratios}: margin of $3\%$ is fine if turnover is $8\times$; ROA $\approx 3\% \times 8 = 24\%$.
+    \item \textbf{Prospective}: growth depends on store expansion and same-store sales, not on price increases.
+  \end{itemize}
+  \begin{alertblock}{Lesson}
+    The same ratio means different things in different industries --- context first, computation second.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Common Pitfalls for New Analysts}
+  \begin{itemize}
+    \item Computing ratios without first understanding the business model.
+    \item Treating net income as cash: accrual income can be positive while cash burns.
+    \item Ignoring notes to the financial statements, where accounting choices are disclosed.
+    \item Comparing firms across industries without adjusting for accounting differences.
+    \item Extrapolating one good (or bad) year as if it were permanent.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Terms}
+  \begin{tabular}{ll}
+    \toprule
+    Term & Meaning \\
+    \midrule
+    Accrual accounting & Record revenues earned and expenses incurred \\
+    Financing activities & Raising funds from owners and lenders \\
+    Investing activities & Acquiring productive assets \\
+    Operating activities & Producing and selling goods and services \\
+    Accounting analysis & Evaluating degree of accounting distortion \\
+    Prospective analysis & Forecasting future performance and value \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Financial statements serve many users with different information needs.
+    \item Statements summarize planning, financing, investing, and operating activities.
+    \item Accrual accounting measures economic performance; cash measures liquidity.
+    \item Analysis proceeds in four steps: strategy $\rightarrow$ accounting $\rightarrow$ financial $\rightarrow$ prospective.
+    \item Always begin with the business; the numbers only make sense in context.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 2 examines accrual income measurement, earnings quality, and management incentives in depth.
+  \end{block}
+\end{frame}
+
+\end{document}

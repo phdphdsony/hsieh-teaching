@@ -1,0 +1,247 @@
+% =========================================================
+% Problem Set 2 -- Financial Statement Analysis (Modules 5-7)
+% Covers Subramanyam Ch. 5-7, 9: receivables and revenue
+% recognition, inventory, long-lived assets, liabilities and
+% leases, pension introduction.
+% Compile with pdflatex (twice).
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Financial Statement Analysis --- Receivables, Inventory, Long-Lived Assets, Liabilities, and Leases}\\[6pt]
+  {\large Financial Statement Analysis}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Subramanyam, K.\,R., \textit{Financial Statement Analysis}, 11th edition, Chapters 5--7 and 9}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following is the clearest \emph{red flag} that a company may be
+        recognizing revenue too aggressively?
+  \begin{enumerate}[label=(\alph*)]
+    \item Accounts receivable are growing much faster than sales, and days sales
+          outstanding is rising.
+    \item The company's gross margin is stable from year to year.
+    \item The company pays its suppliers exactly on schedule.
+    \item Cash collected from customers exceeds reported sales revenue.
+  \end{enumerate}
+
+  \item The \emph{LIFO reserve} is best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item The tax saving obtained by using LIFO instead of FIFO.
+    \item The excess of inventory value under FIFO (or current cost) over its
+          reported LIFO carrying value.
+    \item An accumulated impairment loss on inventory.
+    \item The amount of inventory purchased during the year.
+  \end{enumerate}
+
+  \item In a period of \emph{rising} prices, compared with LIFO, FIFO generally reports:
+  \begin{enumerate}[label=(\alph*)]
+    \item Higher cost of goods sold and higher net income.
+    \item Lower cost of goods sold and higher net income.
+    \item Lower cost of goods sold and lower net income.
+    \item The same net income but a lower inventory balance.
+  \end{enumerate}
+
+  \item A firm switches its machinery from double-declining-balance to
+        straight-line depreciation in the first year of the assets' life.
+        Relative to continuing the accelerated method, reported income in the
+        early years will be:
+  \begin{enumerate}[label=(\alph*)]
+    \item Unchanged, because total depreciation over the life is identical.
+    \item Lower, because straight-line always charges less.
+    \item Higher, because accelerated methods front-load depreciation expense.
+    \item Unpredictable without knowing the residual value.
+  \end{enumerate}
+
+  \item Before the recent lease accounting reforms, a key difference between an
+        operating lease and a capital (finance) lease was that an operating lease:
+  \begin{enumerate}[label=(\alph*)]
+    \item Required the lessee to record depreciation on the leased asset.
+    \item Kept both the leased asset and the lease liability off the balance
+          sheet, which understated financial leverage.
+    \item Was always shorter than one year.
+    \item Transferred ownership of the asset to the lessee at the end of the term.
+  \end{enumerate}
+
+  \item A pension plan is said to be \emph{underfunded} when:
+  \begin{enumerate}[label=(\alph*)]
+    \item Projected benefit obligation (PBO) exceeds the fair value of plan assets.
+    \item Plan assets exceed the projected benefit obligation (PBO).
+    \item Annual pension contributions exceed pension expense.
+    \item The pension expense is fully recognized in net income.
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Allowance for doubtful accounts.} At the start of 2025, Bexley
+        Company's allowance for doubtful accounts had a credit balance of \$12
+        thousand. During the year, the company wrote off \$40 thousand of
+        uncollectible accounts. At year end, accounts receivable total \$2{,}500
+        thousand, and management estimates that $2\%$ of receivables will prove
+        uncollectible.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute the desired ending balance of the allowance account.
+          \item Compute the bad debt expense for 2025, showing how the allowance
+                account reconciles (beginning balance, write-offs, expense,
+                ending balance).
+        \end{enumerate}
+
+  \item \textbf{FIFO vs.\ LIFO and the LIFO reserve.} In its first year of
+        operations, Vantage Retail buys 100 units of inventory at \$10 each and
+        later another 100 units at \$14 each. It sells 120 units at \$25 each.
+        The tax rate is $25\%$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute cost of goods sold under LIFO and under FIFO.
+          \item By how much is pretax income higher under FIFO? What is the
+                after-tax difference?
+          \item Compute the year-end LIFO reserve and reconcile it with the
+                income difference.
+        \end{enumerate}
+
+  \item \textbf{Depreciation schedule comparison.} On January 1, Nova Logistics
+        buys a delivery truck for \$50{,}000 with an estimated residual value of
+        \$5{,}000 and a 5-year life.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute straight-line depreciation for years 1 and 2.
+          \item Compute double-declining-balance (DDB) depreciation for years 1
+                and 2.
+          \item By how much would pretax income in year 2 differ if the company
+                used straight-line instead of DDB?
+        \end{enumerate}
+
+  \item \textbf{Bond discount amortization.} On January 1, Corvus Corp.\ issues
+        \$100{,}000 of 5\% bonds with annual interest payments, at a price of
+        \$95{,}000. The effective (market) interest rate is $6\%$.
+        \begin{enumerate}[label=(\alph*)]
+          \item Compute interest expense, the discount amortization, and the
+                carrying value at the end of year 1.
+          \item Compute interest expense and the carrying value at the end of
+                year 2, and explain why interest expense exceeds the \$5{,}000
+                cash coupon.
+        \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (a).} When receivables outgrow sales and collection days lengthen,
+revenue may have been booked before it is collectible (e.g., channel stuffing
+or extended credit terms) --- a classic warning sign. Stable margins (b) and
+payments on schedule (c) are neutral, and cash collections exceeding sales (d)
+argues the opposite of aggressive recognition.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} The LIFO reserve is the difference between the inventory
+amount that would be reported under FIFO (or current cost) and the lower LIFO
+carrying amount. Analysts add it back to convert LIFO inventory and cost of
+goods sold to a FIFO basis for comparability.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} With rising prices, FIFO charges the older, cheaper costs to
+cost of goods sold, so COGS is lower and net income higher than under LIFO;
+FIFO also reports the higher (more current) inventory balance. LIFO instead
+produces the tax shield during inflation.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} Accelerated methods charge more depreciation early, so moving
+to straight-line in year 1 lowers early-year expense and raises reported income
+(it is a red flag when peers use accelerated methods). Total lifetime
+depreciation is the same, but its timing changes.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Under the older rules, operating leases were recorded as rent
+expense only, leaving neither asset nor liability on the balance sheet; capital
+leases capitalized both. This made operating leases attractive for keeping debt
+ratios and leverage looking low.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} The funded status equals plan assets minus the PBO; when the
+obligation exceeds the assets the plan is underfunded and the shortfall is
+reported as a liability. Assets above the obligation (b) would make the plan
+overfunded.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Desired ending allowance $= 2\% \times 2{,}500 = \$50$ thousand.
+\textbf{(b)} Bad debt expense = desired ending balance + write-offs $-$ beginning
+balance $= 50 + 40 - 12 = \$78$ thousand. Reconciliation: $12 - 40 + 78 = 50$
+thousand, the required ending credit balance.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} LIFO COGS $= 100 \times \$14 + 20 \times \$10 = \$1{,}600$;
+FIFO COGS $= 100 \times \$10 + 20 \times \$14 = \$1{,}280$.
+\textbf{(b)} Pretax income is higher under FIFO by $1{,}600 - 1{,}280 = \$320$;
+after tax, FIFO income is higher by $320 \times (1-0.25) = \$240$.
+\textbf{(c)} Ending inventory: 80 units at \$14 under FIFO $= \$1{,}120$; at \$10
+under LIFO $= \$800$; LIFO reserve $= \$320$. Because goods available for sale
+are identical (\$2{,}400) under both methods, the \$320 inventory difference
+equals exactly the COGS (and pretax income) difference.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Straight-line $= (50{,}000 - 5{,}000)/5 = \$9{,}000$ per year,
+in both years 1 and 2.
+\textbf{(b)} DDB rate $= 2/5 = 40\%$: year 1 $= 40\% \times 50{,}000 = \$20{,}000$
+(book value \$30{,}000); year 2 $= 40\% \times 30{,}000 = \$12{,}000$
+(book value \$18{,}000).
+\textbf{(c)} Year-2 pretax income under straight-line would be higher by
+$12{,}000 - 9{,}000 = \$3{,}000$, since less depreciation is charged.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Year 1: interest expense $= 6\% \times 95{,}000 = \$5{,}700$;
+coupon $= \$5{,}000$; discount amortization $= \$700$; carrying value
+$= 95{,}000 + 700 = \$95{,}700$.
+\textbf{(b)} Year 2: interest expense $= 6\% \times 95{,}700 = \$5{,}742$;
+amortization $= \$742$; carrying value $= \$96{,}442$. Interest expense exceeds
+the cash coupon because the effective rate is applied to a larger book value
+and part of each payment amortizes the discount toward the \$100{,}000 face
+amount due at maturity.
+\end{ansbox}
+
+\end{document}
