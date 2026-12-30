@@ -1,0 +1,180 @@
+% =========================================================
+% Problem Set 3 (Securities Markets and Trading Practice)
+% Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Securities Markets and Trading Practice --- Equity Valuation, Option Pricing, Regulation, and Settlement (Modules 8--10)}\\[6pt]
+  {\large Securities Markets and Trading Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Mishkin, F. S., and Eakins, S. G., \textit{Financial Markets and Institutions}, 9th edition (Global Edition), Pearson, supplemented by Bodie, Kane, and Marcus, \textit{Investments}, 10th edition}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item According to the dividend discount model, the intrinsic value of a share of common stock equals:
+  \begin{enumerate}[label=(\alph*)]
+    \item the present value of all expected future dividends
+    \item the sum of expected dividends, undiscounted
+    \item the firm's book value per share
+    \item next year's earnings per share times the P/E ratio, in every case
+  \end{enumerate}
+
+  \item The constant-growth (Gordon) dividend discount model is \textbf{best suited} to valuing:
+  \begin{enumerate}[label=(\alph*)]
+    \item a young firm paying no dividends with rapidly changing growth
+    \item a mature firm with stable growth that pays regular dividends
+    \item a firm with negative earnings and heavy losses
+    \item any stock, provided the discount rate is chosen carefully
+  \end{enumerate}
+
+  \item A stock's P/E ratio is far above the average for its industry. The most plausible interpretation is that:
+  \begin{enumerate}[label=(\alph*)]
+    \item the market expects rapid earnings growth, or the stock is overvalued
+    \item the firm's earnings must have grown slowly in the past year
+    \item the stock necessarily pays a higher dividend than its peers
+    \item the stock is necessarily less risky than its peers
+  \end{enumerate}
+
+  \item A stock trades at \$60. A call option on the stock with strike price \$55 is:
+  \begin{enumerate}[label=(\alph*)]
+    \item out of the money
+    \item at the money
+    \item in the money, with intrinsic value \$5
+    \item in the money, with intrinsic value \$60
+  \end{enumerate}
+
+  \item Which statement about options is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item the option buyer has the obligation to exercise the option
+    \item the call writer's maximum loss is the premium received
+    \item both the buyer and the writer face symmetric obligations
+    \item the buyer pays a premium for the right to exercise; the writer is obligated to perform if the option is exercised
+  \end{enumerate}
+
+  \item On Monday (a business day) an investor buys 200 shares at \$30 under regular-way settlement and pays a \$25 commission. Under T+1 settlement, the amount due and the settlement date are:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$6{,}000, payable on Monday
+    \item \$6{,}025, payable on Monday
+    \item \$6{,}025, payable on Tuesday
+    \item \$6{,}025, payable on Wednesday
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item A firm just paid a dividend of $D_0 = \$2.00$. Dividends are expected to grow at 10\% per year for the next two years, and at 4\% per year thereafter. The required return is $r = 10\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Forecast $D_1$, $D_2$, and $D_3$, and compute the terminal value at the end of year 2 using the constant-growth model from year 3 onward.
+    \item Compute the stock's intrinsic value today.
+    \item What fraction of the intrinsic value comes from the terminal value, and what does this imply about the sensitivity of the valuation to the terminal growth rate?
+  \end{enumerate}
+
+  \item A firm's earnings per share are \$4.00. Comparable firms in the industry trade at a justified P/E ratio of 15. The stock's current price is \$48.
+  \begin{enumerate}[label=(\alph*)]
+    \item Using the industry P/E, compute the target price for the stock.
+    \item Compute the stock's current implied P/E and the expected percentage gain if the price converges to the target.
+    \item If earnings grow to \$4.50 and the justified P/E stays at 15, what is the new target price?
+  \end{enumerate}
+
+  \item A European call and put on a non-dividend-paying stock both expire in one year with strike price $K = \$100$. The stock price is $S = \$95$, the risk-free rate is 5\% (annual compounding), and the call trades at $C = \$8$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Use put-call parity to compute the price of the put.
+    \item If the put actually trades at \$9.50, describe the arbitrage strategy.
+    \item Compute the approximate riskless profit from the strategy in (b).
+  \end{enumerate}
+
+  \item A stock trades today at $S_0 = \$50$. In one period its price will move to \$60 (up, factor $u = 1.2$) or to \$40 (down, factor $d = 0.8$). The risk-free rate for the period is 5\%. Consider a European call with strike $K = \$50$ on this stock.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the risk-neutral probability of the up move.
+    \item Compute the call's price today.
+    \item Compute the hedge ratio (delta) of the call and show how a portfolio of shares and a short call replicates a riskless bond.
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (a).} The DDM values a share as the present value of all expected future dividends, discounted at the required return. Book value and single-year earnings multiples are only proxies; undiscounted dividend sums ignore the time value of money.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} The Gordon model assumes dividends grow at a constant rate forever, which is a reasonable approximation for mature, stable firms with established dividend policies. It breaks down for non-dividend payers, firms with negative earnings, or companies in temporary rapid growth.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} A high P/E can reflect high expected earnings growth (a high growth firm deserves a higher multiple) or, alternatively, overvaluation relative to fundamentals. It does not by itself signal low risk or high payout; slow past earnings growth would lower, not raise, the multiple.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} The call is in the money because $S > K$, and its exercise value (intrinsic value) is $\max(S - K, 0) = 60 - 55 = \$5$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d).} Options are asymmetric contracts: the buyer pays the premium and holds the right (not the obligation) to exercise, while the writer collects the premium and must perform if exercised. A call writer's loss is potentially unlimited, and both parties obviously do not face symmetric obligations.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} Cost $= 200 \times \$30 + \$25 = \$6{,}025$. T+1 regular-way settlement means delivery and payment occur one business day after the trade date: trade Monday, settle Tuesday. Wednesday would be T+2.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) $D_1 = 2.00 \times 1.10 = \$2.20$; $D_2 = 2.20 \times 1.10 = \$2.42$; $D_3 = 2.42 \times 1.04 = \$2.5168$. Terminal value $V_2 = D_3/(r - g) = 2.5168/(0.10 - 0.04) = \$41.95$. (b) $P_0 = \frac{2.20}{1.10} + \frac{2.42 + 41.9467}{1.10^2} = 2.00 + \frac{44.3667}{1.21} = 2.00 + 36.67 = \$38.67$. (c) PV of terminal value $= 41.9467/1.21 = \$34.67$, about $90\%$ of the total. Valuation is dominated by the terminal value, so the result is extremely sensitive to the assumed terminal growth rate $g$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Target $= \text{EPS} \times \text{P/E} = 4.00 \times 15 = \$60.00$. (b) Implied P/E $= 48/4.00 = 12$; expected gain $= 60/48 - 1 = 25\%$. (c) New target $= 4.50 \times 15 = \$67.50$: with the multiple fixed, the target price scales one-for-one with earnings.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Put-call parity: $P = C - S + K/(1+r) = 8 - 95 + 100/1.05 = 8 - 95 + 95.24 = \$8.24$. (b) The put is overpriced (\$9.50 vs.\ \$8.24). Sell the put for \$9.50, buy the call for \$8.00, short the stock for \$95, and invest \$95.24 at 5\%. Whatever happens at expiry, the combination effectively buys the stock back at \$100, so all positions cancel. (c) Cash flows today: $+9.50 + 95.00 - 8.00 - 95.24 = +\$1.26$ riskless profit now, with no future liability.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $p = \frac{1.05 - 0.8}{1.2 - 0.8} = \frac{0.25}{0.40} = 0.625$. (b) Payoffs: \$10 if up, \$0 if down; $C = \frac{0.625 \times 10 + 0.375 \times 0}{1.05} = \frac{6.25}{1.05} = \$5.95$. (c) Delta $= \frac{10 - 0}{60 - 40} = 0.5$. Buy 0.5 shares (\$25) and write one call ($+\$5.95$): cost $= 25 - 5.95 = \$19.05$ today; in either state the portfolio is worth \$20 ($0.5 \times 60 - 10 = 20$; $0.5 \times 40 - 0 = 20$) $= 19.05 \times 1.05$, a perfect replication of a riskless bond.
+\end{ansbox}
+
+\end{document}

@@ -1,0 +1,184 @@
+% =========================================================
+% Problem Set 3 (Financial Planning) - Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Financial Planning --- Investing, Retirement and Estate Planning, and Housing Decisions}\\[6pt]
+  {\large Financial Planning and Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Gitman, L. J., Joehnk, M. D., and Billingsley, D. M., \textit{Personal Financial Planning}, 14th edition, Cengage Learning}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item Over long horizons, the risk and return of a portfolio are determined mostly by:
+  \begin{enumerate}[label=(\alph*)]
+    \item picking individual stocks
+    \item timing the market
+    \item the allocation across asset classes such as stocks, bonds, and cash
+    \item the number of trades placed each year
+  \end{enumerate}
+
+  \item Under dollar-cost averaging, an investor who invests a fixed dollar amount at regular intervals:
+  \begin{enumerate}[label=(\alph*)]
+    \item buys the same number of shares every period
+    \item buys more shares when prices are low and fewer shares when prices are high
+    \item eliminates all investment risk
+    \item must correctly forecast the direction of prices
+  \end{enumerate}
+
+  \item A 60/40 portfolio earns 10\% on the stock portion and 4\% on the bond portion in a year. The portfolio return for the year is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 6.0\%
+    \item 7.0\%
+    \item 7.6\%
+    \item 14.0\%
+  \end{enumerate}
+
+  \item The main tax advantage of a tax-deferred retirement account is that:
+  \begin{enumerate}[label=(\alph*)]
+    \item investment earnings are not taxed until withdrawn, so they compound untaxed
+    \item all gains are taxed every year at a reduced rate
+    \item contribution amounts are unlimited
+    \item it removes the assets from the owner's taxable estate
+  \end{enumerate}
+
+  \item If a person dies intestate (without a valid will), the estate is:
+  \begin{enumerate}[label=(\alph*)]
+    \item transferred entirely to the surviving spouse in every case
+    \item distributed according to state intestacy laws, which may not match the decedent's wishes
+    \item forfeited to the national government
+    \item permanently frozen and cannot be passed on
+  \end{enumerate}
+
+  \item In the early years of a 30-year fixed-rate mortgage, each monthly payment consists mostly of:
+  \begin{enumerate}[label=(\alph*)]
+    \item principal repayment
+    \item interest
+    \item property taxes
+    \item homeowner's insurance
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item Karen invests \$300 at the end of each month in a mutual fund. Purchase prices over three consecutive months were \$10, \$12, and \$15 per share.
+  \begin{enumerate}[label=(\alph*)]
+    \item How many shares does she buy in each month?
+    \item Compute her total shares and her average cost per share.
+    \item Compute the average price per share over the three months and compare it with the average cost. Comment briefly.
+  \end{enumerate}
+
+  \item Nadia contributes \$5,000 at the end of each year to a retirement account expected to earn 7\% per year. Use the given future-value annuity factors: for 30 years, 94.461; for 20 years, 40.995.
+  \begin{enumerate}[label=(\alph*)]
+    \item How much will the account hold after 30 years of contributions?
+    \item How much of that amount is her own contributions, and how much is investment earnings?
+    \item If she starts 10 years later and contributes for only 20 years, how much does she accumulate? Comment on the cost of delaying.
+  \end{enumerate}
+
+  \item Alex and Bea buy a home with a \$240,000, 30-year, fixed-rate mortgage at 6\% per year. The monthly payment is \$6.00 per \$1,000 borrowed (given factor). Alex's gross monthly income is \$6,000.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the monthly mortgage payment.
+    \item Compute total payments over the 30 years and the total interest paid.
+    \item Using the 28 percent rule, compute the maximum housing payment allowed at this income, and determine whether the couple qualifies based on the mortgage payment alone.
+  \end{enumerate}
+
+  \item Compare renting and buying for the first year.
+  \begin{itemize}
+    \item \textbf{Renting:} rent of \$1,500 per month plus renter's insurance of \$200 per year.
+    \item \textbf{Buying:} monthly mortgage payments of \$1,200 (of which \$11,600 is first-year interest and \$2,800 reduces principal), property taxes of \$3,000, homeowner's insurance of \$600, and maintenance of \$1,200. The owner's marginal tax rate is 25\% (an illustrative hypothetical rate), the owner itemizes deductions, and mortgage interest plus property taxes are fully deductible.
+  \end{itemize}
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the first-year cost of renting.
+    \item Compute the owner's first-year cash outlay.
+    \item Compute the owner's after-tax cost.
+    \item Which option is cheaper in year 1, and what additional benefit of owning is not yet counted?
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Asset allocation---the split among stocks, bonds, and cash---is the dominant driver of long-run portfolio risk and return. Security selection and market timing matter far less, and frequent trading usually adds costs, not returns.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} A fixed dollar amount buys more shares at low prices and fewer at high prices, so the average cost per share tends to be at or below the average price over the period. Dollar-cost averaging instills discipline but does not remove market risk.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} The portfolio return is the weighted average: $0.60 \times 10\% + 0.40 \times 4\% = 6\% + 1.6\% = 7.6\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} Tax deferral lets dividends, interest, and gains compound without current taxation; tax is paid only when money is withdrawn (often in retirement at lower rates). Contribution limits apply, and the assets remain in the taxable estate unless other planning steps are taken.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Dying without a valid will means state intestacy law dictates who receives the estate---typically a statutory split among spouse, children, and relatives---which may differ from what the decedent wanted. A will (and beneficiary designations) is the basic estate planning tool.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Early mortgage payments are mostly interest because interest accrues on the large outstanding balance (about \$1,200 of the first \$1,440 payment at 6\% on \$240,000). Principal repayment accelerates over time as the balance amortizes.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Shares bought: $300/10 = 30$; $300/12 = 25$; $300/15 = 20$. (b) Total shares $= 75$; average cost $= 900/75 = \$12.00$. (c) Average price $= (10 + 12 + 15)/3 = 37/3 \approx \$12.33$. The average cost is about \$0.33 below the average price because dollar-cost averaging automatically buys more shares in the cheaper months.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) $\mathrm{FV} = 5{,}000 \times 94.461 = \$472{,}305$. (b) Contributions $= 5{,}000 \times 30 = \$150{,}000$; investment earnings $= 472{,}305 - 150{,}000 = \$322{,}305$, so most of the accumulation is compound growth. (c) $\mathrm{FV} = 5{,}000 \times 40.995 = \$204{,}978$; the 10-year delay cuts the balance by about \$267,327---more than half---showing why starting early matters more than almost any other decision.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Payment $= 240 \times \$6.00 = \$1{,}440$ per month. (b) Total payments $= 1{,}440 \times 360 = \$518{,}400$; total interest $= 518{,}400 - 240{,}000 = \$278{,}400$. (c) The 28 percent rule allows $0.28 \times 6{,}000 = \$1{,}680$ per month for housing; the \$1,440 payment uses only 24\% of gross income, so the couple qualifies with about \$240 of headroom for taxes and insurance.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) Renting $= 12 \times 1{,}500 + 200 = \$18{,}200$. (b) Owner's cash outlay $= 14{,}400 + 3{,}000 + 600 + 1{,}200 = \$19{,}200$. (c) Deductible amounts $= 11{,}600 + 3{,}000 = \$14{,}600$; tax saving $= 0.25 \times 14{,}600 = \$3{,}650$; after-tax cost $= 19{,}200 - 3{,}650 = \$15{,}550$. (d) Buying is cheaper in year 1 by $18{,}200 - 15{,}550 = \$2{,}650$. In addition, \$2,800 of the payments builds home equity---a saving, not a cost---and any appreciation would further favor owning (risk and illiquidity work the other way).
+\end{ansbox}
+
+\end{document}

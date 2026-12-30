@@ -1,0 +1,244 @@
+% =========================================================
+% Module 9: Option Pricing in Practice
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 9]{Module 9: Option Pricing in Practice}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Option Contracts and Quotes}
+
+\begin{frame}{Contract Specifications in Practice}
+  \begin{itemize}
+    \item Exchange-listed options are \textbf{standardized}: underlying, expiration date, strike spacing, contract size, and settlement style are set by the exchange.
+    \item U.S. equity options: typically cover 100 shares; expirations on monthly cycles plus weeklies; American-style exercise.
+    \item Index options (S\&P 500 options, TAIFEX TAIEX options) are usually \textbf{European-style} and \textbf{cash-settled}: at expiry you receive $S_T - K$ (calls) or $K - S_T$ (puts) times the multiplier --- no shares change hands.
+    \item TAIEX options: multiplier NT\$50 per index point, weekly and monthly expirations, popular with retail hedgers around futures-close sessions.
+    \item Position and exercise limits cap how many contracts one investor may control --- a market-integrity safeguard.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reading an Option Quote Chain}
+  \begin{block}{Setup}
+    Index at 1{,}662. December options, one month to expiry. Prices are bid / ask (premium in index points).
+  \end{block}
+  \begin{center}
+    \small
+    \begin{tabular}{cccc}
+      \toprule
+      Strike & Call bid/ask & Put bid/ask & $C - P$ (mid) \\
+      \midrule
+      1{,}600 & 70.0 / 72.0 & 10.0 / 12.0 & 60.0 \\
+      1{,}650 & 40.0 / 42.0 & 24.0 / 26.0 & 16.0 \\
+      1{,}700 & 20.0 / 22.0 & 54.0 / 56.0 & $-34.0$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Calls fall in value as the strike rises; puts rise. That ordering is automatic --- otherwise traders would arbitrage instantly.
+    \item Moneyness: the 1{,}650 call (strike below spot) is \emph{in the money}; the 1{,}700 call is \emph{out of the money}.
+    \item The $C - P$ column is not random: it tracks $S - K$ (plus carry) --- the fingerprint of \textbf{put-call parity}, checked next.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Intrinsic Value and Time Value}
+  \begin{block}{Decomposition}
+    \[ \text{Option premium} = \text{Intrinsic value} + \text{Time value} \]
+    Intrinsic value: $\max(S - K, 0)$ for calls, $\max(K - S, 0)$ for puts, using the current spot $S$.
+  \end{block}
+  \begin{itemize}
+    \item Example: index at 1{,}662; 1{,}650 call priced 41.0 (mid). Intrinsic $= 1{,}662 - 1{,}650 = 12$; time value $= 41 - 12 = 29$.
+    \item Time value is the price of \emph{possibility}: it reflects the chance the option moves further in the money before expiry.
+    \item Time value is highest for at-the-money options with long time to expiry, and decays to zero at expiration.
+    \item Deep in-the-money European calls can trade \emph{below} intrinsic value when dividends loom (early-exercise logic).
+  \end{itemize}
+\end{frame}
+
+\section{Put-Call Parity}
+
+\begin{frame}{Put-Call Parity: The Relationship}
+  \begin{block}{Put-Call Parity (European options)}
+    \[ C - P = S_0 - K e^{-rT} \quad (\text{with dividends: } S_0 e^{-qT} - K e^{-rT}) \]
+    $C$, $P$ = call and put premiums; $r$ = interest rate; $T$ = time to expiry; $q$ = dividend yield.
+  \end{block}
+  \begin{itemize}
+    \item Logic: long call + lending the present value of $K$ replicates long stock + long put (protection) --- two portfolios with identical payoffs must cost the same.
+    \item Parity is a \emph{no-arbitrage} statement, not a pricing model: it must hold regardless of how volatile the market is.
+    \item It links the four instruments --- if you know any three prices, the fourth is pinned down.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Checking Parity on Real Quotes}
+  \begin{block}{Setup}
+    Use the 1{,}650 strike from the quote chain: call mid 41.0, put mid 25.0, so $C - P = 16.0$. Index $S_0 = 1{,}662$, $r = 3\%$, $T = 1/12$ year (one month).
+  \end{block}
+  \begin{itemize}
+    \item Model says: $C - P = S_0 - K e^{-rT} = 1{,}662 - 1{,}650 \times e^{-0.0025} = 1{,}662 - 1{,}645.9 = 16.1$.
+    \item Market shows 16.0 --- a 0.1-point gap, well inside the bid-ask spread. No exploitable mispricing; the market maker's quotes are coherent.
+    \item If instead the gap were, say, 5 points beyond costs, traders would sell the call, buy the put, buy the stock (funded at $r$) and lock in the difference.
+  \end{itemize}
+  \begin{alertblock}{Practice Tip}
+    Always run a parity check before trusting an option quote screen: parity violations signal stale quotes, dividends, or borrow issues.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Parity in Practice: Synthetics and Arbitrage}
+  \begin{itemize}
+    \item Rearranged parity builds \textbf{synthetics}: $S = C - P + Ke^{-rT}$ (synthetic stock), $C = S - Ke^{-rT} + P$ (synthetic call), $P = C - S + Ke^{-rT}$ (synthetic put).
+    \item Traders quote positions in synthetics: ``the forward'' $= K + (C - P)$ is the market's implied price for buying the index at expiry.
+    \item Conversion (long stock + long put + short call) and reversal (short stock + long call + short put) exploit parity breaks --- market makers run them constantly.
+    \item In practice the bound is soft: transaction costs, bid-ask spreads, margin capital, and dividend uncertainty put a collar around parity.
+    \item Persistent violations in Taiwan's TAIEX options usually appear near big dividend months or during fast markets --- exactly when quotes go stale.
+  \end{itemize}
+\end{frame}
+
+\section{The Binomial Model}
+
+\begin{frame}{One-Step Binomial: Setup}
+  \begin{itemize}
+    \item Idea: over a short interval the stock can only move to two states --- up by factor $u$ or down by factor $d$.
+    \item Then build a \textbf{riskless hedge}: combine the stock and the option so the payoff is the same in both states. A riskless portfolio must earn the risk-free rate $r$.
+    \item Setup for our example: $S_0 = 100$; $u = 1.2$ (up to 120); $d = 0.8$ (down to 80); one period; $r = 2\%$ per period; call with $K = 100$.
+    \item Option payoffs at expiry: up state $C_u = 120 - 100 = 20$; down state $C_d = \max(80 - 100, 0) = 0$.
+  \end{itemize}
+  \begin{block}{The Hedge Ratio}
+    \[ \Delta = \frac{C_u - C_d}{S_0 u - S_0 d} = \frac{20 - 0}{120 - 80} = 0.5 \text{ shares per option} \]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Worked Example: Pricing a Call with One Step}
+  \begin{itemize}
+    \item Portfolio: buy $\Delta = 0.5$ shares, sell one call.
+    \item Up state: $0.5 \times 120 - 20 = 40$. Down state: $0.5 \times 80 - 0 = 40$. Same payoff in both states $\Rightarrow$ riskless.
+    \item Fair value today $=$ discounted payoff: $\dfrac{40}{1.02} = 39.22$.
+    \item Solve: $0.5 \times 100 - C = 39.22 \Rightarrow C = 50 - 39.22 = \$10.78$.
+  \end{itemize}
+  \begin{block}{Cross-Check with Risk-Neutral Probabilities}
+    $p = \dfrac{(1+r) - d}{u - d} = \dfrac{1.02 - 0.8}{1.2 - 0.8} = 0.55$; \quad $C = \dfrac{0.55 \times 20 + 0.45 \times 0}{1.02} = \dfrac{11}{1.02} = \$10.78$ \quad --- identical.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Risk-Neutral Probabilities}
+  \begin{itemize}
+    \item The hedge gives the same answer as \textbf{pricing with fake probabilities} $p = 0.55$ under which the stock's expected return equals $r$: $0.55(120) + 0.45(80) = 102 = 100 \times 1.02$.
+    \item Key insight: \emph{no actual probability forecast is needed} --- the option price comes from replication, and $p$ is just a convenient bookkeeping device (\textbf{risk-neutral valuation}).
+    \item Real-world probabilities of up/down moves differ from $p$; using them directly without adjusting for risk gives wrong prices.
+    \item Multi-period trees repeat this step period by period; with many short steps the binomial price converges to Black-Scholes.
+    \item Binomial trees remain the industry workhorse for American options, where early exercise makes closed-form formulas unavailable.
+  \end{itemize}
+\end{frame}
+
+\section{Black-Scholes and Implied Volatility}
+
+\begin{frame}{The Black-Scholes Formula and Its Inputs}
+  \begin{block}{Black-Scholes (European, no dividends)}
+    \[ C = S_0 N(d_1) - K e^{-rT} N(d_2), \qquad d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}}, \quad d_2 = d_1 - \sigma \sqrt{T} \]
+  \end{block}
+  \begin{itemize}
+    \item Five inputs: spot $S_0$, strike $K$, rate $r$, time $T$, and volatility $\sigma$.
+    \item Only $\sigma$ is truly unobservable --- which is why volatility is the trader's main battleground.
+    \item Assumptions: lognormal price moves, constant $r$ and $\sigma$, continuous hedging, no frictions. Real markets violate them --- hence ``smiles'' and stochastic-volatility extensions.
+    \item Puts follow from parity: $P = C - S_0 + K e^{-rT}$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What Drives Option Prices}
+  \begin{center}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      Input rises & Call value & Put value & Why \\
+      \midrule
+      Spot $S_0$ & Up & Down & Deeper in the money \\
+      Strike $K$ & Down & Up & Harder/easier to reach \\
+      Time $T$ & Up & Up & More time $=$ more possibility \\
+      Volatility $\sigma$ & Up & Up & Both tails get fatter \\
+      Rate $r$ & Up & Down & Lower PV of strike \\
+      Dividends & Down & Up & Stock expected to drop \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Volatility is the only input that raises \emph{both} calls and puts --- the clean signature of option value as ``volatility plus direction.''
+    \item These sensitivities are the \textbf{Greeks} (delta for spot, theta for time, vega for vol, rho for rates) --- the risk dashboard of every options desk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Implied Volatility: Concept}
+  \begin{itemize}
+    \item \textbf{Implied volatility (IV)} is the $\sigma$ that makes the model price equal the market price.
+    \item Worked illustration: Black-Scholes with the quote-chain inputs ($S_0 = 1{,}662$, $K = 1{,}650$, $r = 3\%$, $T = 1/12$) values the call at about \$39.2 with $\sigma = 16\%$ and about \$41.1 with $\sigma = 17\%$. The market trades at 41.0, so implied volatility is roughly \textbf{17\%}: bump $\sigma$ until the model matches the market.
+    \item IV is the market's consensus forecast of future volatility --- priced, tradable, and comparable across strikes and maturities.
+    \item For the same expiry, IV usually differs strike by strike: the pattern is the \textbf{volatility smile/skew}.
+    \item Index options show persistent negative skew (crash fear bids up downside puts); single stocks show event-driven smiles.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reading Implied Volatility in Practice}
+  \begin{itemize}
+    \item Traders summarize the skew with \textbf{put skew} (25-delta put IV minus 25-delta call IV): steep skew $=$ strong downside insurance demand.
+    \item \textbf{IV percentile / rank}: where today's IV sits within its own one-year history --- the quick ``is insurance expensive or cheap'' gauge before buying protective puts.
+    \item IV rises before earnings, elections, and policy meetings, then often \emph{falls} after the event (``vol crush'') --- buying options right before the event at high IV is not automatically a winning trade.
+    \item Compare implied vs realized volatility over time to judge whether premium sellers are being paid enough.
+    \item In practice, practitioners quote option trades in vol points, not premiums: ``I'm bid 26 in the 1{,}650s'' tells the counterparty everything.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Option quotes decompose into intrinsic plus time value; parity ties call and put prices together through $C - P = S - Ke^{-rT}$ (worked check: model 16.1 vs market 16.0).
+    \item Parity violations are arbitrage signals only after costs; synthetics let traders build any payoff from the other three instruments.
+    \item One-step binomial: hedge with $\Delta = 0.5$ shares per option and price at \$10.78 --- replication, not forecasting, sets the price.
+    \item Black-Scholes needs five inputs; volatility is the only unknown, raising both calls and puts.
+    \item Implied volatility summarizes the market's forecast; skew and IV rank tell you whether downside insurance is expensive before you buy it.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 10 closes the course: market regulation, settlement cycles, short-selling rules, margins, and investor protection.
+  \end{block}
+\end{frame}
+
+\end{document}

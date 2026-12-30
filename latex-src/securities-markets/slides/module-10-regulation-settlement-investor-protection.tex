@@ -1,0 +1,241 @@
+% =========================================================
+% Module 10: Market Regulation, Settlement, and Investor Protection
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 10]{Module 10: Market Regulation, Settlement, and Investor Protection}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Why Regulate Markets}
+
+\begin{frame}{Goals of Market Regulation}
+  \begin{itemize}
+    \item \textbf{Investor protection}: ensure investors receive accurate information and fair treatment --- the foundation of trust.
+    \item \textbf{Fair, orderly, efficient markets}: prevent manipulation, fraud, and disorderly trading that deter participation.
+    \item \textbf{Financial stability}: control counterparty and systemic risk (clearinghouses, margin, capital rules) so one failure does not cascade.
+    \item \textbf{Capital formation}: disclosure-based rules let firms raise funds quickly while keeping markets honest --- regulation is a trade-off, not just a constraint.
+  \end{itemize}
+  \begin{block}{Why Markets Cannot Self-Regulate Fully}
+    Information asymmetry and fraud externalities: one scandal raises the cost of capital for \emph{all} honest issuers, so private incentives to police are too weak.
+  \end{block}
+\end{frame}
+
+\begin{frame}{The Regulatory Toolkit}
+  \begin{itemize}
+    \item \textbf{Registration and disclosure}: securities must be registered with standardized disclosures before public sale (merit review in some markets, disclosure review in others).
+    \item \textbf{Licensing}: intermediaries and their agents must be licensed; exams, capital adequacy, and fit-and-proper tests.
+    \item \textbf{Continuous disclosure}: periodic and ad-hoc reporting of material information so prices stay informative.
+    \item \textbf{Conduct rules}: suitability, best execution, anti-manipulation, insider-trading prohibitions.
+    \item \textbf{Market controls}: price limits, circuit breakers, margin requirements, short-selling rules, surveillance and enforcement (fines, suspensions, bans, criminal referral).
+  \end{itemize}
+\end{frame}
+
+\section{Regulators and Their Roles}
+
+\begin{frame}{Regulation in the United States}
+  \begin{itemize}
+    \item \textbf{SEC}: the federal markets regulator --- registers securities, writes rules, enforces disclosure and anti-fraud provisions.
+    \item \textbf{FINRA}: the industry self-regulator --- licenses brokers, supervises brokerage conduct, runs arbitration for customer disputes.
+    \item \textbf{Exchanges as self-regulatory organizations}: NYSE, Nasdaq, and Cboe police their own members and listed companies.
+    \item \textbf{CFTC} for futures and swaps; the \textbf{Federal Reserve} sets margin rules for credit purchases (Regulation T).
+    \item Post-crisis additions: the 2002 Sarbanes-Oxley Act tightened corporate accountability; the 2010 Dodd-Frank Act reshaped derivatives oversight.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Regulators in Taiwan: FSC, TWSE, TPEx}
+  \begin{itemize}
+    \item \textbf{Financial Supervisory Commission (FSC)}: the single financial regulator --- securities, banking, insurance; its Securities and Futures Bureau writes and enforces market rules.
+    \item \textbf{TWSE and TPEx}: operate the two listing boards \emph{and} act as frontline regulators --- listing review, disclosure checks, surveillance, and disciplinary action on members.
+    \item \textbf{TDCC} (Taiwan Depository and Clearing): central depository, clearing, and settlement of securities.
+    \item \textbf{TAIFEX} regulates and clears the derivatives market with its own margin system.
+    \item \textbf{Securities Investor and Futures Trader Protection Center} (the protection center): handles complaints, mediates disputes, files class actions, and administers the investor protection fund.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Disclosure Obligations}
+  \begin{itemize}
+    \item \textbf{Periodic reporting}: annual and quarterly/interim financial statements, audited by certified accountants, filed on public databases (EDGAR in the U.S.; the MOPS system in Taiwan).
+    \item \textbf{Material event disclosure}: mergers, large asset deals, litigation, dividend decisions, share pledges by directors --- must be disclosed promptly, before selective leaks.
+    \item \textbf{Insider dealing rules}: directors and major shareholders must report their own transactions and cannot trade on inside information.
+    \item Enforcement has teeth: fines, restatements, officer suspensions, and criminal prosecution in serious cases.
+    \item For traders, disclosure quality is due diligence: price discovery works only if the information flow is timely and truthful.
+  \end{itemize}
+\end{frame}
+
+\section{Clearing and Settlement}
+
+\begin{frame}{From Trade to Settlement: The Cycle}
+  \begin{itemize}
+    \item \textbf{Execution}: order matched on the exchange --- the ``trade date'' (T).
+    \item \textbf{Clearing}: the clearinghouse computes who owes what to whom, netting thousands of trades into few obligations.
+    \item \textbf{Settlement}: legal transfer of securities against payment (\textbf{DVP} --- delivery versus payment) on the settlement date, T+2 or T+1.
+    \item The U.S. shortened equities settlement from T+2 to \textbf{T+1 in May 2024}; most other major markets run T+2, with T+1 on the industry roadmap.
+    \item Shorter cycles cut counterparty exposure but squeeze operational timelines for brokers, custodians, and fund managers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A T+2 Timeline}
+  \begin{center}
+    \small
+    \begin{tabular}{p{2.8cm}p{3.4cm}p{6.2cm}}
+      \toprule
+      Day & Stage & What happens \\
+      \midrule
+      Tuesday (T) & Execution & Your buy order fills at 10:15 in the TWSE regular session \\
+      Wednesday (T+1) & Clearing & TDCC nets trades; broker confirms details, prepares payment \\
+      Thursday (T+2) & Settlement & Buyer pays; shares delivered to buyer's account (DVP) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Under Taiwan practice, the buyer must keep the purchase funds available in the brokerage account in time for the T+2 debit; selling investors receive proceeds after settlement.
+    \item A trade that fails settlement (no funds, no shares) creates a \textbf{fail} --- the broker may force-liquidate positions and charge penalties.
+    \item Settlement risk: the danger that one side delivers and the other defaults before completing the exchange --- DVP removes exactly this risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Central Counterparties and Settlement Risk}
+  \begin{itemize}
+    \item A \textbf{central counterparty (CCP)} interposes itself between buyer and seller: the original counterparties face the CCP, and the CCP faces each.
+    \item Benefits: anonymity of positions, multilateral netting (fewer, smaller payments), and loss absorption through \textbf{margin} collected from members.
+    \item CCPs hold a \textbf{default waterfall}: defaulter's margin, then the CCP's skin in the game, then a guarantee fund contributed by members --- so one failure is absorbed, not passed on.
+    \item The trade-off: the CCP becomes a point of concentration --- its risk management (stress tests, margin models) is systemic infrastructure.
+    \item Taiwan's securities clearing sits with TDCC; derivatives clearing with TAIFEX --- both under FSC supervision, both members of international standard-setting bodies.
+  \end{itemize}
+\end{frame}
+
+\section{Trading Rules}
+
+\begin{frame}{Short-Selling Rules}
+  \begin{itemize}
+    \item \textbf{Locate/borrow requirement}: before selling short you must have arrangements to borrow the shares --- no naked shorts in most markets.
+    \item \textbf{Price tests}: the historic ``uptick rule'' allowed shorting only at a price above the last different price; today's U.S. circuit-breaker version restricts shorting in a stock that has fallen 10\% intraday.
+    \item \textbf{Taiwan practice}: short sales are subject to a price floor tied to the previous close (orders below it are rejected), available only in eligible stocks, with margin deposited at the broker --- a deliberately conservative regime.
+    \item Regulators tighten short rules temporarily during crashes, then restore them --- evidence they manage panic, not fundamentals.
+    \item Economic role of shorts: they supply price discovery and liquidity; banning them does not stop falling markets, it slows information.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Price Limits and Circuit Breakers}
+  \begin{itemize}
+    \item \textbf{Taiwan}: daily price limits of $\pm$10\% on every listed stock and ETF --- an absolute band around the previous close, visible every session.
+    \item \textbf{U.S. equities}: limit-up/limit-down (LULD) bands of 5--20\% around recent prices pause trading temporarily rather than capping the day's range.
+    \item \textbf{Market-wide breakers}: after the 1987 crash, U.S. indexes trigger pauses on large moves (7\%, 13\%, 20\% from the prior close); many Asian markets have analogous mechanisms.
+    \item Effects debated: limits give markets time to breathe and dampen panic; but they can delay price discovery and push volume into the next session.
+    \item Practical note for traders: limit-locked stocks (limit-down with an unsellable queue) create liquidity risk --- position sizing must anticipate it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Margin Requirements}
+  \begin{itemize}
+    \item \textbf{Initial margin}: the minimum equity posted when opening a leveraged position (U.S. Regulation T: 50\% of purchase).
+    \item \textbf{Maintenance margin}: the minimum equity that must be kept while the position is open (U.S. norm: 25\%; brokers often require more).
+    \item \textbf{Taiwan practice}: financing (margin purchase) is capped as a percentage of purchase price set by the FSC (commonly 60\%), with short-selling margin at 90\%; brokers add their own stricter limits.
+    \item Equity falls when the position loses: $\text{equity} = \text{market value} - \text{loan}$. Breach of maintenance margin triggers a \textbf{margin call}.
+    \item Margin magnifies both returns and losses; regulators calibrate it by volatility --- margin on derivatives rises when markets turn turbulent.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: A Margin Call}
+  \begin{block}{Setup}
+    Buy 1{,}000 shares at \$40 (\$40{,}000), borrow \$20{,}000 (50\% initial margin). Maintenance requirement: 25\% of market value.
+  \end{block}
+  \begin{itemize}
+    \item Price falls to \$26: market value $= \$26{,}000$; equity $= 26{,}000 - 20{,}000 = \$6{,}000$.
+    \item Equity ratio: $6{,}000 / 26{,}000 = 23.1\% < 25\%$ --- margin call.
+    \item Restore to maintenance: needed equity $= 0.25 \times 26{,}000 = \$6{,}500$; deposit $\$500$. (Brokers may demand more; some restore to the initial 50\%.)
+    \item Loss check: the $-35\%$ price move cut equity from \$20{,}000 to \$6{,}000 --- a 70\% loss on invested capital. Leverage doubled the percentage damage.
+    \item Threshold check: the call triggers as soon as equity falls below 25\% of market value --- that level is $P^* = 20{,}000/0.75 = \$26{,}667$ of market value, about \$26.67 per share. Our \$26 price is below it, so the call is due.
+  \end{itemize}
+\end{frame}
+
+\section{Investor Protection}
+
+\begin{frame}{Investor Protection Funds}
+  \begin{itemize}
+    \item If a brokerage \emph{fails}, customer securities and cash can be trapped. Protection funds compensate customers for missing assets, up to statutory caps.
+    \item \textbf{U.S. SIPC}: covers up to \$500{,}000 per customer, of which \$250{,}000 may be cash --- it restores custody, not market losses.
+    \item \textbf{Taiwan}: the protection fund operated through the investor protection center compensates for broker failure within FSC-set caps; coverage applies per investor per securities firm.
+    \item Key distinction: these funds protect against \emph{intermediary failure}, never against the investments simply falling in value.
+    \item Complementary safeguards: segregation of customer assets, daily reconciliation, and broker capital adequacy --- prevention is the first line of protection.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Suitability, KYC, and Anti-Fraud Rules}
+  \begin{itemize}
+    \item \textbf{Know your customer (KYC)}: brokers must verify identity, source of funds, and financial situation --- the backbone of anti-money-laundering compliance.
+    \item \textbf{Suitability}: recommendations must match the client's risk tolerance, knowledge, objectives, and financial capacity --- the core duty owed to retail customers.
+    \item Taiwan requires explicit risk warnings and, for complex products (leveraged/inverse ETFs, warrants, futures), documented risk-profile checks before first trade.
+    \item \textbf{Best execution}: orders must be executed on terms reasonably best for the client, not the broker.
+    \item Anti-fraud provisions (the U.S. 10b-5 rule and Taiwan's Securities and Exchange Act) are the catch-all: deception of investors is illegal however it is dressed up.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Enforcement in Practice}
+  \begin{itemize}
+    \item \textbf{Surveillance}: real-time monitoring flags unusual price-volume patterns --- the classic signs are closing-price ramps, wash trades, and rumor-driven spikes.
+    \item \textbf{Insider trading cases}: built from trading records, phone logs, and disclosure timestamps; penalties include disgorgement, multiples of profits, and prison terms.
+    \item \textbf{Manipulation cases}: spoofing (orders intended to be cancelled) and pump-and-dump schemes are prosecuted in both the U.S. and Taiwan.
+    \item \textbf{Investor redress}: Taiwan's protection center can bring class actions on behalf of many small investors --- lowering the cost of justice for retail victims of financial fraud.
+    \item Enforcement quality is a market-quality variable: strong, predictable enforcement lowers the risk premium investors demand.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Regulation pursues investor protection, fair orderly markets, and financial stability through disclosure, licensing, conduct rules, and market controls.
+    \item The U.S. splits roles among the SEC, FINRA, exchanges, CFTC, and the Fed; Taiwan concentrates them in the FSC with TWSE/TPEx, TDCC, TAIFEX, and the protection center as frontline institutions.
+    \item Trades flow execution $\to$ clearing $\to$ settlement (T+2/T+1) with DVP and CCPs netting and absorbing default risk.
+    \item Trading rules --- short-selling restrictions, $\pm$10\% price limits in Taiwan, circuit breakers, and margin requirements --- trade some price-discovery speed for stability.
+    \item Protection funds cover broker failure (SIPC up to \$500{,}000), not market losses; suitability, KYC, and enforcement keep the retail arena honest.
+  \end{itemize}
+  \begin{block}{Course Wrap-Up}
+    Across the ten modules we built the full toolkit: markets and firms, issuance, trading, portfolios, bonds, funds and ETFs, derivatives, valuation, option pricing, and the rules that hold it all together.
+  \end{block}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,179 @@
+% =========================================================
+% Behavioral Finance and Banking Practice - Problem Set 1 (Modules 1-4)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Behavioral Finance and Banking Practice --- Expected Utility, Prospect Theory, Heuristics, and Framing}\\[6pt]
+  {\large Behavioral Finance and Banking Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: L. F. Ackert and R. Deaves, \textit{Behavioral Finance: Psychology, Decision-Making, and Markets}, Cengage Learning (Modules 1--4: expected utility vs.\ prospect theory; heuristics and biases; framing and mental accounting)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item An investor has diminishing marginal utility of wealth (a concave utility function). For this investor, the utility of expected wealth, $u(E[w])$, compared with the expected utility of wealth, $E[u(w)]$, satisfies:
+  \begin{enumerate}[label=(\alph*)]
+    \item $u(E[w]) < E[u(w)]$
+    \item $u(E[w]) = E[u(w)]$
+    \item $u(E[w]) > E[u(w)]$
+    \item no comparison is possible without knowing the investor's risk attitude
+  \end{enumerate}
+  \item After extensive news coverage of a rare factory accident, residents sharply overestimate the probability of another accident. This judgment shortcut is best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item anchoring and adjustment
+    \item the availability heuristic
+    \item the framing effect
+    \item the house money effect
+  \end{enumerate}
+  \item A fair coin has landed heads five times in a row. Many bettors now strongly favor tails on the next flip, believing tails is ``due.'' This error is best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item rational Bayesian updating
+    \item loss aversion
+    \item mental accounting
+    \item the gambler's fallacy, driven by the representativeness heuristic
+  \end{enumerate}
+  \item A medical treatment is described either as having a ``90\% survival rate'' or as having a ``10\% mortality rate.'' Most patients prefer the treatment when they hear the survival description, even though the information is identical. This is:
+  \begin{enumerate}[label=(\alph*)]
+    \item a framing effect caused by different reference points
+    \item evidence of Bayesian updating
+    \item the disposition effect
+    \item arbitrage
+  \end{enumerate}
+  \item A consumer keeps \$5,000 in a savings account earning 2\% while carrying \$5,000 of credit card debt at 18\%. Money is economically fungible, but the consumer treats the two accounts as separate. This illustrates:
+  \begin{enumerate}[label=(\alph*)]
+    \item the disposition effect
+    \item overconfidence
+    \item mental accounting
+    \item the equity premium puzzle
+  \end{enumerate}
+  \item Prospect theory can explain why the \emph{same} person buys both lottery tickets and insurance. Which feature of the theory does this most directly?
+  \begin{enumerate}[label=(\alph*)]
+    \item risk neutrality in the gain domain
+    \item overweighting of small probabilities in both the gain and the loss domain
+    \item diversification
+    \item anchoring and adjustment
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Expected utility and certainty equivalent.} An investor with utility function $u(w)=\sqrt{w}$ faces a coin flip: wealth will be \$100 if the coin lands heads and \$400 if it lands tails, each with probability $0.5$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected wealth of the gamble.
+    \item Compute the expected utility of the gamble.
+    \item Compute the certainty equivalent (the certain wealth giving the same utility as the gamble).
+    \item Compute the risk premium and state what it measures.
+  \end{enumerate}
+  \item \textbf{Prospect theory value function.} Let the value function be $v(x)=x^{1/2}$ for gains and $v(x)=-\lambda(-x)^{1/2}$ for losses, with loss-aversion coefficient $\lambda=2$. A prospect pays \$100 with probability $0.5$ and loses \$36 with probability $0.5$. Use objective (unweighted) probabilities.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute $v(100)$ and $v(-36)$.
+    \item Compute the overall value of the prospect. Would a prospect-theory investor accept it?
+    \item Compute the expected monetary value of the prospect. Explain, in one or two sentences, why the prospect can be rejected even though its expected value is positive.
+  \end{enumerate}
+  \item \textbf{Probability weighting.} Suppose decision weights overstate small probabilities: $w(0.10)=0.25$, and understate large probabilities: $w(0.90)=0.80$. Let $v(x)=x$ (ignore loss aversion here). Consider two prospects, each involving a \$200 amount with probability $0.10$ and \$0 otherwise: Prospect A pays a \emph{gain} of \$200; Prospect B imposes a \emph{loss} of \$200.
+  \begin{enumerate}[label=(\alph*)]
+    \item Evaluate Prospect A with objective probabilities and with decision weights.
+    \item Evaluate Prospect B with objective probabilities and with decision weights.
+    \item Explain in two or three sentences how the same weighting function makes people both willing to buy lottery tickets and willing to buy insurance.
+  \end{enumerate}
+  \item \textbf{Insurance demand.} An investor with $u(w)=\sqrt{w}$ has initial wealth of \$100 and faces a $25\%$ chance of losing \$36.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute expected wealth if uninsured.
+    \item Compute expected utility if uninsured.
+    \item Compute the certainty equivalent if uninsured.
+    \item If full insurance is available, what is the maximum premium the investor would pay? Compare it with the actuarially fair premium and interpret the difference.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Concavity means the utility function is steeper at low wealth and flatter at high wealth, so the utility of the average lies above the average of the utilities: $u(E[w]) > E[u(w)]$. This gap is exactly what defines risk aversion.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} The availability heuristic leads people to judge probabilities by how easily examples come to mind. Vivid, recent news coverage makes a rare event feel common.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (d).} Believing that ``tails is due'' treats the coin as if a balanced sample must appear even in the short run. This is the gambler's fallacy, an application of the representativeness heuristic to random sequences.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} Identical outcomes framed relative to a reference point of death versus survival reverse preferences. Prospect theory predicts exactly this: people are risk-averse in frames that feel like gains and risk-seeking in frames that feel like losses.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} Mental accounting violates fungibility: the consumer keeps low-return ``savings'' and high-cost ``debt'' in separate mental accounts. Paying off the card would earn a risk-free 18\%, far above the 2\% earned on savings.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} The weighting function $w(p)$ overweights small probabilities in both domains. A tiny chance of a huge gain looks more attractive than it should (lotteries), and a tiny chance of a large loss looks more threatening than it should (insurance), so the same individual demands both.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} $E[w] = 0.5(100) + 0.5(400) = \$250$.
+\textbf{(b)} $E[u] = 0.5\sqrt{100} + 0.5\sqrt{400} = 0.5(10) + 0.5(20) = 15$.
+\textbf{(c)} The certainty equivalent solves $\sqrt{w_{CE}} = 15$, so $w_{CE} = \$225$.
+\textbf{(d)} Risk premium $= E[w] - w_{CE} = 250 - 225 = \$25$: the certain amount the investor is willing to give up to avoid the gamble.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $v(100) = \sqrt{100} = 10$ and $v(-36) = -2\sqrt{36} = -12$.
+\textbf{(b)} Overall value $= 0.5(10) + 0.5(-12) = 5 - 6 = -1 < 0$, so the investor \emph{rejects} the prospect.
+\textbf{(c)} Expected value $= 0.5(100) - 0.5(36) = \$32 > 0$. Loss aversion makes the loss of \$36 hurt twice as much as the gain of \$100 pleases, so the mixed gamble is refused despite its positive expected value.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Objective: $0.10(200) = \$20$; weighted: $w(0.10)(200) = 0.25(200) = \$50$. Overweighting makes the lottery look five times more attractive.
+\textbf{(b)} Objective: $-0.10(200) = -\$20$; weighted: $-0.25(200) = -\$50$. The small chance of loss looms much larger.
+\textbf{(c)} Because small probabilities are overweighted in both domains, a lottery (small chance of a large gain) is overvalued and a hazard (small chance of a large loss) is over-insured. One feature of the value function thus explains both puzzles simultaneously.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} $E[w] = 0.75(100) + 0.25(64) = 75 + 16 = \$91$.
+\textbf{(b)} $E[u] = 0.75(10) + 0.25(8) = 9.5$.
+\textbf{(c)} $w_{CE} = 9.5^{2} = \$90.25$.
+\textbf{(d)} With full insurance, certain wealth is $100 - P$; setting $\sqrt{100-P} = 9.5$ gives $P = \$9.75$. The actuarially fair premium is the expected loss, $0.25(36) = \$9$. The investor will pay up to \$0.75 above the fair price, which is precisely the risk premium that makes insurance profitable for risk-averse customers.
+\end{ansbox}
+
+\end{document}

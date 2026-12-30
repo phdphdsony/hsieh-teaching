@@ -1,0 +1,187 @@
+% =========================================================
+% Problem Set 1 (Securities Markets and Trading Practice)
+% Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Securities Markets and Trading Practice --- Market Structure, IPOs, Trading Mechanisms, and Portfolio Practice (Modules 1--4)}\\[6pt]
+  {\large Securities Markets and Trading Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Mishkin, F. S., and Eakins, S. G., \textit{Financial Markets and Institutions}, 9th edition (Global Edition), Pearson, supplemented by Bodie, Kane, and Marcus, \textit{Investments}, 10th edition}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item When a company sells newly issued shares to the public for the first time in an initial public offering (IPO), the transaction takes place in the:
+  \begin{enumerate}[label=(\alph*)]
+    \item secondary market
+    \item primary market
+    \item third market
+    \item fourth market
+  \end{enumerate}
+
+  \item In a \textbf{firm-commitment} underwriting arrangement, the underwriter:
+  \begin{enumerate}[label=(\alph*)]
+    \item acts only as a broker and guarantees no price to the issuer
+    \item may return any unsold shares to the issuing company after the offering
+    \item receives a fixed commission and bears no price risk
+    \item purchases the entire issue from the company and bears the risk of reselling it
+  \end{enumerate}
+
+  \item An investor owns shares trading at \$70 and instructs her broker to sell the shares automatically if the price falls to \$62. The appropriate order type is a:
+  \begin{enumerate}[label=(\alph*)]
+    \item stop-loss order
+    \item limit sell order at \$62
+    \item market order
+    \item limit buy order at \$62
+  \end{enumerate}
+
+  \item An investor buys 200 shares at \$50, paying \$6,000 of her own funds and borrowing the remaining \$4,000 from her broker. If the maintenance margin is 25\%, a margin call occurs when the share price falls below approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$20.00
+    \item \$25.00
+    \item \$26.67
+    \item \$30.00
+  \end{enumerate}
+
+  \item In a price-weighted index such as the Dow Jones Industrial Average, the index level is most strongly affected by price changes in:
+  \begin{enumerate}[label=(\alph*)]
+    \item the stock with the largest market capitalization
+    \item the stock with the highest price per share
+    \item the stock with the largest number of shares outstanding
+    \item all stocks equally, regardless of price level
+  \end{enumerate}
+
+  \item A portfolio has a beta of 1.2 relative to the market index. If the market index falls by 1\%, the expected change in the value of the portfolio is approximately:
+  \begin{enumerate}[label=(\alph*)]
+    \item $-1\%$
+    \item $-1.2\%$
+    \item $-2.2\%$
+    \item $+1.2\%$
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item A price-weighted index contains three stocks priced at \$60 (stock A), \$30 (stock B), and \$30 (stock C), with a divisor of 3.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the index level.
+    \item Stock B carries out a 2-for-1 stock split, so its price falls to \$15 and the other prices are unchanged. Find the new divisor that leaves the index level unchanged.
+    \item Show that if all three stock prices subsequently rise by the same percentage, the index rises by that same percentage.
+  \end{enumerate}
+
+  \item A value-weighted index at the base date contains:
+  \begin{itemize}
+    \item stock A: 200 million shares at \$10, total market value \$2.0 billion;
+    \item stock B: 100 million shares at \$30, total market value \$3.0 billion;
+    \item stock C: 50 million shares at \$20, total market value \$1.0 billion.
+  \end{itemize}
+  One period later the prices are \$11 for A, \$31.50 for B, and \$19 for C, with shares outstanding unchanged.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the total market value of the index at the base date.
+    \item Compute the total market value one period later and the percentage return on the value-weighted index.
+    \item Compute the equally weighted average of the three individual stock returns and briefly explain why it differs from your answer in (b).
+  \end{enumerate}
+
+  \item An investor buys 100 shares at \$60 on margin, borrowing the maximum allowed with a 50\% initial margin. The maintenance margin is 30\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item How much does the investor borrow, and how much of her own funds does she invest?
+    \item The price falls to \$45. Compute the percentage margin on the account. Is there a margin call?
+    \item At what price will the investor first receive a margin call?
+    \item If she sells all shares at \$45 and repays the loan (ignore interest and commissions), what is her return on her own invested funds?
+  \end{enumerate}
+
+  \item An investor forms a \$100,000 portfolio: \$20,000 in stock with $\beta = 1.5$, \$30,000 in stock with $\beta = 0.5$, and \$50,000 in stock with $\beta = 1.1$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the portfolio beta.
+    \item If the market falls by 2\%, what is the expected change in the portfolio's value (in dollars and percent)?
+    \item Using the CAPM with a risk-free rate of 3\% and a market risk premium of 6\%, compute the portfolio's expected return.
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} In an IPO the proceeds from newly issued shares flow to the issuing company, so this is a primary market transaction. The secondary market is where investors trade previously issued shares among themselves.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (d).} In a firm commitment the underwriter buys the whole issue at a fixed price set before trading begins and profits (or loses) on the resale, so it bears the price risk. In a best-efforts arrangement the underwriter acts only as an agent and unsold shares may be returned to the issuer.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (a).} A stop-loss (stop) order becomes a market order once the price touches the specified level (\$62), so it is designed to limit losses on a holding. A limit sell order at \$62 would instead sell immediately, since the current price \$70 is already above \$62.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (c).} Equity is $200P - 4{,}000$. The call occurs when $\frac{200P - 4{,}000}{200P} = 0.25$, i.e., $150P = 4{,}000$, so $P^* = \$26.67$. In general, $P^* = \text{loan}/[N(1-\text{maintenance margin})]$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} A price-weighted index averages prices, so a 1\% move in the highest-priced stock changes the average more than a 1\% move in a low-priced stock. Market capitalization and shares outstanding are irrelevant to a price-weighted average.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} Beta measures sensitivity to the market return: expected change $= \beta \times (-1\%) = 1.2 \times (-1\%) = -1.2\%$.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Index $= (60 + 30 + 30)/3 = 40$. (b) After the split the sum is $60 + 15 + 30 = 105$; the divisor $d$ must satisfy $105/d = 40$, so $d = 105/40 = 2.625$. (c) If every price rises by $g\%$, the sum of prices also rises by exactly $g\%$ while the divisor is fixed, so the index rises by $g\%$: a price-weighted index is an average of prices, and equal percentage changes scale the average equally.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Base value $= 2.0 + 3.0 + 1.0 = \$6.0$ billion. (b) One period later: A $= 200\text{M} \times 11 = \$2.2$B, B $= 100\text{M} \times 31.50 = \$3.15$B, C $= 50\text{M} \times 19 = \$0.95$B; total $= \$6.30$B. Return $= 6.30/6.00 - 1 = +5\%$. (c) Equally weighted average return $= (10\% + 5\% - 5\%)/3 = 3.33\%$. Value weighting gives stock B (and A) more influence because of their larger market values, so the value-weighted return exceeds the simple average of the three returns.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Total cost $= 100 \times 60 = \$6{,}000$; she borrows \$3{,}000 (50\%) and invests \$3{,}000 of her own funds. (b) At \$45: equity $= 4{,}500 - 3{,}000 = \$1{,}500$; margin $= 1{,}500/4{,}500 = 33.3\% > 30\%$, so no margin call (but barely). (c) $P^* = \frac{3{,}000}{100 \times (1 - 0.30)} = \frac{3{,}000}{70} = \$42.86$. (d) Proceeds \$4{,}500 minus loan repayment \$3{,}000 leaves \$1{,}500, versus \$3{,}000 invested: return $= (1{,}500 - 3{,}000)/3{,}000 = -50\%$. Leverage doubles the loss relative to the stock's $-25\%$ price decline.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) $\beta_p = 0.2(1.5) + 0.3(0.5) + 0.5(1.1) = 0.30 + 0.15 + 0.55 = 1.00$. (b) Expected change $= 1.0 \times (-2\%) = -2\%$, i.e., $-\$2{,}000$ on \$100{,}000. (c) CAPM: $E(r) = r_f + \beta_p \times \text{MRP} = 3\% + 1.0 \times 6\% = 9\%$.
+\end{ansbox}
+
+\end{document}

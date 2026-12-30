@@ -1,0 +1,255 @@
+% =========================================================
+% Module 6: Mutual Funds and ETFs in Practice
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 6]{Module 6: Mutual Funds and ETFs in Practice}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Mutual Fund Operations}
+
+\begin{frame}{What a Mutual Fund Is}
+  \begin{itemize}
+    \item A fund pools money from many investors and buys a portfolio managed by professionals; each investor owns shares \emph{of the fund}, not of the underlying stocks directly.
+    \item \textbf{Diversification} with small amounts; \textbf{professional management}; \textbf{economies of scale} in trading and research.
+    \item \textbf{Net asset value (NAV)}: the per-share value of the fund's portfolio, computed daily:
+    \[ \text{NAV} = \frac{\text{Market value of assets} - \text{Liabilities}}{\text{Shares outstanding}} \]
+    \item Open-end funds issue and redeem shares at NAV; in the U.S., the Investment Company Act of 1940 provides the regulatory framework.
+    \item In Taiwan, mutual funds are offered by securities investment trust companies and are supervised by the FSC.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Computing NAV}
+  \begin{block}{Setup}
+    A fund holds stocks worth \$480m, bonds worth \$100m, and cash of \$20m. It owes \$5m in accrued fees and has 25 million shares outstanding.
+  \end{block}
+  \[ \text{NAV} = \frac{(480 + 100 + 20) - 5}{25} = \frac{595}{25} = \$23.80 \text{ per share} \]
+  \begin{itemize}
+    \item If markets rise 2\% tomorrow (proportionally across holdings), assets become \$612.0m and NAV rises to $(612.0 - 5)/25 = \$24.28$.
+    \item Investor orders placed today are executed at \emph{tomorrow's} NAV (forward pricing) --- you buy and sell without knowing the exact price in advance.
+    \item Transactions costs inside the portfolio change NAV; the investor's own trading costs are separate (loads, fees).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Fund Types and Objectives}
+  \begin{itemize}
+    \item \textbf{Money market funds}: short-term debt instruments; near-cash substitute, stable NAV (mostly).
+    \item \textbf{Bond funds}: government, investment-grade, high-yield, or short/intermediate/long maturity focus.
+    \item \textbf{Equity funds}: growth vs value; large-cap vs small-cap; sector and thematic funds; index funds.
+    \item \textbf{Balanced funds}: mixes of stocks and bonds in a fixed or flexible range.
+    \item \textbf{International/global funds}: diversify across countries; currency exposure is part of the return.
+    \item In Taiwan, household favorites historically include \textbf{balanced and dividend-oriented funds} and offshore funds distributed domestically; regular fixed-amount investment plans are a common entry channel.
+  \end{itemize}
+\end{frame}
+
+\section{Fees and Costs}
+
+\begin{frame}{Fee Structures: Loads and Expense Ratios}
+  \begin{itemize}
+    \item \textbf{Front-end load}: sales charge deducted at purchase (e.g., 3\%: invest \$10{,}000, only \$9{,}700 goes to work).
+    \item \textbf{Back-end / contingent deferred load}: charged on redemption, often declining with holding period.
+    \item \textbf{Operating expenses (expense ratio)}: annual percentage of assets covering management fees, administration, distribution (12b-1 in the U.S.).
+    \item \textbf{No-load funds} charge no sales commission; index funds and ETFs typically carry the lowest expense ratios.
+    \item Fees are \emph{certain} and recurring, while outperformance is uncertain --- the math of compounding makes cost control decisive.
+  \end{itemize}
+  \begin{alertblock}{Rule of Thumb}
+    Everything else equal, choose the cheaper vehicle; a fund must beat its cheaper rival \emph{by the fee gap, every year}, to justify itself.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Worked Example: The Long-Run Cost of Fees}
+  \begin{block}{Setup}
+    \$100{,}000 invested for 20 years. Gross return 8\% per year. Fund A expense ratio 0.2\% (net 7.8\%); Fund B expense ratio 1.5\% (net 6.5\%).
+  \end{block}
+  \begin{itemize}
+    \item Fund A: $100{,}000 \times 1.078^{20} = \$449{,}133$.
+    \item Fund B: $100{,}000 \times 1.065^{20} = \$352{,}365$.
+    \item Difference: \$96{,}768 --- the 1.3-point annual fee gap consumed about \textbf{21\% of the potential final wealth}.
+    \item Note the asymmetry: fees are deducted every year whether the fund beats the market or not.
+  \end{itemize}
+  \begin{block}{Check}
+    $1.078^{20} = 4.491$; $1.065^{20} = 3.524$; $1.08^{20} = 4.661$ (gross, no fees: \$466{,}096).
+  \end{block}
+\end{frame}
+
+\section{Open-End versus Closed-End Funds}
+
+\begin{frame}{Open-End versus Closed-End Structure}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.0cm}p{4.6cm}p{4.6cm}}
+      \toprule
+      Feature & Open-end fund & Closed-end fund \\
+      \midrule
+      Shares outstanding & Changes with inflows/outflows & Fixed at issuance \\
+      Trading & Bought/redeemed from fund at NAV & Traded on exchange at market price \\
+      Price & Exactly NAV & Can differ from NAV (discount/premium) \\
+      Cash management & Must hold cash for redemptions & Fully invested \\
+      Typical examples & Most retail mutual funds & Exchange-listed funds, many bond funds \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Closed-end prices can deviate from NAV because investors trade the shares among themselves without any creation/redemption mechanism.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Discounts and Premiums}
+  \begin{block}{Setup}
+    A closed-end fund's portfolio is worth NAV \$25.00 per share, but the share trades on the exchange at \$21.50.
+  \end{block}
+  \[ \text{Discount} = \frac{21.50 - 25.00}{25.00} = -14\% \]
+  \begin{itemize}
+    \item A price of \$27.50 would be a $+10\%$ premium.
+    \item Discounts are the norm for closed-end funds (often 5--15\%, wider for thin issues), reflecting illiquidity, fees, tax overhang, and investor sentiment.
+    \item ``Buying at a discount'' is not automatically a bargain: the discount can persist or widen.
+    \item Popular strategies trade \emph{changes} in discounts: buy when discounts are historically wide, exit near par.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Evidence on Active Management}
+  \begin{itemize}
+    \item After fees, most actively managed funds underperform their benchmarks over long horizons; a minority persistently beat the market and are hard to identify in advance.
+    \item Top-quartile funds in one period are rarely top-quartile in the next --- performance persistence is weak beyond short windows.
+    \item The \textbf{expense ratio is one of the most reliable predictors} of future relative performance (cheaper funds do better on average).
+    \item Implication for practice: core holdings in low-cost index products; satellite active positions only where skill or information justifies fees.
+    \item Regulators require standardized fee disclosure precisely because cost differences compound so strongly.
+  \end{itemize}
+\end{frame}
+
+\section{ETF Mechanics}
+
+\begin{frame}{What Makes an ETF Different}
+  \begin{itemize}
+    \item An ETF is an investment company whose shares trade \emph{continuously on an exchange}, like a stock --- intraday prices, limit orders, short selling, and margin all available.
+    \item Like a closed-end fund it trades on an exchange; unlike a closed-end fund it has a \textbf{creation/redemption mechanism} that ties its price tightly to NAV.
+    \item Most ETFs are \textbf{index funds}: TAIEX trackers, S\&P 500 trackers, sector and bond ETFs; active ETFs exist and are growing.
+    \item Expense ratios are typically low (e.g., 0.03--0.5\%); brokerage commissions now near zero in many markets.
+    \item Intraday price can wobble around NAV, but for liquid ETFs the gap is a few basis points and arbitraged away within seconds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Creation and Redemption: The AP Mechanism}
+  \begin{itemize}
+    \item \textbf{Authorized participants (APs)} --- usually large dealers --- are the only investors who can create or redeem shares, in big blocks (``creation units'', often 25{,}000--100{,}000 shares).
+    \item \textbf{Creation}: deliver the index basket (or cash) to the fund, receive ETF shares in return.
+    \item \textbf{Redemption}: deliver ETF shares to the fund, receive the basket back.
+    \item This mechanism supplies shares when demand is high and absorbs shares when demand falls --- a pressure valve keeping market price near NAV.
+    \item Institutions often prefer redemption \emph{in kind} because it can avoid triggering capital gains --- one reason ETFs are tax-efficient.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: ETF Arbitrage}
+  \begin{block}{Setup}
+    An ETF tracks an index worth NAV \$24.00 per share. Strong retail demand pushes the ETF price to \$24.30 (a 1.25\% premium).
+  \end{block}
+  \begin{itemize}
+    \item The AP buys the underlying basket at \$24.00 per ETF-share equivalent, delivers it to create shares, and sells the new ETF shares at \$24.30.
+    \item Gross profit: \$0.30 per share (times, say, 50{,}000 shares per creation unit $=$ \$15{,}000), before transaction costs.
+    \item The extra selling narrows the ETF price back toward \$24.00 within minutes in liquid markets.
+    \item When the ETF trades \emph{below} NAV, APs run the reverse: buy the ETF cheap, redeem for the basket, sell the basket.
+    \item This is why \textbf{the ETF price you trade is close to the value of what you own} --- a structural advantage over closed-end funds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tracking Error: A Worked Example}
+  \begin{block}{Definition}
+    Tracking error measures how closely a fund follows its index --- either the annual difference in returns, or the volatility of return differences.
+  \end{block}
+  \begin{itemize}
+    \item Worked example: index return 10.0\%; ETF return 9.55\%. Difference $= -0.45$ percentage points.
+    \item Typical sources: expense ratio (0.45\% here), sampling (holding only some index constituents), transaction costs, dividend reinvestment lags, and cash drag.
+    \item A zero-fee perfect-replication ETF could still show small tracking differences from rounding and timing.
+    \item Rule of thumb: for large, liquid, buy-and-hold indexes, good ETFs track within about 0.1--0.5 percentage points per year; exotic or fast-moving indexes are harder.
+    \item Check tracking history \emph{before} buying: past tracking quality predicts future tracking quality better than past returns do.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{ETFs in Taiwan: A Practical Sketch}
+  \begin{itemize}
+    \item Taiwan's flagship index ETF, 0050 (tracking the Taiwan 50 index), pioneered domestic passive investing; dozens of ETFs now trade on the TWSE.
+    \item Popular categories: large-cap index, \textbf{high-dividend yield} ETFs, ESG-screened ETFs, bond and gold ETFs, and \emph{leveraged/inverse} products on the TAIEX.
+    \item Daily \textbf{price limits ($\pm$10\%)} and normal-session trading apply to ETFs just as to stocks; leveraged/inverse ETFs carry heightened suitability requirements.
+    \item Dividends are a major retail focus: many households hold high-dividend ETFs for cash flow, accepting concentration in specific payout styles.
+    \item Foreign-listed ETFs (U.S., Hong Kong) are accessible through regular brokerage accounts; currency conversion and tax treatment differ.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Choosing Between Mutual Funds and ETFs}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.2cm}p{4.4cm}p{4.4cm}}
+      \toprule
+      Dimension & Mutual fund (open-end) & ETF \\
+      \midrule
+      Trading & Once daily at NAV & Continuous intraday \\
+      Price known? & After the fact & Before the trade \\
+      Costs & Loads possible; higher expense ratios typical & Commissions; very low expense ratios common \\
+      Tax efficiency & Distributions can create gains & In-kind redemption reduces gains \\
+      Regular investing & Excellent (auto-invest plans) & Requires exchange orders each time \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Bottom line: for a one-decision, buy-and-hold core portfolio, low-cost index ETFs or index funds both work; the investor's discipline matters more than the wrapper.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Mutual funds pool money and price daily at NAV; loads and expense ratios compound into large wealth differences (worked example: about 21\% of final wealth).
+    \item Closed-end funds trade at discounts or premiums to NAV because no creation/redemption mechanism disciplines the price.
+    \item ETFs trade intraday but stay near NAV through AP creation/redemption; arbitrage (worked example: \$0.30 premium) keeps the gap tiny.
+    \item Tracking error --- fees, sampling, cash drag --- measures how faithfully a fund follows its index.
+    \item Taiwan offers index, dividend, bond, and leveraged ETFs on the TWSE; core-satellite portfolios pair low-cost index cores with selective active positions.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 7: derivatives in practice --- futures margins and mark-to-market, beta hedging with index futures, and option payoffs.
+  \end{block}
+\end{frame}
+
+\end{document}

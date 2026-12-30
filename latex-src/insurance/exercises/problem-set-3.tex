@@ -1,0 +1,253 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Insurance --- Social Insurance, Reinsurance, Catastrophe Risk, and Cumulative Review}\\[6pt]
+  {\large Insurance}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: G.~E. Rejda and M.~J. McNamara, \textit{Principles of Risk Management and Insurance}, 14th edition, Pearson (Modules 9--10 and review)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which statement best describes a defining characteristic of social
+  insurance programs such as OASDI (Social Security)?
+  \begin{enumerate}[label=(\alph*)]
+    \item Participation is compulsory for covered workers, and benefits are tied
+    to prior covered earnings rather than to financial need
+    \item Benefits are means-tested, so only workers below the poverty line qualify
+    \item Benefits depend mainly on the investment performance of personal accounts
+    \item Workers may freely opt out and buy equivalent private coverage instead
+  \end{enumerate}
+
+  \item Which statement about private pension plans is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item In a defined benefit plan the employee bears the investment risk; in a
+    defined contribution plan the employer bears it
+    \item In a defined contribution plan the plan specifies the contributions,
+    and the retirement benefit depends on accumulated contributions and investment returns
+    \item Defined benefit plans must pay all benefits as lump sums
+    \item Defined contribution benefits are guaranteed by the plan sponsor's formula
+  \end{enumerate}
+
+  \item Which program provides hospital insurance for people aged 65 and over,
+  financed largely by a payroll tax on current workers?
+  \begin{enumerate}[label=(\alph*)]
+    \item Medicaid
+    \item Medicare Part D
+    \item Medicare Part A
+    \item Workers compensation
+  \end{enumerate}
+
+  \item The primary purpose of an excess-of-loss reinsurance treaty is to:
+  \begin{enumerate}[label=(\alph*)]
+    \item spread every loss of every policy proportionally with the reinsurer
+    \item protect the ceding company against a single very large loss that
+    exceeds its retention
+    \item guarantee the primary insurer a fixed underwriting profit
+    \item transfer the ceding company's entire book of business to the reinsurer
+  \end{enumerate}
+
+  \item A catastrophe (cat) bond differs from traditional reinsurance because:
+  \begin{enumerate}[label=(\alph*)]
+    \item it can be issued only by a government insurance fund
+    \item it covers only named perils on homeowners property
+    \item investors' principal is guaranteed regardless of catastrophe experience
+    \item investors' principal can be reduced or lost if a defined catastrophe occurs,
+    so the sponsor obtains fully collateralized protection
+  \end{enumerate}
+
+  \item An insurer reports a combined ratio of 105\% yet remains profitable
+  overall. The most likely explanation is:
+  \begin{enumerate}[label=(\alph*)]
+    \item the combined ratio already measures total profitability
+    \item loss reserves have been deliberately overstated
+    \item the combined ratio covers only underwriting results; investment income
+    can more than offset the underwriting loss
+    \item regulators prohibit insurers from reporting underwriting losses
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Nora, age 35, earns \$50{,}000 and contributes 10\% of her salary each
+  year to a defined contribution plan until retiring at age 65 (30 years of
+  contributions). Her salary grows 3\% annually, and the plan earns 6\% annually.
+  Use $(1.06)^{30} = 10.29$, $(1.03)^{30} = 2.43$, and the level-annuity future
+  value factor $[(1.06)^{30}-1]/0.06 = 154.8$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Treating the contributions as a growing annuity, compute the
+    accumulated value at retirement.
+    \item Compute the accumulated value if instead she contributed a level
+    \$5{,}000 every year.
+    \item In one sentence, explain why the growing-annuity accumulation is larger.
+  \end{enumerate}
+
+  \item A defined benefit plan uses the formula: annual benefit $=$ multiplier
+  $\times$ years of service $\times$ final average salary (FAS).
+  \begin{enumerate}[label=(\alph*)]
+    \item Paul retires after 30 years of service with an FAS of \$60{,}000 under
+    a 2\% multiplier. Compute his annual pension and his replacement rate.
+    \item Rosa retires under a 1.5\% multiplier after 36 years of service with an
+    FAS of \$75{,}000. Compute her annual pension and replacement rate, and
+    compare with Paul's.
+  \end{enumerate}
+
+  \item Summit Mutual cedes 40\% of every policy under a quota-share treaty.
+  It also holds a surplus-share treaty with a retention of \$500{,}000 and
+  3 lines of surplus (maximum ceded \$1{,}500{,}000 per risk).
+  \begin{enumerate}[label=(\alph*)]
+    \item Under the quota-share treaty, compute what Summit retains and what the
+    reinsurer pays on a \$2{,}000{,}000 fire loss.
+    \item Under the surplus-share treaty alone, compute the split of a
+    \$1{,}200{,}000 loss.
+    \item Under the surplus-share treaty alone, compute the split of a
+    \$2{,}500{,}000 loss.
+  \end{enumerate}
+
+  \item Pine Mutual reports earned premiums of \$50{,}000{,}000, incurred losses
+  of \$34{,}000{,}000, and underwriting expenses of \$21{,}000{,}000 for the year.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the loss ratio, the expense ratio, and the combined ratio.
+    \item Compute the dollar underwriting gain or loss.
+    \item Roughly what rate increase would restore underwriting break-even?
+    \item Cumulative review: the state's hurricane fund covers 100{,}000 policies;
+    each year there is a 0.01 probability of a total insured loss of
+    \$800{,}000{,}000. Compute the expected annual loss and the pure premium per
+    policy.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (a).} Social insurance is compulsory for covered employment and
+benefits are an earned right linked to prior covered earnings---not
+means-tested. Means-tested programs are public assistance, and Social Security
+benefits are set by formula, not by investment results of personal accounts.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} In a defined contribution plan only the contributions are
+defined; the benefit at retirement is whatever those contributions grow to, so
+the employee bears the investment risk. The reverse holds for defined benefit
+plans, where the formula (not investment performance) sets the benefit and the
+sponsor bears the investment risk.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} Medicare Part A covers inpatient hospital services and is
+financed mainly by the payroll tax; Part D covers prescription drugs, and
+Medicaid is a means-tested program for the poor, not an age-based entitlement.
+Workers compensation covers occupational injuries.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Excess-of-loss reinsurance sits above the ceding company's
+retention and responds when a single occurrence (or risk) produces losses beyond
+that attachment point. Proportional spreading of every loss describes quota-share
+reinsurance, not excess-of-loss.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (d).} A cat bond transfers catastrophe risk to capital-market
+investors; if the defined catastrophe occurs, principal is partially or wholly
+forfeited to pay the sponsor's claims, giving the sponsor pre-funded, fully
+collateralized protection. Traditional reinsurance remains an insurance contract
+between two insurance companies.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} A combined ratio above 100\% means underwriting operations
+alone lose money, but insurers also earn investment income on premiums and
+reserves before claims are paid, which can more than restore total profitability.
+The combined ratio deliberately excludes investment results.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) \$1{,}310{,}000.} First contribution $= 0.10 \times 50{,}000 = 5{,}000$.
+Growing-annuity future value $= 5{,}000 \times \frac{(1.06)^{30} - (1.03)^{30}}{0.06 - 0.03}
+= 5{,}000 \times \frac{10.29 - 2.43}{0.03} = 5{,}000 \times 262 = 1{,}310{,}000$.
+\textbf{(b) \$774{,}000.} Level contributions: $5{,}000 \times 154.8 = 774{,}000$.
+\textbf{(c)} Because later (larger) salaries mean larger contributions that still
+compound for years, the growing stream accumulates more than a level one.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) \$36{,}000 per year; 60\%.} Benefit $= 0.02 \times 30 \times 60{,}000
+= 36{,}000$; replacement rate $= 36{,}000/60{,}000 = 60\%$.
+\textbf{(b) \$40{,}500 per year; 54\%.} Benefit $= 0.015 \times 36 \times 75{,}000
+= 40{,}500$, a replacement rate of $40{,}500/75{,}000 = 54\%$. Rosa's pension
+dollar amount is higher because of her higher FAS, but her replacement of final
+salary is lower because of the smaller multiplier.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) Summit retains \$1{,}200{,}000; reinsurer pays \$800{,}000.}
+Quota share splits every loss proportionally: ceded $= 0.40 \times 2{,}000{,}000
+= 800{,}000$.
+\textbf{(b) Retained \$500{,}000; ceded \$700{,}000.} Surplus-share: Summit keeps
+the retention of \$500{,}000, and the reinsurer takes the surplus used,
+$1{,}200{,}000 - 500{,}000 = 700{,}000$, which is within the \$1{,}500{,}000
+treaty limit.
+\textbf{(c) Retained \$1{,}000{,}000; ceded \$1{,}500{,}000.} The loss exceeds
+retention plus maximum surplus ($500{,}000 + 1{,}500{,}000 = 2{,}000{,}000$), so
+the reinsurer pays its full \$1{,}500{,}000 and Summit retains the remaining
+\$1{,}000{,}000 above the treaty.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) Loss ratio 68\%, expense ratio 42\%, combined ratio 110\%.}
+$34/50 = 68\%$; $21/50 = 42\%$; combined $= 68\% + 42\% = 110\%$.
+\textbf{(b) Underwriting loss of \$5{,}000{,}000.} A combined ratio of 110\%
+means a 10\% underwriting loss: $0.10 \times 50{,}000{,}000 = 5{,}000{,}000$.
+\textbf{(c) About 10\%.} To bring the combined ratio back to 100\%, the loss ratio
+must fall by 10 percentage points, which requires roughly a 10\% rate increase
+(ignoring exposure growth).
+\textbf{(d) \$8{,}000{,}000 expected loss; pure premium \$80 per policy.}
+Expected loss $= 0.01 \times 800{,}000{,}000 = 8{,}000{,}000$;
+$8{,}000{,}000 / 100{,}000 = 80$ per policy---the same expected-loss and
+premium-adequacy logic first met in Problem Set 1.
+\end{ansbox}
+
+\end{document}

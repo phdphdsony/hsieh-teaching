@@ -1,0 +1,181 @@
+% =========================================================
+% Behavioral Finance and Banking Practice - Problem Set 2 (Modules 5-9)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Behavioral Finance and Banking Practice --- Market Efficiency, Anomalies, Bubbles, and Investor Behavior}\\[6pt]
+  {\large Behavioral Finance and Banking Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: L. F. Ackert and R. Deaves, \textit{Behavioral Finance: Psychology, Decision-Making, and Markets}, Cengage Learning (Modules 5--9: limits to market efficiency; anomalies; bubbles and herding; individual investor behavior; behavioral corporate finance)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Noise trader risk is best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item the systematic risk that all stocks fall together in a recession
+    \item the risk that a borrower defaults on a loan
+    \item the risk that a mispricing widens further before it corrects, forcing arbitrageurs to close positions at a loss
+    \item the risk that a stock exchange halts trading
+  \end{enumerate}
+  \item According to the momentum anomaly documented by Jegadeesh and Titman, stocks with the best returns over the past year tend, over the following 3--12 months, to:
+  \begin{enumerate}[label=(\alph*)]
+    \item continue to outperform stocks that were past losers
+    \item immediately reverse and underperform
+    \item earn exactly the market return
+    \item become impossible to trade profitably
+  \end{enumerate}
+  \item De Bondt and Thaler's long-term reversal evidence shows that, over the following several years:
+  \begin{enumerate}[label=(\alph*)]
+    \item extreme past winners keep winning indefinitely
+    \item all stocks revert to the market average within one month
+    \item past losers earn persistently negative abnormal returns forever
+    \item extreme past losers outperform extreme past winners, consistent with investor overreaction
+  \end{enumerate}
+  \item Which pattern is most consistent with a speculative bubble?
+  \begin{enumerate}[label=(\alph*)]
+    \item prices tracking measures of fundamental value closely
+    \item prices rising far above fundamental value, often fueled by ``new era'' stories, and then collapsing
+    \item steadily declining trading volume
+    \item arbitrageurs dominating trading and eliminating all mispricing
+  \end{enumerate}
+  \item In an information cascade, investors ignore their private information and imitate earlier movers. A key consequence is that:
+  \begin{enumerate}[label=(\alph*)]
+    \item prices can deviate substantially from fundamentals and then correct abruptly
+    \item prices always reflect all available information
+    \item volatility falls to zero
+    \item trading volume disappears
+  \end{enumerate}
+  \item Barber and Odean's study of 66,000 household brokerage accounts found that households trading most frequently:
+  \begin{enumerate}[label=(\alph*)]
+    \item earned the highest net returns
+    \item held perfectly diversified portfolios
+    \item earned lower net returns than infrequent traders, consistent with overconfidence
+    \item were immune to behavioral biases
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Momentum strategy.} At the end of last year, four stocks had the following prior-12-month returns: A $+30\%$, B $+10\%$, C $-10\%$, D $-30\%$. The winner portfolio holds A and B; the loser portfolio holds C and D. Over the following six months the returns were: A $+8\%$, B $+4\%$, C $+1\%$, D $-3\%$.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the average prior-year return of the winners and of the losers.
+    \item Compute the average following-six-month return of the winners and of the losers.
+    \item Compute the profit of a zero-cost momentum strategy (long winners, short losers) over the following six months.
+    \item In one or two sentences, explain why this pattern challenges the semi-strong form of market efficiency and name one behavioral explanation.
+  \end{enumerate}
+  \item \textbf{Noise trader risk and the limits of arbitrage.} An arbitrage fund raises \$1,000,000 from investors after spotting a stock trading at \$50 whose fundamental value is \$70.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the fund's return if the price converges to fundamental value within one year.
+    \item Suppose instead that noise traders push the price down to \$40 before convergence, and investor redemptions force the fund to liquidate at \$40. Compute the return.
+    \item In two sentences, explain what this example teaches about limits to arbitrage even when the arbitrageur's beliefs are correct.
+  \end{enumerate}
+  \item \textbf{Disposition effect.} An investor bought stock X and stock Y at \$50 per share each. Today X trades at \$80 and Y trades at \$40. She must raise \$80 in cash and follows her instinct to sell the winner: she sells one share of X and keeps Y. Over the following year X earns $+15\%$ (to \$92) and Y earns $-5\%$ (to \$38). The alternative was to sell Y at \$40 and keep X.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the realized return from selling X today.
+    \item Compare the following-year returns of the stock she sold (X) with the stock she kept (Y).
+    \item Compute year-end wealth (cash plus one share) under the disposition strategy and under the alternative. Which is better, and by how much per share of each stock held?
+    \item In one or two sentences, explain why prospect theory and regret aversion generate this behavior.
+  \end{enumerate}
+  \item \textbf{Market timing and the overconfident manager.} A firm can invest \$100 million in a project whose future cash flows are truly worth \$120 million in present value. Equity can be issued at \$50 per share in a hot market, when each share's intrinsic value is \$40, or at \$25 per share in a cold market, when intrinsic value is again \$40.
+  \begin{enumerate}[label=(\alph*)]
+    \item How many shares must the firm issue to raise \$100 million in each market?
+    \item Compute the value transferred between existing and new shareholders in each market, using intrinsic value per share.
+    \item State the market-timing prescription for managers.
+    \item Now suppose the manager is overconfident and believes the project's cash flows are worth \$150 million in present value. Compute the perceived NPV and the true NPV, and state the size of the bias and its likely consequence.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Noise trader risk is the possibility that pessimistic (or optimistic) trading pushes the price even further from fundamental value before convergence. Because arbitrage funds face redemptions and finite horizons, this risk makes rational arbitrageurs trade less aggressively, so mispricing can persist.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a).} Momentum is intermediate-term continuation: past winners keep beating past losers for roughly 3--12 months. The pattern is hard to explain as compensation for risk and is often attributed to investor underreaction to news.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (d).} De Bondt and Thaler found that extreme losers earn higher subsequent returns than extreme winners over multi-year horizons. This reversal suggests investors overreact to past performance, pushing prices too far from fundamentals.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Bubbles feature prices driven far above fundamental value by extrapolation and ``new era'' narratives, followed by sharp crashes. Stable price--fundamental relationships and effective arbitrage are absent during such episodes.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (a).} When traders imitate others rather than use private information, individual errors can compound into large aggregate mispricing. Because the cascade conceals dispersed information, corrections tend to be sudden when the truth emerges.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} The most active traders earned the lowest net returns (about 11.4\% annually versus 18.5\% for the least active), since trading costs and poor timing hurt performance. This is consistent with overconfident investors who overestimate their skill.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Winners: $(30\% + 10\%)/2 = 20\%$; losers: $(-10\% - 30\%)/2 = -20\%$.
+\textbf{(b)} Winners: $(8\% + 4\%)/2 = 6\%$; losers: $(1\% - 3\%)/2 = -1\%$.
+\textbf{(c)} Momentum profit $= 6\% - (-1\%) = 7\%$ over six months: past winners continue to beat past losers.
+\textbf{(d)} If markets were semi-strong efficient, publicly known prior returns should not predict future abnormal returns, yet winners outperform by 7\%. Behavioral explanations include investor underreaction to information and slow diffusion of news.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} Return $= 70/50 - 1 = 40\%$.
+\textbf{(b)} Return $= 40/50 - 1 = -20\%$, a loss of \$200,000 on the \$1,000,000 position.
+\textbf{(c)} Even a correct belief about fundamental value can lose money if the mispricing widens before it corrects and the fund is forced to exit early. Performance-based funding and finite horizons therefore limit arbitrage and allow anomalies to persist.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Realized return on X $= (80 - 50)/50 = 60\%$.
+\textbf{(b)} The stock she sold (X) returned $+15\%$ the following year, while the stock she kept (Y) returned $-5\%$ --- matching Odean's finding that the winners investors sell subsequently outperform the losers they keep.
+\textbf{(c)} Disposition strategy: $\$80$ cash $+ \$38 = \$118$. Alternative: $\$40$ cash $+ \$92 = \$132$. The disposition strategy is worse by \$14 per pair of shares.
+\textbf{(d)} Selling a loser forces the investor to admit the mistake and ``close'' the mental account at a loss, which is painful under prospect theory's steep loss-side value function and regret aversion; selling a winner feels safe, so gains are realized too early and losses are held too long.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} Hot market: $100/50 = 2$ million shares; cold market: $100/25 = 4$ million shares.
+\textbf{(b)} Hot: new shareholders pay \$100 million for shares intrinsically worth $2 \times 40 = \$80$ million, so existing shareholders \emph{gain} \$20 million. Cold: they pay \$100 million for shares intrinsically worth $4 \times 40 = \$160$ million, so existing shareholders \emph{lose} \$60 million.
+\textbf{(c)} Issue equity when the market is hot (shares overvalued) and avoid issuing when shares are undervalued --- timing equity issues to exploit mispricing transfers value to existing shareholders.
+\textbf{(d)} Perceived NPV $= 150 - 100 = \$50$ million; true NPV $= 120 - 100 = \$20$ million. The overconfidence bias is \$30 million, so the manager approves projects and scales them up beyond what their true value justifies, leading to overinvestment and empire building.
+\end{ansbox}
+
+\end{document}

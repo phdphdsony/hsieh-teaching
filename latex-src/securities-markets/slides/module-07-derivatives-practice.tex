@@ -1,0 +1,260 @@
+% =========================================================
+% Module 7: Derivatives in Practice: Futures and Options
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 7]{Module 7: Derivatives in Practice: Futures and Options}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Futures Contracts}
+
+\begin{frame}{Derivatives and Their Economic Role}
+  \begin{block}{Definition}
+    A \textbf{derivative} is a contract whose value derives from an underlying asset --- a stock, an index, a bond, a currency, or a commodity.
+  \end{block}
+  \begin{itemize}
+    \item \textbf{Hedging}: transfer risk to those willing to bear it (a fund locks in a sale price; an exporter locks in a currency rate).
+    \item \textbf{Price discovery}: futures prices aggregate expectations about the future, guiding storage, production, and investment decisions.
+    \item \textbf{Speculation}: derivatives offer leverage --- large exposure from a small margin outlay.
+    \item Most derivatives today trade on organized exchanges with central clearing, which prevents losses from one trader's default from spreading through the market.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Anatomy of a Futures Contract}
+  \begin{itemize}
+    \item A \textbf{futures} contract obliges the buyer (long) to purchase --- and the seller (short) to deliver --- the underlying at a fixed price on a set date.
+    \item Standardized terms: contract size (e.g., an index futures pays the point change times a fixed multiplier), expiration months, delivery/settlement method (physical or cash-settled).
+    \item \textbf{Cash-settled} index futures simply pay the difference between the final settlement price and the trade price --- no stock basket changes hands.
+    \item Profits and losses are settled daily through the margin account (next slides), not just at expiration.
+    \item The futures price differs from the spot price by the \textbf{basis} ($= $ spot $-$ futures); at expiration the two converge.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Margin Accounts: Initial and Maintenance}
+  \begin{itemize}
+    \item To trade futures you post \textbf{initial margin} --- a good-faith deposit, often 5--15\% of notional value, far less than the full price.
+    \item Every day the exchange marks your position to the daily settlement price: gains are credited, losses debited (\textbf{marking to market}).
+    \item If the balance falls below the \textbf{maintenance margin}, you receive a \textbf{margin call} and must deposit funds to restore the account to the \emph{initial} level.
+    \item Failure to meet the call closes the position; the clearinghouse bears no customer credit risk.
+    \item Leverage cuts both ways: a 5\% margin means a 5\% adverse move can wipe out the entire deposit.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Marking to Market}
+  \begin{block}{Setup}
+    Long one index futures at 12{,}000; multiplier \$50 (notional \$600{,}000). Initial margin \$24{,}000; maintenance margin \$18{,}000.
+  \end{block}
+  \begin{center}
+    \small
+    \begin{tabular}{ccccc}
+      \toprule
+      Day & Settlement & P/L (\$50/pt) & Balance & Action \\
+      \midrule
+      0 & 12{,}000 & --- & 24{,}000 & Post initial margin \\
+      1 & 11{,}900 & $-5{,}000$ & 19{,}000 & Above maintenance \\
+      2 & 11{,}800 & $-5{,}000$ & 14{,}000 & \textbf{Call: deposit \$10{,}000} \\
+      3 & 11{,}850 & $+2{,}500$ & 26{,}500 & Restored to initial level \\
+      4 & 11{,}950 & $+5{,}000$ & 31{,}500 & --- \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item After day 2 the balance (14{,}000) is below maintenance (18{,}000): the call tops the account back up to \emph{initial} margin (24{,}000), i.e., a deposit of 10{,}000.
+    \item Cumulative position P/L by day 4: $(11{,}950 - 12{,}000) \times 50 = -\$2{,}500$; the account shows $31{,}500$ only because of the 10{,}000 deposit.
+  \end{itemize}
+\end{frame}
+
+\section{Hedging with Futures}
+
+\begin{frame}{Hedging Principles: Short and Long Hedges}
+  \begin{itemize}
+    \item \textbf{Short hedge} (sell futures): protects the value of assets you already hold. If prices fall, futures gains offset asset losses.
+    \item \textbf{Long hedge} (buy futures): locks in a purchase price for something you will buy later (e.g., a fund expecting inflows next month).
+    \item The hedge replaces price risk with \textbf{basis risk}: the hedged outcome depends on spot and futures moving together, which they do imperfectly before expiration.
+    \item Basis risk arises from differing maturities, illiquid underlying, and changing carry (interest, dividends).
+    \item Rolling: when the hedge horizon exceeds the contract's expiration, close and re-establish in the next contract month (``roll the hedge''), accepting roll risk.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Hedging a Stock Portfolio}
+  \begin{block}{Setup}
+    Portfolio value \$5{,}000{,}000, beta $= 1.2$. Index futures price 4{,}000 with multiplier \$50, so each contract controls $4{,}000 \times 50 = \$200{,}000$ of index.
+  \end{block}
+  \[ N^* = \beta \times \frac{\text{Portfolio value}}{\text{Value of one contract}} = 1.2 \times \frac{5{,}000{,}000}{200{,}000} = 30 \text{ contracts} \]
+  \begin{itemize}
+    \item \textbf{Sell 30 contracts} to neutralize market risk.
+    \item Check: if the index falls 10\%, the portfolio loses about $1.2 \times 10\% = 12\%$ (\$600{,}000); the short futures gain is roughly $30 \times 400 \text{ pts} \times 50 = \$600{,}000$. The hedge works.
+    \item To \emph{raise} a defensive beta of 0.5 to 1.0, \emph{buy} futures instead: the same formula gives the number of contracts.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Practical Caveats of Futures Hedging}
+  \begin{itemize}
+    \item Beta is estimated with error; the hedge removes roughly --- not exactly --- the market exposure.
+    \item Margin calls can arrive even when the \emph{hedged} total position is fine: futures losses on a short hedge are cash outflows long before portfolio losses are realized. Keep a liquidity buffer.
+    \item Index composition mismatch: a portfolio heavy in small caps hedges imperfectly with a large-cap index future.
+    \item Dividends and interest rates drive the spot-futures basis; hedges rolled across expirations inherit roll slippage.
+    \item Account for transaction costs and contract granularity --- you cannot sell 27.4 contracts; rounding changes the residual exposure.
+  \end{itemize}
+\end{frame}
+
+\section{Options}
+
+\begin{frame}{Option Basics: Calls, Puts, and Contract Specs}
+  \begin{block}{Definitions}
+    A \textbf{call} gives the buyer the \emph{right} (not the obligation) to buy the underlying at the \textbf{strike price} $K$; a \textbf{put} gives the right to sell at $K$ --- both before or at \textbf{expiration}.
+  \end{block}
+  \begin{itemize}
+    \item Buyers pay a \textbf{premium} upfront; sellers (writers) collect it but take on obligations.
+    \item Standardized contracts: one equity option typically covers 100 shares; index options settle in cash with a fixed multiplier (TAIFEX index options: NT\$50 per point).
+    \item Exchange-listed options are standardized by expiration cycle, strike spacing, and style (American: exercisable any day; European: at expiration only).
+    \item The Options Clearing Corporation (or TAIFEX clearing) guarantees performance --- buyers never face seller default.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Payoff at Expiration: Long and Short Calls}
+  \begin{block}{Call Payoffs}
+    Long call: $\max(S_T - K, 0) - C$ paid. Short call: $-\max(S_T - K, 0) + C$ received.
+  \end{block}
+  \begin{center}
+    \small
+    \begin{tabular}{ccc}
+      \toprule
+      $S_T$ & Long call profit & Short call profit \\
+      \midrule
+      80 & $-4$ & $+4$ \\
+      90 & $-4$ & $+4$ \\
+      100 (K) & $-4$ & $+4$ \\
+      104 (breakeven) & $0$ & $0$ \\
+      110 & $+6$ & $-6$ \\
+      120 & $+16$ & $-16$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Buy call at $K = 100$, premium $C = 4$. Breakeven at expiration: $K + C = 104$.
+    \item Buyer's loss is capped at the premium; upside is unlimited. The seller's profit is capped at the premium; upside loss is unlimited.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Payoff at Expiration: Long and Short Puts}
+  \begin{block}{Put Payoffs}
+    Long put: $\max(K - S_T, 0) - P$ paid. Short put: $-\max(K - S_T, 0) + P$ received.
+  \end{block}
+  \begin{center}
+    \small
+    \begin{tabular}{ccc}
+      \toprule
+      $S_T$ & Long put profit & Short put profit \\
+      \midrule
+      80 & $+17$ & $-17$ \\
+      90 & $+7$ & $-7$ \\
+      97 (breakeven) & $0$ & $0$ \\
+      100 (K) & $-3$ & $+3$ \\
+      110 & $-3$ & $+3$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Buy put at $K = 100$, premium $P = 3$. Breakeven: $K - P = 97$.
+    \item The long put is a bet on falling prices --- and a classic \emph{insurance} position for stockholders (protective put, next frame).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Options with Stock: Protective Put and Covered Call}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.6cm}p{4.4cm}p{4.4cm}}
+      \toprule
+      Strategy & Construction & Result at expiration \\
+      \midrule
+      Protective put & Own stock (cost 100) + buy put $K{=}100$, premium 3 & Floor at 97: worst case $100 - 3$; keep all upside minus 3 \\
+      Covered call & Own stock (cost 100) + sell call $K{=}110$, premium 4 & Cap at 114: best case $110 + 4$; cushion of 4 on the downside \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Protective put $=$ insurance: pay the premium, sleep well. Widely used around earnings or policy events.
+    \item Covered call $=$ selling insurance on stock you own: trades away big upside for steady premium income; very popular with dividend-stock investors.
+    \item Both are ``payoff reshaping'' rather than forecasts --- options let investors sculpt exactly the risk profile they want.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Options versus Futures for Hedging}
+  \begin{itemize}
+    \item \textbf{Futures}: symmetric --- hedge away downside \emph{and} upside; low cost (no premium), but margin calls if the market moves against the hedge.
+    \item \textbf{Options}: asymmetric --- puts protect the downside while keeping the upside, at the price of the premium; no margin calls for buyers.
+    \item Cost logic: a hedge that gives something up (upside) is cheaper than one that does not (insurance premium).
+    \item Practice: institutions hedge tail risk with put spreads to cut premium cost; funds with beta discipline prefer futures for simple market exposure.
+    \item Both require size discipline: derivatives leverage can turn a hedge into a bet if position sizes drift.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Derivatives Trading in Taiwan: TAIFEX}
+  \begin{itemize}
+    \item The Taiwan Futures Exchange (TAIFEX) lists TAIEX futures and options, single-stock futures and options, ETF futures and options, plus USD/CNY and gold contracts.
+    \item The big TAIEX futures contract is worth NT\$200 per index point; the mini (MTX) is NT\$50 --- accessible to retail traders.
+    \item TAIEX options trade \textbf{European-style} with NT\$50 per point; weekly options add flexibility around events.
+    \item Daily price limits and margin rules apply; the market is heavily retail, and intraday volume concentrates near the open and the 13:45 close.
+    \item Institutions hedge large equity books with TAIEX futures --- watching futures open interest and the basis is part of reading the local market's positioning.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Derivatives transfer risk and reveal price expectations; exchange clearing protects the market from counterparty default.
+    \item Futures margins work through daily marking to market: losses below the maintenance margin trigger calls that restore the initial deposit.
+    \item Beta hedging sells $N^* = \beta \times V / V_{\text{contract}}$ index futures (worked example: 30 contracts); basis risk and liquidity needs remain.
+    \item Options cap or floor payoffs: long calls/puts limit losses to the premium; protective puts insure holdings, covered calls sell away upside for income.
+    \item Futures hedge symmetric exposure cheaply; options buy asymmetric protection --- choose by cost, margin liquidity, and the shape of risk you want.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 8: equity valuation in practice --- the Gordon model, two-stage growth, multiples, and a simple valuation sheet.
+  \end{block}
+\end{frame}
+
+\end{document}

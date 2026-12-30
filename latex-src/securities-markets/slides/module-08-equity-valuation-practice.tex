@@ -1,0 +1,258 @@
+% =========================================================
+% Module 8: Equity Valuation in Practice
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 8]{Module 8: Equity Valuation in Practice}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Fundamental Valuation Framework}
+
+\begin{frame}{What Makes a Stock Worth Something}
+  \begin{block}{Intrinsic Value}
+    The value of a stock is the present value of all cash distributions investors expect to receive from owning it.
+  \end{block}
+  \begin{itemize}
+    \item For mature dividend payers: future dividends discounted at the investor's required return $k$.
+    \item For firms that reinvest: value comes from dividends that will eventually be paid out of retained earnings.
+    \item The market price is the consensus estimate; an investor earns abnormal returns only when \emph{their} estimate beats consensus --- and is right.
+    \item Valuation is always model plus judgment: inputs (growth, risk) are forecasts, not facts.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Valuation Toolbox}
+  \begin{itemize}
+    \item \textbf{Dividend discount models (DDM)}: discount expected dividends --- best for stable, dividend-paying firms (banks, utilities, mature industrials).
+    \item \textbf{Multiples}: price relative to earnings, book value, or sales --- quick cross-checks and relative-value tools.
+    \item \textbf{Discounted cash flow (DCF) on free cash flow}: for firms with unpredictable dividends; the professional workhorse (beyond this module's scope).
+    \item \textbf{Residual income}: value $=$ book value plus discounted abnormal profits --- links accounting and valuation.
+    \item Practice: build several, compare, and understand \emph{why} they disagree before trusting any single number.
+  \end{itemize}
+\end{frame}
+
+\section{Dividend Discount Models}
+
+\begin{frame}{The Dividend Discount Model}
+  \begin{block}{General DDM}
+    \[ P_0 = \sum_{t=1}^{\infty} \frac{D_t}{(1+k)^t} \]
+    where $D_t$ is the expected dividend and $k$ the required return.
+  \end{block}
+  \begin{itemize}
+    \item If dividends grow forever at a constant rate $g$ (with $g < k$), the series collapses to the \textbf{Gordon growth model}:
+    \[ P_0 = \frac{D_1}{k - g} \]
+    \item $D_1 = D_0 (1+g)$: next year's dividend, not this year's --- the most common practical mistake.
+    \item $k$ comes from the CAPM (Module 4); $g$ from history, industry outlook, or the sustainable growth rate $g = \mathrm{ROE} \times$ retention ratio.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: The Gordon Growth Model}
+  \begin{block}{Setup}
+    A bank just paid an annual dividend of $D_0 = \$2.80$; dividends grow at $g = 4\%$; the required return is $k = 10\%$.
+  \end{block}
+  \begin{itemize}
+    \item Next dividend: $D_1 = 2.80 \times 1.04 = \$2.91$.
+    \item Value: $P_0 = \dfrac{2.91}{0.10 - 0.04} = \dfrac{2.91}{0.06} \approx \$48.53$.
+    \item If the stock trades at \$40, the model suggests it is \emph{undervalued} --- or that the market expects lower growth or higher risk than we assume.
+  \end{itemize}
+  \begin{alertblock}{Discipline}
+    A valuation difference is a \emph{claim about inputs}: find which input differs from consensus before concluding ``buy.''
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Sensitivity to Inputs}
+  \begin{center}
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      & $g = 3\%$ & $g = 4\%$ & $g = 5\%$ \\
+      \midrule
+      $k = 9\%$ & \$48.53 & \$58.24 & \$72.80 \\
+      $k = 10\%$ & \$41.60 & \$48.53 & \$58.24 \\
+      $k = 11\%$ & \$36.40 & \$41.60 & \$48.53 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Values shown with $D_1 = \$2.91$: moving $g$ from 4\% to 5\% (at $k = 10\%$) raises value from \$48.53 to \$58.24 --- a 20\% jump from one point of growth.
+    \item Small input errors near $k \approx g$ produce huge price errors: the model is unstable when the denominator is small.
+    \item Use the sensitivity table as an honest range, not a single point estimate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-Stage Growth: Setup and Logic}
+  \begin{itemize}
+    \item Real firms rarely grow forever at one rate: a growth phase (new products, expanding market) is followed by a mature phase (growth near the economy's).
+    \item \textbf{Two-stage DDM}: high growth $g_1$ for $T$ years, then constant $g_2 < k$ forever.
+    \item Discount the stage-1 dividends individually; value the tail with the Gordon model at $t = T$ (\textbf{terminal value}):
+    \[ P_T = \frac{D_{T+1}}{k - g_2}, \qquad P_0 = \sum_{t=1}^{T} \frac{D_t}{(1+k)^t} + \frac{P_T}{(1+k)^T} \]
+    \item The terminal value usually dominates the answer --- it deserves as much scrutiny as the growth-phase inputs.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Two-Stage DDM}
+  \begin{block}{Setup}
+    $D_0 = \$2.00$; $g_1 = 20\%$ for 2 years; then $g_2 = 5\%$ forever; $k = 10\%$.
+  \end{block}
+  \begin{itemize}
+    \item Stage-1 dividends: $D_1 = 2.00 \times 1.20 = 2.40$; $D_2 = 2.40 \times 1.20 = 2.88$.
+    \item Terminal value at year 2: $P_2 = \dfrac{D_3}{k - g_2} = \dfrac{2.88 \times 1.05}{0.05} = \dfrac{3.024}{0.05} = \$60.48$.
+    \item Discount: $\dfrac{2.40}{1.10} = 2.18$; $\dfrac{2.88 + 60.48}{1.10^2} = \dfrac{63.36}{1.21} = 52.36$.
+    \item Value: $P_0 = 2.18 + 52.36 = \$54.55$.
+    \item Note the terminal value drives about 96\% of the answer: if $g_2$ were 4\% instead of 5\%, $D_3 = 2.88 \times 1.04 = 2.9952$, $P_2$ falls to \$49.92 and $P_0$ to about \$45.82.
+  \end{itemize}
+\end{frame}
+
+\section{Valuation by Multiples}
+
+\begin{frame}{The Price-Earnings Multiple}
+  \begin{itemize}
+    \item $\text{P/E} = \text{price per share} \div \text{EPS}$. Trailing P/E uses last year's EPS; \textbf{forward P/E} uses next year's expected EPS.
+    \item Fast way to compare: stock at \$75 with EPS \$5 trades at P/E 15 --- you pay \$15 per \$1 of earnings.
+    \item High P/E can mean \emph{high growth}, \emph{low required return}, or \emph{temporary earnings depression}; low P/E can mean neglect or distress. Multiples do not tell you which.
+    \item The justified (theory-backed) P/E from the Gordon model with payout ratio $b_{\text{pay}}$:
+    \[ \frac{P_0}{E_1} = \frac{b_{\text{pay}}}{k - g} \]
+    \item Practice: compare a stock's P/E with its own history, its industry, and the justified P/E implied by its fundamentals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Justified P/E}
+  \begin{block}{Setup}
+    Payout ratio 60\%, $k = 10\%$, $g = 4\%$, expected EPS next year $E_1 = \$5$.
+  \end{block}
+  \begin{itemize}
+    \item Justified forward P/E: $\dfrac{0.60}{0.10 - 0.04} = \dfrac{0.60}{0.06} = 10$.
+    \item Fair value: $P_0 = 10 \times 5 = \$50$. Check with dividends: $D_1 = 0.60 \times 5 = 3$, and $3/(0.10-0.04) = \$50$ --- the two approaches agree by construction.
+    \item If the market P/E is 15 but fundamentals justify 10, the market is paying for growth we have not assumed (higher $g$) --- revisit the growth assumption before concluding ``overvalued.''
+  \end{itemize}
+  \begin{alertblock}{Drivers}
+    P/E rises with the payout ratio and growth, and falls with the required return: $\partial (\text{P/E}) > 0$ in $g$ and payout, $< 0$ in $k$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Price-to-Book and Other Multiples}
+  \begin{itemize}
+    \item \textbf{P/B} = price $\div$ book value per share. Useful when earnings are negative or volatile (banks, insurers, cyclicals); book value is more stable than EPS.
+    \item Justified P/B links fundamentals: $\dfrac{P_0}{B_0} = \dfrac{\mathrm{ROE} \times b_{\text{pay}}}{k - g}$ --- firms earning ROE above the cost of equity deserve P/B above 1.
+    \item \textbf{P/S} (price-to-sales) for early-stage firms with no earnings; \textbf{EV/EBITDA} neutralizes capital structure and depreciation differences.
+    \item Dividend yield complements P/E for income strategies; in Taiwan, high-dividend screens are a popular, P/B-aware style.
+    \item Always pair each multiple with \emph{the same sector's} norms: cross-industry P/E comparison is mostly noise.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Justified P/B}
+  \begin{block}{Setup}
+    $\mathrm{ROE} = 15\%$, payout ratio 60\% (so $g = 0.15 \times 0.4 = 6\%$), $k = 10\%$, expected EPS $E_1 = \$5$.
+  \end{block}
+  \begin{itemize}
+    \item Justified forward P/E $= 0.60/(0.10 - 0.06) = 15$ $\Rightarrow$ $P_0 = 15 \times 5 = \$75$.
+    \item Book value implied by ROE: $B_0 = E_1 / \mathrm{ROE} = 5/0.15 = \$33.33$.
+    \item Justified P/B $= 75 / 33.33 = 2.25$ --- or directly: $\dfrac{0.15 \times 0.60}{0.04} = 2.25$.
+    \item Interpretation: the firm earns 15\% on book against a 10\% cost of equity, so each dollar of book supports \$2.25 of value.
+  \end{itemize}
+\end{frame}
+
+\section{Building a Valuation Sheet}
+
+\begin{frame}{Layout of a Simple Valuation Sheet}
+  \begin{itemize}
+    \item One screen, five input cells, everything else formulas --- so assumptions are visible and easy to stress.
+    \item \textbf{Inputs block}: current dividend $D_0$ (or EPS and payout), growth rates $g_1, g_2$, required return $k$, ROE, book value.
+    \item \textbf{Computation block}: year-by-year dividends, discount factors $1/(1+k)^t$, terminal value.
+    \item \textbf{Output block}: intrinsic value, upside vs market price, implied P/E and P/B, and the value under $k \pm 1$ point and $g \pm 1$ point.
+    \item Keep the audit trail: date every input and note its source (annual report, industry data, CAPM estimate).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: One Screen, Five Inputs}
+  \begin{center}
+    \small
+    \begin{tabular}{p{4.6cm}p{3.2cm}p{4.6cm}}
+      \toprule
+      Cell & Value & Source / formula \\
+      \midrule
+      $D_0$ (dividend just paid) & \$2.80 & Annual report \\
+      $g$ (long-run growth) & 4\% & Sustainable: ROE 10\% $\times$ retention 40\% \\
+      $k$ (required return) & 10\% & CAPM: $R_f$ 2\% $+ \beta$ 0.9 $\times$ MRP 6\% $\approx$ 7.4\%, add safety margin \\
+      Terminal check & $g < k$ & Enforced in sheet (error if violated) \\
+      \midrule
+      $D_1 = D_0(1+g)$ & \$2.91 & Formula \\
+      $P_0 = D_1/(k-g)$ & \$48.53 & Gordon model \\
+      Market price & \$40.00 & Live quote \\
+      Implied upside & $+21\%$ & $48.56/40 - 1$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The same sheet switches to two-stage mode by adding a $g_1$ row and a terminal-value row --- inputs stay on one screen.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Common Pitfalls in Practice}
+  \begin{itemize}
+    \item Using $D_0$ instead of $D_1$, or forgetting that $g$ must be below $k$ in the Gordon model.
+    \item Extrapolating a spectacular growth year into forever: high growth fades; use two stages and a conservative terminal rate.
+    \item Mixing nominal cash flows with real discount rates (or vice versa); mixing currencies.
+    \item Trusting a single model: reconcile DDM, multiples, and market price; a 3-model disagreement is information.
+    \item Ignoring the quality of earnings: one-off gains, pension credits, and aggressive revenue recognition distort EPS and P/E.
+    \item For firms that pay no dividends, switch tools: FCF valuation or multiples --- do not force a DDM onto a non-payer.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Intrinsic value is the present value of expected dividends; the Gordon model $P_0 = D_1/(k-g)$ handles constant growth.
+    \item Values are acutely sensitive to $k$ and $g$ --- present sensitivity tables, not point estimates.
+    \item Two-stage DDM adds a growth phase and a terminal value; the tail usually dominates the answer.
+    \item Multiples translate the same theory into quick comparisons: justified P/E $= \text{payout}/(k-g)$; justified P/B $= \mathrm{ROE} \times \text{payout}/(k-g)$ (worked examples: 10 and 2.25).
+    \item Build a one-screen valuation sheet with visible inputs, enforced checks, and stress cases --- then defend the inputs, not the formula.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 9: option pricing in practice --- quotes, put-call parity, the binomial model, and implied volatility.
+  \end{block}
+\end{frame}
+
+\end{document}

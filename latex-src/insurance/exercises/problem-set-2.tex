@@ -1,0 +1,239 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Insurance --- Life, Health, Personal, and Commercial Insurance}\\[6pt]
+  {\large Insurance}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: G.~E. Rejda and M.~J. McNamara, \textit{Principles of Risk Management and Insurance}, 14th edition, Pearson (Modules 5--8)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item A homeowner wants temporary coverage that matches a mortgage balance
+  which declines to zero over 25 years. The most suitable and lowest-cost
+  product is:
+  \begin{enumerate}[label=(\alph*)]
+    \item whole life insurance
+    \item endowment insurance
+    \item decreasing term insurance
+    \item universal life insurance
+  \end{enumerate}
+
+  \item A distinguishing feature of universal life insurance is that it:
+  \begin{enumerate}[label=(\alph*)]
+    \item fixes the premium for life and forbids any change
+    \item unbundles protection, savings, and expense components and permits
+    flexible premiums within limits, with cash value earning current interest rates
+    \item pays a death benefit only if death occurs within a fixed term
+    \item invests the cash value solely in a guaranteed dividend account set once at issue
+  \end{enumerate}
+
+  \item All else being equal, lengthening the elimination period of a
+  disability-income policy will:
+  \begin{enumerate}[label=(\alph*)]
+    \item lengthen the maximum benefit period
+    \item increase the premium
+    \item lower the premium
+    \item raise the income replacement percentage
+  \end{enumerate}
+
+  \item To contribute to a health savings account (HSA), an individual must be
+  covered by:
+  \begin{enumerate}[label=(\alph*)]
+    \item Medicare
+    \item Medicaid
+    \item a traditional low-deductible indemnity plan
+    \item a high-deductible health plan
+  \end{enumerate}
+
+  \item Under an HO-3 (homeowners 3) policy, the dwelling (Coverage A) is
+  insured against:
+  \begin{enumerate}[label=(\alph*)]
+    \item a list of named perils only
+    \item open perils, covering all risks of physical loss except those specifically excluded
+    \item fire and lightning only
+    \item actual cash value only, with no replacement-cost option
+  \end{enumerate}
+
+  \item A personal umbrella liability policy typically:
+  \begin{enumerate}[label=(\alph*)]
+    \item provides catastrophe liability protection above the underlying auto and
+    homeowners liability limits, once a self-insured retention is satisfied
+    \item acts as the primary layer that pays first on every liability claim
+    \item covers professional malpractice exposure for physicians
+    \item pays the insured's own bodily injury losses regardless of fault
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item Chris, age 40, earns \$60{,}000 per year. He wants his family to receive
+  70\% of his income for 20 years if he dies, to set aside \$25{,}000 for final
+  expenses and taxes, and already owns \$60{,}000 of group life insurance.
+  Use a present value annuity factor of 12.46 for a 20-year stream discounted
+  at 5\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the present value of the income-replacement need.
+    \item Using the needs (financial) approach, compute the additional amount of
+    life insurance Chris should carry.
+  \end{enumerate}
+
+  \item Sofia, retiring, pays \$77{,}200 for a 10-year period-certain annuity.
+  The insurer's implied discount rate is 5\%, and the present value annuity
+  factor for 10 years at 5\% is 7.72.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the equal annual payment Sofia will receive for 10 years.
+    \item If Sofia's greatest fear is outliving her money rather than dying
+    early, which annuity form fits better, and why?
+  \end{enumerate}
+
+  \item Chris carries a personal auto policy with liability limits written as a
+  split limit of 100/300/50 (in thousands). He runs a red light and injures two
+  people in another car: Driver A's bodily injuries total \$80{,}000 and
+  Passenger B's total \$250{,}000. Damage to the other vehicle is \$70{,}000.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the bodily injury amount the insurer pays and the amount Chris
+    remains personally liable for.
+    \item Compute the property damage payment and any personal gap.
+    \item State Chris's total out-of-pocket exposure in this accident, and name
+    one way he could have reduced it.
+  \end{enumerate}
+
+  \item A manufacturer expects gross earnings of \$400{,}000 for the coming
+  policy year. Its business-income policy contains a 50\% coinsurance clause,
+  but the firm buys a limit of only \$100{,}000. A fire halts operations, and
+  lost gross earnings for the interruption period are \$50{,}000.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the limit of insurance the coinsurance clause requires.
+    \item Compute the amount the insurer actually pays for the \$50{,}000 loss.
+    \item Compute the penalty the firm bears for being underinsured.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Decreasing term provides pure protection for a fixed period
+with a death benefit that falls over time---exactly the shape of an amortizing
+mortgage---and costs the least. Whole life, endowment, and universal life all
+build cash value and cost far more than the temporary need requires.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (b).} Universal life unbundles the policy into mortality protection,
+cash value, and expense charges, lets the policyholder vary premium payments and
+the death benefit within limits, and credits a current interest rate to the cash
+value. Fixed premiums describe traditional whole life.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} The elimination period is the disability-policy ``deductible''
+in time: the longer the insured must wait before benefits start, the smaller the
+insurer's expected payout and the lower the premium. A longer elimination period
+does not change the benefit period or the replacement percentage.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} HSA contributions require coverage under a qualified
+high-deductible health plan, with no other substantial first-dollar coverage.
+The HSA lets the enrollee pay out-of-pocket costs with pre-tax dollars, pairing
+catastrophic insurance with a tax-favored savings vehicle.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} HO-3 is the standard package: the dwelling and other structures
+are written on an open-perils basis with named exclusions, while personal
+property (Coverage C) is insured for named perils only. It is not limited to fire
+and lightning, and replacement-cost options exist.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (a).} The umbrella sits above the underlying auto and homeowners
+liability limits (the insurer usually requires maintaining those limits) and
+kicks in after a small self-insured retention for exposures the underlying
+policies do not cover. Malpractice exposure requires professional liability
+coverage, not a personal umbrella.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) \$523{,}320.} Income to replace $= 0.70 \times 60{,}000 = 42{,}000$
+per year; PV $= 42{,}000 \times 12.46 = 523{,}320$.
+\textbf{(b) \$488{,}320.} Total need $= 523{,}320 + 25{,}000 = 548{,}320$; assets
+already in force $= 60{,}000$, so additional insurance
+$= 548{,}320 - 60{,}000 = 488{,}320$. The needs approach nets existing
+insurance and liquid assets against the capitalized income and lump-sum needs.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) \$10{,}000 per year.} Payment $= \text{PV} / a(n,r)
+= 77{,}200 / 7.72 = 10{,}000$ per year for 10 years; after that the contract ends.
+\textbf{(b) A life annuity.} A life (straight-life) annuity continues to pay as
+long as Sofia lives, pooling longevity risk across annuitants; a period-certain
+annuity protects beneficiaries against early death but stops at year 10 and offers
+no protection against outliving savings.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) Insurer pays \$300{,}000; Chris owes \$30{,}000.} Bodily injury
+$= 80{,}000 + 250{,}000 = 330{,}000$, but the per-accident limit of \$300{,}000
+caps payment even though each individual claim (\$80{,}000 and \$250{,}000)
+respected the \$100{,}000 per-person limit.
+\textbf{(b) \$50{,}000 paid; \$20{,}000 gap.} Property damage of \$70{,}000
+exceeds the \$50{,}000 PD limit.
+\textbf{(c) \$50{,}000 total gap.} Chris is personally liable for
+$30{,}000 + 20{,}000 = 50{,}000$. Buying higher split limits (or a personal
+umbrella) would have shifted this gap to the insurer.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) \$200{,}000.} Required limit $=$ coinsurance percentage
+$\times$ annual gross earnings $= 0.50 \times 400{,}000 = 200{,}000$.
+\textbf{(b) \$25{,}000.} Recovery $= \text{loss} \times
+\frac{\text{limit carried}}{\text{limit required}}
+= 50{,}000 \times \frac{100{,}000}{200{,}000} = 25{,}000$.
+\textbf{(c) \$25{,}000.} The coinsurance penalty equals the unrecovered half of
+the loss---the price of carrying only half the required insurance-to-value.
+\end{ansbox}
+
+\end{document}

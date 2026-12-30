@@ -1,0 +1,181 @@
+% =========================================================
+% Behavioral Finance and Banking Practice - Problem Set 3 (Module 10 + Review)
+% Compile: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 3: Behavioral Finance and Banking Practice --- Banking Operations and Cumulative Review}\\[6pt]
+  {\large Behavioral Finance and Banking Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbooks: J. C. Hull, \textit{Risk Management and Financial Institutions}, 5th edition, Wiley (banking operations, credit risk, and interest-rate risk chapters); plus a cumulative review of L. F. Ackert and R. Deaves, \textit{Behavioral Finance}}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item On a typical commercial bank's balance sheet, the largest source of funds is:
+  \begin{enumerate}[label=(\alph*)]
+    \item bank capital
+    \item deposits (checkable, savings, and time deposits)
+    \item commercial loans
+    \item holdings of government securities
+  \end{enumerate}
+  \item The ``five Cs'' of credit analysis include all of the following EXCEPT:
+  \begin{enumerate}[label=(\alph*)]
+    \item character
+    \item capacity
+    \item collateral
+    \item covariance
+  \end{enumerate}
+  \item Which of the following is an off-balance-sheet activity of a bank?
+  \begin{enumerate}[label=(\alph*)]
+    \item consumer loans outstanding
+    \item vault cash
+    \item an undrawn loan commitment (credit line not yet used by the customer)
+    \item holdings of government securities
+  \end{enumerate}
+  \item A bank has rate-sensitive liabilities larger than rate-sensitive assets (a negative gap). Its net interest income:
+  \begin{enumerate}[label=(\alph*)]
+    \item falls when interest rates rise
+    \item rises when interest rates rise
+    \item is unaffected by interest rates
+    \item falls only if interest rates fall
+  \end{enumerate}
+  \item A loan of \$100,000 has a probability of default of 3\% and a loss given default of 50\%. Its expected loss is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$150
+    \item \$1,500
+    \item \$3,000
+    \item \$50,000
+  \end{enumerate}
+  \item Depositors withdraw funds from a fundamentally sound bank simply because they see other depositors withdrawing. Which behavioral concept best describes the driver of this bank run?
+  \begin{enumerate}[label=(\alph*)]
+    \item self-control bias
+    \item the house money effect
+    \item herding through an information cascade
+    \item the disposition effect
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item \textbf{Net interest margin.} Last year a bank earned interest income of \$88 million and paid interest expense of \$46 million. Average total assets were \$800 million and average interest-earning assets were \$700 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute net interest income.
+    \item Compute net interest margin (net interest income divided by average interest-earning assets).
+    \item Compute net interest income as a percentage of average \emph{total} assets, and briefly explain why it is lower than the margin in part (b).
+  \end{enumerate}
+  \item \textbf{Expected loss on a loan portfolio.} A bank's \$200 million loan portfolio has two segments. Segment A: \$120 million, one-year PD of 2\%, LGD of 40\%. Segment B: \$80 million, one-year PD of 5\%, LGD of 60\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected loss of Segment A.
+    \item Compute the expected loss of Segment B.
+    \item Compute total expected loss in dollars and as a percentage of the portfolio.
+    \item In one or two sentences, explain how loss aversion or escalation of commitment could lead a loan officer to delay classifying a troubled loan, and why this raises realized losses.
+  \end{enumerate}
+  \item \textbf{Interest-rate gap.} A bank has rate-sensitive assets of \$400 million and rate-sensitive liabilities of \$250 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the dollar gap and the gap ratio.
+    \item Compute the change in net interest income if interest rates rise by 100 basis points.
+    \item Compute the change in net interest income if interest rates fall by 200 basis points.
+    \item Name one instrument the bank could use to reduce this exposure.
+  \end{enumerate}
+  \item \textbf{Bank profitability and a cumulative review.} A bank reports net income of \$3 million, total assets of \$300 million, and equity capital of \$30 million.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute return on assets (ROA).
+    \item Compute the equity multiplier (leverage ratio).
+    \item Using $\mathrm{ROE} = \mathrm{ROA} \times \mathrm{EM}$, compute return on equity.
+    \item Cumulative review: the bank's chief credit officer is overconfident and believes the portfolio-wide PD is 1\% when the true PD is 2\% (portfolio \$200 million, LGD 50\%). Recompute expected loss under her belief and under the true PD, state the dollar error, identify the bias, and name one consequence for the bank.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Deposits are the primary source of bank funds, while loans are the primary use of funds. Bank capital funds only a small fraction of assets.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (d).} The five Cs are character, capacity, capital, collateral, and conditions. Covariance is a portfolio-statistics concept, not one of the Cs of credit analysis.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (c).} An undrawn loan commitment creates fee income and a future exposure without a current on-balance-sheet asset. Other off-balance-sheet items include guarantees, letters of credit, and derivative notional amounts.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (a).} With a negative gap, liabilities reprice upward faster than assets when rates rise, so funding costs grow faster than interest income and net interest income falls.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (b).} Expected loss $= \mathrm{PD} \times \mathrm{LGD} \times \mathrm{EAD} = 0.03 \times 0.50 \times 100{,}000 = \$1{,}500$, the amount that should be covered by loan-loss provisioning.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (c).} Each depositor rationally imitates the crowd when others' withdrawals are informative signals, producing an information cascade. This herding can trigger runs on sound banks, which is why deposit insurance and a lender of last resort exist.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a)} Net interest income $= 88 - 46 = \$42$ million.
+\textbf{(b)} NIM $= 42/700 = 6.0\%$.
+\textbf{(c)} $42/800 = 5.25\%$ of total assets. It is lower because some assets (vault cash, reserves, non-earning premises) generate no interest income but still count in total assets.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a)} $EL_A = 120 \times 0.02 \times 0.40 = \$0.96$ million.
+\textbf{(b)} $EL_B = 80 \times 0.05 \times 0.60 = \$2.40$ million.
+\textbf{(c)} Total expected loss $= \$3.36$ million, i.e., $3.36/200 = 1.68\%$ of the portfolio.
+\textbf{(d)} Once a loan is flagged, admitting the mistake is painful (loss aversion and regret), so officers delay classification hoping conditions improve. Delayed recognition lets interest accrue on uncollectible loans and lets collateral deteriorate, raising realized LGD.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a)} Gap $= 400 - 250 = \$150$ million; gap ratio $= 400/250 = 1.6$.
+\textbf{(b)} $\Delta NII = 150 \times 0.01 = \$1.5$ million increase: with a positive gap, rising rates raise income on repricing assets more than costs on repricing liabilities.
+\textbf{(c)} $\Delta NII = 150 \times (-0.02) = -\$3.0$ million, a decrease.
+\textbf{(d)} The bank could enter a pay-fixed, receive-floating interest-rate swap, use interest-rate futures, or lengthen the repricing maturity of its assets --- any action that shrinks the positive gap.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a)} $\mathrm{ROA} = 3/300 = 1\%$.
+\textbf{(b)} $\mathrm{EM} = 300/30 = 10$.
+\textbf{(c)} $\mathrm{ROE} = 1\% \times 10 = 10\%$.
+\textbf{(d)} Perceived EL $= 200 \times 0.01 \times 0.50 = \$1.0$ million; true EL $= 200 \times 0.02 \times 0.50 = \$2.0$ million. The officer understates expected loss by \$1.0 million. The bias is overconfidence (over-optimism about her credit assessments), and a consequence is under-reserved loan-loss provisions and inadequate capital to absorb unexpected defaults.
+\end{ansbox}
+
+\end{document}

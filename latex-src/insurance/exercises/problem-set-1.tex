@@ -1,0 +1,241 @@
+% =========================================================
+% Template: Problem Set with Answer Key (Self-Test Paper)
+% Compile with: pdflatex (twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% New answer box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 1: Insurance --- Risk, the Insurance Mechanism, and Insurance Contracts}\\[6pt]
+  {\large Insurance}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: G.~E. Rejda and M.~J. McNamara, \textit{Principles of Risk Management and Insurance}, 14th edition, Pearson (Modules 1--4)}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+  \item Which of the following is an example of a \emph{pure risk}?
+  \begin{enumerate}[label=(\alph*)]
+    \item A firm buys shares hoping their price will rise
+    \item An entrepreneur launches a new product that may succeed or fail
+    \item A warehouse may be destroyed by fire
+    \item A gambler bets on the outcome of a football game
+  \end{enumerate}
+
+  \item An insurer charges the same premium to all applicants for health
+  coverage, regardless of their health status or medical history. Other things
+  equal, the most likely consequence is:
+  \begin{enumerate}[label=(\alph*)]
+    \item adverse selection: higher-risk applicants buy coverage disproportionately,
+    and actual losses exceed those predicted
+    \item morale hazard falls because everyone pays the same price
+    \item the law of large numbers becomes more effective
+    \item objective risk for the insurer decreases
+  \end{enumerate}
+
+  \item Because his apartment is fully insured, a tenant becomes careless about
+  leaving the stove on and doors unlocked, although he never intentionally causes
+  a loss. This is best described as:
+  \begin{enumerate}[label=(\alph*)]
+    \item moral hazard
+    \item morale hazard
+    \item adverse selection
+    \item speculative risk
+  \end{enumerate}
+
+  \item According to the law of large numbers, as an insurer adds more independent
+  exposure units to its pool:
+  \begin{enumerate}[label=(\alph*)]
+    \item the average loss per exposure unit rises
+    \item objective risk increases
+    \item the individual losses become positively correlated
+    \item the relative variation of actual losses around expected losses declines,
+    so predictions become more reliable
+  \end{enumerate}
+
+  \item From the consumer's standpoint, the most important purpose of insurance
+  regulation is generally considered to be:
+  \begin{enumerate}[label=(\alph*)]
+    \item keeping every premium as low as possible
+    \item guaranteeing that every insurer earns a fair profit
+    \item preserving insurer solvency so that promised benefits can actually be paid
+    \item standardizing agent commissions across states
+  \end{enumerate}
+
+  \item An insurance contract is said to be \emph{aleatory} because:
+  \begin{enumerate}[label=(\alph*)]
+    \item it is drafted by the insurer and accepted by the insured on a take-it-or-leave-it basis
+    \item only one of the two parties makes a legally enforceable promise
+    \item both parties are legally bound to perform from the moment of inception
+    \item the values exchanged may be unequal: the premium paid may be far smaller
+    than the amount the insurer must pay if a loss occurs
+  \end{enumerate}
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+  \item A warehouse owner faces exactly two possible fire losses next year: a
+  partial loss of \$100{,}000 with probability 0.02, and a total loss of
+  \$500{,}000 with probability 0.002. No other losses can occur.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected annual fire loss.
+    \item Compute the gross premium if the insurer loads the expected loss by
+    20\% for expenses, reserves, and profit.
+    \item Suppose new sprinklers cut the probability of the partial loss to
+    0.015 (the probability of the total loss is unchanged). Compute the new
+    expected loss and the new gross premium at the same 20\% loading.
+  \end{enumerate}
+
+  \item A mutual pool covers 100 farmers. Each farmer faces, independently, a
+  0.10 probability of a \$10{,}000 storage-fire loss in the coming year.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected annual loss per farmer.
+    \item Compute the standard deviation of the annual loss for a single farmer.
+    \item If the farmers pool their losses and share equally, compute the standard
+    deviation of the \emph{average} loss per farmer when (i) $n = 100$ and
+    (ii) $n = 10{,}000$. What principle does this illustrate?
+  \end{enumerate}
+
+  \item A kitchen fire destroys a refrigerator. The refrigerator cost \$2{,}400
+  six years ago, had an expected useful life of 12 years, and would cost
+  \$3{,}600 to replace today. The homeowners policy pays on an actual cash value
+  (ACV) basis using straight-line depreciation.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the ACV settlement.
+    \item In one or two sentences, explain why insurers pay ACV rather than full
+    replacement cost on depreciated personal property.
+  \end{enumerate}
+
+  \item A negligent driver rear-ends Ivy's car. Ivy carries collision coverage
+  with a \$1{,}000 deductible. The repair bill is \$6{,}000: her insurer pays
+  \$5{,}000 and Ivy pays the \$1{,}000 deductible. Ivy's insurer later sues the
+  negligent driver and recovers the full \$6{,}000.
+  \begin{enumerate}[label=(\alph*)]
+    \item How should the \$6{,}000 recovery be divided between Ivy and her
+    insurer? Explain why.
+    \item State two purposes that the principle of subrogation serves.
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (c).} Pure risk involves only the chance of loss or no loss, so fire
+damage to a warehouse is insurable. The share purchase, the new product, and the
+bet all offer a chance of gain as well as loss; these are speculative risks,
+which are normally not insurable.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (a).} With a single community rating, below-average risks find the
+premium expensive and drop out, while above-average risks rush in; the pool
+becomes dominated by poor risks and losses exceed expectations. Risk-based
+pricing is the standard remedy for adverse selection.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} Morale hazard is carelessness or indifference to loss
+protection because insurance is in place. Moral hazard, by contrast, involves
+\emph{intentional} acts---staging a theft or arson---to collect a claim, and
+adverse selection is an insurance-buying problem rather than post-purchase behavior.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (d).} With more independent exposure units, actual total losses
+cluster ever closer to expected losses \emph{in relative terms}, which is what
+makes prediction possible and objective risk small. Adding units does not raise
+the average loss, and independence means losses do not become correlated.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} The central promise of insurance is that benefits will be paid
+when a loss occurs, so regulation focuses first on solvency (financial soundness)
+and second on market conduct such as sales practices and policy forms. Low
+premiums are worthless if the insurer fails.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (d).} An aleatory contract may exchange unequal values: the insured
+may pay premiums for years and collect nothing, or pay one premium and collect
+millions. Option (a) describes an \emph{adhesion} contract, option (b) a
+\emph{unilateral} contract, and option (c) a bilateral contract.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7. (a) \$3{,}000.} Expected loss $= 0.02 \times 100{,}000 + 0.002 \times 500{,}000
+= 2{,}000 + 1{,}000 = 3{,}000$.
+\textbf{(b) \$3{,}600.} Gross premium $= 3{,}000 \times 1.20 = 3{,}600$; the loading
+covers expenses, reserves, and profit beyond the pure premium.
+\textbf{(c) \$2{,}500 expected loss; \$3{,}000 premium.} New expected loss
+$= 0.015 \times 100{,}000 + 1{,}000 = 1{,}500 + 1{,}000 = 2{,}500$, and
+$2{,}500 \times 1.20 = 3{,}000$. Loss control lowers both the pure premium and the price.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8. (a) \$1{,}000.} Expected loss $= 0.10 \times 10{,}000 = 1{,}000$.
+\textbf{(b) \$3{,}000.} $E[X^2] = 0.10 \times 10{,}000^2 = 10{,}000{,}000$, so
+$\sigma^2 = 10{,}000{,}000 - 1{,}000^2 = 9{,}000{,}000$ and $\sigma = 3{,}000$.
+\textbf{(c) \$300 and \$30.} For a pooled group the standard deviation of the
+average loss per member is $3{,}000 / \sqrt{n}$: with $n = 100$ it is
+$3{,}000/10 = 300$, and with $n = 10{,}000$ it is $3{,}000/100 = 30$. As the pool
+grows, each member's risk increasingly resembles the certain average loss---the
+law of large numbers in action.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9. (a) \$1{,}800.} Straight-line depreciation
+$= (6/12) \times 3{,}600 = 1{,}800$, so ACV $=$ replacement cost $-$ depreciation
+$= 3{,}600 - 1{,}800 = 1{,}800$.
+\textbf{(b)} Paying ACV enforces the principle of indemnity: the insured is
+restored to prior financial position but does not profit from the loss. Full
+replacement cost on old property would create a morale and moral hazard, since
+aging goods would be ``worth more dead than alive.''
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10. (a) Insurer keeps \$5{,}000; Ivy receives \$1{,}000.} The insurer
+recovers its own payment first, and the deductible is returned to Ivy. Together
+they receive exactly \$6{,}000---no more---because subrogation, like indemnity,
+prevents the insured from recovering twice for the same loss.
+\textbf{(b)} Subrogation (i) holds negligent parties financially responsible for
+their acts, and (ii) avoids double recovery and holds down loss costs, which
+keeps premiums lower for everyone.
+\end{ansbox}
+
+\end{document}

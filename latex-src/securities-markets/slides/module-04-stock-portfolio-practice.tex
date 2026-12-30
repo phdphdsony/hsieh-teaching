@@ -90,7 +90,7 @@
     \]
     \item Case 2, correlation $\rho = 0.3$:
     \[
-      \sigma_P = \sqrt{(0.5 \times 30)^2 + (0.5 \times 20)^2 + 2(0.5)(0.5)(0.3)(30)(20)} \approx 18.0\%.
+      \sigma_P = \sqrt{(0.5 \times 30)^2 + (0.5 \times 20)^2 + 2(0.5)(0.5)(0.3)(30)(20)} \approx 20.4\%.
     \]
     \item Case 3, $\rho = -1$: risk can be driven to zero with the right weights.
   \end{itemize}
@@ -149,7 +149,7 @@
 \begin{frame}{Index Weighting Schemes Compared}
   \begin{center}
     \small
-    \begin{tabular}{p{3.4cm}p{5.6cm}p{5.6cm}}
+    \begin{tabular}{p{3.2cm}p{5.3cm}p{5.3cm}}
       \toprule
       Scheme & Weights depend on & Behavior \\
       \midrule
@@ -214,3 +214,40 @@
 \end{frame}
 
 \section{Sector Allocation}
+
+\begin{frame}{The Top-Down Sector Allocation Process}
+  \begin{enumerate}
+    \item \textbf{Macro view}: assess growth, inflation, interest rates, and the stage of the business cycle.
+    \item \textbf{Industry view}: map which sectors benefit from that environment (financials in rising-rate expansions; defensive sectors late in the cycle).
+    \item \textbf{Sector weights}: set target weights, then pick the best stocks \emph{within} favored sectors (bottom-up selection).
+    \item \textbf{Risk limits}: cap single-stock and single-sector concentration (for example, no stock above 10\% of the portfolio).
+  \end{enumerate}
+  \begin{alertblock}{Why It Matters}
+    Sector weights explain much of the variation in equity fund returns --- often more than individual stock selection does.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Rebalancing and Monitoring in Practice}
+  \begin{itemize}
+    \item Example equity policy: technology 30\%, financials 20\%, industrials 15\%, consumer 15\%, healthcare 10\%, utilities and telecom 10\%.
+    \item Weights drift as prices move: a tech rally can push the tech weight through its limit with no trades at all.
+    \item \textbf{Rebalancing} trims winners and adds to laggards back toward targets --- a mechanical ``sell high, buy low'' discipline.
+    \item Rebalance on a calendar (quarterly) or on tolerance bands (e.g., a weight moves $\pm 5$ points); document every deviation.
+    \item Mind costs and taxes: in taxable accounts, rebalancing realizes gains --- many investors rebalance with new contributions instead of selling.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Portfolio construction runs from objectives and asset allocation down to security selection; allocation dominates long-run results.
+    \item Diversification eliminates idiosyncratic risk, not systematic risk; 20--30 names across sectors capture most of the benefit.
+    \item Price-weighted indexes require divisor adjustments after splits; value-weighted indexes (TAIEX, Taiwan 50) follow market caps automatically.
+    \item Portfolio beta is the weighted average of component betas and links the portfolio to required return through the CAPM.
+    \item Sector allocation is a top-down decision; rebalancing keeps risk in line and enforces discipline.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 5 moves to bonds: pricing with worked numbers, yield curves, credit spreads, OTC trading, and duration.
+  \end{block}
+\end{frame}
+
+\end{document}

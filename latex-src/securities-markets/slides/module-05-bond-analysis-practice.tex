@@ -1,0 +1,263 @@
+% =========================================================
+% Module 5: Bond Analysis and Trading in Practice
+% Securities Markets and Trading Practice
+% Mishkin and Eakins, 9th ed.; Bodie, Kane, and Marcus, 10th ed.
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ---------- Theme and colors ----------
+\usetheme{Madrid}
+\useinnertheme{rectangles}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usecolortheme[named=NTHUPurple]{structure}
+\setbeamercolor{frametitle}{bg=NTHUPurple,fg=white}
+\setbeamercolor{title}{fg=white,bg=NTHUPurple}
+\setbeamercolor{block title}{bg=NTHUPurple!90,fg=white}
+\setbeamercolor{block body}{bg=NTHUPurple!8,fg=black}
+\setbeamercolor{block title alerted}{bg=NTHUGold!90,fg=black}
+\setbeamercolor{block body alerted}{bg=NTHUGold!10,fg=black}
+\setbeamercolor{itemize item}{fg=NTHUPurple}
+\setbeamercolor{itemize subitem}{fg=NTHUGold}
+\setbeamercolor{enumerate item}{fg=NTHUPurple}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[triangle]
+
+% ---------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ---------- Information ----------
+\title[Module 5]{Module 5: Bond Analysis and Trading in Practice}
+\subtitle{Securities Markets and Trading Practice \\ Mishkin and Eakins, 9th ed.; Bodie et al., 10th ed.}
+\author[Sung-Lin Hsieh]{Sung-Lin Hsieh}
+\institute[NTHU Econ]{Department of Economics, National Tsing Hua University}
+\date{Distance-Learning Teaching Modules}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Bond Pricing in Practice}
+
+\begin{frame}{Bond Pricing: Discounting the Cash Flows}
+  \begin{block}{Present Value Approach}
+    A bond's fair price is the present value of its promised coupons and principal, discounted at the market yield $y$:
+    \[ P = \sum_{t=1}^{T} \frac{C}{(1+y)^t} + \frac{F}{(1+y)^T} \]
+  \end{block}
+  \begin{itemize}
+    \item $C$ = coupon payment, $F$ = face value (par), $T$ = maturity, $y$ = yield to maturity required by the market.
+    \item Price and required yield are linked \emph{mechanically}: there is no other free parameter.
+    \item Whatever price you actually pay determines the yield you actually earn (held to maturity) --- price and yield are two views of the same trade.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Pricing a Four-Year Coupon Bond}
+  \begin{block}{Setup}
+    Face value \$1{,}000; annual coupon 6\% (\$60 per year); maturity 4 years; the market requires $y = 8\%$.
+  \end{block}
+  \begin{align}
+    P &= 60 \times \frac{1 - 1.08^{-4}}{0.08} + \frac{1{,}000}{1.08^{4}} \notag \\
+      &= 60 \times 3.3121 + 1{,}000 \times 0.7350 \notag \\
+      &= 198.73 + 735.03 = 933.76
+  \end{align}
+  \begin{itemize}
+    \item The bond trades at \$933.76, a \textbf{discount} to par: the 8\% required yield exceeds the 6\% coupon.
+    \item If $y$ fell to 6\%, the bond would price exactly at par (\$1{,}000).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Prices, Yields, and Bond Quotes}
+  \begin{itemize}
+    \item \textbf{Inverse relation}: when required yields rise, prices fall; when yields fall, prices rise. Longer maturity and lower coupons amplify the move.
+    \item \textbf{Par bond}: coupon rate $=$ required yield $\Rightarrow$ price $=$ par.
+    \item \textbf{Discount bond}: coupon rate $<$ required yield $\Rightarrow$ price $<$ par (our example: 6\% coupon, 8\% yield, price 93.4\% of par).
+    \item \textbf{Premium bond}: coupon rate $>$ required yield $\Rightarrow$ price $>$ par.
+    \item Quoted prices are often expressed as a percentage of par (e.g., ``93.38''), and yields in basis points (1 bp $= 0.01\%$).
+  \end{itemize}
+  \begin{alertblock}{Market Convention}
+    Traders quote bonds by \emph{yield}; pricing software converts the quoted yield into the invoice price.
+  \end{alertblock}
+\end{frame}
+
+\section{Yield Measures and the Yield Curve}
+
+\begin{frame}{Yield Measures in Practice}
+  \begin{itemize}
+    \item \textbf{Current yield}: coupon $\div$ price. Our example: $60 / 933.76 = 6.43\%$. Ignores capital gain toward par and reinvestment.
+    \item \textbf{Yield to maturity (YTM)}: the single discount rate equating price and all remaining cash flows --- the standard summary statistic.
+    \item YTM assumes coupons are reinvested at the same rate and the bond is held to maturity; realized return can differ if rates change.
+    \item \textbf{Yield to call}: same computation to the earliest call date --- relevant when the issuer can redeem early.
+    \item For discount bonds: coupon rate $<$ current yield $<$ YTM (the reverse holds for premium bonds).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reading the Yield Curve}
+  \begin{itemize}
+    \item The \textbf{yield curve} plots yields against maturity for bonds of similar credit quality (e.g., government bonds).
+    \item \textbf{Upward sloping} (normal): long yields above short yields --- compensation for holding longer and expectations of future rates.
+    \item \textbf{Flat}: short and long yields equal --- transition or uncertainty about the cycle.
+    \item \textbf{Inverted}: long yields below short yields --- often signals expected rate cuts and slow growth.
+    \item Practitioners track \textbf{spreads}: 2s10s (2-year vs 10-year) is the classic recession-watch number; central bank policy moves dominate the short end, growth and inflation the long end.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What Yield-Curve Shapes Signal}
+  \begin{center}
+    \small
+    \begin{tabular}{p{3.8cm}p{4.4cm}p{4.4cm}}
+      \toprule
+      Shape & Typical environment & Investor response \\
+      \midrule
+      Steep upward & Early recovery; policy rates low & Extend maturity; lock in yields \\
+      Mildly upward & Normal growth & Ladder maturities \\
+      Flat & Transition; policy uncertainty & Shorten duration; stay flexible \\
+      Inverted & Late cycle; expected rate cuts & Caution on credit; watch recession signals \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item An inverted curve has preceded most U.S. recessions, though with leads that vary from months to over a year.
+    \item In Taiwan, the yield curve on government bonds is monitored alongside policy rates and U.S. Treasuries, which anchor global long rates.
+  \end{itemize}
+\end{frame}
+
+\section{Credit Ratings and Spreads}
+
+\begin{frame}{Credit Ratings in Practice}
+  \begin{block}{Rating Scale (S\&P / Moody's)}
+    Investment grade: AAA/Aaa, AA/Aa2, A, BBB/Baa2. Speculative grade (``high yield''): BB and below. D = default.
+  \end{block}
+  \begin{itemize}
+    \item Agencies (S\&P, Moody's, Fitch) grade the \emph{probability of default} and expected loss, not the volatility of the price.
+    \item Ratings matter mechanically: many institutions (pensions, insurers, some funds) may hold only investment-grade paper --- a \textbf{downgrade to BB} forces selling.
+    \item Ratings change with the cycle; they lag events and were famously slow before 2008 --- treat them as a screen, not a guarantee.
+    \item Domestic scales exist too: Taiwan's rating agencies and bond insurers serve the local corporate bond market.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Spread Analysis}
+  \begin{block}{Setup}
+    Ten-year government bond yields 1.5\%; a ten-year AA-rated corporate bond yields 2.8\%.
+  \end{block}
+  \begin{itemize}
+    \item Credit spread $= 2.8\% - 1.5\% = 1.3\% = 130$ basis points per year.
+    \item Interpretation: investors are paid 130 bp annually for default risk, illiquidity, and tax/currency differences --- compensation per unit of \emph{expected loss}, not per unit of volatility.
+    \item Spreads widen in recessions (flight to quality) and compress in booms (``reach for yield'').
+    \item If news pushes the corporate spread to 200 bp, its price falls relative to the government bond \emph{even with Treasury yields unchanged} --- spread duration works like duration.
+  \end{itemize}
+  \begin{alertblock}{Key Point}
+    Compare yields \emph{with the same maturity and currency}: the spread, not the raw yield, isolates credit risk.
+  \end{alertblock}
+\end{frame}
+
+\section{Trading Bonds in OTC Markets}
+
+\begin{frame}{The OTC Bond Market: Dealers and Quotes}
+  \begin{itemize}
+    \item Bonds trade mainly \textbf{over the counter}: dealers quote bid and ask; trades are negotiated bilaterally, not in a central order book.
+    \item Liquidity is intermittent: a given issue may trade a few times a day (corporates) or almost continuously (on-the-run governments).
+    \item \textbf{Bid-ask spreads} are wider than in equities --- perhaps a few cents to a few dollars per \$100 of face --- and widen for small trades and thin issues.
+    \item Dealers hedge inventory with government bonds and derivatives; large trades are often worked over time.
+    \item Transparency has improved (post-trade reporting systems), but the retail investor typically pays more than an institution for the same bond.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Accrued Interest and the Invoice Price}
+  \begin{block}{Clean versus Dirty Price}
+    \[ \text{Invoice (dirty) price} = \text{quoted (clean) price} + \text{accrued interest} \]
+  \end{block}
+  \begin{itemize}
+    \item The seller has earned part of the next coupon since the last payment date; the buyer pays for those days.
+    \item Worked example: 4\% annual coupon on \$1{,}000 face pays \$20 every six months. Sixty days into a 180-day period, accrued interest $= 20 \times 60/180 = \$6.67$.
+    \item Quoted clean price 98.00 (\$980 per \$1{,}000 face) $\Rightarrow$ invoice price \$986.67.
+    \item Taiwan's market quotes and settles government and corporate bonds on clean-price-plus-accrued conventions similar to global practice.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Trading Bonds in Taiwan: A Practical Sketch}
+  \begin{itemize}
+    \item \textbf{Government bonds}: issued by the Ministry of Finance; traded OTC through dealers, with yields quoted against benchmark issues; liquid benchmark tenor changes over time.
+    \item \textbf{Corporate bonds}: OTC trades reported through TPEx systems; many issues are bought by insurers, banks, and funds and simply held.
+    \item Retail access is modest: investors use bond funds, ETFs, or broker platforms rather than buying single bonds directly.
+    \item Convertible bonds are the retail-friendly niche, listed and traded on the exchanges with equity-like mechanics.
+    \item Global linkage: local yields follow U.S. Treasuries and central bank policy, so currency view and duration view interact.
+  \end{itemize}
+\end{frame}
+
+\section{Duration as a Risk Measure}
+
+\begin{frame}{Duration: Definition and Intuition}
+  \begin{block}{Macaulay Duration}
+    \[ D = \sum_{t=1}^{T} t \times w_t, \qquad w_t = \frac{\text{PV of cash flow at } t}{\text{Price}} \]
+    The weighted average time to receive the bond's cash flows, weights in present value.
+  \end{block}
+  \begin{itemize}
+    \item Intuition 1: the ``center of gravity'' of the cash flows in time.
+    \item Intuition 2: the approximate \emph{percentage} price change per unit change in yield.
+    \item Zero-coupon bond: duration $=$ maturity (one cash flow). Coupon bonds: duration $<$ maturity.
+    \item Longer maturity, lower coupon, and lower yield all \textbf{increase} duration.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Worked Example: Macaulay Duration}
+  \begin{center}
+    \small
+    \begin{tabular}{ccccc}
+      \toprule
+      Year $t$ & Cash flow & PV at 8\% & Weight & $t \times$ weight \\
+      \midrule
+      1 & 60 & 55.56 & 0.0595 & 0.0595 \\
+      2 & 60 & 51.44 & 0.0551 & 0.1102 \\
+      3 & 60 & 47.63 & 0.0510 & 0.1531 \\
+      4 & 1{,}060 & 779.13 & 0.8344 & 3.3377 \\
+      \midrule
+      Total & & 933.76 & 1.0000 & $D = 3.66$ years \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item The final payment dominates: $83\%$ of the value arrives at year 4.
+    \item Modified duration $= D / (1+y) = 3.66 / 1.08 = 3.39$ --- the number used for price-risk estimates.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estimating Price Changes with Duration}
+  \begin{block}{Duration Rule}
+    \[ \frac{\Delta P}{P} \approx -D_{\text{mod}} \times \Delta y \]
+  \end{block}
+  \begin{itemize}
+    \item Our 4-year bond: $D_{\text{mod}} = 3.39$. If yields rise from 8\% to 9\% ($\Delta y = +0.01$):
+    \[ \frac{\Delta P}{P} \approx -3.39 \times 0.01 = -3.39\% \quad\Rightarrow\quad \Delta P \approx -\$31.7 \]
+    \item Full re-pricing at 9\% gives \$902.81 versus \$933.76 before: an actual drop of \$30.95, slightly \emph{less} than the duration estimate of \$31.65 --- duration overstates the fall because of \textbf{convexity} (the true price-yield curve is curved, bending away from the tangent line).
+    \item Convexity is a friend: it makes prices fall less when yields rise and rise more when yields fall.
+    \item Portfolio duration: weight each bond's duration by its market value share, then apply the same rule to the whole book.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Bond prices are present values: discount coupons and par at the required yield; price and yield are inverse images of each other.
+    \item Read the yield curve by shape --- steep, flat, inverted --- and watch the 2s10s spread for cycle signals.
+    \item Credit ratings screen default risk; spreads versus governments (worked example: 130 bp) price it day by day.
+    \item Bonds trade OTC through dealer quotes; the invoice price adds accrued interest to the clean price.
+    \item Duration measures interest-rate risk: modified duration times the yield change approximates the percentage price move, with convexity as a second-order cushion.
+  \end{itemize}
+  \begin{block}{Next Lecture}
+    Module 6: pooled investing --- mutual fund NAV and fees, closed-end discounts, ETF creation and redemption, and tracking error.
+  \end{block}
+\end{frame}
+
+\end{document}

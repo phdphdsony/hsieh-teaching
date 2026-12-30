@@ -1,0 +1,179 @@
+% =========================================================
+% Problem Set 2 (Financial Planning) - Teaching website of Sung-Lin Hsieh
+% Compile with pdflatex (run twice)
+% =========================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{NTHUPurple}{RGB}{91,44,111}
+\definecolor{NTHUGold}{RGB}{201,162,39}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NTHUPurple,urlcolor=NTHUPurple}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{itemsep=6pt,topsep=6pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+
+% Answer key box
+\newtcolorbox{ansbox}{
+  colback=NTHUPurple!6, colframe=NTHUPurple!70,
+  boxrule=0.8pt, arc=2mm, left=4mm, right=4mm, top=2.5mm, bottom=2.5mm
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Problem Set 2: Financial Planning --- Consumer Credit and Insurance Protection}\\[6pt]
+  {\large Financial Planning and Practice}\\[4pt]
+  {\normalsize Sung-Lin Hsieh $\;\cdot\;$ Department of Economics, National Tsing Hua University}\\[2pt]
+  {\small Textbook: Gitman, L. J., Joehnk, M. D., and Billingsley, D. M., \textit{Personal Financial Planning}, 14th edition, Cengage Learning}
+\end{center}
+
+\vspace{2pt}
+\rule{\textwidth}{0.8pt}
+\vspace{6pt}
+
+\noindent\textbf{Instructions.}\quad
+This self-test consists of \textbf{10 questions}: Part I (multiple choice, Q1--6) and
+Part II (short answer / calculation, Q7--10). Suggested time: 60 minutes.
+The full answer key with brief solutions is provided at the end of this document.
+Attempt every question \emph{before} checking the answers.
+
+\section*{Part I: Multiple Choice}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm]
+
+  \item Which of the following is an example of open-end (revolving) credit?
+  \begin{enumerate}[label=(\alph*)]
+    \item a 48-month auto loan with fixed monthly payments
+    \item a credit card with a credit line you may draw on and repay repeatedly
+    \item a single-payment loan due in six months
+    \item a home mortgage loan
+  \end{enumerate}
+
+  \item A cardholder owes \$2,000 on a credit card whose total credit limit is \$8,000. The credit utilization ratio is:
+  \begin{enumerate}[label=(\alph*)]
+    \item 16\%
+    \item 20\%
+    \item 25\%
+    \item 40\%
+  \end{enumerate}
+
+  \item The annual percentage rate (APR) on a consumer loan is designed to:
+  \begin{enumerate}[label=(\alph*)]
+    \item show only the stated or simple interest rate
+    \item reflect the true annual cost of credit, including finance charges, on a standardized basis so loans can be compared
+    \item exclude all fees and finance charges
+    \item apply only to mortgage loans
+  \end{enumerate}
+
+  \item Which statement about term life insurance is correct?
+  \begin{enumerate}[label=(\alph*)]
+    \item it combines death protection with a savings or cash-value component
+    \item it provides pure death protection for a stated period and builds no cash value
+    \item its premiums are always the highest of any type of life insurance
+    \item it pays a death benefit only if the insured survives the term
+  \end{enumerate}
+
+  \item A health plan has a \$500 annual deductible and 20\% coinsurance after the deductible. On a covered medical bill of \$5,000, the patient's out-of-pocket cost is:
+  \begin{enumerate}[label=(\alph*)]
+    \item \$900
+    \item \$1,000
+    \item \$1,400
+    \item \$4,500
+  \end{enumerate}
+
+  \item Under a homeowners policy, settling a covered loss at actual cash value (ACV) means the insurer pays:
+  \begin{enumerate}[label=(\alph*)]
+    \item the full cost of a brand-new replacement item
+    \item replacement cost minus depreciation
+    \item the item's original purchase price
+    \item the item's assessed value for property taxes
+  \end{enumerate}
+
+\end{enumerate}
+
+\section*{Part II: Short Answer and Calculation}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.},leftmargin=2.2cm,start=7]
+
+  \item A credit card computes interest using the average daily balance method, with a monthly periodic rate of 1.5\% (an 18\% APR). In a 30-day billing cycle the balance was \$600 for the first 10 days; on day 11 the cardholder made a \$400 payment, leaving \$200 for the remaining 20 days. No new purchases were made.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the average daily balance.
+    \item Compute the interest charge for the cycle.
+    \item State one practical way for the cardholder to avoid such finance charges entirely.
+  \end{enumerate}
+
+  \item You borrow \$1,000 for one year at a stated rate of 8\%.
+  \begin{enumerate}[label=(\alph*)]
+    \item Under the simple interest method, compute the finance charge, the total amount to be repaid, and the APR.
+    \item Under the discount method, the finance charge is deducted from the loan proceeds up front. Compute the proceeds, the finance charge, and the approximate APR.
+    \item Which version is cheaper for the borrower, and why?
+  \end{enumerate}
+
+  \item Daniel, age 40, earns \$60,000 per year. Using the needs approach, his survivors require: final expenses of \$10,000, debt payoff of \$20,000, an education fund of \$20,000, and replacement income of \$40,000 per year for 15 years (ignore inflation and discounting). He already has a group life policy of \$100,000 and \$50,000 in savings earmarked for them.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute his survivors' total immediate needs.
+    \item Compute the total need, including income replacement.
+    \item Compute the additional life insurance Daniel should carry.
+  \end{enumerate}
+
+  \item Wei expects about \$1,500 of covered medical expenses per year. Plan A charges a premium of \$1,200 per year, with a \$500 deductible and 20\% coinsurance on the excess. Plan B charges a premium of \$900 per year, with a \$2,000 deductible and no coinsurance.
+  \begin{enumerate}[label=(\alph*)]
+    \item Compute the expected out-of-pocket cost under each plan.
+    \item Compute the total expected annual cost (premium plus out-of-pocket) under each plan.
+    \item Which plan should Wei choose at these expected expenses? Under what circumstances would the other plan be more attractive?
+  \end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\section*{Answer Key with Brief Solutions}
+
+\begin{ansbox}
+\textbf{Q1. (b).} Open-end (revolving) credit lets the borrower reuse a credit line by repaying and recharging it, as with credit cards. Auto loans, single-payment loans, and mortgages are closed-end credit: fixed amounts repaid over set schedules.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q2. (c).} Utilization $= 2{,}000 / 8{,}000 = 25\%$. Credit scoring models favor utilization below roughly 30\%, so keeping balances well under the limit helps the credit score.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q3. (b).} The APR states the true annual cost of borrowing on a standardized, comparable basis: it includes interest and required finance charges. Two loans with equal APRs cost the same per dollar per year even if their stated rates and fee structures differ.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q4. (b).} Term insurance is pure protection: it pays a death benefit only if the insured dies during the term, and it builds no cash value. Permanent (whole life) insurance combines protection with a savings component and charges higher premiums for it.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q5. (c).} The patient first pays the \$500 deductible, then 20\% of the remaining \$4{,}500, i.e., \$900. Total out-of-pocket $= 500 + 900 = \$1{,}400$; the insurer pays \$3,600.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q6. (b).} ACV reimbursement equals replacement cost minus depreciation, so older items are compensated at less than new-item cost. Replacement-cost coverage pays the full cost of a new equivalent item and carries higher premiums.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q7.} (a) Average daily balance $= (600 \times 10 + 200 \times 20)/30 = 10{,}000/30 = \$333.33$. (b) Interest $= \$333.33 \times 1.5\% = \$5.00$ for the cycle. (c) Paying the full statement balance by the due date every month keeps the grace period in force, so no interest is charged on purchases at all.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q8.} (a) Finance charge $= 1{,}000 \times 0.08 = \$80$; repayment $= \$1{,}080$; APR $= 8.0\%$ because the borrower has use of the full \$1,000 for the year. (b) Discount method: proceeds $= 1{,}000 - 80 = \$920$; finance charge $= \$80$; APR $= 80/920 \approx 8.7\%$. (c) The simple interest loan is cheaper: the same \$80 charge is levied on \$1,000 of usable funds instead of \$920, raising the effective rate under the discount method.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q9.} (a) Immediate needs $= 10{,}000 + 20{,}000 + 20{,}000 = \$50{,}000$. (b) Income replacement $= 40{,}000 \times 15 = \$600{,}000$, so total need $= 50{,}000 + 600{,}000 = \$650{,}000$. (c) Additional coverage $= 650{,}000 - (100{,}000 + 50{,}000) = \$500{,}000$; existing resources reduce the required death benefit.
+\end{ansbox}
+
+\begin{ansbox}
+\textbf{Q10.} (a) Plan A: $500 + 0.20 \times (1{,}500 - 500) = 500 + 200 = \$700$. Plan B: \$1,500, because expected expenses stay below the \$2,000 deductible, so Wei pays all of them. (b) Plan A: $1{,}200 + 700 = \$1{,}900$; Plan B: $900 + 1{,}500 = \$2{,}400$. (c) Choose Plan A, an expected saving of \$500 per year. Plan B becomes attractive if actual expenses are very low: with no claims, B costs \$900 against A's \$1,200 premium---so the choice also depends on health status and risk tolerance, not just the expected value.
+\end{ansbox}
+
+\end{document}
